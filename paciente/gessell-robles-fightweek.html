@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gessell Robles — Fight Week</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Franklin:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080808;--bg2:#111111;--panel:#141414;--panel2:#1c1c1c;
+  --line:#2a2a2a;--ink:#f0f0f0;--muted:#888;--faint:#555;
+  --gold:#C4973A;--cyan:#4fc3f7;--coral:#ef9a9a;--red:#ef5350;--green:#a5d6a7;
+  --shadow:0 1px 4px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1100px 520px at 50% -12%,rgba(196,151,58,.06),transparent 62%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:960px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:30px;height:1px;background:var(--gold)}
+h1{font-family:'Chakra Petch',sans-serif;font-weight:700;line-height:1.02;font-size:clamp(38px,7vw,78px);margin:14px 0 6px;color:#fff;letter-spacing:.02em;text-transform:uppercase}
+header.hero{padding:60px 0 36px}
+.subhead{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--muted);font-size:14px;margin-top:12px}
+.subhead b{color:var(--ink);font-weight:600}
+.tag{display:inline-block;font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#000;background:var(--gold);padding:5px 12px;border-radius:999px;font-weight:700}
+section{padding:36px 0}
+.sec-h{display:flex;align-items:baseline;gap:16px;margin:0 0 24px}
+.sec-h h2{font-family:'Libre Franklin',sans-serif;font-weight:600;font-size:22px}
+.sec-h .ix{font-family:'IBM Plex Mono';color:var(--gold);font-size:13px;font-weight:600}
+.sec-h .rule{flex:1;height:1px;background:var(--line)}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:24px;transition:.2s}
+.back-link:hover{color:var(--gold)}
+
+/* Day cards */
+.days{display:flex;flex-direction:column;gap:20px}
+.daycard{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.daycard.danger{border-color:rgba(239,83,80,.25)}
+.daycard.pesaje{border-color:rgba(239,83,80,.4);background:rgba(239,83,80,.04)}
+.daycard .dc-head{display:flex;align-items:center;gap:0;background:var(--panel2);border-bottom:1px solid var(--line)}
+.daycard.danger .dc-head{background:rgba(239,83,80,.07)}
+.daycard.pesaje .dc-head{background:rgba(239,83,80,.12)}
+.daycard .dc-day{padding:14px 20px;border-right:1px solid var(--line);min-width:110px}
+.daycard .dc-day .dn{font-family:'Chakra Petch',sans-serif;font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:.05em}
+.daycard.danger .dc-day .dn{color:var(--coral)}
+.daycard.pesaje .dc-day .dn{color:var(--red)}
+.daycard .dc-day .dd{font-family:'IBM Plex Mono';font-size:12px;color:var(--muted);margin-top:2px}
+.daycard .dc-water{padding:14px 18px;border-right:1px solid var(--line);display:flex;align-items:center;gap:8px;min-width:120px}
+.dc-water .wv{font-family:'Libre Franklin',sans-serif;font-weight:700;font-size:26px;color:var(--cyan);line-height:1}
+.daycard.danger .dc-water .wv{color:var(--coral)}
+.daycard.pesaje .dc-water .wv{color:var(--red)}
+.dc-water .wu{font-size:11px;color:var(--muted);margin-top:6px;font-family:'IBM Plex Mono'}
+.daycard .dc-note{padding:14px 18px;font-size:12.5px;color:var(--muted);flex:1}
+.daycard .dc-meals{padding:16px 20px}
+.meal-row{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.meal-row:last-child{border-bottom:none}
+.meal-row .mr-label{font-family:'IBM Plex Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;padding-top:2px}
+.meal-row .mr-items{font-size:13px;color:var(--muted);line-height:1.5}
+.meal-row .mr-items b{color:var(--ink)}
+.meal-row .mr-items span{display:block}
+.dc-empty{padding:16px 20px;font-size:13px;color:var(--red);font-family:'IBM Plex Mono';font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.dc-note-block{margin:0 20px 16px;background:var(--bg2);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--faint)}
+
+/* Rehidratación */
+.rehid-steps{display:flex;flex-direction:column;gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.step .st-head{display:flex;align-items:center;gap:14px;padding:13px 18px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.step .st-time{font-family:'IBM Plex Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;white-space:nowrap}
+.step .st-title{font-family:'Libre Franklin',sans-serif;font-weight:600;font-size:14px;color:var(--ink)}
+.step .st-body{padding:12px 18px}
+.step .st-body ul{list-style:none}
+.step .st-body li{font-size:13px;color:var(--muted);padding:5px 0 5px 18px;position:relative;border-bottom:1px solid var(--line)}
+.step .st-body li:last-child{border-bottom:none}
+.step .st-body li::before{content:"→";position:absolute;left:0;color:var(--gold);font-weight:700;font-size:11px;top:7px}
+.step .st-body li b{color:var(--ink)}
+.step .st-body li.green{color:var(--green)}
+.water-banner{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin-bottom:20px}
+.water-banner .wbv{font-family:'Libre Franklin',sans-serif;font-weight:700;font-size:30px;color:var(--cyan)}
+.water-banner .wbt{font-size:12px;color:var(--muted)}
+.water-banner .wbl{font-family:'IBM Plex Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+
+footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.foot-brand{font-family:'IBM Plex Mono';font-size:11px;color:var(--faint);letter-spacing:.1em}
+.foot-contact{font-size:12px;color:var(--faint)}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  header.hero{padding:32px 0 24px}
+  .daycard .dc-head{flex-wrap:wrap}
+  .daycard .dc-water{border-right:none}
+  .meal-row{grid-template-columns:90px 1fr}
+  .foot-inner{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <a class="back-link" href="gessell-robles.html">← Plan nutricional</a>
+    <div class="eyebrow">Fight Week &nbsp;·&nbsp; Diciembre 2026</div>
+    <h1>Gessell<br>Robles</h1>
+    <div class="subhead">
+      <span><b>Pesaje:</b> 14 DIC 2026 · mañana</span>
+      <span><b>Pelea:</b> 15 DIC 2026</span>
+      <span><b>Meta:</b> 56 kg (−2 kg)</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="ix">01</span><h2>Plan Día a Día</h2><div class="rule"></div></div>
+    <div class="days">
+      <div class="daycard ">
+        <div class="dc-head">
+          <div class="dc-day"><div class="dn">Días 1 · 2</div><div class="dd">9 — 10 DIC</div></div>
+          <div class="dc-water"><div><div class="wv">5.0</div><div class="wu">L / día</div></div></div>
+          <div class="dc-note">Distribuye el agua en todo el día, en tomas pequeñas. No más de 800 mL por hora.</div>
+        </div>
+        <div class="dc-note-block" style="margin-top:16px"><b>Total: 1 746 kcal · 110P / 228C / 47G</b></div>
+        <div class="dc-meals">
+          <div class="meal-row"><div class="mr-label">🍽️ Todo el día</div><div class="mr-items"><span><b>Tu plan habitual</b>, con las mismas porciones</span></div></div>
+          <div class="meal-row"><div class="mr-label">⚡ Pre entreno</div><div class="mr-items"><span>El de tu plan, según el entrenamiento</span></div></div>
+          <div class="meal-row"><div class="mr-label">🧂 Sal</div><div class="mr-items"><span>Normal, como siempre</span></div></div>
+        </div>
+      </div>
+      <div class="daycard ">
+        <div class="dc-head">
+          <div class="dc-day"><div class="dn">Día 3</div><div class="dd">11 DIC</div></div>
+          <div class="dc-water"><div><div class="wv">5.0</div><div class="wu">L</div></div></div>
+          <div class="dc-note">Bajo en fibra: sin menestras, integrales, frutos secos, semillas ni verduras crudas.</div>
+        </div>
+        <div class="dc-note-block" style="margin-top:16px"><b>Total: 1 566 kcal · 111P / 213C / 30G</b></div>
+        <div class="dc-meals">
+          <div class="meal-row"><div class="mr-label">☀️ Desayuno<br><span style="font-size:9px;color:var(--faint);font-weight:400;letter-spacing:.05em">429 kcal · 20P / 58C / 13G</span></div><div class="mr-items"><span><b>2 huevos</b> + <b>3 rebanadas de pan de molde blanco</b> + <b>1 cda de mermelada</b></span></div></div>
+          <div class="meal-row"><div class="mr-label">🍎 Snack MM<br><span style="font-size:9px;color:var(--faint);font-weight:400;letter-spacing:.05em">245 kcal · 21P / 38C / 1G</span></div><div class="mr-items"><span><b>200 g de yogurt Quark o skyr</b> + <b>1 plátano pequeño</b> (60 g, pelado) + <b>1 cda de miel</b></span></div></div>
+          <div class="meal-row"><div class="mr-label">🥗 Almuerzo<br><span style="font-size:9px;color:var(--faint);font-weight:400;letter-spacing:.05em">480 kcal · 36P / 66C / 8G</span></div><div class="mr-items"><span><b>360 g de papa sancochada y pelada</b> + <b>120 g de pechuga de pollo</b> (peso crudo)</span><span><b>100 g de zapallo o zanahoria</b>, cocidos y pelados + <b>1 cdta de aceite de oliva</b></span></div></div>
+          <div class="meal-row"><div class="mr-label">🌙 Cena<br><span style="font-size:9px;color:var(--faint);font-weight:400;letter-spacing:.05em">412 kcal · 34P / 51C / 8G</span></div><div class="mr-items"><span><b>270 g de papa sancochada y pelada</b> + <b>120 g de pescado o pollo</b> (peso crudo)</span><span><b>100 g de zapallo o zanahoria</b>, cocidos y pelados + <b>1 cdta de aceite de oliva</b></span></div></div>
+          <div class="meal-row"><div class="mr-label">⚡ Pre entreno</div><div class="mr-items"><span>El de tu plan, según el entrenamiento</span></div></div>
+          <div class="meal-row"><div class="mr-label">🧂 Sal</div><div class="mr-items"><span>Normal</span></div></div>
+        </div>
+      </div>
+      <div class="daycard ">
+        <div class="dc-head">
+          <div class="dc-day"><div class="dn">Día 4</div><div class="dd">12 DIC</div></div>
+          <div class="dc-water"><div><div class="wv">3.0</div><div class="wu">L</div></div></div>
+          <div class="dc-note">Bajo en fibra, sal y carbohidrato. Entrenamiento ligero.</div>
+        </div>
+        <div class="dc-note-block" style="margin-top:16px"><b>Total: 1 303 kcal · 128P / 65C / 59G</b></div>
+        <div class="dc-meals">
+          <div class="meal-row"><div class="mr-label">☀️ Desayuno<br><span style="font-size:9px;color:var(--faint);font-weight:400;letter-spacing:.05em">283 kcal · 21P / 16C / 15G</span></div><div class="mr-items"><span><b>3 huevos</b> + <b>1 rebanada de pan de molde blanco</b></span></div></div>
+          <div class="meal-row"><div class="mr-label">🍎 Snack MM<br><span style="font-size:9px;color:var(--faint);font-weight:400;letter-spacing:.05em">182 kcal · 22P / 10C / 6G</span></div><div class="mr-items"><span><b>200 g de yogurt Quark o skyr</b> + <b>1 cdta de mantequilla de frutos secos</b> (10 g)</span></div></div>
+          <div class="meal-row"><div class="mr-label">🥗 Almuerzo<br><span style="font-size:9px;color:var(--faint);font-weight:400;letter-spacing:.05em">358 kcal · 37P / 21C / 14G</span></div><div class="mr-items"><span><b>150 g de pechuga de pollo</b> (peso crudo) + <b>90 g de papa sancochada y pelada</b></span><span><b>100 g de zapallo</b> cocido y pelado + <b>2 cdtas de aceite de oliva</b></span></div></div>
+          <div class="meal-row"><div class="mr-label">🥪 Media tarde<br><span style="font-size:9px;color:var(--faint);font-weight:400;letter-spacing:.05em">210 kcal · 14P / 16C / 10G</span></div><div class="mr-items"><span><b>2 huevos</b> + <b>1 plátano pequeño</b> (60 g, pelado)</span></div></div>
+          <div class="meal-row"><div class="mr-label">🌙 Cena<br><span style="font-size:9px;color:var(--faint);font-weight:400;letter-spacing:.05em">270 kcal · 34P / 2C / 14G</span></div><div class="mr-items"><span><b>150 g de pescado o pollo</b> (peso crudo) + <b>50 g de zucchini</b> cocido y pelado + <b>2 cdtas de aceite de oliva</b></span></div></div>
+          <div class="meal-row"><div class="mr-label">🧂 Sal</div><div class="mr-items"><span>Sin sal añadida, sin sillao, embutidos ni salsas</span></div></div>
+        </div>
+      </div>
+      <div class="daycard danger">
+        <div class="dc-head">
+          <div class="dc-day"><div class="dn">Día 5</div><div class="dd">13 DIC</div></div>
+          <div class="dc-water"><div><div class="wv">1.5</div><div class="wu">L</div></div></div>
+          <div class="dc-note">Reparte el 1.5 L en sorbos hasta las 8 pm. Solo movilidad o técnica suave.</div>
+        </div>
+        <div class="dc-note-block" style="margin-top:16px"><b>Total: 1 303 kcal · 128P / 65C / 59G</b></div>
+        <div class="dc-meals">
+          <div class="meal-row"><div class="mr-label">☀️ Desayuno<br><span style="font-size:9px;color:var(--faint);font-weight:400;letter-spacing:.05em">283 kcal · 21P / 16C / 15G</span></div><div class="mr-items"><span><b>3 huevos</b> + <b>1 rebanada de pan de molde blanco</b></span></div></div>
+          <div class="meal-row"><div class="mr-label">🍎 Snack MM<br><span style="font-size:9px;color:var(--faint);font-weight:400;letter-spacing:.05em">182 kcal · 22P / 10C / 6G</span></div><div class="mr-items"><span><b>200 g de yogurt Quark o skyr</b> + <b>1 cdta de mantequilla de frutos secos</b> (10 g)</span></div></div>
+          <div class="meal-row"><div class="mr-label">🥗 Almuerzo<br><span style="font-size:9px;color:var(--faint);font-weight:400;letter-spacing:.05em">358 kcal · 37P / 21C / 14G</span></div><div class="mr-items"><span><b>150 g de pechuga de pollo</b> (peso crudo) + <b>90 g de papa sancochada y pelada</b></span><span><b>100 g de zapallo</b> cocido y pelado + <b>2 cdtas de aceite de oliva</b></span></div></div>
+          <div class="meal-row"><div class="mr-label">🥪 Media tarde<br><span style="font-size:9px;color:var(--faint);font-weight:400;letter-spacing:.05em">210 kcal · 14P / 16C / 10G</span></div><div class="mr-items"><span><b>2 huevos</b> + <b>1 plátano pequeño</b> (60 g, pelado)</span></div></div>
+          <div class="meal-row"><div class="mr-label">🌙 Cena<br><span style="font-size:9px;color:var(--faint);font-weight:400;letter-spacing:.05em">270 kcal · 34P / 2C / 14G</span></div><div class="mr-items"><span><b>150 g de pescado o pollo</b> (peso crudo) + <b>50 g de zucchini</b> cocido y pelado + <b>2 cdtas de aceite de oliva</b></span><span>La cena puede cambiar según el peso que tengas en la tarde: escríbeme antes de cenar.</span></div></div>
+          <div class="meal-row"><div class="mr-label">🧂 Sal</div><div class="mr-items"><span>Sin sal añadida, sin sillao, embutidos ni salsas</span></div></div>
+        </div>
+      </div>
+      <div class="daycard pesaje">
+        <div class="dc-head">
+          <div class="dc-day"><div class="dn">⚖️ Pesaje</div><div class="dd">14 DIC</div></div>
+          <div class="dc-water"><div><div class="wv">0</div><div class="wu">L</div></div></div>
+          <div class="dc-note">Sin líquidos desde que te levantas hasta el pesaje.</div>
+        </div>
+        <div class="dc-empty">Nada hasta el pesaje</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="sec-h"><span class="ix">02</span><h2>Control diario</h2><div class="rule"></div></div>
+    <div class="rehid-steps">
+      <div class="step"><div class="st-head"><div class="st-time">Todos los días</div><div class="st-title">Peso</div></div><div class="st-body"><ul><li>Pésate en ayunas, después de ir al baño, y mándame el registro</li><li>El 12 y 13 de diciembre pésate también en la noche</li></ul></div></div>
+      <div class="step"><div class="st-head"><div class="st-time">Importante</div><div class="st-title">Calor</div></div><div class="st-body"><ul><li>Sin sauna, baños calientes, plásticos ni ropa extra para sudar</li></ul></div></div>
+      <div class="step"><div class="st-head"><div class="st-time">Avísame de inmediato</div><div class="st-title">Síntomas</div></div><div class="st-body"><ul><li>Mareo, dolor de cabeza fuerte, náuseas, palpitaciones, calambres o confusión: detén el protocolo y escríbeme. Si son intensos, acude a emergencia</li></ul></div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="sec-h"><span class="ix">03</span><h2>Post Pesaje · Rehidratación</h2><div class="rule"></div></div>
+    <div class="water-banner">
+      <div><div class="wbl">Meta total</div><div class="wbv">3 L</div></div>
+      <div class="wbt">Empieza apenas salgas del pesaje, en sorbos pequeños y constantes.</div>
+    </div>
+    <div class="rehid-steps">
+      <div class="step"><div class="st-head"><div class="st-time">Primera hora</div><div class="st-title">Suero oral + carbohidrato</div></div><div class="st-body"><ul><li><b>1 000 mL de suero oral</b></li><li><b>2 rebanadas de pan blanco</b> + <b>1 cda de mermelada</b></li></ul></div></div>
+      <div class="step"><div class="st-head"><div class="st-time">Segunda hora</div><div class="st-title">Comida principal</div></div><div class="st-body"><ul><li><b>250 g de pasta cocida</b> con salsa de tomate</li><li><b>150 g de pechuga de pollo</b> a la plancha</li><li><b>500 mL de Gatorade</b></li></ul></div></div>
+      <div class="step"><div class="st-head"><div class="st-time">Siguientes 4 horas</div><div class="st-title">Reposición</div></div><div class="st-body"><ul><li><b>1.5 L de líquidos</b> (agua, suero o Gatorade)</li></ul></div></div>
+      <div class="step"><div class="st-head"><div class="st-time">Snack</div><div class="st-title">Recarga</div></div><div class="st-body"><ul><li><b>60 g de cereal</b> + <b>200 mL de leche descremada</b></li><li><b>1 porción de fruta</b></li></ul></div></div>
+      <div class="step"><div class="st-head"><div class="st-time">Cena</div><div class="st-title">14 DIC</div></div><div class="st-body"><ul><li><b>250 g de pasta cocida</b> o <b>360 g de papa</b></li><li><b>150 g de pechuga de pollo</b> a la plancha</li></ul></div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="sec-h"><span class="ix">04</span><h2>Día de Pelea · 15 DIC</h2><div class="rule"></div></div>
+    <div class="rehid-steps">
+      <div class="step"><div class="st-head"><div class="st-time">3 a 4 horas antes</div><div class="st-title">Comida principal</div></div><div class="st-body"><ul><li><b>3 rebanadas de pan blanco</b> + <b>2 huevos</b> + <b>1 cda de mermelada</b></li><li><b>1 plátano</b></li><li><b>400 mL de agua</b></li></ul></div></div>
+      <div class="step"><div class="st-head"><div class="st-time">60 a 90 min antes</div><div class="st-title">Pre pelea</div></div><div class="st-body"><ul><li><b>1 plátano</b> + <b>1 cda de miel</b></li><li><b>250 mL de Gatorade</b> a sorbos</li></ul></div></div>
+    </div>
+  </section>
+</div>
+<footer><div class="wrap"><div class="foot-inner">
+  <div class="foot-brand">FRANJO TORRES BONDY · NUTRICIÓN</div>
+  <div class="foot-contact">franjo.torres.b@gmail.com &nbsp;·&nbsp; +51 992 832 991</div>
+</div></div></footer>
+</body>
+</html>
