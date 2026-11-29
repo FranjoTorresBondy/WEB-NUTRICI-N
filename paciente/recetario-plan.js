@@ -62,6 +62,21 @@
     });
   }
 
+  /* ── Foto de la receta ────────────────────────────────────────────────── */
+  // Convención: paciente/img/recetas/<id de la receta>.jpg
+  // No hay registro de qué recetas tienen foto: si el archivo no está, el
+  // onerror borra el <img> y la tarjeta se ve como si nunca hubiera existido.
+  // Así añadir una foto es soltar el archivo, sin tocar código ni datos.
+  // Prueba .webp y si no existe .jpg; si tampoco, se borra. Así da igual en
+  // qué formato venga la foto y no hay que registrar nada en ningún sitio.
+  function foto(rec, cls) {
+    var base = 'img/recetas/' + encodeURIComponent(rec.id);
+    return '<img class="' + cls + '" alt="" src="' + base + '.webp" ' +
+           'data-jpg="' + base + '.jpg" ' +
+           'onload="this.classList.add(\'ok\')" ' +
+           'onerror="if(this.dataset.jpg){this.src=this.dataset.jpg;this.removeAttribute(\'data-jpg\');}else{this.remove();}">';
+  }
+
   /* ── Macros por porción de cada receta ────────────────────────────────── */
   function macrosDe(rec) {
     if (rec.macrosManual) {
@@ -171,6 +186,13 @@
       '.rpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}',
       '.rpcard{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px 16px;cursor:pointer;transition:.18s;text-align:left;font-family:Inter,sans-serif;color:inherit;display:flex;flex-direction:column;gap:10px}',
       '.rpcard:hover{border-color:var(--navy);transform:translateY(-2px)}',
+      /* Foto: si el archivo no existe se borra sola y la tarjeta queda como
+         estaba. Por eso no hay que registrar nada al añadir una imagen. */
+      // Arranca oculta: solo ocupa sitio cuando la imagen cargó de verdad.
+      // Si no, la tarjeta no reserva un hueco que luego colapsa.
+      '.rpfoto,.rpfotoBig{display:none}',
+      '.rpfoto.ok{width:calc(100% + 32px);margin:-15px -16px 0;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:13px 13px 0 0}',
+      '.rpfotoBig.ok{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}',
       '.rpctop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}',
       '.rpcname{font-size:14.5px;font-weight:600;line-height:1.25;color:var(--ink)}',
       '.rpccat{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:4px}',
@@ -332,6 +354,7 @@
         }
       }
       return '<button class="rpcard" data-rid="' + esc(rec.id) + '">' +
+        foto(rec, 'rpfoto') +
         '<div class="rpctop"><div><div class="rpcname">' + esc(rec.name) + '</div>' +
         '<div class="rpccat">' + esc(rec.cat) + (rec.t ? ' · ' + rec.t + ' min' : '') + '</div></div>' +
         '<div class="rpckcal">' + r0(m.kcal) + '<small>KCAL</small></div></div>' +
@@ -456,6 +479,7 @@
     }
 
     $id('rpModal').innerHTML =
+      foto(rec, 'rpfotoBig') +
       '<div class="rphead">' +
         '<button class="rpx" id="rpX" aria-label="Cerrar">&times;</button>' +
         '<div class="rphc">' + esc(rec.cat) + '</div>' +

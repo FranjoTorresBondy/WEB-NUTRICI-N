@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso Portal Pacientes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#07060A; --bg-2:#0F0E14; --bg-3:#161520; --border:#2A2735;
+      --gold:#C4973A; --gold-2:#E8B84B; --cream:#F2EDE0; --cream-2:#C8C3B8; --cream-3:#7A7670;
+      --green:#4ade80; --red:#f87171; --blue:#60a5fa;
+      --sidebar:220px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--cream);display:flex;height:100vh;overflow:hidden}
+
+    /* SIDEBAR */
+    .sidebar{width:var(--sidebar);background:var(--bg-2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+    .sidebar-brand{padding:24px 20px 20px;border-bottom:1px solid var(--border)}
+    .brand-name{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold);letter-spacing:.04em}
+    .brand-sub{font-size:10px;color:var(--cream-3);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+    nav{flex:1;padding:16px 12px;overflow-y:auto}
+    .nav-section-label{font-size:10px;color:var(--cream-3);letter-spacing:.1em;text-transform:uppercase;padding:12px 8px 4px}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;color:var(--cream-2);text-decoration:none;font-size:13px;font-weight:500;transition:background .15s,color .15s}
+    .nav-item:hover{background:var(--bg-3);color:var(--cream)}
+    .nav-item.active{background:rgba(196,151,58,.12);color:var(--gold)}
+    .nav-item svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+    .sidebar-footer{padding:16px 20px;border-top:1px solid var(--border)}
+    .user-chip{display:flex;align-items:center;gap:10px;cursor:pointer;padding:8px;border-radius:8px;transition:background .15s}
+    .user-chip:hover{background:var(--bg-3)}
+    .user-avatar{width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--bg);font-size:13px;font-weight:700;display:grid;place-items:center}
+    .user-name{font-size:13px;font-weight:500;color:var(--cream)}
+    .user-role{font-size:11px;color:var(--cream-3)}
+
+    /* MAIN */
+    .main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+    .topbar{height:56px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:12px;flex-shrink:0}
+    .topbar-title{font-size:15px;font-weight:600}
+    .content{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:20px}
+
+    /* SEARCH */
+    .search-row{display:flex;gap:12px;flex-wrap:wrap}
+    .search-wrap{position:relative;flex:1;min-width:200px}
+    .search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--cream-3);fill:none;stroke-width:1.8;pointer-events:none}
+    .search-input{width:100%;background:var(--bg-2);border:1px solid var(--border);border-radius:10px;color:var(--cream);font-size:14px;padding:10px 14px 10px 38px;outline:none;font-family:inherit;transition:border-color .2s}
+    .search-input:focus{border-color:var(--gold)}
+    .search-input::placeholder{color:var(--cream-3)}
+    .filter-select{background:var(--bg-2);border:1px solid var(--border);border-radius:10px;color:var(--cream-2);font-size:13px;padding:10px 14px;outline:none;font-family:inherit;cursor:pointer}
+    .filter-select:focus{border-color:var(--gold)}
+
+    /* TABLE */
+    .table-wrap{background:var(--bg-2);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    thead{background:var(--bg-3);position:sticky;top:0;z-index:2}
+    th{padding:11px 16px;text-align:left;font-size:11px;color:var(--cream-3);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+    td{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+    tr:last-child td{border-bottom:none}
+    tr:hover td{background:rgba(196,151,58,.03)}
+    .patient-name{font-weight:500;color:var(--cream)}
+    .patient-email{font-size:12px;color:var(--cream-3);margin-top:2px}
+
+    /* STATUS badges */
+    .status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px}
+    .status-active{background:rgba(74,222,128,.12);color:var(--green)}
+    .status-none{background:rgba(148,163,184,.1);color:var(--cream-3)}
+    .status-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+    .dot-active{background:var(--green)}
+    .dot-none{background:var(--cream-3)}
+
+    /* BUTTONS */
+    .btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:8px;font-size:12px;font-weight:600;padding:7px 14px;cursor:pointer;font-family:inherit;transition:opacity .15s}
+    .btn:hover{opacity:.85}
+    .btn-create{background:var(--gold);color:var(--bg)}
+    .btn-reset{background:rgba(96,165,250,.15);color:var(--blue);border:1px solid rgba(96,165,250,.2)}
+    .btn-remove{background:rgba(248,113,113,.12);color:var(--red);border:1px solid rgba(248,113,113,.2)}
+    .btn-sm{padding:5px 10px;font-size:11px}
+
+    /* MODAL */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+    .modal-overlay.open{display:flex}
+    .modal{background:var(--bg-2);border:1px solid var(--border);border-radius:16px;width:100%;max-width:460px;overflow:hidden}
+    .modal-header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .modal-title{font-size:15px;font-weight:600}
+    .modal-close{background:none;border:none;color:var(--cream-3);font-size:20px;cursor:pointer;line-height:1;padding:4px}
+    .modal-close:hover{color:var(--cream)}
+    .modal-body{padding:24px}
+    .modal-patient{font-size:14px;font-weight:600;color:var(--gold);margin-bottom:20px}
+    .form-group{margin-bottom:16px}
+    .form-group label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--cream-3);margin-bottom:6px}
+    .form-input{width:100%;background:var(--bg-3);border:1px solid var(--border);border-radius:8px;color:var(--cream);font-size:14px;padding:10px 14px;outline:none;font-family:inherit;transition:border-color .2s}
+    .form-input:focus{border-color:var(--gold)}
+    .form-hint{font-size:11px;color:var(--cream-3);margin-top:5px}
+    .modal-actions{padding:0 24px 24px;display:flex;gap:10px;justify-content:flex-end}
+    .btn-cancel{background:none;border:1px solid var(--border);border-radius:8px;color:var(--cream-2);font-size:13px;padding:9px 18px;cursor:pointer;font-family:inherit}
+    .btn-confirm{background:var(--gold);border:none;border-radius:8px;color:var(--bg);font-size:13px;font-weight:600;padding:9px 20px;cursor:pointer;font-family:inherit;transition:opacity .15s}
+    .btn-confirm:hover{opacity:.85}
+    .btn-confirm:disabled{opacity:.4;cursor:not-allowed}
+
+    .msg{padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:16px}
+    .msg-ok{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2);color:var(--green)}
+    .msg-err{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.2);color:var(--red)}
+    .msg{display:none}
+    .msg.show{display:block}
+
+    .empty{text-align:center;padding:48px;color:var(--cream-3);font-size:13px}
+    .count-badge{background:var(--bg-3);border-radius:20px;font-size:11px;color:var(--cream-3);padding:3px 10px;margin-left:8px}
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-name">Franjo Torres</div>
+    <div class="brand-sub">Nutricionista Deportivo</div>
+  </div>
+  <nav>
+    <div class="nav-section-label">Principal</div>
+    <a href="dashboard.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="clientes.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Clientes</a>
+    <a href="agenda.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Agenda</a>
+    <a href="finanzas.html" class="nav-item"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Finanzas</a>
+    <div class="nav-section-label">Contenido</div>
+    <a href="plan.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Planes Nutricionales</a>
+    <a href="entrenamiento.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>Planes Entrenamiento</a>
+    <a href="alimentos.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 2l1.5 15.5a3 3 0 0 0 3 2.5h7a3 3 0 0 0 3-2.5L19 2"/><path d="M2 7h20"/></svg>Base de Alimentos</a>
+    <div class="nav-section-label">Historial</div>
+    <a href="antropometria.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Antropometría</a>
+    <a href="evolucion.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Evolución</a>
+    <a href="historia.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Historial Clínico</a>
+    <div class="nav-section-label">Portal</div>
+    <a href="portal-acceso.html" class="nav-item active"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Acceso Pacientes</a>
+    <a href="portal-registros.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Registros Diarios</a>
+    <div class="nav-section-label">Ajustes</div>
+    <a href="#" class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Configuración</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-chip" onclick="logout()">
+      <div class="user-avatar" id="sidebarAvatar">F</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Franjo Torres</div>
+        <div class="user-role">Administrador</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <span class="topbar-title">Acceso Portal Pacientes</span>
+    <span id="countBadge" class="count-badge" style="display:none"></span>
+  </div>
+
+  <div class="content">
+
+    <!-- SEARCH -->
+    <div class="search-row">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" id="searchInput" type="text" placeholder="Buscar paciente…" oninput="renderTable()">
+      </div>
+      <select class="filter-select" id="filterSelect" onchange="renderTable()">
+        <option value="">Todos</option>
+        <option value="active">Con acceso</option>
+        <option value="none">Sin acceso</option>
+      </select>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:35%">Paciente</th>
+            <th>Estado portal</th>
+            <th>Email portal</th>
+            <th>Último registro</th>
+            <th style="width:160px">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="emptyMsg" style="display:none">No se encontraron pacientes.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL CREAR ACCESO -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modalTitle">Crear acceso al portal</span>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-patient" id="modalPatientName"></div>
+      <div class="msg" id="modalMsg"></div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input class="form-input" type="email" id="modalEmail" placeholder="paciente@correo.com">
+        <div class="form-hint">El paciente usará este correo para ingresar al portal.</div>
+      </div>
+      <div class="form-group" id="passGroup">
+        <label>Contraseña inicial</label>
+        <input class="form-input" type="text" id="modalPass" placeholder="Mínimo 8 caracteres">
+        <div class="form-hint">El paciente puede cambiarla después.</div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm" id="confirmBtn" onclick="confirmarAccion()">Crear acceso</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js"></script>
+<script>
+const SB_URL = 'https://hmnjtbruliluctslkndq.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhtbmp0YnJ1bGlsdWN0c2xrbmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDcwODMzMzAsImV4cCI6MjA2MjY1OTMzMH0.5H_HUBMxoNqfxZUSWTOIjxr5EjSKE5dRPWn0AXJHSEE';
+const _supabase = supabase.createClient(SB_URL, SB_KEY);
+
+// ── AUTH ──
+(async () => {
+  const { data: { session } } = await _supabase.auth.getSession();
+  if (!session) { window.location.href = 'index.html'; return; }
+  const meta = session.user.user_metadata || {};
+  const nombre = meta.full_name || meta.name || session.user.email?.split('@')[0] || 'Admin';
+  document.getElementById('sidebarName').textContent = nombre;
+  document.getElementById('sidebarAvatar').textContent = nombre[0]?.toUpperCase() || 'F';
+  await loadData();
+})();
+
+async function logout() { await _supabase.auth.signOut(); window.location.href = 'index.html'; }
+
+// ── DATA ──
+let clientes = [];
+
+async function loadData() {
+  const { data, error } = await _supabase
+    .from('clientes')
+    .select('id, nombre, email, auth_user_id')
+    .order('nombre');
+
+  if (error) { console.error(error); return; }
+
+  // Cargar último registro diario por paciente con acceso
+  const conAcceso = (data || []).filter(c => c.auth_user_id);
+  let lastRegs = {};
+  if (conAcceso.length > 0) {
+    const ids = conAcceso.map(c => c.id);
+    const { data: regs } = await _supabase
+      .from('registro_diario')
+      .select('cliente_id, fecha')
+      .in('cliente_id', ids)
+      .order('fecha', { ascending: false });
+    (regs || []).forEach(r => {
+      if (!lastRegs[r.cliente_id]) lastRegs[r.cliente_id] = r.fecha;
+    });
+  }
+
+  clientes = (data || []).map(c => ({ ...c, lastReg: lastRegs[c.id] || null }));
+
+  const badge = document.getElementById('countBadge');
+  badge.textContent = `${clientes.length} pacientes`;
+  badge.style.display = 'inline';
+
+  renderTable();
+}
+
+function renderTable() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const filter = document.getElementById('filterSelect').value;
+
+  let list = clientes.filter(c => {
+    const matchQ = !q || c.nombre.toLowerCase().includes(q) || (c.email || '').toLowerCase().includes(q);
+    const matchF = !filter
+      || (filter === 'active' && c.auth_user_id)
+      || (filter === 'none' && !c.auth_user_id);
+    return matchQ && matchF;
+  });
+
+  const tbody = document.getElementById('tbody');
+  const empty = document.getElementById('emptyMsg');
+
+  if (list.length === 0) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+
+  tbody.innerHTML = list.map(c => {
+    const hasAccess = !!c.auth_user_id;
+    const statusHtml = hasAccess
+      ? `<span class="status status-active"><span class="status-dot dot-active"></span>Activo</span>`
+      : `<span class="status status-none"><span class="status-dot dot-none"></span>Sin acceso</span>`;
+
+    const emailHtml = c.email
+      ? `<span style="font-size:12px;color:var(--cream-2)">${c.email}</span>`
+      : `<span style="font-size:12px;color:var(--cream-3)">—</span>`;
+
+    const lastRegHtml = c.lastReg
+      ? `<span style="font-size:12px;color:var(--cream-2)">${fmtFecha(c.lastReg)}</span>`
+      : `<span style="font-size:12px;color:var(--cream-3)">—</span>`;
+
+    const actions = hasAccess
+      ? `<button class="btn btn-sm btn-reset" onclick="openReset('${c.id}','${esc(c.nombre)}','${c.email||''}')">Cambiar pass</button>
+         <button class="btn btn-sm btn-remove" onclick="removeAccess('${c.id}','${esc(c.nombre)}')">Revocar</button>`
+      : `<button class="btn btn-sm btn-create" onclick="openCreate('${c.id}','${esc(c.nombre)}','${c.email||''}')">+ Dar acceso</button>`;
+
+    return `<tr>
+      <td>
+        <div class="patient-name">${c.nombre}</div>
+      </td>
+      <td>${statusHtml}</td>
+      <td>${emailHtml}</td>
+      <td>${lastRegHtml}</td>
+      <td style="display:flex;gap:6px;flex-wrap:wrap">${actions}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── MODAL ──
+let modalMode = ''; // 'create' | 'reset'
+let modalClienteId = '';
+
+function openCreate(id, nombre, email) {
+  modalMode = 'create';
+  modalClienteId = id;
+  document.getElementById('modalTitle').textContent = 'Crear acceso al portal';
+  document.getElementById('modalPatientName').textContent = nombre;
+  document.getElementById('modalEmail').value = email || '';
+  document.getElementById('modalPass').value = '';
+  document.getElementById('passGroup').style.display = '';
+  document.getElementById('confirmBtn').textContent = 'Crear acceso';
+  document.getElementById('modalMsg').className = 'msg';
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function openReset(id, nombre, email) {
+  modalMode = 'reset';
+  modalClienteId = id;
+  document.getElementById('modalTitle').textContent = 'Cambiar contraseña';
+  document.getElementById('modalPatientName').textContent = nombre;
+  document.getElementById('modalEmail').value = email || '';
+  document.getElementById('modalPass').value = '';
+  document.getElementById('passGroup').style.display = '';
+  document.getElementById('confirmBtn').textContent = 'Actualizar contraseña';
+  document.getElementById('modalMsg').className = 'msg';
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+async function confirmarAccion() {
+  const email = document.getElementById('modalEmail').value.trim();
+  const pass  = document.getElementById('modalPass').value.trim();
+  const btn   = document.getElementById('confirmBtn');
+  const msg   = document.getElementById('modalMsg');
+
+  if (!email) { showModalMsg('Ingresa un correo.', false); return; }
+  if (!pass || pass.length < 8) { showModalMsg('La contraseña debe tener al menos 8 caracteres.', false); return; }
+
+  btn.disabled = true;
+  btn.textContent = 'Procesando…';
+
+  if (modalMode === 'create') {
+    // Crear usuario en Supabase Auth via Admin API (necesita service role)
+    // Como usamos anon key, usamos signUp — el usuario queda pendiente de confirmación
+    // Para un flujo sin confirmación, necesitas Service Role Key en un edge function
+    // Por ahora: signUp + guardar auth_user_id cuando confirme
+    const { data, error } = await _supabase.auth.signUp({
+      email, password: pass,
+      options: { data: { role: 'paciente', nombre: document.getElementById('modalPatientName').textContent } }
+    });
+
+    if (error) { showModalMsg('Error: ' + error.message, false); btn.disabled = false; btn.textContent = 'Crear acceso'; return; }
+
+    const userId = data.user?.id;
+    if (userId) {
+      // Guardar auth_user_id en clientes + email
+      const { error: err2 } = await _supabase
+        .from('clientes')
+        .update({ auth_user_id: userId, email: email })
+        .eq('id', modalClienteId);
+
+      if (err2) { showModalMsg('Usuario creado pero no se pudo vincular: ' + err2.message, false); btn.disabled = false; btn.textContent = 'Crear acceso'; return; }
+    }
+
+    showModalMsg('✓ Acceso creado. El paciente debe confirmar su correo antes de ingresar.', true);
+    setTimeout(() => { closeModal(); loadData(); }, 2500);
+
+  } else if (modalMode === 'reset') {
+    // Actualizar contraseña: requiere que el paciente esté logueado o usar Admin API
+    // Con anon key enviamos "reset password" al email del paciente
+    const { error } = await _supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: 'https://web-nutrici-n.vercel.app/paciente/index.html'
+    });
+
+    if (error) { showModalMsg('Error: ' + error.message, false); btn.disabled = false; btn.textContent = 'Actualizar contraseña'; return; }
+    showModalMsg('✓ Correo de restablecimiento enviado a ' + email, true);
+    setTimeout(() => { closeModal(); }, 2500);
+  }
+}
+
+async function removeAccess(id, nombre) {
+  if (!confirm(`¿Revocar acceso al portal de ${nombre}? El paciente no podrá ingresar.`)) return;
+  const { error } = await _supabase.from('clientes').update({ auth_user_id: null }).eq('id', id);
+  if (error) { alert('Error: ' + error.message); return; }
+  await loadData();
+}
+
+function showModalMsg(text, ok) {
+  const el = document.getElementById('modalMsg');
+  el.textContent = text;
+  el.className = 'msg show ' + (ok ? 'msg-ok' : 'msg-err');
+  document.getElementById('confirmBtn').disabled = false;
+  document.getElementById('confirmBtn').textContent = modalMode === 'create' ? 'Crear acceso' : 'Actualizar contraseña';
+}
+
+function fmtFecha(f) {
+  if (!f) return '—';
+  const [y,m,d] = f.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+function esc(s) { return (s || '').replace(/'/g, "\\'"); }
+</script>
+</body>
+</html>

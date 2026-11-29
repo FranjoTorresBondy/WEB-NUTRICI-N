@@ -632,11 +632,48 @@ canvas { display: block; width: 100% !important; }
   border-radius: var(--r-lg); padding: 28px;
   margin-bottom: 24px;
 }
+.registro-form-top {
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 12px;
+  margin-bottom: 20px;
+}
 .registro-form-card h3 {
   font-family: var(--serif); font-size: 14px;
   font-weight: 400; color: var(--cream);
   letter-spacing: 2px; text-transform: uppercase;
-  margin-bottom: 20px;
+  margin-bottom: 0;
+}
+.reg-date-input {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-l);
+  border-radius: 8px; padding: 8px 12px;
+  color: var(--cream); font-size: 13px;
+  outline: none;
+}
+.reg-section-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px;
+  margin-top: 4px;
+}
+.reg-comidas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px; margin-bottom: 20px;
+}
+.reg-comidas-grid .field-group textarea {
+  min-height: 70px; resize: vertical;
+}
+.reg-comida-row {
+  display: flex; flex-direction: column;
+  gap: 2px; padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.reg-comida-row:last-child { border-bottom: none; }
+.reg-comida-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--cream-3);
 }
 .registro-fields {
   display: grid;

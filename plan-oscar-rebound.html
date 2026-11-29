@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo Rebound — Oscar Ravello</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&display=swap');
+  :root {
+    --bg:#080808; --bg2:#111111; --bg3:#1a1a1a; --bg4:#222;
+    --accent:#e8e8e8; --accent-dim:rgba(255,255,255,.05); --accent-border:rgba(255,255,255,.13);
+    --red:#ef5350; --red-dim:rgba(239,83,80,.12); --red-border:rgba(239,83,80,.28);
+    --blue:#4fc3f7; --blue-dim:rgba(79,195,247,.1); --blue-border:rgba(79,195,247,.25);
+    --green:#a5d6a7; --green-dim:rgba(165,214,167,.1); --green-border:rgba(165,214,167,.25);
+    --purple:#ce93d8; --purple-dim:rgba(206,147,216,.1); --purple-border:rgba(206,147,216,.25);
+    --orange:#ffb74d; --orange-dim:rgba(255,183,77,.1); --orange-border:rgba(255,183,77,.25);
+    --teal:#4db6ac; --teal-dim:rgba(77,182,172,.1); --teal-border:rgba(77,182,172,.25);
+    --text:#f0f0f0; --muted:#666; --border:#222;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:13px;padding:32px 24px 80px;min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto}
+
+  /* HEADER */
+  .header{border-bottom:1px solid var(--accent-border);padding-bottom:22px;margin-bottom:28px}
+  h1{font-family:'Chakra Petch',sans-serif;font-size:24px;color:var(--accent);letter-spacing:.05em;text-transform:uppercase;line-height:1.1}
+  .sub{color:var(--muted);font-size:11px;margin-top:5px;letter-spacing:.06em;text-transform:uppercase}
+  .stats-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+  .stat-box{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 18px;text-align:center}
+  .stat-box .sv{font-family:'Chakra Petch',sans-serif;font-size:22px;line-height:1}
+  .stat-box .sl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:4px}
+  .sv.grey{color:#aaa} .sv.green{color:var(--green)} .sv.blue{color:var(--blue)} .sv.orange{color:var(--orange)}
+
+  /* DIVIDER */
+  .section-title{font-family:'Chakra Petch',sans-serif;font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin:28px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+
+  /* INTAKE TIMELINE */
+  .intake{display:grid;grid-template-columns:80px 1fr;gap:0;margin-bottom:12px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  .intake-time{background:var(--bg3);padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid var(--border);text-align:center}
+  .intake-num{font-family:'Chakra Petch',sans-serif;font-size:20px;color:var(--accent);line-height:1}
+  .intake-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:3px}
+  .intake-body{padding:14px 16px}
+  .intake-foods{list-style:none;display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+  .intake-foods li{font-size:12px;color:#ccc;padding-left:14px;position:relative;line-height:1.4}
+  .intake-foods li::before{content:'·';position:absolute;left:0;color:var(--muted);font-size:16px;line-height:.9}
+  .intake-foods li strong{color:var(--text);font-weight:600}
+  .intake-foods li.note{color:var(--muted);font-size:11px;font-style:italic;padding-left:0}
+  .intake-foods li.note::before{display:none}
+  .intake-foods li.alt{color:#9e9e9e;font-size:11px}
+  .intake-foods li.alt::before{content:'↳';color:var(--muted);font-size:11px;line-height:1.2}
+  .macro-row{display:flex;gap:0;border-top:1px solid var(--border);margin:0 -16px -14px;padding:0}
+  .mr{flex:1;padding:8px 4px;text-align:center;border-right:1px solid var(--border)}
+  .mr:last-child{border-right:none}
+  .mr .mv{font-family:'Chakra Petch',sans-serif;font-size:13px;font-weight:700}
+  .mr .ml{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+  .mr.cho .mv{color:var(--orange)}
+  .mr.pro .mv{color:var(--green)}
+  .mr.fat .mv{color:#90caf9}
+  .mr.kca .mv{color:var(--accent)}
+
+  /* SUMMARY TABLE */
+  .tbl-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:24px}
+  .tbl-title{padding:12px 16px;font-family:'Chakra Petch',sans-serif;font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border)}
+  table{width:100%;border-collapse:collapse}
+  thead th{background:var(--bg3);padding:8px 12px;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;text-align:left;border-bottom:1px solid var(--border)}
+  tbody td{padding:9px 12px;font-size:12px;border-bottom:1px solid var(--border)}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover td{background:rgba(255,255,255,.02)}
+  .td-num{font-family:'Chakra Petch',sans-serif;font-size:12px}
+  .td-num.cho{color:var(--orange)} .td-num.pro{color:var(--green)} .td-num.kca{color:var(--accent)} .td-num.na{color:#90caf9}
+  .tr-total td{background:var(--bg3);font-weight:700}
+  .tr-total .td-num{font-size:13px}
+  .progress-bar{height:4px;background:var(--border);border-radius:2px;margin-top:4px;overflow:hidden}
+  .progress-fill{height:100%;border-radius:2px}
+  .progress-fill.cho{background:var(--orange)}
+  .progress-fill.pro{background:var(--green)}
+
+  /* FOOTER */
+  .footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .footer .logo{font-family:'Chakra Petch',sans-serif;font-size:14px;color:var(--accent);letter-spacing:.04em}
+  .footer .meta{font-size:10px;color:var(--muted);text-align:right;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>PROTOCOLO REBOUND<br>POST PESAJE</h1>
+    <div class="sub">Oscar Ravello &nbsp;·&nbsp; 14 Septiembre 2026 &nbsp;·&nbsp; Las Vegas, USA &nbsp;·&nbsp; Rehidratación + Carga de Glucógeno</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="sv grey">84.0</div><div class="sl">Peso pesaje (kg)</div></div>
+      <div class="stat-box"><div class="sv blue">~4.5 L</div><div class="sl">Meta rehidratación</div></div>
+      <div class="stat-box"><div class="sv orange">763g</div><div class="sl">CHO totales</div></div>
+      <div class="stat-box"><div class="sv green">162g</div><div class="sl">Proteína total</div></div>
+      <div class="stat-box"><div class="sv grey">4,402</div><div class="sl">kcal totales</div></div>
+    </div>
+  </div>
+
+  <!-- INGESTAS 14 SEP -->
+  <div class="section-title">14 Septiembre — Post Pesaje · Ingestas</div>
+
+  <!-- INGESTA 1 -->
+  <div class="intake">
+    <div class="intake-time">
+      <div class="intake-num">1</div>
+      <div class="intake-label">Post pesaje<br>inmediato</div>
+    </div>
+    <div class="intake-body">
+      <ul class="intake-foods">
+        <li><strong>500 ml</strong> agua + <strong>1 scoop Salty</strong> (electrolitos) + <strong>1 cda miel de abeja</strong> (15 g) — todo mezclado</li>
+        <li><strong>1</strong> plátano maduro (120 g)</li>
+        <li class="note">→ Primera acción al bajarse de la báscula. Sodio + fructosa para activar la retención hídrica de inmediato.</li>
+      </ul>
+      <div class="macro-row">
+        <div class="mr cho"><div class="mv">44g</div><div class="ml">CHO</div></div>
+        <div class="mr pro"><div class="mv">1.5g</div><div class="ml">Prot</div></div>
+        <div class="mr fat"><div class="mv">0.3g</div><div class="ml">Grasa</div></div>
+        <div class="mr kca"><div class="mv">~172</div><div class="ml">kcal</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INGESTA 2 -->
+  <div class="intake">
+    <div class="intake-time">
+      <div class="intake-num">2</div>
+      <div class="intake-label">30 min<br>post pesaje</div>
+    </div>
+    <div class="intake-body">
+      <ul class="intake-foods">
+        <li><strong>1 L</strong> Gatorade + <strong>10 g creatina</strong> monohidrato disueltos</li>
+        <li><strong>1 L</strong> agua — ir alternando sorbos con el Gatorade</li>
+        <li><strong>2 sanguches</strong> de mermelada · 4 rebanadas pan blanco (30 g c/u) + 40 g mermelada</li>
+        <li class="note">→ La creatina con CHO de alto IG maximiza la captación muscular. No tomar el Gatorade de golpe — alternar con agua.</li>
+      </ul>
+      <div class="macro-row">
+        <div class="mr cho"><div class="mv">149g</div><div class="ml">CHO</div></div>
+        <div class="mr pro"><div class="mv">11g</div><div class="ml">Prot</div></div>
+        <div class="mr fat"><div class="mv">2g</div><div class="ml">Grasa</div></div>
+        <div class="mr kca"><div class="mv">662</div><div class="ml">kcal</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INGESTA 3 -->
+  <div class="intake">
+    <div class="intake-time">
+      <div class="intake-num">3</div>
+      <div class="intake-label">Desayuno<br>~1–2h post</div>
+    </div>
+    <div class="intake-body">
+      <ul class="intake-foods">
+        <li><strong>4 rebanadas</strong> pan blanco — tostadas francesas</li>
+        <li><strong>2 huevos</strong> enteros batidos + <strong>canela</strong> al gusto + chorro de leche</li>
+        <li><strong>1 cdta</strong> mantequilla (5 g) para cocinar</li>
+        <li><strong>2 cdas</strong> miel de maple (30 g) encima</li>
+        <li><strong>Agua</strong> ir tomando durante el desayuno</li>
+        <li class="note">→ Remojar el pan en la mezcla de huevo + leche + canela, cocinar con mantequilla. Servir con miel de maple.</li>
+      </ul>
+      <div class="macro-row">
+        <div class="mr cho"><div class="mv">83g</div><div class="ml">CHO</div></div>
+        <div class="mr pro"><div class="mv">25g</div><div class="ml">Prot</div></div>
+        <div class="mr fat"><div class="mv">17g</div><div class="ml">Grasa</div></div>
+        <div class="mr kca"><div class="mv">589</div><div class="ml">kcal</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INGESTA 4 -->
+  <div class="intake">
+    <div class="intake-time">
+      <div class="intake-num">4</div>
+      <div class="intake-label">Snack<br>~3h post</div>
+    </div>
+    <div class="intake-body">
+      <ul class="intake-foods">
+        <li><strong>80 g</strong> Trix (o cereal de alto IG similar disponible en Vegas)</li>
+        <li><strong>Opción A:</strong> 200 ml leche light</li>
+        <li class="alt">Opción B: 200 ml yogurt descremado</li>
+      </ul>
+      <div class="macro-row">
+        <div class="mr cho"><div class="mv">~76g</div><div class="ml">CHO</div></div>
+        <div class="mr pro"><div class="mv">~11g</div><div class="ml">Prot</div></div>
+        <div class="mr fat"><div class="mv">~4g</div><div class="ml">Grasa</div></div>
+        <div class="mr kca"><div class="mv">~386</div><div class="ml">kcal</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INGESTA 5 -->
+  <div class="intake">
+    <div class="intake-time">
+      <div class="intake-num">5</div>
+      <div class="intake-label">Almuerzo<br>~5h post</div>
+    </div>
+    <div class="intake-body">
+      <ul class="intake-foods">
+        <li><strong>100 g</strong> pechuga de pollo (peso crudo) a la plancha</li>
+        <li><strong>400 g</strong> ravioles de espinaca con ricota (peso cocido)</li>
+        <li><strong>100 g</strong> salsa de tomate casera</li>
+        <li><strong>Jugo</strong> de 4 naranjas (~400 ml)</li>
+        <li><strong>2 cdtas</strong> aceite de oliva (10 g)</li>
+        <li class="note">→ Comida más completa del día: CHO + proteína + calcio de la ricota + vitamina C del jugo.</li>
+        <li class="note">⚠ En Las Vegas: pedir pasta en el hotel o restaurante cercano. Jugo de naranja fresco o botella.</li>
+      </ul>
+      <div class="macro-row">
+        <div class="mr cho"><div class="mv">152g</div><div class="ml">CHO</div></div>
+        <div class="mr pro"><div class="mv">55g</div><div class="ml">Prot</div></div>
+        <div class="mr fat"><div class="mv">29g</div><div class="ml">Grasa</div></div>
+        <div class="mr kca"><div class="mv">1,087</div><div class="ml">kcal</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INGESTA 6 -->
+  <div class="intake">
+    <div class="intake-time">
+      <div class="intake-num">6</div>
+      <div class="intake-label">Snack<br>tarde</div>
+    </div>
+    <div class="intake-body">
+      <ul class="intake-foods">
+        <li><strong>Opción A:</strong> 120 g Trix + 300 ml leche descremada</li>
+        <li class="alt">Opción B: 120 g Cap'n Crunch + 300 ml yogurt descremado</li>
+        <li><strong>1</strong> plátano maduro (120 g)</li>
+        <li class="note">→ Elegir la opción contraria al snack de la ingesta 4 para variar sabores.</li>
+      </ul>
+      <div class="macro-row">
+        <div class="mr cho"><div class="mv">~144g</div><div class="ml">CHO</div></div>
+        <div class="mr pro"><div class="mv">~21g</div><div class="ml">Prot</div></div>
+        <div class="mr fat"><div class="mv">~5g</div><div class="ml">Grasa</div></div>
+        <div class="mr kca"><div class="mv">~697</div><div class="ml">kcal</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INGESTA 7 -->
+  <div class="intake">
+    <div class="intake-time">
+      <div class="intake-num">7</div>
+      <div class="intake-label">Cena<br>noche</div>
+    </div>
+    <div class="intake-body">
+      <ul class="intake-foods">
+        <li><strong>400 g</strong> fideos (peso cocido)</li>
+        <li><strong>100 g</strong> salsa de tomate</li>
+        <li><strong>10 g</strong> mantequilla</li>
+        <li><strong>2 cdtas</strong> aceite de oliva (10 g)</li>
+        <li><strong>Chocolatada:</strong> 200 ml leche light + ½ scoop proteína chocolate + 1 cda miel de abeja (15 g)</li>
+        <li class="alt">+ Opción A: 1 cdta cacao puro (5 g) &nbsp;|&nbsp; Opción B: 15 g chocolate negro rallado</li>
+        <li class="note">→ La chocolatada suma proteína + CHO antes de dormir, clave para la recuperación muscular nocturna.</li>
+      </ul>
+      <div class="macro-row">
+        <div class="mr cho"><div class="mv">~115g</div><div class="ml">CHO</div></div>
+        <div class="mr pro"><div class="mv">~37g</div><div class="ml">Prot</div></div>
+        <div class="mr fat"><div class="mv">~22g</div><div class="ml">Grasa</div></div>
+        <div class="mr kca"><div class="mv">~809</div><div class="ml">kcal</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA RESUMEN -->
+  <div class="tbl-wrap" style="margin-top:24px">
+    <div class="tbl-title">Resumen 14 Septiembre — Post Pesaje</div>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Ingesta</th><th>CHO (g)</th><th>Prot (g)</th><th>Grasa (g)</th><th>kcal</th></tr>
+      </thead>
+      <tbody>
+        <tr><td style="color:var(--muted);font-family:'Chakra Petch',sans-serif">1</td><td>Inmediato · Agua 500ml + Salty + miel + plátano</td><td class="td-num cho">44</td><td class="td-num pro">1.5</td><td>0.3</td><td class="td-num kca">172</td></tr>
+        <tr><td style="color:var(--muted);font-family:'Chakra Petch',sans-serif">2</td><td>30min · Gatorade 1L + agua 1L + 2 sanguches mermelada</td><td class="td-num cho">149</td><td class="td-num pro">11</td><td>2</td><td class="td-num kca">662</td></tr>
+        <tr><td style="color:var(--muted);font-family:'Chakra Petch',sans-serif">3</td><td>Desayuno · Tostadas francesas + miel maple</td><td class="td-num cho">83</td><td class="td-num pro">25</td><td>13</td><td class="td-num kca">552</td></tr>
+        <tr><td style="color:var(--muted);font-family:'Chakra Petch',sans-serif">4</td><td>Snack · Trix 80g + leche/yogurt 200ml</td><td class="td-num cho">~76</td><td class="td-num pro">~11</td><td>~4</td><td class="td-num kca">~386</td></tr>
+        <tr><td style="color:var(--muted);font-family:'Chakra Petch',sans-serif">5</td><td>Almuerzo · Pollo + ravioles 400g + salsa + jugo naranjas</td><td class="td-num cho">152</td><td class="td-num pro">55</td><td>29</td><td class="td-num kca">1,087</td></tr>
+        <tr><td style="color:var(--muted);font-family:'Chakra Petch',sans-serif">6</td><td>Snack · Trix/Cap'n Crunch 120g + leche/yogurt + plátano</td><td class="td-num cho">~144</td><td class="td-num pro">~21</td><td>~5</td><td class="td-num kca">~697</td></tr>
+        <tr><td style="color:var(--muted);font-family:'Chakra Petch',sans-serif">7</td><td>Cena · Fideos 400g + aceite + mantequilla + chocolatada</td><td class="td-num cho">~115</td><td class="td-num pro">~37</td><td>~22</td><td class="td-num kca">~809</td></tr>
+        <tr class="tr-total">
+          <td colspan="2"><strong>TOTAL 14 SEP</strong></td>
+          <td class="td-num cho"><strong>~763g</strong><div class="progress-bar"><div class="progress-fill cho" style="width:100%"></div></div></td>
+          <td class="td-num pro"><strong>~162g</strong><div class="progress-bar"><div class="progress-fill pro" style="width:100%"></div></div></td>
+          <td><strong>~79g</strong></td>
+          <td class="td-num kca"><strong>~4,402</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- HIDRATACIÓN -->
+  <div class="section-title">Protocolo de Hidratación · UFC PI — 150% Reposición</div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:20px">
+    <div style="background:var(--blue-dim);border:1px solid var(--blue-border);border-radius:10px;padding:14px 16px">
+      <div style="font-family:'Chakra Petch',sans-serif;font-size:10px;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Déficit estimado</div>
+      <div style="font-family:'Chakra Petch',sans-serif;font-size:26px;color:var(--blue);line-height:1">~3 kg</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5">Corte desde 87 kg → 84 kg. Días 11–14: ingesta restringida + pérdidas por sudoración y vuelo.</div>
+    </div>
+    <div style="background:var(--orange-dim);border:1px solid var(--orange-border);border-radius:10px;padding:14px 16px">
+      <div style="font-family:'Chakra Petch',sans-serif;font-size:10px;color:var(--orange);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Objetivo UFC PI (150%)</div>
+      <div style="font-family:'Chakra Petch',sans-serif;font-size:26px;color:var(--orange);line-height:1">4.5 L</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5">3 kg × 1.5 = 4.5L de reposición. Distribuir en las primeras 4–6h post pesaje.</div>
+    </div>
+    <div style="background:var(--green-dim);border:1px solid var(--green-border);border-radius:10px;padding:14px 16px">
+      <div style="font-family:'Chakra Petch',sans-serif;font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Agua para glucógeno</div>
+      <div style="font-family:'Chakra Petch',sans-serif;font-size:26px;color:var(--green);line-height:1">~1.75 L</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5">500g glucógeno × 3.5g H₂O/g → ya incluida en el total de fluidos del plan.</div>
+    </div>
+    <div style="background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:10px;padding:14px 16px">
+      <div style="font-family:'Chakra Petch',sans-serif;font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Meta fluidos totales</div>
+      <div style="font-family:'Chakra Petch',sans-serif;font-size:26px;color:var(--accent);line-height:1">6–7 L</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5">Ingesta bruta oral (con Na alto → retención ~70%). Ya hay ~3.6L fijos en el plan.</div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap" style="margin-bottom:28px">
+    <div class="tbl-title">Distribución de fluidos — hora a hora</div>
+    <table>
+      <thead><tr><th>Momento</th><th>Fuente</th><th>Vol. (ml)</th><th>Tipo</th></tr></thead>
+      <tbody>
+        <tr><td style="font-family:'Chakra Petch',sans-serif;color:var(--muted)">Post pesaje</td><td>Agua + Salty Scoop + miel</td><td class="td-num" style="color:var(--blue)">500</td><td style="color:var(--orange);font-size:11px">Electrolitos</td></tr>
+        <tr><td style="font-family:'Chakra Petch',sans-serif;color:var(--muted)">+30 min</td><td>Gatorade 1L + agua 1L (intercalado)</td><td class="td-num" style="color:var(--blue)">2,000</td><td style="color:var(--orange);font-size:11px">Isotónico + hidratación</td></tr>
+        <tr><td style="font-family:'Chakra Petch',sans-serif;color:var(--muted)">Post desayuno</td><td>Agua libre</td><td class="td-num" style="color:var(--blue)">500</td><td style="color:var(--muted);font-size:11px">Libre</td></tr>
+        <tr><td style="font-family:'Chakra Petch',sans-serif;color:var(--muted)">Snack 4</td><td>Leche/yogurt 200ml</td><td class="td-num" style="color:var(--blue)">200</td><td style="color:var(--green);font-size:11px">Con alimento</td></tr>
+        <tr><td style="font-family:'Chakra Petch',sans-serif;color:var(--muted)">Pre almuerzo</td><td>Agua libre</td><td class="td-num" style="color:var(--blue)">500</td><td style="color:var(--muted);font-size:11px">Libre</td></tr>
+        <tr><td style="font-family:'Chakra Petch',sans-serif;color:var(--muted)">Almuerzo</td><td>Jugo 4 naranjas</td><td class="td-num" style="color:var(--blue)">400</td><td style="color:var(--green);font-size:11px">Con alimento</td></tr>
+        <tr><td style="font-family:'Chakra Petch',sans-serif;color:var(--muted)">Post almuerzo</td><td>Agua libre</td><td class="td-num" style="color:var(--blue)">500</td><td style="color:var(--muted);font-size:11px">Libre</td></tr>
+        <tr><td style="font-family:'Chakra Petch',sans-serif;color:var(--muted)">Snack 6</td><td>Leche/yogurt 300ml</td><td class="td-num" style="color:var(--blue)">300</td><td style="color:var(--green);font-size:11px">Con alimento</td></tr>
+        <tr><td style="font-family:'Chakra Petch',sans-serif;color:var(--muted)">Pre cena</td><td>Agua libre</td><td class="td-num" style="color:var(--blue)">500</td><td style="color:var(--muted);font-size:11px">Libre</td></tr>
+        <tr><td style="font-family:'Chakra Petch',sans-serif;color:var(--muted)">Cena</td><td>Leche chocolatada 200ml</td><td class="td-num" style="color:var(--blue)">200</td><td style="color:var(--green);font-size:11px">Con alimento</td></tr>
+        <tr class="tr-total"><td colspan="2"><strong>TOTAL FLUIDOS</strong></td><td class="td-num" style="color:var(--blue);font-size:14px"><strong>~5,600 ml</strong></td><td style="color:var(--green);font-size:11px">+ agua libre a demanda</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="background:var(--bg2);border:1px solid var(--blue-border);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:12px;color:#bbb;line-height:1.7">
+    <span style="font-family:'Chakra Petch',sans-serif;font-size:10px;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:8px">Notas de hidratación</span>
+    · Beber el agua libre a sorbos constantes, <strong style="color:var(--text)">no de golpe</strong> — el tracto GI absorbe máx ~600–800ml/h<br>
+    · El sodio del Salty Scoop y Gatorade activa la retención hídrica → <strong style="color:var(--text)">no reducir sal</strong> aunque haya sed alta<br>
+    · Orina oscura = bien; orina transparente constante = exceso (forzar diuresis sin reposición electrolítica)<br>
+    · Si hay sensación de hinchazón GI en las primeras horas, mantener ritmo lento de fluidos y no saltear ingestas sólidas<br>
+    · En Las Vegas: el ambiente es <strong style="color:var(--text)">extremadamente seco</strong> (desierto) — sumar 200–300ml adicionales por pérdidas insensibles
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="logo">Franjo Torres Bondy<br><span style="font-size:10px;color:var(--muted);font-family:'Inter',sans-serif;font-weight:400">Nutricionista Deportivo · @el_nutricionistafranjo</span></div>
+    <div class="meta">Oscar Ravello · Protocolo Rebound Post Pesaje<br>14 Septiembre 2026 · Las Vegas, USA · Documento confidencial</div>
+  </div>
+
+</div>
+</body>
+</html>

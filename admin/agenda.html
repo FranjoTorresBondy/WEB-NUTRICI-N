@@ -1,0 +1,843 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda — Franjo Nutrición</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    /* ══ AGENDA EXTRAS ══ */
+    .agenda-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .month-nav button {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      color: var(--cream-2);
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      transition: border-color .15s;
+    }
+    .month-nav button:hover { border-color: var(--gold-dim); color: var(--gold); }
+    .month-label {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--cream);
+      min-width: 180px;
+      text-align: center;
+      letter-spacing: .01em;
+    }
+    .view-toggle { display: flex; gap: 4px; margin-left: auto; }
+    .view-btn {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      color: var(--cream-3);
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all .15s;
+    }
+    .view-btn.active {
+      background: var(--gold-pale);
+      border-color: var(--gold-dim);
+      color: var(--gold);
+    }
+
+    /* ── CALENDAR GRID ── */
+    .calendar-wrap { overflow-x: auto; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      min-width: 560px;
+    }
+    .cal-day-header {
+      background: var(--bg-3);
+      text-align: center;
+      padding: 8px 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--cream-3);
+    }
+    .cal-cell {
+      background: var(--bg-2);
+      min-height: 80px;
+      padding: 6px;
+      cursor: pointer;
+      transition: background .1s;
+      position: relative;
+    }
+    .cal-cell:hover { background: var(--bg-3); }
+    .cal-cell.other-month { opacity: .35; }
+    .cal-cell.today { background: var(--bg-4); }
+    .cal-cell.today::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+    }
+    .cal-day-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cream-3);
+      margin-bottom: 4px;
+    }
+    .cal-cell.today .cal-day-num { color: var(--gold); }
+    .cal-event {
+      display: block;
+      font-size: 11px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .cal-event.tipo-primera  { background: rgba(96,165,250,.18); color: #93c5fd; }
+    .cal-event.tipo-control  { background: rgba(52,211,153,.18); color: #6ee7b7; }
+    .cal-event.tipo-entrega  { background: rgba(251,191,36,.18); color: #fcd34d; }
+    .cal-event.tipo-otra     { background: rgba(167,139,250,.18); color: #c4b5fd; }
+    .cal-event.cancelada     { opacity: .45; text-decoration: line-through; }
+    .cal-more { font-size: 10.5px; color: var(--cream-3); margin-top: 2px; }
+
+    /* ── LIST VIEW ── */
+    .cita-card {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      gap: 14px;
+      align-items: start;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px 16px;
+      margin-bottom: 8px;
+      transition: border-color .15s;
+    }
+    .cita-card:hover { border-color: var(--border-l); }
+    .cita-card.cancelada { opacity: .5; }
+    .cita-hora {
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+    .cita-hora-min { font-size: 12px; color: var(--cream-3); }
+    .cita-info {}
+    .cita-nombre { font-size: 14px; font-weight: 600; color: var(--cream); }
+    .cita-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .cita-tag {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 500;
+    }
+    .cita-tag.primera  { background: rgba(96,165,250,.18); color: #93c5fd; }
+    .cita-tag.control  { background: rgba(52,211,153,.18); color: #6ee7b7; }
+    .cita-tag.entrega  { background: rgba(251,191,36,.18); color: #fcd34d; }
+    .cita-tag.otra     { background: rgba(167,139,250,.18); color: #c4b5fd; }
+    .cita-tag.online   { background: rgba(96,165,250,.12); color: #60a5fa; }
+    .cita-tag.presencial { background: rgba(16,185,129,.12); color: #34d399; }
+    .cita-nota { font-size: 12.5px; color: var(--cream-3); margin-top: 4px; }
+    .cita-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn-icon {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      color: var(--cream-3);
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .15s;
+    }
+    .btn-icon:hover { border-color: var(--gold-dim); color: var(--gold); }
+    .btn-icon svg { width: 15px; height: 15px; }
+    .btn-icon.danger:hover { border-color: rgba(248,113,113,.4); color: #f87171; }
+    .btn-icon.whatsapp:hover { border-color: rgba(37,211,102,.4); color: #25d366; }
+
+    /* ── DAY SEPARATOR ── */
+    .day-sep {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0 10px;
+    }
+    .day-sep-date {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .day-sep-line { flex: 1; height: 1px; background: var(--border); }
+
+    /* ── MODAL ── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.7);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.hidden { display: none; }
+    .modal {
+      background: var(--bg-2);
+      border: 1px solid var(--border-l);
+      border-radius: var(--r-lg);
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+    }
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-col { display: flex; flex-direction: column; gap: 14px; }
+    .input-group { display: flex; flex-direction: column; gap: 6px; }
+    .input-group label { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--cream-3); }
+    .input-group input,
+    .input-group select,
+    .input-group textarea {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      border-radius: var(--r);
+      padding: 10px 12px;
+      font-family: var(--font);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .15s;
+    }
+    .input-group input:focus,
+    .input-group select:focus,
+    .input-group textarea:focus { border-color: var(--gold-dim); }
+    .input-group textarea { min-height: 72px; resize: vertical; }
+    .input-group select option { background: var(--bg-3); }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; }
+    .btn-cancel {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--cream-3);
+      padding: 9px 18px;
+      border-radius: var(--r);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all .15s;
+    }
+    .btn-cancel:hover { border-color: var(--border-l); color: var(--cream); }
+    .modal-cancel-row {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: rgba(248,113,113,.12);
+      border: 1px solid rgba(248,113,113,.25);
+      color: #f87171;
+      padding: 8px 14px;
+      border-radius: var(--r);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      width: 100%;
+      transition: all .15s;
+    }
+    .btn-danger:hover { background: rgba(248,113,113,.2); }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--cream-3);
+    }
+    .empty-state svg { width: 40px; height: 40px; margin-bottom: 12px; opacity: .4; }
+    .empty-state p { font-size: 14px; }
+
+    /* ── PRÓXIMAS CITAS widget ── */
+    .proximas-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--cream-3);
+      margin-bottom: 10px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L3 7l9 5 9-5-9-5zM3 17l9 5 9-5M3 12l9 5 9-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-text">Franjo</div>
+          <div class="brand-sub">Nutrición Deportiva</div>
+        </div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <a href="dashboard.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="clientes.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Clientes
+      </a>
+      <a href="agenda.html" class="nav-item active">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Agenda
+      </a>
+      <a href="finanzas.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Finanzas
+      </a>
+      <div class="nav-section-label">Contenido</div>
+      <a href="plan.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Planes Nutricionales
+      </a>
+      <a href="entrenamiento.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        Planes Entrenamiento
+      </a>
+      <a href="alimentos.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 2l1.5 15.5a3 3 0 0 0 3 2.5h7a3 3 0 0 0 3-2.5L19 2"/><path d="M2 7h20"/></svg>Base de Alimentos</a>
+      <div class="nav-section-label">Historial</div>
+      <a href="antropometria.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Antropometr&#237;a</a>
+      <a href="evolucion.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Evoluci&#243;n</a>
+      <a href="historia.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Historial Cl&#237;nico</a>
+      <div class="nav-section-label">Ajustes</div>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        Configuración
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-chip" onclick="logout()">
+        <div class="user-avatar" id="sidebarAvatar">F</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarName">Franjo Torres</div>
+          <div class="user-role">Administrador</div>
+        </div>
+        <svg class="logout-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <button class="burger-btn" id="burgerBtn">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-title">Agenda de Citas</div>
+      <div class="topbar-actions">
+        <button class="btn-sm" onclick="openModal()">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Nueva cita
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- TOOLBAR -->
+      <div class="agenda-toolbar">
+        <div class="month-nav">
+          <button onclick="prevMonth()" title="Mes anterior">&#8249;</button>
+          <div class="month-label" id="monthLabel">—</div>
+          <button onclick="nextMonth()" title="Mes siguiente">&#8250;</button>
+        </div>
+        <button class="btn-ghost" onclick="goToday()" style="font-size:13px;padding:6px 12px;">Hoy</button>
+        <div class="view-toggle">
+          <button class="view-btn active" id="btnCal" onclick="setView('cal')">Calendario</button>
+          <button class="view-btn" id="btnList" onclick="setView('list')">Lista</button>
+        </div>
+      </div>
+
+      <!-- CALENDAR VIEW -->
+      <div id="calView" class="calendar-wrap">
+        <div class="cal-grid" id="calGrid">
+          <div class="cal-day-header">Lun</div>
+          <div class="cal-day-header">Mar</div>
+          <div class="cal-day-header">Mié</div>
+          <div class="cal-day-header">Jue</div>
+          <div class="cal-day-header">Vie</div>
+          <div class="cal-day-header">Sáb</div>
+          <div class="cal-day-header">Dom</div>
+        </div>
+      </div>
+
+      <!-- LIST VIEW -->
+      <div id="listView" class="hidden">
+        <div id="listContent">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+            <p>Cargando citas…</p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- MODAL NUEVA / EDITAR CITA -->
+<div class="modal-backdrop hidden" id="modalBackdrop" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <div class="modal-title" id="modalTitle">Nueva cita</div>
+
+    <div class="form-row">
+      <div class="input-group">
+        <label>Fecha</label>
+        <input type="date" id="fFecha" required />
+      </div>
+      <div class="input-group">
+        <label>Hora</label>
+        <input type="time" id="fHora" required />
+      </div>
+    </div>
+
+    <div style="margin-top:14px" class="input-group">
+      <label>Nombre del paciente</label>
+      <input type="text" id="fNombre" placeholder="Ej: Juan Pérez" list="pacientesList" autocomplete="off" />
+      <datalist id="pacientesList"></datalist>
+    </div>
+
+    <div style="margin-top:14px" class="form-row">
+      <div class="input-group">
+        <label>Tipo de consulta</label>
+        <select id="fTipo">
+          <option value="primera">Primera consulta</option>
+          <option value="control">Control</option>
+          <option value="entrega">Entrega de plan</option>
+          <option value="otra">Otra</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Modalidad</label>
+        <select id="fModalidad">
+          <option value="online">Online</option>
+          <option value="presencial">Presencial</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-top:14px" class="input-group">
+      <label>Duración (minutos)</label>
+      <input type="number" id="fDuracion" value="60" min="15" step="15" />
+    </div>
+
+    <div style="margin-top:14px" class="input-group">
+      <label>Nota interna</label>
+      <textarea id="fNota" placeholder="Objetivos, recordatorios, contexto…"></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-primary" id="btnGuardar" onclick="guardarCita()">Guardar cita</button>
+    </div>
+
+    <!-- solo visible al editar -->
+    <div class="modal-cancel-row hidden" id="cancelRow">
+      <button class="btn-danger" id="btnCancelarCita" onclick="cancelarCita()">
+        Marcar como cancelada
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="admin.js"></script>
+<script>
+// ══ STATE ══
+let currentYear, currentMonth;  // 0-based month
+let citas = [];
+let editingId = null;
+let currentView = 'cal';
+
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio',
+               'Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const TIPOS_LABEL = { primera:'Primera consulta', control:'Control', entrega:'Entrega de plan', otra:'Otra' };
+
+// ══ INIT ══
+(async () => {
+  const session = await requireAuth();
+  if (!session) return;
+  if (session.user?.email) {
+    const name = session.user.email.split('@')[0];
+    document.getElementById('sidebarName').textContent = 'Franjo Torres';
+    document.getElementById('sidebarAvatar').textContent = 'F';
+  }
+  initSidebar();
+
+  const now = new Date();
+  currentYear = now.getFullYear();
+  currentMonth = now.getMonth();
+  await loadCitas();
+  renderMonth();
+  loadPacientes();
+})();
+
+// ══ DATA ══
+async function loadCitas() {
+  const startOfMonth = new Date(currentYear, currentMonth, 1).toISOString().split('T')[0];
+  const endOfMonth = new Date(currentYear, currentMonth + 1, 0).toISOString().split('T')[0];
+  const { data, error } = await _supabase
+    .from('citas')
+    .select('*')
+    .gte('fecha', startOfMonth)
+    .lte('fecha', endOfMonth)
+    .order('fecha').order('hora');
+  if (error) { showToast('Error al cargar citas', 'error'); return; }
+  citas = data || [];
+}
+
+async function loadAllCitas() {
+  const { data, error } = await _supabase
+    .from('citas')
+    .select('*')
+    .order('fecha').order('hora');
+  if (!error) citas = data || [];
+}
+
+async function loadPacientes() {
+  const { data } = await _supabase.from('clientes').select('nombre').order('nombre');
+  if (!data) return;
+  const dl = document.getElementById('pacientesList');
+  dl.innerHTML = data.map(c => `<option value="${c.nombre}">`).join('');
+}
+
+// ══ NAVIGATION ══
+function prevMonth() {
+  currentMonth--;
+  if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+  reloadAndRender();
+}
+function nextMonth() {
+  currentMonth++;
+  if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+  reloadAndRender();
+}
+function goToday() {
+  const now = new Date();
+  currentYear = now.getFullYear();
+  currentMonth = now.getMonth();
+  reloadAndRender();
+}
+async function reloadAndRender() {
+  await loadCitas();
+  renderMonth();
+  renderList();
+}
+
+// ══ VIEWS ══
+function setView(v) {
+  currentView = v;
+  document.getElementById('calView').classList.toggle('hidden', v !== 'cal');
+  document.getElementById('listView').classList.toggle('hidden', v !== 'list');
+  document.getElementById('btnCal').classList.toggle('active', v === 'cal');
+  document.getElementById('btnList').classList.toggle('active', v === 'list');
+  if (v === 'list') renderList();
+}
+
+// ══ CALENDAR RENDER ══
+function renderMonth() {
+  document.getElementById('monthLabel').textContent = `${MESES[currentMonth]} ${currentYear}`;
+
+  const grid = document.getElementById('calGrid');
+  // keep headers (first 7 children), remove rest
+  while (grid.children.length > 7) grid.removeChild(grid.lastChild);
+
+  const today = new Date();
+  const firstDay = new Date(currentYear, currentMonth, 1);
+  // Monday-based: 0=Mon…6=Sun
+  let startDow = firstDay.getDay(); // 0=Sun
+  startDow = startDow === 0 ? 6 : startDow - 1;
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+  const daysInPrev = new Date(currentYear, currentMonth, 0).getDate();
+
+  const citasByDay = {};
+  citas.forEach(c => {
+    const d = c.fecha; // 'YYYY-MM-DD'
+    if (!citasByDay[d]) citasByDay[d] = [];
+    citasByDay[d].push(c);
+  });
+
+  const totalCells = Math.ceil((startDow + daysInMonth) / 7) * 7;
+
+  for (let i = 0; i < totalCells; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell';
+    let dayNum, dateStr, otherMonth = false;
+
+    if (i < startDow) {
+      dayNum = daysInPrev - startDow + i + 1;
+      const y = currentMonth === 0 ? currentYear - 1 : currentYear;
+      const m = currentMonth === 0 ? 12 : currentMonth;
+      dateStr = `${y}-${String(m).padStart(2,'0')}-${String(dayNum).padStart(2,'0')}`;
+      otherMonth = true;
+    } else if (i >= startDow + daysInMonth) {
+      dayNum = i - startDow - daysInMonth + 1;
+      const y = currentMonth === 11 ? currentYear + 1 : currentYear;
+      const m = currentMonth === 11 ? 1 : currentMonth + 2;
+      dateStr = `${y}-${String(m).padStart(2,'0')}-${String(dayNum).padStart(2,'0')}`;
+      otherMonth = true;
+    } else {
+      dayNum = i - startDow + 1;
+      dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2,'0')}-${String(dayNum).padStart(2,'0')}`;
+    }
+
+    if (otherMonth) cell.classList.add('other-month');
+
+    const isToday = dayNum === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear() && !otherMonth;
+    if (isToday) cell.classList.add('today');
+
+    cell.innerHTML = `<div class="cal-day-num">${dayNum}</div>`;
+
+    const dayCitas = citasByDay[dateStr] || [];
+    const MAX_SHOWN = 3;
+    dayCitas.slice(0, MAX_SHOWN).forEach(c => {
+      const ev = document.createElement('div');
+      ev.className = `cal-event tipo-${c.tipo}${c.estado === 'cancelada' ? ' cancelada' : ''}`;
+      ev.textContent = `${c.hora.slice(0,5)} ${c.nombre}`;
+      ev.onclick = (e) => { e.stopPropagation(); openModal(c); };
+      cell.appendChild(ev);
+    });
+    if (dayCitas.length > MAX_SHOWN) {
+      const more = document.createElement('div');
+      more.className = 'cal-more';
+      more.textContent = `+${dayCitas.length - MAX_SHOWN} más`;
+      cell.appendChild(more);
+    }
+
+    cell.addEventListener('click', () => {
+      const d = new Date(dateStr + 'T12:00:00');
+      openModal(null, dateStr);
+    });
+
+    grid.appendChild(cell);
+  }
+}
+
+// ══ LIST RENDER ══
+function renderList() {
+  const container = document.getElementById('listContent');
+  if (citas.length === 0) {
+    container.innerHTML = `<div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+      <p>No hay citas en ${MESES[currentMonth]}.</p></div>`;
+    return;
+  }
+
+  let html = '';
+  let lastDate = null;
+  citas.forEach(c => {
+    if (c.fecha !== lastDate) {
+      const d = new Date(c.fecha + 'T12:00:00');
+      const label = d.toLocaleDateString('es-PE', { weekday:'long', day:'numeric', month:'long' });
+      html += `<div class="day-sep"><span class="day-sep-date">${label.charAt(0).toUpperCase() + label.slice(1)}</span><div class="day-sep-line"></div></div>`;
+      lastDate = c.fecha;
+    }
+
+    const gcUrl = gcalUrl(c);
+    const icsData = icsContent(c);
+    const waUrl = whatsappUrl(c);
+
+    html += `<div class="cita-card${c.estado==='cancelada'?' cancelada':''}">
+      <div class="cita-hora">
+        ${c.hora.slice(0,5)}
+        <div class="cita-hora-min">${c.duracion}min</div>
+      </div>
+      <div class="cita-info">
+        <div class="cita-nombre">${c.nombre}</div>
+        <div class="cita-meta">
+          <span class="cita-tag ${c.tipo}">${TIPOS_LABEL[c.tipo]||c.tipo}</span>
+          <span class="cita-tag ${c.modalidad}">${c.modalidad==='online'?'Online':'Presencial'}</span>
+          ${c.estado==='cancelada'?'<span class="cita-tag" style="background:rgba(248,113,113,.12);color:#f87171">Cancelada</span>':''}
+        </div>
+        ${c.nota ? `<div class="cita-nota">${c.nota}</div>` : ''}
+      </div>
+      <div class="cita-actions">
+        <a href="${waUrl}" target="_blank" title="WhatsApp recordatorio">
+          <button class="btn-icon whatsapp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.998 2C6.477 2 2 6.477 2 12c0 1.787.479 3.464 1.316 4.918L2 22l5.258-1.291A9.954 9.954 0 0 0 11.998 22c5.523 0 10-4.478 10-10s-4.477-10-10-10zm.002 18.182a8.19 8.19 0 0 1-4.147-1.12l-.298-.178-3.117.766.796-2.995-.195-.308A8.182 8.182 0 1 1 12 20.182z"/></svg></button>
+        </a>
+        <a href="${gcUrl}" target="_blank" title="Agregar a Google Calendar">
+          <button class="btn-icon" title="Google Calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg></button>
+        </a>
+        <button class="btn-icon" onclick="openModal(${JSON.stringify(c).replace(/"/g,'&quot;')})" title="Editar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+        <button class="btn-icon danger" onclick="eliminarCita('${c.id}')" title="Eliminar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+// ══ URLS ══
+function gcalUrl(c) {
+  const start = c.fecha.replace(/-/g,'') + 'T' + c.hora.replace(':','') + '00';
+  const end = addMinutes(c.fecha, c.hora, c.duracion);
+  const title = encodeURIComponent(`${TIPOS_LABEL[c.tipo]||c.tipo} — ${c.nombre}`);
+  const details = encodeURIComponent(`Modalidad: ${c.modalidad}${c.nota ? '\n' + c.nota : ''}`);
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&ctz=America/Lima&details=${details}`;
+}
+
+function addMinutes(fecha, hora, mins) {
+  const [h, m] = hora.split(':').map(Number);
+  const d = new Date(fecha + 'T' + hora + ':00');
+  d.setMinutes(d.getMinutes() + (mins || 60));
+  return d.toISOString().replace(/[-:]/g,'').slice(0,15);
+}
+
+function icsContent(c) {
+  const dtstart = c.fecha.replace(/-/g,'') + 'T' + c.hora.replace(':','') + '00';
+  const dtend = addMinutes(c.fecha, c.hora, c.duracion);
+  const summary = `${TIPOS_LABEL[c.tipo]||c.tipo} — ${c.nombre}`;
+  return `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART;TZID=America/Lima:${dtstart}\r\nDTEND;TZID=America/Lima:${dtend}\r\nSUMMARY:${summary}\r\nDESCRIPTION:Modalidad: ${c.modalidad}${c.nota?'\\n'+c.nota:''}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+}
+
+function whatsappUrl(c) {
+  const fecha = new Date(c.fecha + 'T12:00:00').toLocaleDateString('es-PE', { weekday:'long', day:'numeric', month:'long' });
+  const msg = `Hola ${c.nombre.split(' ')[0]} 👋 te recuerdo tu ${(TIPOS_LABEL[c.tipo]||'consulta').toLowerCase()} el ${fecha} a las ${c.hora.slice(0,5)}. ¡Cualquier duda me avisas! 💪`;
+  return `https://wa.me/?text=${encodeURIComponent(msg)}`;
+}
+
+// ══ MODAL ══
+function openModal(cita = null, prefillDate = null) {
+  editingId = cita?.id || null;
+  document.getElementById('modalTitle').textContent = cita ? 'Editar cita' : 'Nueva cita';
+  document.getElementById('fNombre').value = cita?.nombre || '';
+  document.getElementById('fFecha').value = cita?.fecha || prefillDate || new Date().toISOString().split('T')[0];
+  document.getElementById('fHora').value = cita?.hora?.slice(0,5) || '09:00';
+  document.getElementById('fTipo').value = cita?.tipo || 'control';
+  document.getElementById('fModalidad').value = cita?.modalidad || 'online';
+  document.getElementById('fDuracion').value = cita?.duracion || 60;
+  document.getElementById('fNota').value = cita?.nota || '';
+  document.getElementById('cancelRow').classList.toggle('hidden', !cita);
+  document.getElementById('btnCancelarCita').textContent = cita?.estado === 'cancelada' ? 'Restaurar cita' : 'Marcar como cancelada';
+  document.getElementById('modalBackdrop').classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.add('hidden');
+  editingId = null;
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalBackdrop')) closeModal();
+}
+
+// ══ CRUD ══
+async function guardarCita() {
+  const nombre = document.getElementById('fNombre').value.trim();
+  const fecha = document.getElementById('fFecha').value;
+  const hora = document.getElementById('fHora').value;
+  if (!nombre || !fecha || !hora) { showToast('Nombre, fecha y hora son requeridos', 'error'); return; }
+
+  const payload = {
+    nombre,
+    fecha,
+    hora,
+    tipo: document.getElementById('fTipo').value,
+    modalidad: document.getElementById('fModalidad').value,
+    duracion: parseInt(document.getElementById('fDuracion').value) || 60,
+    nota: document.getElementById('fNota').value.trim() || null,
+  };
+
+  document.getElementById('btnGuardar').disabled = true;
+  let error;
+  if (editingId) {
+    ({ error } = await _supabase.from('citas').update(payload).eq('id', editingId));
+  } else {
+    ({ error } = await _supabase.from('citas').insert(payload));
+  }
+  document.getElementById('btnGuardar').disabled = false;
+
+  if (error) {
+    showToast('Error al guardar: ' + error.message, 'error');
+    return;
+  }
+  showToast(editingId ? 'Cita actualizada' : 'Cita creada', 'success');
+  closeModal();
+  await reloadAndRender();
+}
+
+async function cancelarCita() {
+  if (!editingId) return;
+  const cita = citas.find(c => c.id === editingId);
+  const newEstado = cita?.estado === 'cancelada' ? null : 'cancelada';
+  const { error } = await _supabase.from('citas').update({ estado: newEstado }).eq('id', editingId);
+  if (error) { showToast('Error', 'error'); return; }
+  showToast(newEstado === 'cancelada' ? 'Cita cancelada' : 'Cita restaurada', 'info');
+  closeModal();
+  await reloadAndRender();
+}
+
+async function eliminarCita(id) {
+  if (!confirm('¿Eliminar esta cita?')) return;
+  const { error } = await _supabase.from('citas').delete().eq('id', id);
+  if (error) { showToast('Error al eliminar', 'error'); return; }
+  showToast('Cita eliminada', 'success');
+  await reloadAndRender();
+}
+
+function logout() {
+  _supabase.auth.signOut().then(() => { window.location.href = 'index.html'; });
+}
+</script>
+</body>
+</html>

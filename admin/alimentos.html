@@ -1,0 +1,410 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base de Alimentos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #07060A;
+      --bg-2:    #0F0E14;
+      --bg-3:    #161520;
+      --border:  #2A2735;
+      --gold:    #C4973A;
+      --gold-2:  #E8B84B;
+      --cream:   #F2EDE0;
+      --cream-2: #C8C3B8;
+      --cream-3: #7A7670;
+      --sidebar: 220px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--cream); display: flex; height: 100vh; overflow: hidden; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { width: var(--sidebar); background: var(--bg-2); border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; }
+    .sidebar-brand { padding: 24px 20px 20px; border-bottom: 1px solid var(--border); }
+    .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--gold); letter-spacing: 0.04em; }
+    .brand-sub  { font-size: 10px; color: var(--cream-3); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+    nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+    .nav-section-label { font-size: 10px; color: var(--cream-3); letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 8px 4px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; color: var(--cream-2); text-decoration: none; font-size: 13px; font-weight: 500; transition: background .15s, color .15s; }
+    .nav-item:hover { background: var(--bg-3); color: var(--cream); }
+    .nav-item.active { background: rgba(196,151,58,.12); color: var(--gold); }
+    .nav-item svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .sidebar-footer { padding: 16px 20px; border-top: 1px solid var(--border); }
+    .user-chip { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px; border-radius: 8px; transition: background .15s; }
+    .user-chip:hover { background: var(--bg-3); }
+    .user-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: var(--bg); font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+    .user-name { font-size: 13px; font-weight: 500; color: var(--cream); }
+    .user-role { font-size: 11px; color: var(--cream-3); }
+
+    /* ── MAIN ── */
+    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar { height: 56px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; flex-shrink: 0; }
+    .topbar-title { font-size: 15px; font-weight: 600; color: var(--cream); }
+    .topbar-sub { font-size: 12px; color: var(--cream-3); margin-left: 10px; }
+
+    .content { flex: 1; overflow-y: auto; padding: 24px; }
+
+    /* ── SEARCH BAR ── */
+    .search-row { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+    .search-wrap { position: relative; flex: 1; min-width: 220px; }
+    .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; stroke: var(--cream-3); fill: none; stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+    .search-input { width: 100%; background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; color: var(--cream); font-size: 14px; padding: 10px 14px 10px 38px; outline: none; font-family: inherit; transition: border-color .2s; }
+    .search-input::placeholder { color: var(--cream-3); }
+    .search-input:focus { border-color: var(--gold); }
+    .filter-select { background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; color: var(--cream-2); font-size: 13px; padding: 10px 14px; outline: none; font-family: inherit; cursor: pointer; transition: border-color .2s; }
+    .filter-select:focus { border-color: var(--gold); }
+    .results-count { font-size: 12px; color: var(--cream-3); margin-left: auto; white-space: nowrap; }
+
+    /* ── PORTION CALCULATOR ── */
+    .calc-bar { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .calc-bar.hidden { display: none; }
+    .calc-food-name { font-weight: 600; color: var(--gold); font-size: 14px; flex: 1; min-width: 150px; }
+    .calc-label { font-size: 12px; color: var(--cream-3); }
+    .calc-g-wrap { display: flex; align-items: center; gap: 8px; }
+    .calc-g-input { width: 80px; background: var(--bg-3); border: 1px solid var(--border); border-radius: 8px; color: var(--cream); font-size: 14px; font-weight: 600; padding: 7px 10px; outline: none; font-family: inherit; text-align: center; transition: border-color .2s; }
+    .calc-g-input:focus { border-color: var(--gold); }
+    .calc-macros { display: flex; gap: 20px; flex-wrap: wrap; }
+    .calc-macro { text-align: center; }
+    .calc-macro .val { font-size: 18px; font-weight: 700; color: var(--cream); }
+    .calc-macro .lbl { font-size: 10px; color: var(--cream-3); text-transform: uppercase; letter-spacing: 0.06em; }
+    .calc-macro .val.kcal-col { color: var(--gold-2); }
+    .calc-macro .val.p-col { color: #60a5fa; }
+    .calc-macro .val.c-col { color: #f59e0b; }
+    .calc-macro .val.g-col { color: #34d399; }
+    .btn-clear { background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--cream-3); font-size: 12px; padding: 6px 12px; cursor: pointer; font-family: inherit; transition: color .15s, border-color .15s; }
+    .btn-clear:hover { color: var(--cream); border-color: var(--cream-3); }
+
+    /* ── TABLE ── */
+    .table-wrap { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead { background: var(--bg-3); position: sticky; top: 0; z-index: 2; }
+    th { padding: 12px 16px; text-align: left; font-size: 11px; color: var(--cream-3); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; white-space: nowrap; cursor: pointer; user-select: none; }
+    th:hover { color: var(--cream); }
+    th.sorted { color: var(--gold); }
+    th .sort-icon { margin-left: 4px; opacity: 0.5; }
+    th.sorted .sort-icon { opacity: 1; }
+    th.num { text-align: right; }
+    td { padding: 11px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(196,151,58,.04); cursor: pointer; }
+    tr.selected td { background: rgba(196,151,58,.10); }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--cream-2); }
+    td.num.hi { color: var(--cream); font-weight: 600; }
+    .food-name { font-weight: 500; color: var(--cream); }
+    .food-cat  { font-size: 11px; color: var(--cream-3); margin-top: 1px; }
+    .badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 20px; font-weight: 500; letter-spacing: 0.03em; }
+    .badge-p { background: rgba(96,165,250,.15); color: #93c5fd; }
+    .badge-c { background: rgba(245,158,11,.15); color: #fbbf24; }
+    .badge-g { background: rgba(52,211,153,.15); color: #6ee7b7; }
+    .badge-v { background: rgba(167,139,250,.15); color: #c4b5fd; }
+    .badge-f { background: rgba(251,113,133,.15); color: #fca5a5; }
+    .badge-o { background: rgba(148,163,184,.15); color: #94a3b8; }
+    .empty { text-align: center; padding: 60px 20px; color: var(--cream-3); font-size: 14px; }
+
+    /* ── KCAL BAR ── */
+    .kcal-bar-wrap { display: flex; align-items: center; gap: 8px; }
+    .kcal-bar { height: 4px; border-radius: 2px; background: var(--gold); opacity: 0.7; min-width: 2px; }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-name">Franjo Torres</div>
+    <div class="brand-sub">Nutricionista Deportivo</div>
+  </div>
+  <nav>
+    <div class="nav-section-label">Principal</div>
+    <a href="dashboard.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="clientes.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Clientes</a>
+    <a href="agenda.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Agenda</a>
+    <a href="finanzas.html" class="nav-item"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Finanzas</a>
+    <div class="nav-section-label">Contenido</div>
+    <a href="plan.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Planes Nutricionales</a>
+    <a href="entrenamiento.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>Planes Entrenamiento</a>
+    <a href="alimentos.html" class="nav-item active"><svg viewBox="0 0 24 24"><path d="M3 2l1.5 15.5a3 3 0 0 0 3 2.5h7a3 3 0 0 0 3-2.5L19 2"/><path d="M2 7h20"/></svg>Base de Alimentos</a>
+    <div class="nav-section-label">Historial</div>
+    <a href="antropometria.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Antropometría</a>
+      <a href="evolucion.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Evolución</a>
+    <a href="historia.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Historial Clínico</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-chip" onclick="logout()">
+      <div class="user-avatar" id="sidebarAvatar">F</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Franjo Torres</div>
+        <div class="user-role">Administrador</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="topbar-title">Base de Alimentos</span>
+      <span class="topbar-sub" id="totalCount"></span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- SEARCH + FILTER -->
+    <div class="search-row">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" id="searchInput" type="text" placeholder="Buscar alimento…" autocomplete="off">
+      </div>
+      <select class="filter-select" id="catFilter">
+        <option value="">Todas las categorías</option>
+        <option value="proteina">Proteínas</option>
+        <option value="lacteo">Lácteos</option>
+        <option value="carbo">Carbohidratos</option>
+        <option value="grasa">Grasas</option>
+        <option value="vegetal">Vegetales</option>
+        <option value="fruta">Frutas</option>
+        <option value="otro">Condimentos / Otros</option>
+      </select>
+      <span class="results-count" id="resultsCount"></span>
+    </div>
+
+    <!-- CALCULADORA DE PORCIÓN -->
+    <div class="calc-bar hidden" id="calcBar">
+      <div class="calc-food-name" id="calcName">—</div>
+      <div class="calc-g-wrap">
+        <span class="calc-label">Porción</span>
+        <input class="calc-g-input" id="calcG" type="number" value="100" min="1" max="2000">
+        <span class="calc-label">g</span>
+      </div>
+      <div class="calc-macros">
+        <div class="calc-macro"><div class="val kcal-col" id="calcKcal">—</div><div class="lbl">kcal</div></div>
+        <div class="calc-macro"><div class="val p-col" id="calcP">—</div><div class="lbl">Prot g</div></div>
+        <div class="calc-macro"><div class="val c-col" id="calcC">—</div><div class="lbl">Carb g</div></div>
+        <div class="calc-macro"><div class="val g-col" id="calcG2">—</div><div class="lbl">Gras g</div></div>
+      </div>
+      <button class="btn-clear" onclick="clearSelection()">✕ Cerrar</button>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:36%" data-col="n" onclick="sortBy('n')">Alimento <span class="sort-icon" id="sort-n">↕</span></th>
+            <th style="width:12%" data-col="cat">Categoría</th>
+            <th class="num" data-col="kcal" onclick="sortBy('kcal')">kcal/100g <span class="sort-icon" id="sort-kcal">↕</span></th>
+            <th class="num" data-col="p" onclick="sortBy('p')">Prot <span class="sort-icon" id="sort-p">↕</span></th>
+            <th class="num" data-col="c" onclick="sortBy('c')">Carb <span class="sort-icon" id="sort-c">↕</span></th>
+            <th class="num" data-col="g" onclick="sortBy('g')">Gras <span class="sort-icon" id="sort-g">↕</span></th>
+            <th style="width:80px"></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty hidden" id="emptyMsg">No se encontraron alimentos.</div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js"></script>
+<script>
+// ── AUTH ──
+const SB_URL = 'https://hmnjtbruliluctslkndq.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhtbmp0YnJ1bGlsdWN0c2xrbmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDcwODMzMzAsImV4cCI6MjA2MjY1OTMzMH0.5H_HUBMxoNqfxZUSWTOIjxr5EjSKE5dRPWn0AXJHSEE';
+const _supabase = supabase.createClient(SB_URL, SB_KEY);
+
+(async () => {
+  const { data: { session } } = await _supabase.auth.getSession();
+  if (!session) { window.location.href = 'index.html'; return; }
+  const user = session.user;
+  const meta = user.user_metadata || {};
+  const nombre = meta.full_name || meta.name || user.email?.split('@')[0] || 'Admin';
+  document.getElementById('sidebarName').textContent = nombre;
+  document.getElementById('sidebarAvatar').textContent = nombre[0]?.toUpperCase() || 'F';
+})();
+
+async function logout() {
+  await _supabase.auth.signOut();
+  window.location.href = 'index.html';
+}
+
+// ── DATA ──
+const CAT_MAP = {
+  pollo:'proteina', pavo_jamon:'proteina', jamon_serrano:'proteina', atun_agua:'proteina',
+  huevo:'proteina', yema:'proteina', carne_molida:'proteina', langostino:'proteina',
+  milanesa:'proteina', sardina:'proteina',
+  yogur_griego:'lacteo', mozz_light:'lacteo', queso_fresco:'lacteo', cottage:'lacteo',
+  philadelphia:'lacteo', parmesano:'lacteo', leche_evap_light:'lacteo', leche_evap_sl:'lacteo',
+  leche_desc:'lacteo', leche_slim:'lacteo', beb_almendras:'lacteo', beb_coco:'lacteo',
+  mantequilla:'lacteo',
+  pan_integral:'carbo', pan_masa_madre:'carbo', pan_campesino:'carbo', pan_ciabatta:'carbo',
+  pan_pita:'carbo', pan_hamburguesa:'carbo', rapidita:'carbo', arroz_cocido:'carbo',
+  arroz_crudo:'carbo', quinua_cocida:'carbo', avena:'carbo', papa:'carbo', frejoles:'carbo',
+  choclo:'carbo', masa_pizza:'carbo', maicena:'carbo', harina:'carbo', chuno:'carbo',
+  palta:'grasa', aceite_oliva:'grasa', aceite_ajonjoli:'grasa', almendras:'grasa',
+  nueces:'grasa', cashews:'grasa', ajonjoli:'grasa', tahini:'grasa', chia:'grasa',
+  aceitunas:'grasa',
+  lechuga:'vegetal', espinaca:'vegetal', arugula:'vegetal', tomate:'vegetal', pepino:'vegetal',
+  cebolla:'vegetal', pimiento:'vegetal', zucchini:'vegetal', champinones:'vegetal',
+  brocoli:'vegetal', zanahoria:'vegetal', col_morada:'vegetal', frejol_chino:'vegetal',
+  holantao:'vegetal', edamame:'vegetal', apio:'vegetal',
+  manzana:'fruta', platano:'fruta', fresas:'fruta', arandanos:'fruta', moras:'fruta',
+  berries:'fruta', mango:'fruta', durazno:'fruta', pina:'fruta', sandia:'fruta',
+  membrillo:'fruta', datiles:'fruta', pasas:'fruta', naranja_jugo:'fruta',
+};
+const CAT_LABEL = {
+  proteina:'Proteína', lacteo:'Lácteo', carbo:'Carbo', grasa:'Grasa',
+  vegetal:'Vegetal', fruta:'Fruta', otro:'Otro'
+};
+const CAT_BADGE = {
+  proteina:'badge-p', lacteo:'badge-o', carbo:'badge-c',
+  grasa:'badge-g', vegetal:'badge-v', fruta:'badge-f', otro:'badge-o'
+};
+
+const RAW = {
+  pollo:{n:"Pechuga de pollo",kcal:120,p:22.5,c:0,g:2.6},pavo_jamon:{n:"Jamón de pechuga de pavo",kcal:104,p:16,c:3,g:2.8},jamon_serrano:{n:"Jamón serrano",kcal:241,p:31,c:0.5,g:12.5},atun_agua:{n:"Atún en agua (escurrido)",kcal:116,p:26,c:0,g:1},huevo:{n:"Huevo",kcal:143,p:12.6,c:0.7,g:9.5},yema:{n:"Yema de huevo",kcal:322,p:16,c:3.6,g:27},carne_molida:{n:"Carne molida light (5%)",kcal:137,p:21,c:0,g:5},langostino:{n:"Langostinos",kcal:99,p:24,c:0.2,g:0.3},milanesa:{n:"Milanesa de pollo Avinka",kcal:220,p:14,c:18,g:10},sardina:{n:"Sardina en aceite",kcal:208,p:25,c:0,g:11.5},
+  yogur_griego:{n:"Yogur griego Vakimu natural",kcal:60,p:10,c:4,g:0.5},mozz_light:{n:"Queso mozzarella light",kcal:254,p:24,c:3,g:16},queso_fresco:{n:"Queso fresco light",kcal:180,p:18,c:3,g:10},cottage:{n:"Queso cottage light",kcal:72,p:12,c:3.5,g:1},philadelphia:{n:"Queso Philadelphia light",kcal:160,p:6,c:6,g:12},parmesano:{n:"Queso parmesano",kcal:420,p:38,c:4,g:28},leche_evap_light:{n:"Leche evaporada light",kcal:60,p:4.7,c:6.5,g:1.6},leche_evap_sl:{n:"Leche evaporada Super Light",kcal:48,p:4.6,c:6.6,g:0.5},leche_desc:{n:"Leche descremada",kcal:35,p:3.4,c:5,g:0.2},leche_slim:{n:"Leche fresca slim",kcal:36,p:3.4,c:5,g:0.3},beb_almendras:{n:"Bebida de almendras s/azúcar",kcal:13,p:0.5,c:0.3,g:1.1},beb_coco:{n:"Bebida de coco s/azúcar",kcal:20,p:0.2,c:1,g:1.8},mantequilla:{n:"Mantequilla",kcal:717,p:0.9,c:0.1,g:81},
+  pan_integral:{n:"Pan integral",kcal:247,p:10,c:41,g:3.4},pan_masa_madre:{n:"Pan de masa madre",kcal:260,p:9,c:51,g:1.5},pan_campesino:{n:"Pan campesino",kcal:265,p:9,c:52,g:2},pan_ciabatta:{n:"Pan ciabatta / baguette",kcal:275,p:9,c:55,g:1.5},pan_pita:{n:"Pan pita integral",kcal:265,p:9.5,c:52,g:2.5},pan_hamburguesa:{n:"Pan de hamburguesa",kcal:280,p:9,c:50,g:4.5},rapidita:{n:"Rapiditas integrales",kcal:298,p:9.5,c:50,g:6},arroz_cocido:{n:"Arroz cocido",kcal:130,p:2.7,c:28,g:0.3},arroz_crudo:{n:"Arroz crudo",kcal:360,p:7.3,c:79.5,g:0.6},quinua_cocida:{n:"Quinua cocida",kcal:120,p:4.4,c:21,g:1.9},avena:{n:"Avena (hojuelas o molida)",kcal:389,p:17,c:66,g:7},papa:{n:"Papa",kcal:77,p:2,c:17,g:0.1},frejoles:{n:"Frejoles cocidos",kcal:127,p:8.7,c:23,g:0.5},choclo:{n:"Choclo desgranado",kcal:96,p:3.4,c:21,g:1.5},masa_pizza:{n:"Masa de pizza artesanal",kcal:270,p:8,c:52,g:3},maicena:{n:"Maicena",kcal:381,p:0.3,c:91,g:0.1},harina:{n:"Harina de trigo",kcal:364,p:10,c:76,g:1},chuno:{n:"Chuño",kcal:350,p:0.5,c:85,g:0.1},
+  palta:{n:"Palta",kcal:160,p:2,c:8.5,g:14.7},aceite_oliva:{n:"Aceite de oliva",kcal:884,p:0,c:0,g:100},aceite_ajonjoli:{n:"Aceite de ajonjolí",kcal:884,p:0,c:0,g:100},almendras:{n:"Almendras",kcal:579,p:21,c:22,g:50},nueces:{n:"Nueces",kcal:654,p:15,c:14,g:65},cashews:{n:"Cashews / pecanas / piñones",kcal:600,p:16,c:24,g:50},ajonjoli:{n:"Semillas de ajonjolí",kcal:573,p:17.7,c:23,g:50},tahini:{n:"Tahini",kcal:595,p:17,c:21,g:53.8},chia:{n:"Chía",kcal:486,p:17,c:42,g:31},aceitunas:{n:"Aceitunas negras",kcal:115,p:0.8,c:6,g:11},
+  lechuga:{n:"Lechuga",kcal:15,p:1.4,c:2.9,g:0.2},espinaca:{n:"Espinaca",kcal:23,p:2.9,c:3.6,g:0.4},arugula:{n:"Arúgula / germinados",kcal:25,p:2.6,c:3.7,g:0.7},tomate:{n:"Tomate",kcal:18,p:0.9,c:3.9,g:0.2},pepino:{n:"Pepino",kcal:15,p:0.7,c:3.6,g:0.1},cebolla:{n:"Cebolla",kcal:40,p:1.1,c:9.3,g:0.1},pimiento:{n:"Pimiento rojo",kcal:31,p:1,c:6,g:0.3},zucchini:{n:"Zucchini",kcal:17,p:1.2,c:3.1,g:0.3},champinones:{n:"Champiñones",kcal:22,p:3.1,c:3.3,g:0.3},brocoli:{n:"Brócoli",kcal:34,p:2.8,c:7,g:0.4},zanahoria:{n:"Zanahoria",kcal:41,p:0.9,c:10,g:0.2},col_morada:{n:"Col morada",kcal:31,p:1.4,c:7.4,g:0.2},frejol_chino:{n:"Frejol chino (brotes)",kcal:30,p:3,c:6,g:0.2},holantao:{n:"Holantao",kcal:42,p:2.8,c:7.5,g:0.2},edamame:{n:"Edamame",kcal:121,p:12,c:9,g:5},apio:{n:"Apio",kcal:16,p:0.7,c:3,g:0.2},
+  manzana:{n:"Manzana",kcal:52,p:0.3,c:14,g:0.2},platano:{n:"Plátano",kcal:89,p:1.1,c:23,g:0.3},fresas:{n:"Fresas",kcal:32,p:0.7,c:7.7,g:0.3},arandanos:{n:"Arándanos",kcal:57,p:0.7,c:14,g:0.3},moras:{n:"Moras",kcal:43,p:1.4,c:10,g:0.5},berries:{n:"Mix de berries",kcal:45,p:1,c:10,g:0.4},mango:{n:"Mango",kcal:60,p:0.8,c:15,g:0.4},durazno:{n:"Durazno",kcal:39,p:0.9,c:10,g:0.3},pina:{n:"Piña",kcal:50,p:0.5,c:13,g:0.1},sandia:{n:"Sandía",kcal:30,p:0.6,c:7.6,g:0.2},membrillo:{n:"Membrillo",kcal:57,p:0.4,c:15,g:0.1},datiles:{n:"Dátiles sin pepa",kcal:277,p:1.8,c:75,g:0.2},pasas:{n:"Pasas / arándanos deshidr.",kcal:300,p:2,c:80,g:0.8},naranja_jugo:{n:"Jugo de naranja",kcal:45,p:0.7,c:10,g:0.2},
+  miel:{n:"Miel de abeja",kcal:304,p:0.3,c:82,g:0},bbq_harmless:{n:"Salsa BBQ Harmless s/azúcar",kcal:30,p:0.5,c:6,g:0.2},mostaza:{n:"Mostaza / Dijon",kcal:66,p:4,c:6,g:3.3},vinagre:{n:"Vinagre",kcal:19,p:0,c:0.9,g:0},balsamico:{n:"Vinagre balsámico",kcal:88,p:0.5,c:17,g:0},sillao:{n:"Sillao",kcal:53,p:8,c:5,g:0.1},salsa_inglesa:{n:"Salsa inglesa",kcal:78,p:0,c:19,g:0},pasta_tomate:{n:"Pasta de tomate",kcal:82,p:4,c:19,g:0.5},salsa_tomate:{n:"Salsa de tomate Pomarola",kcal:60,p:1.5,c:10,g:1.5},cacao:{n:"Cacao en polvo sin azúcar",kcal:228,p:20,c:58,g:14},choc70:{n:"Chocolate 70% cacao",kcal:598,p:7.8,c:46,g:43},choc_sin_az:{n:"Chocolate negro sin azúcar",kcal:500,p:8,c:34,g:38},colapez:{n:"Colapez",kcal:335,p:84,c:0,g:0},polvo_hornear:{n:"Polvo de hornear",kcal:97,p:0,c:46,g:0},matcha:{n:"Matcha en polvo",kcal:310,p:29,c:39,g:5},acai:{n:"Concentrado de açaí",kcal:30,p:0.3,c:7,g:0.1}
+};
+
+const FOODS = Object.entries(RAW).map(([key, v]) => ({
+  key,
+  n: v.n,
+  kcal: v.kcal,
+  p: v.p,
+  c: v.c,
+  g: v.g,
+  cat: CAT_MAP[key] || 'otro'
+}));
+
+const maxKcal = Math.max(...FOODS.map(f => f.kcal));
+
+document.getElementById('totalCount').textContent = `· ${FOODS.length} alimentos`;
+
+// ── STATE ──
+let sortCol = 'n', sortAsc = true;
+let selectedKey = null;
+let selectedFood = null;
+
+// ── RENDER ──
+function fmt1(n) { return n % 1 === 0 ? n.toFixed(0) : n.toFixed(1); }
+
+function render() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const cat = document.getElementById('catFilter').value;
+
+  let list = FOODS.filter(f => {
+    const matchQ = !q || f.n.toLowerCase().includes(q) || f.key.includes(q);
+    const matchC = !cat || f.cat === cat;
+    return matchQ && matchC;
+  });
+
+  list.sort((a, b) => {
+    let va = a[sortCol], vb = b[sortCol];
+    if (typeof va === 'string') { va = va.toLowerCase(); vb = vb.toLowerCase(); }
+    if (va < vb) return sortAsc ? -1 : 1;
+    if (va > vb) return sortAsc ? 1 : -1;
+    return 0;
+  });
+
+  document.getElementById('resultsCount').textContent = list.length === FOODS.length
+    ? '' : `${list.length} resultados`;
+
+  const tbody = document.getElementById('tbody');
+  const empty = document.getElementById('emptyMsg');
+
+  if (list.length === 0) {
+    tbody.innerHTML = '';
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+
+  tbody.innerHTML = list.map(f => {
+    const barW = Math.round((f.kcal / maxKcal) * 60);
+    const badgeCls = CAT_BADGE[f.cat] || 'badge-o';
+    const catLbl = CAT_LABEL[f.cat] || 'Otro';
+    const isSelected = f.key === selectedKey;
+    return `<tr class="${isSelected ? 'selected' : ''}" onclick="selectFood('${f.key}')">
+      <td>
+        <div class="food-name">${f.n}</div>
+      </td>
+      <td><span class="badge ${badgeCls}">${catLbl}</span></td>
+      <td class="num">
+        <div class="kcal-bar-wrap">
+          <span class="${f.kcal > 400 ? 'hi' : ''}">${f.kcal}</span>
+          <div class="kcal-bar" style="width:${barW}px"></div>
+        </div>
+      </td>
+      <td class="num ${f.p >= 15 ? 'hi' : ''}">${fmt1(f.p)}</td>
+      <td class="num ${f.c >= 40 ? 'hi' : ''}">${fmt1(f.c)}</td>
+      <td class="num ${f.g >= 20 ? 'hi' : ''}">${fmt1(f.g)}</td>
+      <td style="text-align:right">
+        <button onclick="event.stopPropagation();selectFood('${f.key}')" style="background:rgba(196,151,58,.12);border:none;border-radius:6px;color:var(--gold);font-size:11px;padding:4px 10px;cursor:pointer;font-family:inherit;">Calcular</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ── SORT ──
+function sortBy(col) {
+  if (sortCol === col) sortAsc = !sortAsc;
+  else { sortCol = col; sortAsc = col === 'n'; }
+  document.querySelectorAll('.sort-icon').forEach(el => el.textContent = '↕');
+  document.getElementById('sort-' + col).textContent = sortAsc ? '↑' : '↓';
+  document.getElementById('sort-' + col).closest('th').classList.add('sorted');
+  document.querySelectorAll('th').forEach(th => {
+    if (th.dataset.col !== col) th.classList.remove('sorted');
+  });
+  render();
+}
+
+// ── SELECT / CALC ──
+function selectFood(key) {
+  selectedKey = key;
+  selectedFood = FOODS.find(f => f.key === key);
+  document.getElementById('calcName').textContent = selectedFood.n;
+  document.getElementById('calcG').value = 100;
+  document.getElementById('calcBar').classList.remove('hidden');
+  updateCalc();
+  render();
+  document.getElementById('calcBar').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function updateCalc() {
+  if (!selectedFood) return;
+  const g = parseFloat(document.getElementById('calcG').value) || 0;
+  const factor = g / 100;
+  document.getElementById('calcKcal').textContent = Math.round(selectedFood.kcal * factor);
+  document.getElementById('calcP').textContent  = fmt1(selectedFood.p * factor);
+  document.getElementById('calcC').textContent  = fmt1(selectedFood.c * factor);
+  document.getElementById('calcG2').textContent = fmt1(selectedFood.g * factor);
+}
+
+function clearSelection() {
+  selectedKey = null;
+  selectedFood = null;
+  document.getElementById('calcBar').classList.add('hidden');
+  render();
+}
+
+document.getElementById('calcG').addEventListener('input', updateCalc);
+document.getElementById('searchInput').addEventListener('input', render);
+document.getElementById('catFilter').addEventListener('change', render);
+
+// ── INIT ──
+render();
+</script>
+</body>
+</html>

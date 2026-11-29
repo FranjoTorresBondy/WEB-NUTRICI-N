@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8"/>
@@ -83,6 +83,77 @@
     .btn-generar { background:var(--gold); color:#000; border:none; padding:10px 24px; border-radius:var(--r); font-weight:700; font-size:14px; cursor:pointer; transition:opacity .15s; }
     .btn-generar:hover { opacity:.88; }
     .btn-generar:disabled { opacity:.4; cursor:not-allowed; }
+
+    .btn-pdf {
+      background: none;
+      border: 1px solid var(--border-l);
+      color: var(--cream-2);
+      padding: 8px 16px;
+      border-radius: var(--r);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all .15s;
+    }
+    .btn-pdf:hover { border-color: var(--gold-dim); color: var(--gold); }
+    .btn-pdf svg { width: 15px; height: 15px; }
+    .btn-wa {
+      background: rgba(37,211,102,.12);
+      border: 1px solid rgba(37,211,102,.3);
+      color: #25d366;
+      padding: 8px 16px;
+      border-radius: var(--r);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all .15s;
+    }
+    .btn-wa:hover { background: rgba(37,211,102,.2); }
+    .btn-wa svg { width: 15px; height: 15px; }
+
+    /* ══ PRINT ══ */
+    @media print {
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+      .sidebar, .topbar, .action-bar, #sidebarOverlay,
+      .section-card:not(.plan-preview-keep),
+      #resumenCliente, #planEmpty,
+      .btn-generar, .burger-btn { display: none !important; }
+
+      body { background: #fff !important; color: #111 !important; font-size: 11pt; }
+      .layout { display: block !important; }
+      .main-content { padding: 0 !important; max-width: 100% !important; }
+
+      .plan-container { gap: 16px; }
+      .dia-card { background: #fff !important; border: 1px solid #ddd !important; break-inside: avoid; }
+      .dia-header { background: #f5f5f5 !important; border-bottom: 1px solid #ddd !important; }
+      .dia-header h2 { color: #111 !important; font-size: 13pt; }
+      .dia-badge { background: #222 !important; color: #fff !important; }
+      .dia-badge.extra { background: #fff !important; color: #222 !important; border: 1px solid #222 !important; }
+
+      .comida-title { background: #eee !important; color: #333 !important; }
+      .instruccion-fija { border-left-color: #aaa !important; background: #fafafa !important; color: #111 !important; }
+      .escoge-tag { color: #333 !important; }
+      .opciones-box, .opcion-texto textarea { background: #fff !important; color: #111 !important; border-color: #ddd !important; }
+      .nota-plan textarea { color: #666 !important; }
+
+      .print-header {
+        display: block !important;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid #111;
+      }
+      .print-header h1 { font-size: 18pt; margin-bottom: 4px; }
+      .print-header p { font-size: 10pt; color: #555; }
+    }
+
+    .print-header { display: none; }
   </style>
 </head>
 <body>
@@ -92,22 +163,34 @@
 <div id="sidebarOverlay" class="sidebar-overlay"></div>
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-logo">
-    <div class="logo-icon">FN</div>
-    <div><div class="logo-name">Franjo Nutrición</div><div class="logo-sub">PANEL DE ADMINISTRACIÓN</div></div>
+    <div class="brand">
+      <div class="brand-icon"><svg viewBox="0 0 24 24"><path d="M12 2L3 7l9 5 9-5-9-5zM3 17l9 5 9-5M3 12l9 5 9-5"/></svg></div>
+      <div><div class="brand-text">Franjo</div><div class="brand-sub">Nutrición Deportiva</div></div>
+    </div>
   </div>
   <nav class="sidebar-nav">
-    <div class="nav-section-label">PRINCIPAL</div>
-    <a href="dashboard.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</a>
-    <a href="clientes.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clientes</a>
-    <div class="nav-section-label">CONTENIDO</div>
-    <a href="#" class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Planes Nutricionales</a>
-    <div class="nav-section-label">AJUSTES</div>
-    <a href="#" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Configuración</a>
+    <div class="nav-section-label">Principal</div>
+    <a href="dashboard.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="clientes.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clientes</a>
+    <a href="agenda.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Agenda</a>
+    <a href="finanzas.html" class="nav-item"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Finanzas</a>
+    <div class="nav-section-label">Contenido</div>
+    <a href="plan.html" class="nav-item active"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Planes Nutricionales</a>
+    <a href="entrenamiento.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>Planes Entrenamiento</a>
+      <a href="alimentos.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 2l1.5 15.5a3 3 0 0 0 3 2.5h7a3 3 0 0 0 3-2.5L19 2"/><path d="M2 7h20"/></svg>Base de Alimentos</a>
+    <div class="nav-section-label">Historial</div>
+    <a href="antropometria.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Antropometría</a>
+    <a href="evolucion.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Evolución</a>
+    <a href="historia.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Historial Clínico</a>
+    <div class="nav-section-label">Ajustes</div>
+    <a href="#" class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Configuración</a>
   </nav>
-  <div class="sidebar-user">
-    <div class="user-avatar" id="sidebarAvatar">F</div>
-    <div class="user-info"><div class="user-name" id="sidebarName">Franjo</div><div class="user-role">Administrador</div></div>
-    <button class="logout-btn" onclick="logout()" title="Cerrar sesión"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+  <div class="sidebar-footer">
+    <div class="user-chip" onclick="logout()">
+      <div class="user-avatar" id="sidebarAvatar">F</div>
+      <div class="user-info"><div class="user-name" id="sidebarName">Franjo Torres</div><div class="user-role">Administrador</div></div>
+      <svg class="logout-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    </div>
   </div>
 </aside>
 
@@ -259,11 +342,25 @@
   </main>
 </div>
 
+<!-- PRINT HEADER (solo visible al imprimir) -->
+<div class="print-header" id="printHeader">
+  <h1 id="printNombre">Plan Nutricional</h1>
+  <p id="printMeta">Franjo Torres Bondy — Nutricionista Deportivo</p>
+</div>
+
 <!-- ACTION BAR -->
 <div class="action-bar" id="actionBar" style="display:none">
   <span style="font-size:13px;color:var(--cream-3)">Plan:</span>
   <span class="estado-badge estado-borrador" id="actionEstado">Borrador</span>
   <div class="spacer"></div>
+  <button class="btn-wa" onclick="enviarWhatsApp()">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.998 2C6.477 2 2 6.477 2 12c0 1.787.479 3.464 1.316 4.918L2 22l5.258-1.291A9.954 9.954 0 0 0 11.998 22c5.523 0 10-4.478 10-10s-4.477-10-10-10zm.002 18.182a8.19 8.19 0 0 1-4.147-1.12l-.298-.178-3.117.766.796-2.995-.195-.308A8.182 8.182 0 1 1 12 20.182z"/></svg>
+    WhatsApp
+  </button>
+  <button class="btn-pdf" onclick="descargarPDF()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    Descargar PDF
+  </button>
   <button class="btn btn-secondary" onclick="guardarPlan('borrador')">Guardar borrador</button>
   <button class="btn btn-primary" onclick="confirmarPublicar()">✓ Aprobar y publicar</button>
 </div>
@@ -1185,6 +1282,30 @@ async function cargarPlanExistente() {
     document.getElementById('actionBar').style.display = 'flex';
     actualizarEstadoBadge(plan.estado);
   }
+}
+
+// ══════════════════════════════════════════
+//  PDF + WHATSAPP
+// ══════════════════════════════════════════
+function descargarPDF() {
+  if (!planActual) { showToast('Genera el plan primero', 'error'); return; }
+  const nombre = document.getElementById('topbarClienteNombre').textContent || 'Paciente';
+  const kcal = planActual.kcal_descanso || '—';
+  const m = planActual.macros || {};
+  document.getElementById('printNombre').textContent = `Plan Nutricional — ${nombre}`;
+  document.getElementById('printMeta').textContent =
+    `${kcal} kcal · P ${m.proteina_g ?? '—'}g · C ${m.carbos_g ?? '—'}g · G ${m.grasas_g ?? '—'}g · Franjo Torres Bondy — Nutricionista Deportivo`;
+  window.print();
+}
+
+function enviarWhatsApp() {
+  if (!planActual) { showToast('Genera el plan primero', 'error'); return; }
+  const nombre = (document.getElementById('topbarClienteNombre').textContent || 'Paciente').split(' ')[0];
+  const kcal = planActual.kcal_descanso || '—';
+  const m = planActual.macros || {};
+  const tipo = planActual.tipo_plan || '';
+  const msg = `Hola ${nombre} 👋\n\nTe comparto tu nuevo plan nutricional:\n\n🔥 ${kcal} kcal\n💪 Proteínas: ${m.proteina_g ?? '—'} g\n🍚 Carbos: ${m.carbos_g ?? '—'} g\n🥑 Grasas: ${m.grasas_g ?? '—'} g${tipo ? '\n📋 Tipo: ' + tipo : ''}\n\nAny duda me avisas. ¡A darle! 💪🏽`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
 }
 
 // ══════════════════════════════════════════
