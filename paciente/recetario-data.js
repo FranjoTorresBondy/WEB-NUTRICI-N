@@ -808,6 +808,15 @@ const RECETARIO_CATALOG = [
          "Decora con hierbabuena fresca.",
          "Sirve fría."] },
 
+{ id:"beb-chocolate-caliente", cat:"Bebidas", name:"Chocolate caliente light", porciones:1, t:8,
+  tags:[],
+  ing:[{a:"leche_desc",g:250,e:1,d:"1 taza"},{a:"cacao",g:10,e:1,d:"1 cda"},{a:"maicena",g:3,d:"1 cdta"}],
+  libre:["Stevia al gusto","1 puntita de sal"],
+  pasos:["Disuelve la maicena y el cacao en un chorrito de la leche fría, sin grumos.",
+         "Calienta el resto de la leche a fuego medio sin que hierva.",
+         "Agrega la mezcla de cacao y maicena con la puntita de sal, y remueve 3–4 minutos hasta que espese.",
+         "Retira del fuego, endulza con Stevia y sirve caliente."] },
+
 /* ═══ 10 · POSTRES ══════════════════════════════════════════════════════ */
 { id:"post-chia-pudding", cat:"Postres", name:"Chía pudding", porciones:1, t:5,
   tags:["sin cocina","meal prep"],
@@ -1075,6 +1084,7 @@ const RECETARIO_MOMENTOS = {
   "beb-limonada-pepino":["acompana"], "beb-limonada-hierbabuena":["acompana"],
   "beb-limonada-pina":["acompana"], "beb-batido-berries":["snack","preentreno","acompana"],
   "beb-batido-moras":["snack","preentreno","desayuno"], "beb-sandia-limon":["acompana"],
+  "beb-chocolate-caliente":["acompana"],
 
   /* Postres */
   "post-chia-pudding":["desayuno","snack"], "post-tiramisu":["snack"],

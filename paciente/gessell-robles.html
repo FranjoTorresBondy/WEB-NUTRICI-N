@@ -177,19 +177,22 @@ const PATIENT = {
   nombre:   'Gessell\nRobles',
   fecha:    '02.11.2026',
   tipoPlan: 'Hipocalórico · Hiperprotéico',
-  macros:   { kcal: 1610, p: 107, c: 200, g: 46 },
+  macros:   { kcal: 1746, p: 110, c: 228, g: 47 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'2.8' },
     { label:'💧 Descanso',      valor:'2.2' },
   ],
   antro: {
-    fecha:'02.11.2026', peso:60.9, talla:168.0, imc:21.6,
-    tri:12.0, bi:3.0, sub:10.0, cresta:7.0, supra:7.0, abd:9.0, pierna:13.0, pant:7.0,
-    s6:58.0, s8:68.0,
-    brazRelaj:26.8, brazFlex:27.8, abdom:71.5, cadera:95.5, muslo:51.2, pantPer:37.0,
+    fecha:'21.11.2026', peso:58.0, talla:168.0, imc:20.5,
+    tri:7.0, bi:2.0, sub:6.0, cresta:5.0, supra:4.0, abd:5.0, pierna:9.5, pant:5.0,
+    s6:36.5, s8:43.5,
+    brazRelaj:26.0, brazFlex:27.8, abdom:67.0, cadera:93.0, muslo:48.3, pantPer:36.3,
     diam: { humero:6.0, biEstiloideo:5.0, femur:9.3 },
   },
-  antroHistorial: [],
+  antroHistorial: [
+    { fecha:'02.11.2026', peso:60.9, tri:12.0, bi:3.0, sub:10.0, cresta:7.0, supra:7.0, abd:9.0, pierna:13.0, pant:7.0,
+      brazRelaj:26.8, brazFlex:27.8, abdom:71.5, cadera:95.5, muslo:51.2, pantPer:37.0, s6:58.0, s8:68.0 },
+  ],
   objetivos: [
     'Déficit calórico: disminuir sumatoria de 8 pliegues en 10 mm para el próximo control.',
   ],
@@ -240,10 +243,10 @@ const PATIENT = {
         '40 g de palta',
         '5 g de mantequilla',
       ]},
-    ], nota:null },
+    ], nota:'☕ <b>Chocolate caliente:</b> 250 ml de leche descremada + 10 g de cacao en polvo sin azúcar (1 cda) + 1 cdta de maicena + Stevia + una puntita de sal. Reemplaza la porción de carbohidrato y la de fruta del snack. Preparación en la pestaña Recetario.' },
 
-    { id:'alm', nombre:'🥗 Almuerzo', kcal:482, p:28, c:58, g:15, grupos:[
-      { label:'Escoge 03 · Carbohidrato (peso cocido)', max:3, ops:[
+    { id:'alm', nombre:'🥗 Almuerzo', kcal:547, p:30, c:73, g:15, grupos:[
+      { label:'Escoge 04 · Carbohidrato (peso cocido)', max:4, ops:[
         '90 g de papa o camote',
         '60 g de menestra',
         '50 g de pasta (sin relleno)',
@@ -267,8 +270,8 @@ const PATIENT = {
       ]},
     ], nota:'*Puedes comer un pudín Snack Pack sin azúcar o 2 moneditas de la Ibérica o 1 porción de frutas.' },
 
-    { id:'cen', nombre:'🌙 Cena', kcal:404, p:27, c:41, g:15, grupos:[
-      { label:'Escoge 02 · Carbohidrato (peso cocido)', max:2, ops:[
+    { id:'cen', nombre:'🌙 Cena', kcal:475, p:29, c:56, g:15, grupos:[
+      { label:'Escoge 03 · Carbohidrato (peso cocido)', max:3, ops:[
         '90 g de papa o camote',
         '1 rapidita integral',
         '1 rebanada de pan de molde integral (30 g)',
