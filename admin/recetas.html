@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Constructor de Recetas — Franjo Nutrición</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="admin.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <style>
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .builder-layout { grid-template-columns: 1fr; }
+    }
+
+    /* ── BUSCADOR ── */
+    .search-panel { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+    .search-panel-head { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+    .search-panel-head h3 { font-family: var(--serif); font-size: 15px; color: var(--cream); margin-bottom: 10px; }
+    .search-wrap { position: relative; }
+    .search-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; stroke: var(--cream-3); fill: none; stroke-width: 1.8; pointer-events: none; }
+    .search-input { width: 100%; background: var(--bg-3); border: 1px solid var(--border); border-radius: 8px; color: var(--cream); font-size: 13px; padding: 9px 12px 9px 34px; outline: none; font-family: inherit; }
+    .search-input:focus { border-color: var(--gold); }
+    .search-input::placeholder { color: var(--cream-3); }
+
+    .food-list { max-height: 420px; overflow-y: auto; }
+    .food-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background .12s; gap: 12px; }
+    .food-item:last-child { border-bottom: none; }
+    .food-item:hover { background: rgba(196,151,58,.06); }
+    .food-item-name { font-size: 13px; color: var(--cream); flex: 1; }
+    .food-item-macro { font-size: 11px; color: var(--cream-3); white-space: nowrap; }
+    .food-item-add { width: 26px; height: 26px; border-radius: 50%; background: rgba(196,151,58,.15); border: none; color: var(--gold); font-size: 18px; line-height: 1; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; transition: background .12s; }
+    .food-item-add:hover { background: var(--gold); color: #000; }
+
+    .food-empty { padding: 32px 20px; text-align: center; color: var(--cream-3); font-size: 13px; }
+
+    /* ── RECETA ── */
+    .recipe-panel { display: flex; flex-direction: column; gap: 16px; }
+
+    .recipe-header-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--r); padding: 20px 24px; }
+    .recipe-header-card h3 { font-family: var(--serif); font-size: 15px; color: var(--cream); margin-bottom: 14px; }
+    .recipe-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-g { display: flex; flex-direction: column; gap: 6px; }
+    .field-g label { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--cream-3); }
+    .field-g input, .field-g select, .field-g textarea { background: var(--bg-3); border: 1px solid var(--border); border-radius: 8px; color: var(--cream); font-size: 13px; padding: 9px 12px; outline: none; font-family: inherit; }
+    .field-g input:focus, .field-g select:focus, .field-g textarea:focus { border-color: var(--gold); }
+    .field-g textarea { resize: vertical; min-height: 60px; grid-column: 1 / -1; }
+    .field-full { grid-column: 1 / -1; }
+
+    /* ── MACROS TOTALES ── */
+    .macro-totals { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--r); padding: 16px 20px; }
+    .macro-totals-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .macro-totals-head h4 { font-family: var(--serif); font-size: 14px; color: var(--cream); }
+    .macro-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .macro-box { background: var(--bg-3); border-radius: 8px; padding: 10px 12px; text-align: center; }
+    .macro-box.gold { border: 1px solid rgba(196,151,58,.3); }
+    .macro-box-val { font-size: 20px; font-weight: 700; color: var(--cream); font-family: var(--serif); }
+    .macro-box.gold .macro-box-val { color: var(--gold); }
+    .macro-box-label { font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--cream-3); margin-top: 2px; }
+
+    /* ── INGREDIENTES ── */
+    .ingredients-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+    .ingredients-head { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .ingredients-head h3 { font-family: var(--serif); font-size: 14px; color: var(--cream); }
+    .ing-count { font-size: 11px; color: var(--cream-3); background: var(--bg-3); padding: 3px 8px; border-radius: 20px; }
+
+    .ing-list { display: flex; flex-direction: column; }
+    .ing-row { display: grid; grid-template-columns: 1fr 90px 100px 28px; align-items: center; gap: 8px; padding: 10px 20px; border-bottom: 1px solid var(--border); }
+    .ing-row:last-child { border-bottom: none; }
+    .ing-name { font-size: 13px; color: var(--cream); }
+    .ing-macros { font-size: 11px; color: var(--cream-3); }
+    .ing-g-input { background: var(--bg-3); border: 1px solid var(--border); border-radius: 6px; color: var(--cream); font-size: 13px; padding: 6px 10px; outline: none; font-family: inherit; width: 100%; text-align: right; }
+    .ing-g-input:focus { border-color: var(--gold); }
+    .ing-remove { width: 26px; height: 26px; border-radius: 6px; background: rgba(248,113,113,.1); border: 1px solid rgba(248,113,113,.2); color: #f87171; font-size: 14px; cursor: pointer; display: grid; place-items: center; }
+    .ing-remove:hover { background: rgba(248,113,113,.25); }
+
+    .ing-empty { padding: 32px 20px; text-align: center; color: var(--cream-3); font-size: 13px; }
+
+    /* ── ACCIÓN ── */
+    .action-row { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+    /* ── RECETAS GUARDADAS ── */
+    .saved-section { margin-top: 8px; }
+    .saved-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .saved-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--r); padding: 16px 18px; cursor: pointer; transition: border-color .15s; }
+    .saved-card:hover { border-color: var(--gold); }
+    .saved-card-name { font-family: var(--serif); font-size: 15px; color: var(--cream); margin-bottom: 4px; }
+    .saved-card-cat { font-size: 11px; color: var(--cream-3); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 10px; }
+    .saved-card-macros { display: flex; gap: 10px; flex-wrap: wrap; }
+    .saved-macro-pill { font-size: 11px; padding: 3px 8px; border-radius: 20px; background: var(--bg-3); color: var(--cream-2); }
+    .saved-macro-pill.kcal { background: rgba(196,151,58,.12); color: var(--gold); }
+    .saved-card-actions { display: flex; gap: 6px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">FT</div>
+      <div>
+        <div class="brand-name">Franjo Torres</div>
+        <div class="brand-sub">Nutrición Deportiva</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Principal</div>
+      <a class="nav-item" href="dashboard.html">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard
+      </a>
+      <a class="nav-item" href="clientes.html">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clientes
+      </a>
+      <a class="nav-item" href="agenda.html">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Agenda
+      </a>
+      <a class="nav-item" href="finanzas.html">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Finanzas
+      </a>
+
+      <div class="nav-section">Contenido</div>
+      <a class="nav-item" href="plan.html">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Planes Nutricionales
+      </a>
+      <a class="nav-item" href="entrenamiento.html">
+        <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>Planes Entrenamiento
+      </a>
+      <a class="nav-item active" href="recetas.html">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 8v4l3 3"/></svg>Constructor Recetas
+      </a>
+      <a class="nav-item" href="alimentos.html">
+        <svg viewBox="0 0 24 24"><path d="M3 2l1.5 15.5L12 22l7.5-4.5L21 2"/></svg>Base de Alimentos
+      </a>
+
+      <div class="nav-section">Historial</div>
+      <a class="nav-item" href="historia.html">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Historia Clínica
+      </a>
+      <a class="nav-item" href="antropometria.html">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Antropometría
+      </a>
+      <a class="nav-item" href="evolucion.html">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Evolución
+      </a>
+
+      <div class="nav-section">Portal</div>
+      <a class="nav-item" href="portal-acceso.html">
+        <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>Acceso Pacientes
+      </a>
+      <a class="nav-item" href="portal-registros.html">
+        <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Registros Diarios
+      </a>
+
+      <div class="nav-section">Ajustes</div>
+      <a class="nav-item" href="index.html">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Cerrar sesión
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-left">
+        <h1 class="topbar-title">Constructor de Recetas</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary" onclick="clearReceta()">Nueva receta</button>
+        <button class="btn btn-primary" onclick="guardarReceta()" id="btnGuardar">Guardar receta</button>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <div class="builder-layout">
+
+        <!-- PANEL IZQUIERDO: Buscador de alimentos -->
+        <div class="search-panel">
+          <div class="search-panel-head">
+            <h3>Agregar ingrediente</h3>
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="search-input" id="foodSearch" placeholder="Buscar alimento..." oninput="filterFoods()" autocomplete="off"/>
+            </div>
+          </div>
+          <div class="food-list" id="foodList"></div>
+        </div>
+
+        <!-- PANEL DERECHO: Receta -->
+        <div class="recipe-panel">
+
+          <!-- Metadatos -->
+          <div class="recipe-header-card">
+            <h3>Datos de la receta</h3>
+            <div class="recipe-fields">
+              <div class="field-g field-full">
+                <label>Nombre de la receta</label>
+                <input type="text" id="recNombre" placeholder="Ej: Bowl de pollo con quinua"/>
+              </div>
+              <div class="field-g">
+                <label>Categoría</label>
+                <select id="recCategoria">
+                  <option value="">— Sin categoría —</option>
+                  <option>Desayuno</option>
+                  <option>Almuerzo</option>
+                  <option>Cena</option>
+                  <option>Snack</option>
+                  <option>Pre-entreno</option>
+                  <option>Post-entreno</option>
+                  <option>Sándwiches</option>
+                  <option>Wraps</option>
+                  <option>Ensaladas</option>
+                  <option>Bowls</option>
+                  <option>Fast food saludable</option>
+                  <option>Aliños y salsas</option>
+                  <option>Postres</option>
+                </select>
+              </div>
+              <div class="field-g">
+                <label>Porciones</label>
+                <input type="number" id="recPorciones" value="1" min="1" max="10"/>
+              </div>
+              <div class="field-g field-full">
+                <label>Preparación (opcional)</label>
+                <textarea id="recPreparacion" placeholder="Pasos de preparación..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Macros totales -->
+          <div class="macro-totals">
+            <div class="macro-totals-head">
+              <h4>Macros totales</h4>
+              <span style="font-size:11px;color:var(--cream-3)" id="porPorcion"></span>
+            </div>
+            <div class="macro-row">
+              <div class="macro-box gold">
+                <div class="macro-box-val" id="totalKcal">0</div>
+                <div class="macro-box-label">kcal</div>
+              </div>
+              <div class="macro-box">
+                <div class="macro-box-val" id="totalProt">0</div>
+                <div class="macro-box-label">Proteína g</div>
+              </div>
+              <div class="macro-box">
+                <div class="macro-box-val" id="totalCarbs">0</div>
+                <div class="macro-box-label">Carbos g</div>
+              </div>
+              <div class="macro-box">
+                <div class="macro-box-val" id="totalFat">0</div>
+                <div class="macro-box-label">Grasa g</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista de ingredientes -->
+          <div class="ingredients-card">
+            <div class="ingredients-head">
+              <h3>Ingredientes</h3>
+              <span class="ing-count" id="ingCount">0 ingredientes</span>
+            </div>
+            <div class="ing-list" id="ingList">
+              <div class="ing-empty" id="ingEmpty">
+                Busca y agrega ingredientes desde el panel izquierdo.
+              </div>
+            </div>
+          </div>
+
+          <!-- Acciones -->
+          <div class="action-row">
+            <button class="btn btn-secondary" onclick="clearReceta()">Limpiar</button>
+            <button class="btn btn-secondary" onclick="copiarReceta()">Copiar como texto</button>
+            <button class="btn btn-primary" onclick="guardarReceta()" id="btnGuardar2">Guardar receta</button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RECETAS GUARDADAS -->
+      <div class="saved-section">
+        <div class="section-header" style="margin-bottom:16px;">
+          <h2 class="section-title">Recetas guardadas</h2>
+        </div>
+        <div class="saved-grid" id="savedGrid">
+          <div style="color:var(--cream-3);font-size:13px;">Cargando...</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<script>
+// ── DATOS DE ALIMENTOS ───────────────────────────────────────────────
+const ALIMENTOS = {
+  pollo:            { n:"Pechuga de pollo",             kcal:120, p:22.5, c:0,    g:2.6 },
+  pavo_jamon:       { n:"Jamón de pechuga de pavo",     kcal:104, p:16.0, c:3.0,  g:2.8 },
+  jamon_serrano:    { n:"Jamón serrano",                kcal:241, p:31.0, c:0.5,  g:12.5 },
+  atun_agua:        { n:"Atún en agua (escurrido)",     kcal:116, p:26.0, c:0,    g:1.0 },
+  huevo:            { n:"Huevo",                        kcal:143, p:12.6, c:0.7,  g:9.5 },
+  yema:             { n:"Yema de huevo",                kcal:322, p:16.0, c:3.6,  g:27.0 },
+  carne_molida:     { n:"Carne molida light (5%)",      kcal:137, p:21.0, c:0,    g:5.0 },
+  langostino:       { n:"Langostinos",                  kcal:99,  p:24.0, c:0.2,  g:0.3 },
+  milanesa:         { n:"Milanesa de pollo Avinka",     kcal:220, p:14.0, c:18.0, g:10.0 },
+  sardina:          { n:"Sardina en aceite",            kcal:208, p:25.0, c:0,    g:11.5 },
+  yogur_griego:     { n:"Yogur griego Vakimu natural",  kcal:60,  p:10.0, c:4.0,  g:0.5 },
+  mozz_light:       { n:"Queso mozzarella light",       kcal:254, p:24.0, c:3.0,  g:16.0 },
+  queso_fresco:     { n:"Queso fresco light",           kcal:180, p:18.0, c:3.0,  g:10.0 },
+  cottage:          { n:"Queso cottage light",          kcal:72,  p:12.0, c:3.5,  g:1.0 },
+  philadelphia:     { n:"Queso Philadelphia light",     kcal:160, p:6.0,  c:6.0,  g:12.0 },
+  parmesano:        { n:"Queso parmesano",              kcal:420, p:38.0, c:4.0,  g:28.0 },
+  leche_evap_light: { n:"Leche evaporada light",        kcal:60,  p:4.7,  c:6.5,  g:1.6 },
+  leche_evap_sl:    { n:"Leche evaporada Super Light",  kcal:48,  p:4.6,  c:6.6,  g:0.5 },
+  leche_desc:       { n:"Leche descremada",             kcal:35,  p:3.4,  c:5.0,  g:0.2 },
+  leche_slim:       { n:"Leche fresca slim",            kcal:36,  p:3.4,  c:5.0,  g:0.3 },
+  beb_almendras:    { n:"Bebida de almendras s/azúcar", kcal:13,  p:0.5,  c:0.3,  g:1.1 },
+  beb_coco:         { n:"Bebida de coco s/azúcar",      kcal:20,  p:0.2,  c:1.0,  g:1.8 },
+  mantequilla:      { n:"Mantequilla",                  kcal:717, p:0.9,  c:0.1,  g:81.0 },
+  pan_integral:     { n:"Pan integral",                 kcal:247, p:10.0, c:41.0, g:3.4 },
+  pan_masa_madre:   { n:"Pan de masa madre",            kcal:260, p:9.0,  c:51.0, g:1.5 },
+  pan_campesino:    { n:"Pan campesino",                kcal:265, p:9.0,  c:52.0, g:2.0 },
+  pan_ciabatta:     { n:"Pan ciabatta / baguette",      kcal:275, p:9.0,  c:55.0, g:1.5 },
+  pan_pita:         { n:"Pan pita integral",            kcal:265, p:9.5,  c:52.0, g:2.5 },
+  pan_hamburguesa:  { n:"Pan de hamburguesa",           kcal:280, p:9.0,  c:50.0, g:4.5 },
+  rapidita:         { n:"Rapiditas integrales",         kcal:298, p:9.5,  c:50.0, g:6.0 },
+  arroz_cocido:     { n:"Arroz cocido",                 kcal:130, p:2.7,  c:28.0, g:0.3 },
+  arroz_crudo:      { n:"Arroz crudo",                  kcal:360, p:7.3,  c:79.5, g:0.6 },
+  quinua_cocida:    { n:"Quinua cocida",                kcal:120, p:4.4,  c:21.0, g:1.9 },
+  avena:            { n:"Avena (hojuelas o molida)",    kcal:389, p:17.0, c:66.0, g:7.0 },
+  papa:             { n:"Papa",                         kcal:77,  p:2.0,  c:17.0, g:0.1 },
+  frejoles:         { n:"Frejoles cocidos",             kcal:127, p:8.7,  c:23.0, g:0.5 },
+  choclo:           { n:"Choclo desgranado",            kcal:96,  p:3.4,  c:21.0, g:1.5 },
+  masa_pizza:       { n:"Masa de pizza artesanal",      kcal:270, p:8.0,  c:52.0, g:3.0 },
+  maicena:          { n:"Maicena",                      kcal:381, p:0.3,  c:91.0, g:0.1 },
+  harina:           { n:"Harina de trigo",              kcal:364, p:10.0, c:76.0, g:1.0 },
+  chuno:            { n:"Chuño",                        kcal:350, p:0.5,  c:85.0, g:0.1 },
+  palta:            { n:"Palta",                        kcal:160, p:2.0,  c:8.5,  g:14.7 },
+  aceite_oliva:     { n:"Aceite de oliva",              kcal:884, p:0,    c:0,    g:100.0 },
+  aceite_ajonjoli:  { n:"Aceite de ajonjolí",           kcal:884, p:0,    c:0,    g:100.0 },
+  almendras:        { n:"Almendras",                    kcal:579, p:21.0, c:22.0, g:50.0 },
+  nueces:           { n:"Nueces",                       kcal:654, p:15.0, c:14.0, g:65.0 },
+  cashews:          { n:"Cashews / pecanas / piñones",  kcal:600, p:16.0, c:24.0, g:50.0 },
+  ajonjoli:         { n:"Semillas de ajonjolí",         kcal:573, p:17.7, c:23.0, g:50.0 },
+  tahini:           { n:"Tahini",                       kcal:595, p:17.0, c:21.0, g:53.8 },
+  chia:             { n:"Chía",                         kcal:486, p:17.0, c:42.0, g:31.0 },
+  aceitunas:        { n:"Aceitunas negras",             kcal:115, p:0.8,  c:6.0,  g:11.0 },
+  lechuga:          { n:"Lechuga",                      kcal:15,  p:1.4,  c:2.9,  g:0.2 },
+  espinaca:         { n:"Espinaca",                     kcal:23,  p:2.9,  c:3.6,  g:0.4 },
+  arugula:          { n:"Arúgula / germinados",         kcal:25,  p:2.6,  c:3.7,  g:0.7 },
+  tomate:           { n:"Tomate",                       kcal:18,  p:0.9,  c:3.9,  g:0.2 },
+  pepino:           { n:"Pepino",                       kcal:15,  p:0.7,  c:3.6,  g:0.1 },
+  cebolla:          { n:"Cebolla",                      kcal:40,  p:1.1,  c:9.3,  g:0.1 },
+  pimiento:         { n:"Pimiento rojo",                kcal:31,  p:1.0,  c:6.0,  g:0.3 },
+  zucchini:         { n:"Zucchini",                     kcal:17,  p:1.2,  c:3.1,  g:0.3 },
+  champinones:      { n:"Champiñones",                  kcal:22,  p:3.1,  c:3.3,  g:0.3 },
+  brocoli:          { n:"Brócoli",                      kcal:34,  p:2.8,  c:7.0,  g:0.4 },
+  zanahoria:        { n:"Zanahoria",                    kcal:41,  p:0.9,  c:10.0, g:0.2 },
+  col_morada:       { n:"Col morada",                   kcal:31,  p:1.4,  c:7.4,  g:0.2 },
+  frejol_chino:     { n:"Frejol chino (brotes)",        kcal:30,  p:3.0,  c:6.0,  g:0.2 },
+  holantao:         { n:"Holantao",                     kcal:42,  p:2.8,  c:7.5,  g:0.2 },
+  edamame:          { n:"Edamame",                      kcal:121, p:12.0, c:9.0,  g:5.0 },
+  apio:             { n:"Apio",                         kcal:16,  p:0.7,  c:3.0,  g:0.2 },
+  manzana:          { n:"Manzana",                      kcal:52,  p:0.3,  c:14.0, g:0.2 },
+  platano:          { n:"Plátano",                      kcal:89,  p:1.1,  c:23.0, g:0.3 },
+  fresas:           { n:"Fresas",                       kcal:32,  p:0.7,  c:7.7,  g:0.3 },
+  arandanos:        { n:"Arándanos",                    kcal:57,  p:0.7,  c:14.0, g:0.3 },
+  moras:            { n:"Moras",                        kcal:43,  p:1.4,  c:10.0, g:0.5 },
+  berries:          { n:"Mix de berries",               kcal:45,  p:1.0,  c:10.0, g:0.4 },
+  mango:            { n:"Mango",                        kcal:60,  p:0.8,  c:15.0, g:0.4 },
+  durazno:          { n:"Durazno",                      kcal:39,  p:0.9,  c:10.0, g:0.3 },
+  pina:             { n:"Piña",                         kcal:50,  p:0.5,  c:13.0, g:0.1 },
+  sandia:           { n:"Sandía",                       kcal:30,  p:0.6,  c:7.6,  g:0.2 },
+  membrillo:        { n:"Membrillo",                    kcal:57,  p:0.4,  c:15.0, g:0.1 },
+  datiles:          { n:"Dátiles sin pepa",             kcal:277, p:1.8,  c:75.0, g:0.2 },
+  pasas:            { n:"Pasas / arándanos deshidr.",   kcal:300, p:2.0,  c:80.0, g:0.8 },
+  naranja_jugo:     { n:"Jugo de naranja",              kcal:45,  p:0.7,  c:10.0, g:0.2 },
+  miel:             { n:"Miel de abeja",                kcal:304, p:0.3,  c:82.0, g:0 },
+  bbq_harmless:     { n:"Salsa BBQ Harmless s/azúcar",  kcal:30,  p:0.5,  c:6.0,  g:0.2 },
+  mostaza:          { n:"Mostaza / Dijon",              kcal:66,  p:4.0,  c:6.0,  g:3.3 },
+  vinagre:          { n:"Vinagre",                      kcal:19,  p:0,    c:0.9,  g:0 },
+  balsamico:        { n:"Vinagre balsámico",            kcal:88,  p:0.5,  c:17.0, g:0 },
+  sillao:           { n:"Sillao",                       kcal:53,  p:8.0,  c:5.0,  g:0.1 },
+  salsa_inglesa:    { n:"Salsa inglesa",                kcal:78,  p:0,    c:19.0, g:0 },
+  pasta_tomate:     { n:"Pasta de tomate",              kcal:82,  p:4.0,  c:19.0, g:0.5 },
+  salsa_tomate:     { n:"Salsa de tomate Pomarola",     kcal:60,  p:1.5,  c:10.0, g:1.5 },
+  cacao:            { n:"Cacao en polvo sin azúcar",    kcal:228, p:20.0, c:58.0, g:14.0 },
+  choc70:           { n:"Chocolate 70% cacao",          kcal:598, p:7.8,  c:46.0, g:43.0 },
+  choc_sin_az:      { n:"Chocolate negro sin azúcar",   kcal:500, p:8.0,  c:34.0, g:38.0 },
+  colapez:          { n:"Colapez",                      kcal:335, p:84.0, c:0,    g:0 },
+  polvo_hornear:    { n:"Polvo de hornear",             kcal:97,  p:0,    c:46.0, g:0 },
+  matcha:           { n:"Matcha en polvo",              kcal:310, p:29.0, c:39.0, g:5.0 },
+  acai:             { n:"Concentrado de açaí",          kcal:30,  p:0.3,  c:7.0,  g:0.1 },
+};
+
+// ── ESTADO ───────────────────────────────────────────────────────────
+let ingredientes = []; // [{key, gramos}]
+let editingId    = null;
+
+// ── SUPABASE ─────────────────────────────────────────────────────────
+const SUPA_URL = 'https://hmnjtbruliluctslkndq.supabase.co';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhtbmp0YnJ1bGlsdWN0c2xrbmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDU2OTA5MDQsImV4cCI6MjA2MTI2NjkwNH0.S7JfRR0GCMsUDz0kFEXR9q_H2oJwiwFzFExR7mQp6Jg';
+const _sb = supabase.createClient(SUPA_URL, SUPA_KEY);
+
+// ── INIT ─────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', async () => {
+  const { data: { session } } = await _sb.auth.getSession();
+  if (!session) { window.location.href = 'index.html'; return; }
+  renderFoodList('');
+  loadSaved();
+});
+
+// ── BUSCADOR ─────────────────────────────────────────────────────────
+function filterFoods() {
+  const q = document.getElementById('foodSearch').value.toLowerCase().trim();
+  renderFoodList(q);
+}
+
+function renderFoodList(q) {
+  const list = document.getElementById('foodList');
+  const entries = Object.entries(ALIMENTOS);
+  const filtered = q
+    ? entries.filter(([k, a]) => a.n.toLowerCase().includes(q) || k.toLowerCase().includes(q))
+    : entries;
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="food-empty">Sin resultados para "' + q + '"</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(([key, a]) => `
+    <div class="food-item" onclick="addIngrediente('${key}')">
+      <div>
+        <div class="food-item-name">${a.n}</div>
+        <div class="food-item-macro">${a.kcal} kcal · ${a.p}g P · ${a.c}g C · ${a.g}g G <span style="color:var(--cream-4)">/ 100g</span></div>
+      </div>
+      <button class="food-item-add" title="Agregar">+</button>
+    </div>
+  `).join('');
+}
+
+// ── INGREDIENTES ──────────────────────────────────────────────────────
+function addIngrediente(key) {
+  const existing = ingredientes.find(i => i.key === key);
+  if (existing) {
+    showToast('Ya está en la receta. Ajusta los gramos.', 'info');
+    document.getElementById(`ing-g-${key}`)?.focus();
+    return;
+  }
+  ingredientes.push({ key, gramos: 100 });
+  renderIngredientes();
+  updateMacros();
+}
+
+function removeIngrediente(key) {
+  ingredientes = ingredientes.filter(i => i.key !== key);
+  renderIngredientes();
+  updateMacros();
+}
+
+function onGramosChange(key, val) {
+  const ing = ingredientes.find(i => i.key === key);
+  if (ing) ing.gramos = parseFloat(val) || 0;
+  updateMacros();
+}
+
+function renderIngredientes() {
+  const list = document.getElementById('ingList');
+  const empty = document.getElementById('ingEmpty');
+  const count = document.getElementById('ingCount');
+
+  count.textContent = `${ingredientes.length} ingrediente${ingredientes.length !== 1 ? 's' : ''}`;
+
+  if (!ingredientes.length) {
+    list.innerHTML = '<div class="ing-empty" id="ingEmpty">Busca y agrega ingredientes desde el panel izquierdo.</div>';
+    return;
+  }
+
+  list.innerHTML = ingredientes.map(({ key, gramos }) => {
+    const a = ALIMENTOS[key];
+    if (!a) return '';
+    const f = gramos / 100;
+    const mk = (a.kcal * f).toFixed(0);
+    const mp = (a.p * f).toFixed(1);
+    const mc = (a.c * f).toFixed(1);
+    const mg = (a.g * f).toFixed(1);
+    return `
+      <div class="ing-row">
+        <div>
+          <div class="ing-name">${a.n}</div>
+          <div class="ing-macros">${mk} kcal · ${mp}g P · ${mc}g C · ${mg}g G</div>
+        </div>
+        <input class="ing-g-input" id="ing-g-${key}" type="number" min="0" step="5"
+          value="${gramos}" onchange="onGramosChange('${key}', this.value)"
+          oninput="onGramosChange('${key}', this.value)"/>
+        <div style="font-size:11px;color:var(--cream-3);text-align:center">g</div>
+        <button class="ing-remove" onclick="removeIngrediente('${key}')" title="Eliminar">×</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function updateMacros() {
+  let kcal = 0, prot = 0, carbs = 0, fat = 0;
+  ingredientes.forEach(({ key, gramos }) => {
+    const a = ALIMENTOS[key];
+    if (!a) return;
+    const f = gramos / 100;
+    kcal  += a.kcal * f;
+    prot  += a.p    * f;
+    carbs += a.c    * f;
+    fat   += a.g    * f;
+  });
+
+  document.getElementById('totalKcal').textContent  = Math.round(kcal);
+  document.getElementById('totalProt').textContent  = prot.toFixed(1);
+  document.getElementById('totalCarbs').textContent = carbs.toFixed(1);
+  document.getElementById('totalFat').textContent   = fat.toFixed(1);
+
+  const porciones = parseInt(document.getElementById('recPorciones').value) || 1;
+  if (porciones > 1) {
+    document.getElementById('porPorcion').textContent =
+      `Por porción: ${Math.round(kcal/porciones)} kcal · ${(prot/porciones).toFixed(1)}g P`;
+  } else {
+    document.getElementById('porPorcion').textContent = '';
+  }
+}
+
+// ── GUARDAR ───────────────────────────────────────────────────────────
+async function guardarReceta() {
+  const nombre = document.getElementById('recNombre').value.trim();
+  if (!nombre) { showToast('Ponle un nombre a la receta', 'error'); return; }
+  if (!ingredientes.length) { showToast('Agrega al menos un ingrediente', 'error'); return; }
+
+  const porciones = parseInt(document.getElementById('recPorciones').value) || 1;
+  let kcal = 0, prot = 0, carbs = 0, fat = 0;
+  ingredientes.forEach(({ key, gramos }) => {
+    const a = ALIMENTOS[key]; if (!a) return;
+    const f = gramos / 100;
+    kcal += a.kcal * f; prot += a.p * f; carbs += a.c * f; fat += a.g * f;
+  });
+
+  const payload = {
+    nombre,
+    categoria:    document.getElementById('recCategoria').value || null,
+    porciones,
+    preparacion:  document.getElementById('recPreparacion').value || null,
+    ingredientes: ingredientes.map(({ key, gramos }) => ({
+      key, nombre: ALIMENTOS[key]?.n, gramos
+    })),
+    kcal:    Math.round(kcal),
+    prot:    parseFloat(prot.toFixed(1)),
+    carbs:   parseFloat(carbs.toFixed(1)),
+    fat:     parseFloat(fat.toFixed(1)),
+  };
+
+  let res;
+  if (editingId) {
+    res = await _sb.from('recetas').update(payload).eq('id', editingId);
+  } else {
+    res = await _sb.from('recetas').insert(payload);
+  }
+
+  if (res.error) { showToast('Error: ' + res.error.message, 'error'); return; }
+
+  showToast(editingId ? 'Receta actualizada ✓' : 'Receta guardada ✓', 'success');
+  clearReceta();
+  loadSaved();
+}
+
+// ── LIMPIAR ───────────────────────────────────────────────────────────
+function clearReceta() {
+  ingredientes = [];
+  editingId = null;
+  document.getElementById('recNombre').value      = '';
+  document.getElementById('recCategoria').value   = '';
+  document.getElementById('recPorciones').value   = '1';
+  document.getElementById('recPreparacion').value = '';
+  renderIngredientes();
+  updateMacros();
+  document.getElementById('foodSearch').value = '';
+  renderFoodList('');
+}
+
+// ── COPIAR COMO TEXTO ─────────────────────────────────────────────────
+function copiarReceta() {
+  const nombre = document.getElementById('recNombre').value || 'Receta sin nombre';
+  let txt = `🍽 ${nombre}\n`;
+  txt += `─────────────────\n`;
+  ingredientes.forEach(({ key, gramos }) => {
+    const a = ALIMENTOS[key]; if (!a) return;
+    txt += `• ${a.n}: ${gramos}g\n`;
+  });
+  txt += `─────────────────\n`;
+  const kcal  = parseFloat(document.getElementById('totalKcal').textContent);
+  const prot  = document.getElementById('totalProt').textContent;
+  const carbs = document.getElementById('totalCarbs').textContent;
+  const fat   = document.getElementById('totalFat').textContent;
+  txt += `Total: ${kcal} kcal | P: ${prot}g | C: ${carbs}g | G: ${fat}g\n`;
+  const prep = document.getElementById('recPreparacion').value;
+  if (prep) txt += `\nPreparación:\n${prep}`;
+
+  navigator.clipboard.writeText(txt).then(() => showToast('Copiado al portapapeles ✓', 'success')).catch(() => showToast('No se pudo copiar', 'error'));
+}
+
+// ── RECETAS GUARDADAS ─────────────────────────────────────────────────
+async function loadSaved() {
+  const { data, error } = await _sb.from('recetas').select('*').order('created_at', { ascending: false });
+  const grid = document.getElementById('savedGrid');
+  if (error || !data?.length) {
+    grid.innerHTML = '<div style="color:var(--cream-3);font-size:13px;">Aún no hay recetas guardadas.</div>';
+    return;
+  }
+
+  grid.innerHTML = data.map(r => `
+    <div class="saved-card">
+      <div class="saved-card-name">${r.nombre}</div>
+      <div class="saved-card-cat">${r.categoria || 'Sin categoría'} · ${r.porciones || 1} porción${r.porciones > 1 ? 'es' : ''}</div>
+      <div class="saved-card-macros">
+        <span class="saved-macro-pill kcal">${r.kcal} kcal</span>
+        <span class="saved-macro-pill">P ${r.prot}g</span>
+        <span class="saved-macro-pill">C ${r.carbs}g</span>
+        <span class="saved-macro-pill">G ${r.fat}g</span>
+      </div>
+      <div class="saved-card-actions">
+        <button class="btn btn-secondary" style="font-size:11px;padding:5px 10px" onclick="editReceta('${r.id}')">Editar</button>
+        <button class="btn" style="font-size:11px;padding:5px 10px;background:rgba(248,113,113,.1);color:#f87171;border:1px solid rgba(248,113,113,.2)" onclick="deleteReceta('${r.id}','${r.nombre.replace(/'/g,"\\'")}')">Eliminar</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function editReceta(id) {
+  const { data, error } = await _sb.from('recetas').select('*').eq('id', id).single();
+  if (error || !data) return;
+  editingId = id;
+  document.getElementById('recNombre').value      = data.nombre || '';
+  document.getElementById('recCategoria').value   = data.categoria || '';
+  document.getElementById('recPorciones').value   = data.porciones || 1;
+  document.getElementById('recPreparacion').value = data.preparacion || '';
+  ingredientes = (data.ingredientes || []).map(i => ({ key: i.key, gramos: i.gramos }));
+  renderIngredientes();
+  updateMacros();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast('Receta cargada para editar', 'info');
+}
+
+async function deleteReceta(id, nombre) {
+  if (!confirm(`¿Eliminar la receta "${nombre}"?`)) return;
+  const { error } = await _sb.from('recetas').delete().eq('id', id);
+  if (error) { showToast('Error: ' + error.message, 'error'); return; }
+  showToast('Receta eliminada', 'success');
+  loadSaved();
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────────
+function showToast(msg, type = 'info') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast toast-${type}`;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(() => t.classList.add('show'), 10);
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 3000);
+}
+
+// porciones input actualiza macros
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('recPorciones').addEventListener('input', updateMacros);
+});
+</script>
+</body>
+</html>
