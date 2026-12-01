@@ -237,7 +237,7 @@ const PATIENT = {
   // Plan 1 (26.11.26) · Descanso. kcal y macros de cada comida según el documento; total = suma.
   // 01.12.26: sin snack de media mañana; desayuno 2 carbos; almuerzo y cena 6 carbos; cena 5 grasas; media tarde proteína + fruta.
   planBase: {
-    macros: { kcal:2255, p:132, c:282, g:64 },
+    macros: { kcal:2315, p:132, c:297, g:64 },
     comidas: [
       { id:'des', nombre:'☀️ Desayuno', kcal:490, p:34, c:54, g:18, grupos:[
         { label:'Escoge 02 · Carbohidrato', max:2, ops:[
@@ -297,12 +297,12 @@ const PATIENT = {
           '10 g de chocolate +70% cacao',
         ]},
       ], nota:'*Si consumes gaseosa o alguna bebida embotellada, siempre la opción zero o sin azúcar.<br>*Puedes acompañar tus comidas con 2 cdas de las salsas bajas en calorías (ver especificaciones).' },
-      { id:'snk2', nombre:'🥤 Snack Media Tarde', kcal:180, p:22, c:18, g:1, grupos:[
+      { id:'snk2', nombre:'🥤 Snack Media Tarde', kcal:240, p:22, c:33, g:1, grupos:[
         { label:'Escoge 01 · Proteína', max:1, ops:[
           '1 scoop de proteína',
           '1 vasito de yogurt Soprole proteico',
         ]},
-        { label:'Escoge 01 · Fruta', max:1, ops:[
+        { label:'Escoge 02 · Fruta', max:2, ops:[
           '1 porción de fruta (ver especificaciones)',
         ]},
       ] },
@@ -315,10 +315,8 @@ const PATIENT = {
           '1 rebanada de pan de molde integral (30 g)',
           '1 pan pita (30 g)',
           '20 g de avena (peso crudo)',
-          '20 g de cereales',
-          '20 g de granola',
-          '3 Salmas',
           '50 g de fideos (peso cocido)',
+          '60 g de papas prefritas horneables Minuto Verde (peso crudo, sin aceite, en freidora u horno)',
         ]},
         { label:'Escoge 01 · Proteína (120 g, peso crudo)', max:1, ops:[
           'Pechuga de pollo',
