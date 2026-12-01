@@ -225,23 +225,20 @@ const PATIENT = {
   ],
 
   antro: {
-    fecha:    '15.09.2026',
-    peso:     83.0,
-    talla:    null,
-    imc:      null,
-    tri:      null, bi:null, sub:null, cresta:null, supra:null,
-    abd:      null, pierna:null, pant:null,
-    s6:       null, s8:null,
-    brazRelaj: null, brazFlex:null,
-    abdom:     null, cadera:null, muslo:null, pantPer:null,
-    diam: null,
-    pctGrasa: null, fatKg: null,
-    pctMusc:  null, muscKg: null,
-    pctOseo:  null, oseoKg: null,
-    icc:      null, somato: null,
+    fecha:'27.11.2026', peso:82.4, talla:179.0, imc:25.7,
+    tri:9.0, bi:3.0, sub:15.0, cresta:30.0, supra:12.0, abd:26.0, pierna:15.0, pant:9.0,
+    s6:86.0, s8:119.0,
+    brazRelaj:36.2, brazFlex:37.8, abdom:83.0, cadera:101.0, muslo:56.0, pantPer:38.8,
+    diam:{ humero:7.0, biEstiloideo:5.5, femur:10.0 },
+    // Faulkner (hombre) y Rocha. Sin masa muscular (Lee): falta la fecha de nacimiento.
+    pctGrasa:15.3, fatKg:12.6, pctMusc:null, muscKg:null, pctOseo:14.7, oseoKg:12.1,
+    icc:0.82, somato:{ endo:3.5, meso:6.1, ecto:1.5 },
   },
 
-  antroHistorial: [],
+  antroHistorial: [
+    // 15.09: solo peso.
+    { fecha:'15.09.2026', peso:83.0 },
+  ],
 
   objetivos: [
     'Disminuir peso a 80 kg en 3 semanas',
@@ -512,9 +509,26 @@ const PATIENT = {
       'Si sales a comer carnes: siempre con ensalada y si puedes papa al horno',
       'Si son pastas: procura pomodoro o pesto (evitar salsas muy cremosas o con mucho queso) + acompañar con alguna proteína',
       '*Si la cena va a ser pesada, que el almuerzo sea solo ensalada con proteína. Y viceversa.',
-      '##Entrenamiento · Sesión 1','Planchas controladas 10×10 / Remo invertido con TRX 5×10 / Elevaciones laterales 4×10 / Facepulls en TRX 4×10 / Curl de bícep en TRX 4×10',
-      '##Entrenamiento · Sesión 2','Sentadillas Búlgaras 10×10 / Pantorrillas en escalón 10×10 / Abdominales en TRX (plancha con pies en manijas, llevar rodillas al pecho) 4×10',
-      'Repetir sesiones a frecuencia 2: sesión 1 → sesión 2 → sesión 1 → sesión 2',
+    ]},
+    { titulo:'🧳 Entrenamiento para el viaje', items:[
+      '##Sesión 1',
+      'Planchas controladas: 10 × 10',
+      'Remo invertido con TRX: 5 × 10',
+      'Elevaciones laterales: 4 × 10',
+      'Facepulls en TRX: 4 × 10',
+      'Curl de bíceps en TRX: 4 × 10',
+      '##Sesión 2',
+      'Sentadillas búlgaras: 10 × 10',
+      'Pantorrillas en escalón: 10 × 10',
+      'Abdominales en TRX (en posición de plancha con los pies en las manijas del TRX, llevar rodillas al pecho): 4 × 10',
+      '##Frecuencia',
+      'Repetir las sesiones a frecuencia 2: hacer la sesión 1 y la 2, y luego repetir la 1 y la 2.',
+    ]},
+    { titulo:'🏋️ Indicaciones para tu entrenamiento', items:[
+      'Flexión de cuello: 4 series × 20 repeticiones.',
+      'Extensores de cuello: 20 repeticiones.',
+      'Deltoides laterales y posteriores: 16 series semanales, distribuidas en 3 días.',
+      'Kelso shrug: 8 series semanales, distribuidas en 2 días.',
     ]},
     { titulo:'🍷 Indicaciones de alcohol', items:[
       'Procura tomar algún trago con más volumen y menos alcohol: bastante hielo + gaseosa zero o jugo zero + poca cantidad de alcohol',
@@ -701,6 +715,16 @@ function renderEval() {
         ${row('Abdominal (cintura)', a.abdom)}${row('Cadera', a.cadera)}
         ${row('Muslo medio', a.muslo)}${row('Pantorrilla', a.pantPer)}
       </div>
+      ${a.diam?`<div class="evgroup"><div class="gh">Diámetros (cm)</div>
+        ${row('Húmero', a.diam.humero)}${row('Biestiloideo', a.diam.biEstiloideo)}${row('Fémur', a.diam.femur)}
+      </div>`:''}
+      ${a.pctGrasa!=null?`<div class="evgroup"><div class="gh">Composición corporal</div>
+        ${row('% Grasa (Faulkner)', a.pctGrasa, ' %')}${row('Masa grasa', a.fatKg, ' kg')}
+        ${row('Masa magra', +(a.peso-a.fatKg).toFixed(1), ' kg')}${row('Masa ósea (Rocha)', a.oseoKg, ' kg')}
+      </div>`:''}
+      ${a.somato?`<div class="evgroup"><div class="gh">Somatotipo · Heath-Carter</div>
+        ${row('Endomorfia', a.somato.endo)}${row('Mesomorfia', a.somato.meso)}${row('Ectomorfia', a.somato.ecto)}
+      </div>`:''}
     </div>
     <div class="sec-h" style="margin-top:32px"><span class="ix">02</span><h2>Objetivos</h2><div class="rule"></div></div>
     <div class="card" style="max-width:640px"><ul class="obj">${PATIENT.objetivos.map(o=>`<li>${o}</li>`).join('')}</ul></div>
