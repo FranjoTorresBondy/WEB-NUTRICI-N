@@ -177,7 +177,7 @@ const PATIENT = {
   nombre:   'Lussiana\nAzurin',
   fecha:    '09.11.2026',
   tipoPlan: 'Hipocalórico · Hiperproteico',
-  macros:   { kcal: 1500, p: 103, c: 160, g: 53 },
+  macros:   { kcal: 1640, p: 107, c: 190, g: 53 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'2.5' },
     { label:'💧 Descanso',      valor:'2.2' },
@@ -209,7 +209,7 @@ const PATIENT = {
         '1 porción de fruta (ver especificaciones)',
       ]},
       { label:'Escoge 01 · Proteína', max:1, ops:[
-        '50 g de pollo + 40 g de palta',
+        '50 g de pollo o bistec + 40 g de palta',
         '½ lata de atún en agua + 40 g de palta',
         '30 g de queso mozzarella light (Cuisine & Co) + 1 huevo',
         '2 huevos',
@@ -251,8 +251,8 @@ const PATIENT = {
       ]},
     ], nota:'Puede ser snack de media mañana o tarde' },
 
-    { id:'alm', nombre:'🥗 Almuerzo', kcal:430, p:31, c:41, g:15, grupos:[
-      { label:'Escoge 02 · Carbohidrato', max:2, ops:[
+    { id:'alm', nombre:'🥗 Almuerzo', kcal:500, p:33, c:56, g:15, grupos:[
+      { label:'Escoge 03 · Carbohidrato', max:3, ops:[
         '60 g de arroz',
         '90 g de papa, camote o betarraga',
         '60 g de quinua',
@@ -274,12 +274,13 @@ const PATIENT = {
         '1 cdta de aceite de oliva',
         '40 g de palta',
         '1 porción de frutos secos (ver especificaciones)',
+        '10 g de nibs de cacao',
         '8 aceitunas',
       ]},
     ], nota:null },
 
-    { id:'cen', nombre:'🌙 Cena', kcal:430, p:31, c:41, g:15, grupos:[
-      { label:'Escoge 02 · Carbohidrato', max:2, ops:[
+    { id:'cen', nombre:'🌙 Cena', kcal:500, p:33, c:56, g:15, grupos:[
+      { label:'Escoge 03 · Carbohidrato', max:3, ops:[
         '90 g de papa, camote o betarraga',
         '60 g de arroz',
         '60 g de quinua',
@@ -301,11 +302,20 @@ const PATIENT = {
         '1 cdta de aceite de oliva',
         '40 g de palta',
         '1 porción de frutos secos (ver especificaciones)',
+        '10 g de nibs de cacao',
         '8 aceitunas',
       ]},
       { label:'Escoge 01 · Verdura / Otros', max:1, ops:[
         '150 g de verduras cocidas',
         '1 puñado de berries',
+      ]},
+    ], nota:null },
+
+    { id:'pre', nombre:'⚡ Pre Entreno', kcal:null, p:null, c:null, g:null, grupos:[
+      { label:'Escoge 01 · Solo días de entrenamiento', max:1, ops:[
+        '½ plátano + 1 cda de miel',
+        '150 ml de jugo de naranja + 1 cda de miel',
+        '8 galletas de arroz Costeño + 1 cda de miel',
       ]},
     ], nota:null },
   ],
@@ -351,7 +361,7 @@ const PATIENT = {
       '<b>Salsa roja:</b> tomate + cebolla + ajo + albahaca + poro + 1 cda aceite oliva + sal, pimienta, tomillo',
     ]},
   ],
-  notaSpecs: 'Plan base = 1 500 kcal. Hidratación: entreno 2.5 L · descanso 2.2 L. Procura que tus orinas sean siempre claras y llega bien hidratada a los entrenamientos.',
+  notaSpecs: 'Plan base = 1 640 kcal. Hidratación: entreno 2.5 L · descanso 2.2 L. Procura que tus orinas sean siempre claras y llega bien hidratada a los entrenamientos.',
   entrenamiento: null,
 };
 
