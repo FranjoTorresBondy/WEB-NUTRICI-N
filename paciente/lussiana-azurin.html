@@ -88,6 +88,7 @@ section{padding:30px 0}
 @media(max-width:760px){.specs{grid-template-columns:1fr}}
 .spec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
 .spec h4{font-family:'Libre Franklin',sans-serif;font-size:15px;font-weight:600;color:var(--navy);margin-bottom:10px}
+.spec .sub-title{font-family:'IBM Plex Mono';font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin:12px 0 6px;font-weight:600}
 .spec ul{list-style:none}
 .spec li{font-size:12.5px;color:var(--muted);margin:7px 0;padding-left:16px;position:relative}
 .spec li::before{content:"•";position:absolute;left:0;color:var(--faint)}
@@ -333,6 +334,17 @@ const PATIENT = {
       'Refrescos no azucarados: emoliente, agua de piña, agua de manzana',
       'Puedes agregar edulcorantes acalóricos: Stevia, yacón o fruto del monje',
     ]},
+    { titulo:'⏳ Indicaciones para los días de ayuno', items:[
+      '##Para romper el ayuno',
+      '150 g de berries o 2 porciones de fruta (ver especificaciones).',
+      '##Ese día puedes comer (escoge 01)',
+      '1 hamburguesa Classic Angus Burger de Just Juicy Burger con 1 porción pequeña de papas fritas. Evita adicionar salsas y acompaña con una bebida zero o sin azúcar.',
+      '1 poke con doble porción de proteína; puedes ponerle salsa acevichada y taré.',
+      '30 a 40 makis. Evita las salsas adicionales a base de aceite o mayonesa y los makis fritos.',
+    ]},
+    { titulo:'🥗 Pokes', items:[
+      'Puedes comer 1 poke con doble porción de proteína y pocas salsas, sin adicionar toppings fritos, + 1 postre o 1 cuchareable.',
+    ]},
     { titulo:'🥝 Porciones de fruta', items:[
       '1 kiwi',
       '½ taza mango picado (80 g)',
@@ -501,7 +513,7 @@ function renderEval() {
 
 function renderSpecs() {
   const specsHtml = PATIENT.specs.map(s => {
-    const items = s.items.map(it => `<li>${it}</li>`).join('');
+    const items = s.items.map(it => it.startsWith('##') ? `<div class="sub-title">${it.slice(2)}</div>` : `<li>${it}</li>`).join('');
     return `<div class="spec"><h4>${s.titulo}</h4><ul>${items}</ul></div>`;
   }).join('');
   const notaHtml = PATIENT.notaSpecs
