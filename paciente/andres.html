@@ -150,15 +150,17 @@ const PATIENT = {
   macros:{kcal:2500,p:207,c:234,g:82},
   hidratacion:[{label:'Descanso',valor:'3.3'},{label:'Entrenamiento',valor:'3.6'}],
   antro:{
-    fecha:'21.10.2026',peso:110.7,talla:201.0,imc:27.4,
-    tri:8.0,bi:3.0,sub:11.0,cresta:23.0,supra:12.0,abd:26.0,pierna:10.5,pant:6.0,
-    s6:73.5,s8:99.5,
-    brazRelaj:41.0,brazFlex:44.0,antebrazo:32.0,pecho:117.5,hombros:126.0,cuello:41.0,
-    abdom:99.0,cadera:114.0,muslo:62.5,pantPer:41.9,
+    // 01.12: la hoja no trae fecha, talla ni diámetros; talla y diámetros del 21.10.
+    // % grasa (Faulkner) y % músculo (Lee) de la hoja ISAK; Rocha y mesomorfia con los diámetros del 21.10.
+    fecha:'01.12.2026',peso:108.4,talla:201.0,imc:26.8,
+    tri:7.0,bi:3.0,sub:12.0,cresta:22.0,supra:10.0,abd:26.0,pierna:11.0,pant:6.0,
+    s6:72.0,s8:97.0,
+    brazRelaj:40.0,brazFlex:42.5,
+    abdom:97.0,cadera:113.0,muslo:61.5,pantPer:40.0,
     diam:{humero:7.0,biEstiloideo:6.0,femur:10.3},
-    pctGrasa:20.0,fatKg:22.1,pctMusc:45.5,muscKg:50.4,pctOseo:14.0,oseoKg:15.5,
-    icc:0.87,
-    somato:{endo:2.6,meso:5.1,ecto:2.1},
+    pctGrasa:19.6,fatKg:21.2,pctMusc:44.3,muscKg:48.0,pctOseo:14.3,oseoKg:15.5,
+    icc:0.86,
+    somato:{endo:2.5,meso:4.6,ecto:2.3},
   },
   antroHistorial:[
     {fecha:'20.07.2026',peso:112.6,talla:201.0,imc:27.9,
@@ -184,6 +186,11 @@ const PATIENT = {
      s6:81.0,s8:108.0,
      brazRelaj:40.2,brazFlex:43.9,abdom:101.0,cadera:115.0,muslo:62.0,pantPer:41.7,
      pctGrasa:21.7,fatKg:24.1,pctMusc:44.1,muscKg:48.9,pctOseo:14.0,oseoKg:15.5,icc:0.88},
+    {fecha:'21.10.2026',peso:110.7,talla:201.0,imc:27.4,
+     tri:8.0,bi:3.0,sub:11.0,cresta:23.0,supra:12.0,abd:26.0,pierna:10.5,pant:6.0,
+     s6:73.5,s8:99.5,
+     brazRelaj:41.0,brazFlex:44.0,antebrazo:32.0,pecho:117.5,hombros:126.0,abdom:99.0,cadera:114.0,muslo:62.5,pantPer:41.9,
+     pctGrasa:20.0,fatKg:22.1,pctMusc:45.5,muscKg:50.4,pctOseo:14.0,oseoKg:15.5,icc:0.87},
   ],
   objetivos:[
     'Disminución de sumatoria de 8 pliegues a menos de 100 mm para la siguiente sesión.',
@@ -201,8 +208,8 @@ const PATIENT = {
       {label:'Escoge 01 · Verduras',max:1,ops:['150 a 170 g de verduras de tu preferencia']},
       {label:'Escoge 03 · Grasa',max:3,ops:['40 g de palta','4 aceitunas','1 cdta de aceite de olivo','1 porción de frutos secos (ver especificaciones)']},
     ]},
-    {id:'snk',nombre:'🍫 Snack',kcal:140,p:25,c:8,g:1,grupos:[
-      {label:'Escoge 01',max:1,ops:['1 scoop de prote','200 g de yogurt Quark']},
+    {id:'snk',nombre:'🍫 Snack',kcal:140,p:25,c:8,g:1,nota:'También puedes comer 2 tazas de gelatina light, o 1 pudding Snack Pack sin azúcar, o 1 pudding diet sin azúcar preparado con leche fresca Slim.',grupos:[
+      {label:'Escoge 01',max:1,ops:['1 scoop de prote','200 g de yogurt Quark','1 barrita Fit Rex']},
     ]},
     {id:'cen',nombre:'🌙 Cena',kcal:870,p:65,c:82,g:31,nota:'*No pan artesano Bimbo brioche ni La Florencia*<br>🍕 <b>Puedes hacerte 1 pizza:</b> 1 masa de pizza delgada Artesanal El Cedro + 120 g de queso mozzarella light + 50 g de carne molida de bistec + 5 cdas de salsa de tomate casera o pomarola + 8 aceitunas + 15 g de tocino + las verduras que desees.<br>🍕 <b>Con tu masa casera:</b> usa <b>135 g de masa cruda</b> en lugar de la masa El Cedro; equivale a las 4 porciones de carbohidrato de la cena (ver receta en especificaciones).',grupos:[
       {label:'Escoge · Proteína principal (150 g crudo)',max:1,ops:['Pechuga de pollo','Pechuga de pavo','Pescado','Bistec (tratar de evitar)','Carne molida de bistec (puedes hacerte hamburguesas)','1½ milanesa de Avinka (sin aceite en la freidora)']},
