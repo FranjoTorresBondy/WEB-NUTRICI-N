@@ -237,7 +237,7 @@ const PATIENT = {
   // Plan 1 (26.11.26) · Descanso. kcal y macros de cada comida según el documento; total = suma.
   // 01.12.26: sin snack de media mañana; desayuno 2 carbos; almuerzo y cena 6 carbos; cena 5 grasas; media tarde proteína + fruta.
   planBase: {
-    macros: { kcal:2225, p:132, c:297, g:54 },
+    macros: { kcal:2250, p:134, c:312, g:49 },
     comidas: [
       { id:'des', nombre:'☀️ Desayuno', kcal:400, p:34, c:54, g:8, grupos:[
         { label:'Escoge 02 · Carbohidrato', max:2, ops:[
@@ -300,8 +300,8 @@ const PATIENT = {
           '1 porción de fruta (ver especificaciones)',
         ]},
       ] },
-      { id:'cen', nombre:'🌙 Cena', kcal:860, p:38, c:105, g:30, grupos:[
-        { label:'Escoge 06 · Carbohidrato', max:6, ops:[
+      { id:'cen', nombre:'🌙 Cena', kcal:885, p:40, c:120, g:25, grupos:[
+        { label:'Escoge 07 · Carbohidrato', max:7, ops:[
           '90 g de papa o camote',
           '60 g de arroz',
           '1 rapidita integral',
@@ -320,7 +320,7 @@ const PATIENT = {
           'Lomo de cerdo',
           '1 lata de atún en agua',
         ]},
-        { label:'Escoge 05 · Grasa', max:5, ops:[
+        { label:'Escoge 04 · Grasa', max:4, ops:[
           '1 cdta de aceite de oliva',
           '40 g de palta',
           '1 porción de frutos secos (ver especificaciones)',
@@ -332,7 +332,7 @@ const PATIENT = {
           '1 puñado de berries',
           '5 cdas de salsa roja (ver especificaciones)',
         ]},
-      ], nota:'*Puedes tomar un caldo de pollo con verduras.<br>*Máximo 1 vez a la semana puedes comer 40 makis en reemplazo de tu cena. Intenta no usar salsas tan calóricas como acevichada y anguila, y evita los makis fritos.' },
+      ], nota:'*De preferencia, corta tus papas y déjalas congeladas para meterlas a la freidora, evitando las prefritas.<br>*Puedes tomar un caldo de pollo con verduras.<br>*Máximo 1 vez a la semana puedes comer 40 makis en reemplazo de tu cena. Intenta no usar salsas tan calóricas como acevichada y anguila, y evita los makis fritos.' },
     ],
   },
   // Pre-entreno aditivo (se suma al plan base los días de entrenamiento)
