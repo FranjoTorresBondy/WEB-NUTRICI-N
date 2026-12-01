@@ -147,7 +147,7 @@ section{padding:30px 0}
 const PATIENT = {
   slug:'andres', nombre:'Andrés\nElías', fecha:'05.10.2026',
   tipoPlan:'Hipocalórico · Hiperprotéico',
-  macros:{kcal:2500,p:207,c:234,g:82},
+  macros:{kcal:2530,p:208,c:251,g:77},
   hidratacion:[{label:'Descanso',valor:'3.3'},{label:'Entrenamiento',valor:'3.6'}],
   antro:{
     // 01.12: la hoja no trae fecha, talla ni diámetros; talla y diámetros del 21.10.
@@ -211,15 +211,15 @@ const PATIENT = {
     {id:'snk',nombre:'🍫 Snack',kcal:140,p:25,c:8,g:1,nota:'También puedes comer 2 tazas de gelatina light, o 1 pudding Snack Pack sin azúcar, o 1 pudding diet sin azúcar preparado con leche fresca Slim.',grupos:[
       {label:'Escoge 01',max:1,ops:['1 scoop de prote','200 g de yogurt Quark','1 barrita Fit Rex']},
     ]},
-    {id:'cen',nombre:'🌙 Cena',kcal:870,p:65,c:82,g:31,nota:'*No pan artesano Bimbo brioche ni La Florencia*<br>🍕 <b>Puedes hacerte 1 pizza:</b> 1 masa de pizza delgada Artesanal El Cedro + 120 g de queso mozzarella light + 50 g de carne molida de bistec + 5 cdas de salsa de tomate casera o pomarola + 8 aceitunas + 15 g de tocino + las verduras que desees.<br>🍕 <b>Con tu masa casera:</b> usa <b>135 g de masa cruda</b> en lugar de la masa El Cedro; equivale a las 4 porciones de carbohidrato de la cena (ver receta en especificaciones).',grupos:[
+    {id:'cen',nombre:'🌙 Cena',kcal:825,p:65,c:82,g:26,nota:'*No pan artesano Bimbo brioche ni La Florencia*<br>🍕 <b>Puedes hacerte 1 pizza:</b> 1 masa de pizza delgada Artesanal El Cedro + 120 g de queso mozzarella light + 50 g de carne molida de bistec + 5 cdas de salsa de tomate casera o pomarola + 8 aceitunas + 15 g de tocino + las verduras que desees.<br>🍕 <b>Con tu masa casera:</b> usa <b>135 g de masa cruda</b> en lugar de la masa El Cedro; equivale a las 4 porciones de carbohidrato de la cena (ver receta en especificaciones).',grupos:[
       {label:'Escoge · Proteína principal (150 g crudo)',max:1,ops:['Pechuga de pollo','Pechuga de pavo','Pescado','Bistec (tratar de evitar)','Carne molida de bistec (puedes hacerte hamburguesas)','1½ milanesa de Avinka (sin aceite en la freidora)']},
       {label:'Escoge 01 · Proteína complemento',max:1,ops:['100 g de pollo + 40 g de palta','60 g de queso mozzarella light (Cuisine & Co) + 1 huevo','1 lata de atún + 40 g de palta','200 g de Vakimu Quark + 1 porción de frutos secos (ver especificaciones)','1 scoop de prote + 1 porción de frutos secos (ver especificaciones)']},
       {label:'Escoge 04 · Carbohidrato',max:4,ops:['60 g de arroz','90 g de papa, camote o betarraga','1 tortilla rapidita integral','1 rebanada de pan de molde integral (30 g)','½ pan hamburguesa Bimbo normal o Artesano o Cuisine&Co (25 g)','20 g de avena (peso crudo)','20 g de cereal Cap\'n Crunch','20 g de granola','½ piadina grande (ver receta en especificaciones)','35 g de masa de pizza casera, peso crudo (ver receta en especificaciones)']},
       {label:'Escoge 01 · Verduras',max:1,ops:['120 a 150 g de verduras de tu preferencia']},
-      {label:'Escoge 03 · Grasa',max:3,ops:['40 g de palta','4 aceitunas','1 cdta de aceite de olivo','8 g de mantequilla','1 porción de frutos secos (ver especificaciones)','15 g de tocino']},
+      {label:'Escoge 02 · Grasa',max:2,ops:['40 g de palta','4 aceitunas','1 cdta de aceite de olivo','8 g de mantequilla','1 porción de frutos secos (ver especificaciones)','15 g de tocino']},
     ]},
-    {id:'snk2',nombre:'🥛 Snack Nocturno',kcal:321,p:15,c:61,g:3,nota:'*Puedes reemplazar este snack ocasionalmente por <b>2 bimboletes Bimbo</b>.<br>🧁 <b>Muffins (receta para 2):</b> 80 g de plátano, 30 g de avena, 10 g de mantequilla de maní, 1 clara de huevo, 20 g de yogur griego Vakimu, 50 g de arándanos, canela, vainilla y ½ cdta de polvo de hornear. Aplasta el plátano y mezcla con la clara, yogur y vainilla; agrega la avena, polvo de hornear y canela. Incorpora los arándanos, coloca la mezcla en moldes y añade la mantequilla de maní por encima. Horno o freidora de aire a 180 °C por 18–30 minutos, hasta que estén cocidos al centro.<br>🧇 <b>Waffles:</b> 50 g de avena + 50 ml de leche Slim + 1 huevo + stevia y canela al gusto, con 100 g de berries y miel de maple sin azúcar (puedes guardarlos congelados).',grupos:[
-      {label:'Fijo',max:1,ops:['250 ml de leche Slim + 40 g de cereal (Cornflakes, Dyfferent o Nutri Co) + 150 g de berries']},
+    {id:'snk2',nombre:'🥛 Snack Nocturno',kcal:396,p:16,c:78,g:3,nota:'*Puedes reemplazar este snack ocasionalmente por <b>2 bimboletes Bimbo</b>.<br>🧁 <b>Muffins (receta para 2):</b> 80 g de plátano, 30 g de avena, 10 g de mantequilla de maní, 1 clara de huevo, 20 g de yogur griego Vakimu, 50 g de arándanos, canela, vainilla y ½ cdta de polvo de hornear. Aplasta el plátano y mezcla con la clara, yogur y vainilla; agrega la avena, polvo de hornear y canela. Incorpora los arándanos, coloca la mezcla en moldes y añade la mantequilla de maní por encima. Horno o freidora de aire a 180 °C por 18–30 minutos, hasta que estén cocidos al centro.<br>🧇 <b>Waffles:</b> 50 g de avena + 50 ml de leche Slim + 1 huevo + stevia y canela al gusto, con 100 g de berries y miel de maple sin azúcar (puedes guardarlos congelados).',grupos:[
+      {label:'Fijo',max:1,ops:['250 ml de leche Slim + 60 g de cereal (Cornflakes, Dyfferent o Nutri Co) + 150 g de berries']},
     ]},
     {id:'pre',nombre:'⚡ Pre Entreno',kcal:115,p:2,c:27,g:0,nota:'Solo los días de entrenamiento. Tomar 30–45 min antes.',grupos:[
       {label:'Fijo',max:1,ops:['Extracto de 2 beterragas + zumo de 1 naranja + canela + ¼ cdta de sal + kion']},
