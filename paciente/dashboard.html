@@ -260,44 +260,121 @@
           <p class="section-sub">Marca lo que comiste hoy y cómo te fue.</p>
         </div>
 
-        <div class="registro-form-card">
-          <div class="registro-form-top">
-            <h3>Registro de hoy</h3>
+        <!-- TOTALES DEL DÍA -->
+        <div class="macro-totales-bar">
+          <div class="macro-total-item">
+            <span class="macro-total-val" id="totalKcal">0</span>
+            <span class="macro-total-lbl">kcal</span>
+          </div>
+          <div class="macro-total-item">
+            <span class="macro-total-val" id="totalProt">0g</span>
+            <span class="macro-total-lbl">proteína</span>
+          </div>
+          <div class="macro-total-item">
+            <span class="macro-total-val" id="totalCarbs">0g</span>
+            <span class="macro-total-lbl">carbos</span>
+          </div>
+          <div class="macro-total-item">
+            <span class="macro-total-val" id="totalFat">0g</span>
+            <span class="macro-total-lbl">grasas</span>
+          </div>
+          <div class="macro-total-date">
             <input type="date" id="regFecha" class="reg-date-input" />
           </div>
+        </div>
 
-          <div class="reg-section-label">Comidas</div>
-          <div class="reg-comidas-grid">
-            <div class="field-group">
-              <label for="regDesayuno">Desayuno</label>
-              <textarea id="regDesayuno" placeholder="¿Qué desayunaste?"></textarea>
+        <!-- BUSCADOR DE ALIMENTOS -->
+        <div class="alimento-search-box">
+          <div class="alimento-search-wrap">
+            <svg class="alimento-search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="alimentoBuscar" placeholder="Buscar alimento..." autocomplete="off" oninput="buscarAlimento()" />
+          </div>
+          <div class="alimento-results" id="alimentoResults" style="display:none;"></div>
+        </div>
+
+        <!-- COMIDAS -->
+        <div class="reg-comidas-tracker">
+          <div class="reg-comida-slot" id="slot-desayuno">
+            <div class="slot-header" onclick="toggleSlot('desayuno')">
+              <span class="slot-title">Desayuno</span>
+              <span class="slot-macros" id="macros-desayuno">— kcal</span>
+              <svg class="slot-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
             </div>
-            <div class="field-group">
-              <label for="regMediaM">Media mañana</label>
-              <textarea id="regMediaM" placeholder="Snack de media mañana"></textarea>
-            </div>
-            <div class="field-group">
-              <label for="regAlmuerzo">Almuerzo</label>
-              <textarea id="regAlmuerzo" placeholder="¿Qué almorzaste?"></textarea>
-            </div>
-            <div class="field-group">
-              <label for="regMediaT">Media tarde</label>
-              <textarea id="regMediaT" placeholder="Snack de media tarde"></textarea>
-            </div>
-            <div class="field-group">
-              <label for="regCena">Cena</label>
-              <textarea id="regCena" placeholder="¿Qué cenaste?"></textarea>
-            </div>
-            <div class="field-group">
-              <label for="regPreEntreno">Pre-entreno</label>
-              <textarea id="regPreEntreno" placeholder="Comida antes de entrenar"></textarea>
-            </div>
-            <div class="field-group">
-              <label for="regPostEntreno">Post-entreno</label>
-              <textarea id="regPostEntreno" placeholder="Comida después de entrenar"></textarea>
+            <div class="slot-body" id="body-desayuno">
+              <div class="slot-items" id="items-desayuno"></div>
+              <button class="slot-add-btn" onclick="setSlotActivo('desayuno')">+ Agregar alimento</button>
             </div>
           </div>
+          <div class="reg-comida-slot" id="slot-media_m">
+            <div class="slot-header" onclick="toggleSlot('media_m')">
+              <span class="slot-title">Media mañana</span>
+              <span class="slot-macros" id="macros-media_m">— kcal</span>
+              <svg class="slot-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="slot-body" id="body-media_m" style="display:none;">
+              <div class="slot-items" id="items-media_m"></div>
+              <button class="slot-add-btn" onclick="setSlotActivo('media_m')">+ Agregar alimento</button>
+            </div>
+          </div>
+          <div class="reg-comida-slot" id="slot-almuerzo">
+            <div class="slot-header" onclick="toggleSlot('almuerzo')">
+              <span class="slot-title">Almuerzo</span>
+              <span class="slot-macros" id="macros-almuerzo">— kcal</span>
+              <svg class="slot-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="slot-body" id="body-almuerzo" style="display:none;">
+              <div class="slot-items" id="items-almuerzo"></div>
+              <button class="slot-add-btn" onclick="setSlotActivo('almuerzo')">+ Agregar alimento</button>
+            </div>
+          </div>
+          <div class="reg-comida-slot" id="slot-media_t">
+            <div class="slot-header" onclick="toggleSlot('media_t')">
+              <span class="slot-title">Media tarde</span>
+              <span class="slot-macros" id="macros-media_t">— kcal</span>
+              <svg class="slot-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="slot-body" id="body-media_t" style="display:none;">
+              <div class="slot-items" id="items-media_t"></div>
+              <button class="slot-add-btn" onclick="setSlotActivo('media_t')">+ Agregar alimento</button>
+            </div>
+          </div>
+          <div class="reg-comida-slot" id="slot-cena">
+            <div class="slot-header" onclick="toggleSlot('cena')">
+              <span class="slot-title">Cena</span>
+              <span class="slot-macros" id="macros-cena">— kcal</span>
+              <svg class="slot-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="slot-body" id="body-cena" style="display:none;">
+              <div class="slot-items" id="items-cena"></div>
+              <button class="slot-add-btn" onclick="setSlotActivo('cena')">+ Agregar alimento</button>
+            </div>
+          </div>
+          <div class="reg-comida-slot" id="slot-pre_entreno">
+            <div class="slot-header" onclick="toggleSlot('pre_entreno')">
+              <span class="slot-title">Pre-entreno</span>
+              <span class="slot-macros" id="macros-pre_entreno">— kcal</span>
+              <svg class="slot-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="slot-body" id="body-pre_entreno" style="display:none;">
+              <div class="slot-items" id="items-pre_entreno"></div>
+              <button class="slot-add-btn" onclick="setSlotActivo('pre_entreno')">+ Agregar alimento</button>
+            </div>
+          </div>
+          <div class="reg-comida-slot" id="slot-post_entreno">
+            <div class="slot-header" onclick="toggleSlot('post_entreno')">
+              <span class="slot-title">Post-entreno</span>
+              <span class="slot-macros" id="macros-post_entreno">— kcal</span>
+              <svg class="slot-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="slot-body" id="body-post_entreno" style="display:none;">
+              <div class="slot-items" id="items-post_entreno"></div>
+              <button class="slot-add-btn" onclick="setSlotActivo('post_entreno')">+ Agregar alimento</button>
+            </div>
+          </div>
+        </div>
 
+        <!-- ADHERENCIA, AGUA, NOTAS -->
+        <div class="registro-form-card" style="margin-top:16px;">
           <div class="reg-section-label">Adherencia y agua</div>
           <div class="registro-fields">
             <div class="field-group">
@@ -309,12 +386,10 @@
               <input type="number" id="regAgua" step="0.1" min="0" max="10" placeholder="2.5" />
             </div>
           </div>
-
           <div class="field-group" style="margin-bottom:20px;">
             <label for="regNota">Notas del día</label>
             <textarea id="regNota" placeholder="¿Cómo te sentiste? ¿Algo especial hoy?"></textarea>
           </div>
-
           <button class="btn-save" id="btnGuardarReg" onclick="guardarRegistro()">
             <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
             Guardar registro
@@ -877,10 +952,22 @@ function renderRegistros(regs) {
   list.innerHTML = regs.map((r, i) => {
     const fecha = r.fecha ? new Date(r.fecha + 'T00:00:00').toLocaleDateString('es-PE', { weekday:'long', day:'numeric', month:'long' }) : '—';
     const comidasHtml = Object.entries(comidaLabels)
-      .filter(([k]) => r[k])
-      .map(([k, label]) => `<div class="reg-comida-row"><span class="reg-comida-label">${label}</span><span>${r[k]}</span></div>`)
+      .filter(([k]) => r[k] && (Array.isArray(r[k]) ? r[k].length : true))
+      .map(([k, label]) => {
+        const val = r[k];
+        if (Array.isArray(val)) {
+          const items = val.map(it => {
+            const f = (it.gramos||100)/100;
+            const kcal = Math.round((it.kcal_100||0)*f);
+            return `<span style="font-size:12px;color:var(--cream-2)">${it.nombre} <span style="color:var(--cream-4)">${it.gramos}g · ${kcal} kcal</span></span>`;
+          }).join('<br/>');
+          return `<div class="reg-comida-row"><span class="reg-comida-label">${label}</span><div>${items}</div></div>`;
+        }
+        return `<div class="reg-comida-row"><span class="reg-comida-label">${label}</span><span>${val}</span></div>`;
+      })
       .join('');
     const metaHtml = [
+      r.kcal_total ? `${r.kcal_total} kcal` : '',
       r.adherencia ? `Adherencia: ${r.adherencia}/10` : '',
       r.agua_litros ? `Agua: ${r.agua_litros}L` : '',
     ].filter(Boolean).join(' · ');
@@ -901,20 +988,182 @@ function renderRegistros(regs) {
   }).join('');
 }
 
+// ══════════════════════════════════════════
+//  TRACKER DE MACROS
+// ══════════════════════════════════════════
+const SLOTS = ['desayuno','media_m','almuerzo','media_t','cena','pre_entreno','post_entreno'];
+let trackerData = {}; // { slot: [{id, nombre, gramos, kcal_100, prot_100, carbs_100, fat_100}] }
+let slotActivo = 'desayuno';
+let searchTimer = null;
+
+SLOTS.forEach(s => { trackerData[s] = []; });
+
+function toggleSlot(slot) {
+  const body = document.getElementById('body-' + slot);
+  if (!body) return;
+  const open = body.style.display !== 'none';
+  body.style.display = open ? 'none' : 'block';
+  const chevron = document.querySelector(`#slot-${slot} .slot-chevron`);
+  if (chevron) chevron.style.transform = open ? '' : 'rotate(180deg)';
+}
+
+function setSlotActivo(slot) {
+  slotActivo = slot;
+  const input = document.getElementById('alimentoBuscar');
+  input.focus();
+  input.placeholder = 'Buscar para ' + slotLabel(slot) + '...';
+  // Abrir ese slot si está cerrado
+  const body = document.getElementById('body-' + slot);
+  if (body && body.style.display === 'none') toggleSlot(slot);
+}
+
+function slotLabel(s) {
+  const m = {desayuno:'Desayuno',media_m:'Media mañana',almuerzo:'Almuerzo',media_t:'Media tarde',cena:'Cena',pre_entreno:'Pre-entreno',post_entreno:'Post-entreno'};
+  return m[s] || s;
+}
+
+async function buscarAlimento() {
+  clearTimeout(searchTimer);
+  const q = document.getElementById('alimentoBuscar').value.trim();
+  const res = document.getElementById('alimentoResults');
+  if (q.length < 2) { res.style.display = 'none'; return; }
+  searchTimer = setTimeout(async () => {
+    await supabaseReady;
+    const { data } = await _supabase
+      .from('alimentos_db')
+      .select('id,nombre,kcal,prot,carbs,fat')
+      .ilike('nombre', `%${q}%`)
+      .limit(8);
+    if (!data || data.length === 0) {
+      res.innerHTML = '<div class="alim-no-result">Sin resultados</div>';
+    } else {
+      res.innerHTML = data.map(a => `
+        <div class="alim-result-row" onclick="agregarAlimento(${JSON.stringify(a).replace(/"/g,'&quot;')})">
+          <span class="alim-result-name">${a.nombre}</span>
+          <span class="alim-result-macro">${a.kcal} kcal · P${a.prot}g C${a.carbs}g G${a.fat}g</span>
+        </div>
+      `).join('');
+    }
+    res.style.display = 'block';
+  }, 300);
+}
+
+function agregarAlimento(a) {
+  const item = {
+    id: Date.now(),
+    nombre: a.nombre,
+    gramos: 100,
+    kcal_100: a.kcal,
+    prot_100: a.prot,
+    carbs_100: a.carbs,
+    fat_100: a.fat,
+  };
+  trackerData[slotActivo].push(item);
+  document.getElementById('alimentoBuscar').value = '';
+  document.getElementById('alimentoResults').style.display = 'none';
+  renderSlot(slotActivo);
+  calcTotales();
+}
+
+function quitarAlimento(slot, id) {
+  trackerData[slot] = trackerData[slot].filter(x => x.id !== id);
+  renderSlot(slot);
+  calcTotales();
+}
+
+function onGramosChange(slot, id, val) {
+  const item = trackerData[slot].find(x => x.id === id);
+  if (item) item.gramos = parseFloat(val) || 0;
+  calcSlotMacros(slot);
+  calcTotales();
+}
+
+function calcItemMacros(item) {
+  const f = item.gramos / 100;
+  return {
+    kcal: Math.round(item.kcal_100 * f),
+    prot: +(item.prot_100 * f).toFixed(1),
+    carbs: +(item.carbs_100 * f).toFixed(1),
+    fat: +(item.fat_100 * f).toFixed(1),
+  };
+}
+
+function calcSlotMacros(slot) {
+  const items = trackerData[slot];
+  let kcal=0, prot=0, carbs=0, fat=0;
+  items.forEach(item => {
+    const m = calcItemMacros(item);
+    kcal += m.kcal; prot += m.prot; carbs += m.carbs; fat += m.fat;
+  });
+  const el = document.getElementById('macros-' + slot);
+  if (el) el.textContent = items.length ? `${kcal} kcal · P${prot.toFixed(0)}g C${carbs.toFixed(0)}g G${fat.toFixed(0)}g` : '— kcal';
+  return {kcal, prot, carbs, fat};
+}
+
+function calcTotales() {
+  let kcal=0, prot=0, carbs=0, fat=0;
+  SLOTS.forEach(s => {
+    const m = calcSlotMacros(s);
+    kcal += m.kcal; prot += m.prot; carbs += m.carbs; fat += m.fat;
+  });
+  document.getElementById('totalKcal').textContent = Math.round(kcal);
+  document.getElementById('totalProt').textContent = prot.toFixed(1) + 'g';
+  document.getElementById('totalCarbs').textContent = carbs.toFixed(1) + 'g';
+  document.getElementById('totalFat').textContent = fat.toFixed(1) + 'g';
+}
+
+function renderSlot(slot) {
+  const container = document.getElementById('items-' + slot);
+  if (!container) return;
+  const items = trackerData[slot];
+  if (items.length === 0) { container.innerHTML = ''; return; }
+  container.innerHTML = items.map(item => {
+    const m = calcItemMacros(item);
+    return `
+      <div class="slot-item">
+        <span class="slot-item-name">${item.nombre}</span>
+        <input class="slot-item-gramos" type="number" value="${item.gramos}" min="1" max="2000"
+          onchange="onGramosChange('${slot}', ${item.id}, this.value)"
+          oninput="onGramosChange('${slot}', ${item.id}, this.value)" />
+        <span class="slot-item-g">g</span>
+        <span class="slot-item-macros">${m.kcal} kcal</span>
+        <button class="slot-item-del" onclick="quitarAlimento('${slot}', ${item.id})" title="Quitar">×</button>
+      </div>
+    `;
+  }).join('');
+  calcSlotMacros(slot);
+}
+
 async function guardarRegistro() {
   const btn = document.getElementById('btnGuardarReg');
   btn.disabled = true; btn.textContent = 'Guardando...';
 
   const g = id => document.getElementById(id);
+  const fecha = g('regFecha').value;
+  if (!fecha) { showToast('Selecciona una fecha', 'error'); btn.disabled = false; btn.textContent = 'Guardar registro'; return; }
+
+  // Calcular totales
+  let kcal_total=0, prot_total=0, carbs_total=0, fat_total=0;
+  SLOTS.forEach(s => {
+    trackerData[s].forEach(item => {
+      const m = calcItemMacros(item);
+      kcal_total += m.kcal; prot_total += m.prot; carbs_total += m.carbs; fat_total += m.fat;
+    });
+  });
+
   const payload = {
-    fecha:        g('regFecha').value,
-    desayuno:     g('regDesayuno').value || null,
-    media_m:      g('regMediaM').value || null,
-    almuerzo:     g('regAlmuerzo').value || null,
-    media_t:      g('regMediaT').value || null,
-    cena:         g('regCena').value || null,
-    pre_entreno:  g('regPreEntreno').value || null,
-    post_entreno: g('regPostEntreno').value || null,
+    fecha,
+    desayuno:     trackerData.desayuno.length ? trackerData.desayuno : null,
+    media_m:      trackerData.media_m.length ? trackerData.media_m : null,
+    almuerzo:     trackerData.almuerzo.length ? trackerData.almuerzo : null,
+    media_t:      trackerData.media_t.length ? trackerData.media_t : null,
+    cena:         trackerData.cena.length ? trackerData.cena : null,
+    pre_entreno:  trackerData.pre_entreno.length ? trackerData.pre_entreno : null,
+    post_entreno: trackerData.post_entreno.length ? trackerData.post_entreno : null,
+    kcal_total:   Math.round(kcal_total),
+    prot_total:   +prot_total.toFixed(1),
+    carbs_total:  +carbs_total.toFixed(1),
+    fat_total:    +fat_total.toFixed(1),
     adherencia:   parseInt(g('regAdherencia').value) || null,
     agua_litros:  parseFloat(g('regAgua').value) || null,
     nota:         g('regNota').value || null,
@@ -929,8 +1178,9 @@ async function guardarRegistro() {
     showToast('Error al guardar: ' + error.message, 'error');
   } else {
     showToast('Registro guardado ✓', 'success');
-    ['regDesayuno','regMediaM','regAlmuerzo','regMediaT','regCena','regPreEntreno','regPostEntreno','regAdherencia','regAgua','regNota']
-      .forEach(id => { g(id).value = ''; });
+    SLOTS.forEach(s => { trackerData[s] = []; renderSlot(s); });
+    calcTotales();
+    ['regAdherencia','regAgua','regNota'].forEach(id => { g(id).value = ''; });
     loadRegistros();
   }
 

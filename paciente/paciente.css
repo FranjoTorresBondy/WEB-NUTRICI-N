@@ -624,8 +624,160 @@ canvas { display: block; width: 100% !important; }
 .evo-table td.worst { color: #F87171; }
 
 /* ══════════════════════════════════════════
-   REGISTRO DIARIO
+   REGISTRO DIARIO — TRACKER DE MACROS
 ══════════════════════════════════════════ */
+
+/* Barra de totales */
+.macro-totales-bar {
+  display: flex; align-items: center;
+  gap: 0; margin-bottom: 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.macro-total-item {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; padding: 14px 10px;
+  border-right: 1px solid var(--border);
+}
+.macro-total-item:last-of-type { border-right: none; }
+.macro-total-val {
+  font-size: 20px; font-weight: 700;
+  color: var(--gold); font-family: var(--serif);
+  line-height: 1;
+}
+.macro-total-lbl {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--cream-3); margin-top: 4px;
+}
+.macro-total-date {
+  padding: 10px 16px; border-left: 1px solid var(--border);
+}
+
+/* Buscador */
+.alimento-search-box {
+  position: relative; margin-bottom: 16px;
+}
+.alimento-search-wrap {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--border-l);
+  border-radius: var(--r); padding: 10px 14px;
+}
+.alimento-search-wrap:focus-within {
+  border-color: rgba(196,151,58,0.5);
+}
+.alimento-search-icon {
+  width: 15px; height: 15px;
+  stroke: var(--cream-3); fill: none; stroke-width: 2;
+  flex-shrink: 0;
+}
+.alimento-search-wrap input {
+  flex: 1; background: none; border: none;
+  color: var(--cream); font-size: 14px; outline: none;
+}
+.alimento-results {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+  background: var(--bg-3);
+  border: 1px solid var(--border-l);
+  border-radius: var(--r);
+  z-index: 100; overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+.alim-result-row {
+  display: flex; flex-direction: column;
+  padding: 10px 14px; cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.alim-result-row:last-child { border-bottom: none; }
+.alim-result-row:hover { background: rgba(196,151,58,0.07); }
+.alim-result-name {
+  font-size: 13px; color: var(--cream); font-weight: 500;
+}
+.alim-result-macro {
+  font-size: 11px; color: var(--cream-3); margin-top: 2px;
+}
+.alim-no-result {
+  padding: 12px 14px; color: var(--cream-3); font-size: 13px;
+}
+
+/* Slots de comidas */
+.reg-comidas-tracker {
+  display: flex; flex-direction: column; gap: 8px;
+  margin-bottom: 16px;
+}
+.reg-comida-slot {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden;
+}
+.slot-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; cursor: pointer;
+  transition: background 0.15s;
+}
+.slot-header:hover { background: rgba(255,255,255,0.03); }
+.slot-title {
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--cream-2); flex: 1;
+}
+.slot-macros {
+  font-size: 11px; color: var(--cream-3);
+}
+.slot-chevron {
+  width: 14px; height: 14px;
+  stroke: var(--cream-4); fill: none; stroke-width: 2;
+  transition: transform 0.2s; flex-shrink: 0;
+}
+.slot-body {
+  padding: 0 16px 12px;
+  border-top: 1px solid var(--border);
+}
+.slot-items { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; }
+.slot-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 6px;
+}
+.slot-item-name {
+  flex: 1; font-size: 13px; color: var(--cream-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.slot-item-gramos {
+  width: 60px; background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-l);
+  border-radius: 6px; padding: 4px 6px;
+  color: var(--cream); font-size: 13px; text-align: center;
+  outline: none;
+}
+.slot-item-g {
+  font-size: 11px; color: var(--cream-3);
+}
+.slot-item-macros {
+  font-size: 11px; color: var(--gold); font-weight: 600;
+  min-width: 60px; text-align: right;
+}
+.slot-item-del {
+  background: none; border: none; cursor: pointer;
+  color: var(--cream-4); font-size: 16px; line-height: 1;
+  padding: 2px 4px; transition: color 0.15s;
+}
+.slot-item-del:hover { color: #e05; }
+.slot-add-btn {
+  margin-top: 10px; background: none;
+  border: 1px dashed var(--border-l);
+  border-radius: 6px; padding: 7px 12px;
+  color: var(--cream-3); font-size: 12px; cursor: pointer;
+  width: 100%; text-align: left;
+  transition: border-color 0.15s, color 0.15s;
+}
+.slot-add-btn:hover { border-color: var(--gold); color: var(--gold); }
+
 .registro-form-card {
   background: var(--bg-2);
   border: 1px solid var(--border);
