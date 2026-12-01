@@ -266,14 +266,15 @@ const PATIENT = {
   semanas: 1,
 
   antro: {
-    fecha:'29.10.2026', peso:56.2, talla:156.0, imc:23.1,
-    tri:8.0, bi:1.5, sub:7.0, cresta:10.0, supra:7.0, abd:9.0, pierna:13.0, pant:7.5,
-    s6:51.5, s8:63.0,
-    brazRelaj:27.4, brazFlex:28.8, abdom:65.0, cadera:96.0, muslo:53.7, pantPer:34.0,
+    fecha:'28.11.2026', peso:54.4, talla:156.0, imc:22.4,
+    tri:7.0, bi:1.5, sub:7.0, cresta:7.0, supra:5.0, abd:6.0, pierna:9.0, pant:7.0,
+    s6:41.0, s8:49.5,
+    brazRelaj:27.0, brazFlex:28.8, abdom:63.0, cadera:95.5, muslo:53.0, pantPer:34.5,
     diam: { humero:5.5, biEstiloideo:5.1, femur:8.7 },
-    pctGrasa:14.5, fatKg:8.1, pctMusc:34.1, muscKg:19.2, pctOseo:15.2, oseoKg:8.5,
-    imo:2.26, icc:0.68,
-    somato:{ endo:2.4, meso:4.6, ecto:1.2 },
+    // Faulkner (mujer) 13.2%; % músculo (Lee) de la hoja ISAK como en el 29.10; Rocha.
+    pctGrasa:13.2, fatKg:7.2, pctMusc:35.8, muscKg:19.5, pctOseo:15.7, oseoKg:8.6,
+    imo:2.27, icc:0.66,
+    somato:{ endo:2.0, meso:4.7, ecto:1.6 },
   },
   antroHistorial: [
     { fecha:'28.09.2026', peso:55.2, talla:156.0, imc:22.7,
@@ -286,6 +287,11 @@ const PATIENT = {
       brazRelaj:27.4, brazFlex:28.8, abdom:65.0, cadera:96.0, muslo:53.7, pantPer:34.0,
       s6:51.5, s8:63.0, pctGrasa:14.5, fatKg:8.1, pctMusc:34.1, muscKg:19.2,
       pctOseo:15.2, oseoKg:8.5, imo:2.26, icc:0.68 },
+    { fecha:'28.11.2026', peso:54.4, talla:156.0, imc:22.4,
+      tri:7.0, bi:1.5, sub:7.0, cresta:7.0, supra:5.0, abd:6.0, pierna:9.0, pant:7.0,
+      brazRelaj:27.0, brazFlex:28.8, abdom:63.0, cadera:95.5, muslo:53.0, pantPer:34.5,
+      s6:41.0, s8:49.5, pctGrasa:13.2, fatKg:7.2, pctMusc:35.8, muscKg:19.5,
+      pctOseo:15.7, oseoKg:8.6, imo:2.27, icc:0.66 },
   ],
 
   objetivos: [
@@ -326,8 +332,8 @@ const PATIENT = {
       ]},
     ]},
 
-    { id:'alm', nombre:'🥗 Almuerzo', kcal:320, p:26, c:20, g:15, grupos:[
-      { label:'Escoge 01 · Carbohidrato', max:1, ops:[
+    { id:'alm', nombre:'🥗 Almuerzo', kcal:460, p:30, c:50, g:15, grupos:[
+      { label:'Escoge 03 · Carbohidrato', max:3, ops:[
         '60 g de arroz',
         '90 g de papa, camote o betarraga',
         '60 g de quinua',
@@ -361,17 +367,7 @@ const PATIENT = {
       ]},
     ]},
 
-    { id:'cen', nombre:'🌙 Cena', kcal:466, p:32, c:61, g:10, grupos:[
-      { label:'Escoge 02 · Carbohidrato', max:2, ops:[
-        '90 g de papa o camote',
-        '60 g de arroz',
-        '60 g de quinua',
-        '1 rapidita integral',
-        '1 rebanada de pan de molde integral (30 g)',
-        '20 g de avena (peso crudo)',
-        '20 g de cereales',
-        '20 g de granola',
-      ]},
+    { id:'cen', nombre:'🌙 Cena', kcal:326, p:28, c:31, g:10, grupos:[
       { label:'Escoge 01 · Proteína (100 g, peso crudo)', max:1, ops:[
         'Pechuga de pollo',
         'Pechuga de pavo',
@@ -419,6 +415,7 @@ const PATIENT = {
       '1 plátano pequeño (60 g, pelado) o ½ grande (120 g, pelado)',
       '1 taza papaya picada (160 g) / ¾ taza piña picada (165 g)',
       '1 granadilla / 1 mandarina mediana / 1 pera / 1 durazno / 10 uvas',
+      '150 g de melón / 1 pera pequeña',
       'Berries (150 g): arándano, fresa, aguaymanto, moras, frambuesas.',
     ]},
     { titulo:'🥜 Frutos secos', items:[
