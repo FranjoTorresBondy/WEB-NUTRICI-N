@@ -237,16 +237,15 @@ const PATIENT = {
   // Plan 1 (26.11.26) · Descanso. kcal y macros de cada comida según el documento; total = suma.
   // 01.12.26: sin snack de media mañana; desayuno 2 carbos; almuerzo y cena 6 carbos; cena 5 grasas; media tarde proteína + fruta.
   planBase: {
-    macros: { kcal:2315, p:132, c:297, g:64 },
+    macros: { kcal:2225, p:132, c:297, g:54 },
     comidas: [
-      { id:'des', nombre:'☀️ Desayuno', kcal:445, p:34, c:54, g:13, grupos:[
+      { id:'des', nombre:'☀️ Desayuno', kcal:400, p:34, c:54, g:8, grupos:[
         { label:'Escoge 02 · Carbohidrato', max:2, ops:[
           '1 tortilla tipo rapidita integral',
           '1 rebanada de pan de molde (30 g)',
           '1 pan ciabatta (30 g)',
           '20 g de avena (peso crudo)',
           '20 g de cereales corn flakes',
-          '20 g de granola',
         ]},
         { label:'Escoge 02 · Fruta', max:2, ops:[
           '1 porción de fruta (ver especificaciones)',
@@ -259,19 +258,15 @@ const PATIENT = {
           '200 g de yogurt Quark + 1 porción de frutos secos (ver especificaciones)',
           '1 scoop de proteína + 1 porción de frutos secos (ver especificaciones)',
         ]},
-        { label:'Escoge 01 · Grasa', max:1, ops:[
-          '1 cdta de aceite de oliva',
-          '40 g de palta',
-          '1 porción de frutos secos (ver especificaciones)',
-          '8 aceitunas',
-          '10 g de chocolate +70% cacao',
+        { label:'Escoge 01 · Bebida (opcional)', max:1, ops:[
+          '1 café con Stevia',
+          '1 Monster sin azúcar (Zero / Ultra)',
         ]},
       ], nota:'*Te puedes hacer jugos con tus porciones de fruta.<br>*Cambia el azúcar por edulcorante.' },
-      { id:'alm', nombre:'🥗 Almuerzo', kcal:770, p:38, c:105, g:20, grupos:[
+      { id:'alm', nombre:'🥗 Almuerzo', kcal:725, p:38, c:105, g:15, grupos:[
         { label:'Escoge 06 · Carbohidrato (peso cocido)', max:6, ops:[
           '60 g de arroz',
           '90 g de papa, camote o betarraga',
-          '60 g de quinua',
           '100 g de menestra',
           '60 g de papas precocidas (peso en crudo, en freidora sin aceite)',
           '50 g de fideos (peso cocido)',
@@ -289,7 +284,7 @@ const PATIENT = {
           '150 g de verduras a tu preferencia (crudas o cocidas)',
           '5 cdas de salsa roja (ver especificaciones)',
         ]},
-        { label:'Escoge 03 · Grasa', max:3, ops:[
+        { label:'Escoge 02 · Grasa', max:2, ops:[
           '1 cdta de aceite de oliva',
           '40 g de palta',
           '1 porción de frutos secos (ver especificaciones)',
@@ -310,7 +305,6 @@ const PATIENT = {
         { label:'Escoge 06 · Carbohidrato', max:6, ops:[
           '90 g de papa o camote',
           '60 g de arroz',
-          '60 g de quinua',
           '1 rapidita integral',
           '1 rebanada de pan de molde integral (30 g)',
           '1 pan pita (30 g)',
@@ -339,7 +333,7 @@ const PATIENT = {
           '1 puñado de berries',
           '5 cdas de salsa roja (ver especificaciones)',
         ]},
-      ] },
+      ], nota:'*Puedes tomar un caldo de pollo con verduras, usando tus porciones de la cena.' },
     ],
   },
   // Pre-entreno aditivo (se suma al plan base los días de entrenamiento)
@@ -355,8 +349,9 @@ const PATIENT = {
         ]},
       ] },
       { id:'post', nombre:'💪 Post Entreno', kcal:240, p:25, c:33, g:1, grupos:[
-        { label:'Batido de proteína', max:1, ops:[
-          '1 scoop de proteína + 2 porciones de fruta (ver especificaciones)',
+        { label:'Escoge 01', max:1, ops:[
+          'Opción 1 · Batido: 1 scoop de proteína + 2 porciones de fruta (ver especificaciones)',
+          'Opción 2 · 1 pan pequeño con pollo, sin cremas; con 1 cdta de mayonesa o 40 g de palta',
         ]},
       ] },
     ]},
@@ -365,7 +360,7 @@ const PATIENT = {
     { titulo:'🥤 Bebidas', items:['Agua, infusiones (manzanilla, anís, té, muña, hierba luisa, flor de Jamaica)','Refrescos no azucarados: emoliente, agua de piña, agua de manzana','Edulcorantes acalóricos: Stevia, yacón o fruto del monje'] },
     { titulo:'🥝 Porción de fruta', items:['1 kiwi','½ taza de mango picado (80 g)','1 manzana','1 plátano pequeño (60 g, pelado) / ½ grande (120 g, pelado)','1 taza de papaya picada (160 g)','Berries (150 g): arándano, fresa, aguaymanto, moras, frambuesas','¾ taza de piña picada (165 g)','1 granadilla / 1 mandarina mediana / 1 pera / 1 durazno / 10 uvas'] },
     { titulo:'🥜 Frutos secos', items:['6 cashews · 6 almendras · 4 pecanas · 4 nueces · 15 pistachos · 10 maní','1 cdta de mantequilla de frutos secos (10 g)'] },
-    { titulo:'📋 Lineamientos generales', items:['Evitar el consumo de chicles','Mantenerse lo más estricto posible con las porciones','Si vas a comer en algún restaurante, intentar que la comida tenga alimentos parecidos a alguno de los intercambios de la comida que te toca en el momento','Intentar consumir los alimentos a la misma hora en los respectivos tiempos de ingesta','Puedes hacerte helados con fruta congelada, yogurt skyr o quark y Stevia. Si es de chocolate puedes usar cocoa y plátano congelado. Puedes usar esencia de vainilla o vainilla en vaina, pizca de sal y canela','Evitar café (salvo el del pre entreno) y alcohol por dos semanas'] },
+    { titulo:'📋 Lineamientos generales', items:['Evitar el consumo de chicles','Mantenerse lo más estricto posible con las porciones','Si vas a comer en algún restaurante, intentar que la comida tenga alimentos parecidos a alguno de los intercambios de la comida que te toca en el momento','Intentar consumir los alimentos a la misma hora en los respectivos tiempos de ingesta','Puedes hacerte helados con fruta congelada, yogurt skyr o quark y Stevia. Si es de chocolate puedes usar cocoa y plátano congelado. Puedes usar esencia de vainilla o vainilla en vaina, pizca de sal y canela','Evitar café (salvo el del desayuno y el del pre entreno) y alcohol por dos semanas'] },
     { titulo:'🍶 Salsas bajas en calorías', items:['##Mermelada','200 g de berries + 2 cdas de chía + 4 cdas monkfruit → microondas u olla','##Leche condensada light','Leche en polvo descremada + Stevia + leche evaporada descremada (incorporar en chorro pequeño hasta lograr textura)','##Tzatziki','2 cdas de yogurt descremado (tipo Vakimú natural) + sal y pimienta + 1 diente de ajo + pepino en trozos pequeños + 1 cdta de aceite de oliva + eneldo, perejil, orégano y menta (al gusto, opcional)','##Honey mustard','1 cda de mostaza + 1 cda de yogurt descremado + sal + pimienta + Stevia al gusto','##Salsa verde','1 molde de queso fresco light + 1 atado de albahaca (puedes agregarle espinaca) + 2 dientes de ajo soazados + sal y pimienta + 1 cda de aceite de oliva + leche evaporada light (100–150 ml) + leche fresca Slim hasta lograr textura','##Salsa roja','Tomate, cebolla, ajo, albahaca, poro, opcional fruto del monje (Lakanto) o Stevia si le falta dulzor, sal, pimienta y tomillo, 1 cda de aceite de oliva para el aderezo. Puedes añadir cualquier otra verdura de tu preferencia'] },
   ],
   suplementacion: [],
