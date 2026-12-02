@@ -143,7 +143,7 @@ async function guardarDia() {
   try {
     await supabaseReady;
     const slug = (typeof PATIENT !== 'undefined') ? PATIENT.slug : 'paciente';
-    const fecha = _todayStr();
+    const fecha = (typeof window._fechaRegistro === 'function' && window._fechaRegistro()) || _todayStr();
     const datos = {};
 
     // Collect selections from mealState (defined per-file)
@@ -194,13 +194,32 @@ async function guardarDia() {
     }
     if (Object.keys(photoUrls).length) datos.fotos = photoUrls;
 
+    if (window.macroTracker) {
+      const macros = window.macroTracker.datos();
+      if (macros === undefined) throw new Error('macros-sin-cargar');
+      datos.macros = macros;
+    }
+
+    // Si el día ya tenía registro, se conservan las comidas que no se volvieron a marcar
+    if (window.macroTracker) {
+      const { data: previo, error: prevErr } = await _supabase
+        .from('registros_diarios').select('datos')
+        .eq('paciente', slug).eq('fecha', fecha).maybeSingle();
+      if (prevErr) throw prevErr;
+      const ant = previo?.datos || {};
+      ['resumen', 'notas', 'fotos'].forEach(k => {
+        const unido = { ...(ant[k] || {}), ...(datos[k] || {}) };
+        if (Object.keys(unido).length) datos[k] = unido;
+      });
+    }
+
     // Save to Supabase
     const { error } = await _supabase
       .from('registros_diarios')
       .upsert({ paciente: slug, fecha, datos }, { onConflict: 'paciente,fecha' });
 
     if (error) throw error;
-    showToast('✅ Registro del día guardado', 'success');
+    showToast(fecha === ((typeof window._fechaRegistro === 'function') ? new Date().toLocaleDateString('en-CA') : _todayStr()) ? '✅ Registro del día guardado' : `✅ Registro del ${fecha.split('-').reverse().join('/')} guardado`, 'success');
 
     // Limpiar selecciones: borrar de localStorage y resetear mealState en memoria
     const mealKeyStr = typeof MEAL_KEY === 'function' ? MEAL_KEY() : `${slug}-meals-v1`;
@@ -230,7 +249,7 @@ async function guardarDia() {
     if (typeof renderNutr === 'function') renderNutr();
   } catch (e) {
     console.error(e);
-    showToast('Error al guardar. Intenta de nuevo.', 'error');
+    showToast(e?.message === 'macros-sin-cargar' ? 'Aún cargando tu día. Espera unos segundos e intenta de nuevo.' : 'Error al guardar. Intenta de nuevo.', 'error');
   } finally {
     btn.disabled = false;
     btn.classList.remove('loading');
