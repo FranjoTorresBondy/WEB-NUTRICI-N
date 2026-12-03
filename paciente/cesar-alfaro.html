@@ -358,11 +358,21 @@ const PATIENT = {
           '200 ml de jugo de naranja + 1 cdta de miel',
         ]},
       ] },
+      { id:'intra-thai', nombre:'💧 Intra Entreno', kcal:null, p:null, c:null, g:null, grupos:[
+        { label:'Durante el entrenamiento', max:1, ops:[
+          '500 ml de agua + 1 tab de electrolitos SIS Hydro + agua a libre demanda',
+        ]},
+      ] },
     ]},
     { id:'gym', icon:'🏋️', label:'Gym', sub:'~84 kcal', comidas: [
       { id:'pre-gym', nombre:'🏋️ Pre Entreno Gym', kcal:84, p:0, c:21, g:0, grupos:[
         { label:'Escoge 01', max:1, ops:[
           '1 porción de fruta + 1 cdta de miel',
+        ]},
+      ] },
+      { id:'intra-gym', nombre:'💧 Intra Entreno', kcal:null, p:null, c:null, g:null, grupos:[
+        { label:'Durante el entrenamiento', max:1, ops:[
+          '500 ml de agua + 1 tab de electrolitos SIS Hydro + agua a libre demanda',
         ]},
       ] },
     ]},
@@ -455,7 +465,7 @@ function renderNutr() {
       var on = toggleState[pe.id];
       // Contenido de cada comida dentro del bloque
       var mealsInner = pe.comidas.map(function(meal, mi) {
-        var mac = '<div class="eb-meal-mac"><b>' + meal.kcal + '</b> kcal · ' + meal.p + 'P / ' + meal.c + 'C / ' + meal.g + 'G</div>';
+        var mac = meal.kcal == null ? '' : '<div class="eb-meal-mac"><b>' + meal.kcal + '</b> kcal · ' + meal.p + 'P / ' + meal.c + 'C / ' + meal.g + 'G</div>';
         var picks = meal.grupos.map(function(g, gi) {
           var mealKey = pe.id + '-' + meal.id;
           var opts = g.ops.map(function(op, oi) {
