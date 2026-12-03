@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fight Week — Roger García</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&display=swap');
+  :root {
+    --bg:#080808; --bg2:#111111; --bg3:#1a1a1a;
+    --gold:#e8e8e8; --gold-dim:rgba(255,255,255,.05); --gold-border:rgba(255,255,255,.13);
+    --red:#ef5350; --red-dim:rgba(239,83,80,.12); --red-border:rgba(239,83,80,.28);
+    --blue:#4fc3f7; --green:#a5d6a7; --purple:#ce93d8; --orange:#ffb74d;
+    --text:#f0f0f0; --muted:#777; --border:#242424;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:13px;padding:32px 24px 80px;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto}
+  .header{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--gold-border);padding-bottom:20px;margin-bottom:28px;gap:16px;flex-wrap:wrap}
+  .hdr-left h1{font-family:'Chakra Petch',sans-serif;font-size:24px;color:var(--gold);letter-spacing:.05em;text-transform:uppercase;line-height:1.1}
+  .hdr-left .sub{color:var(--muted);font-size:11px;margin-top:5px;letter-spacing:.04em;text-transform:uppercase}
+  .hdr-right{display:flex;gap:24px;flex-wrap:wrap}
+  .stat .val{font-family:'Chakra Petch',sans-serif;font-size:20px;color:var(--gold);text-align:right;line-height:1}
+  .stat .val.red{color:var(--red)}
+  .stat .lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;text-align:right;margin-top:3px}
+  .phase{margin:36px 0 18px;scroll-margin-top:60px}
+  .phase-hd{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .phase-badge{font-family:'Chakra Petch',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:4px;border:1px solid;white-space:nowrap}
+  .phase-badge.gold{background:var(--gold-dim);border-color:var(--gold-border);color:var(--gold)}
+  .phase-badge.red{background:var(--red-dim);border-color:var(--red-border);color:var(--red)}
+  .phase-title{font-family:'Chakra Petch',sans-serif;font-size:16px;color:var(--text);letter-spacing:.04em;text-transform:uppercase}
+  .phase-meta{font-size:11px;color:var(--muted);margin-top:2px}
+  .macro-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .mac{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 16px;display:flex;flex-direction:column;align-items:center;min-width:88px}
+  .mac .mv{font-family:'Chakra Petch',sans-serif;font-size:18px;font-weight:700;line-height:1}
+  .mac .ml{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+  .mac.prot .mv{color:var(--green)} .mac.carb .mv{color:var(--blue)}
+  .mac.fat  .mv{color:var(--orange)} .mac.kcal .mv{color:var(--gold)}
+  .mac.na   .mv{color:#90caf9} .mac.fib  .mv{color:#80cbc4} .mac.water .mv{color:var(--blue)}
+  .comidas{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:20px}
+  .card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  .card-hd{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+  .card-hd .cn{font-family:'Chakra Petch',sans-serif;font-size:12px;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+  .card-hd .ct{font-size:11px;color:var(--muted)}
+  .card-body{padding:10px 14px}
+  .card-body ul{list-style:none}
+  .card-body li{font-size:12.5px;line-height:1.45;padding:3px 0 3px 14px;position:relative;color:#ddd}
+  .card-body li::before{content:"•";position:absolute;left:0;color:var(--muted)}
+  .card-ft{display:flex;flex-wrap:wrap;gap:6px 12px;padding:8px 14px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
+  .card-ft b{color:var(--gold)}
+  .tag-entreno{display:inline-block;margin-top:6px;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);border:1px solid rgba(79,195,247,.3);border-radius:4px;padding:2px 7px}
+  .cnote{margin-top:8px;font-size:11.5px;color:var(--orange)}
+  .tbl{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:12.5px}
+  .tbl th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--gold-border);background:var(--bg2)}
+  .tbl td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.45}
+  .water-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+  .wday{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px}
+  .wday .wd{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .wday .wv{font-family:'Chakra Petch',sans-serif;font-size:22px;margin:4px 0;color:var(--blue)}
+  .wday.cut .wv{color:var(--orange)}.wday.zero .wv{color:var(--red)}
+  .wday .wt{font-size:11.5px;color:#bbb;line-height:1.4}
+  .note{background:var(--bg2);border:1px dashed var(--border);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:12.5px;line-height:1.5;color:#ccc}
+  .note.danger{border-color:var(--red-border);background:var(--red-dim);color:#f3c9c8}
+  .note.warn{border-color:rgba(255,183,77,.4);background:rgba(255,183,77,.08);color:#ffe082}
+  .sub-h{font-family:'Chakra Petch',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 6px;color:var(--gold)}
+  .rules{list-style:none}
+  .rules li{padding:6px 0 6px 16px;position:relative;font-size:12.5px;border-bottom:1px solid var(--border)}
+  .rules li::before{content:"→";position:absolute;left:0;color:var(--muted)}
+  .nav{display:flex;gap:6px;flex-wrap:wrap;margin:-8px 0 8px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--border)}
+  .nav a{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:5px 11px;text-transform:uppercase;letter-spacing:.05em}
+  .nav a:hover{color:var(--text);border-color:var(--gold-border)}
+  .foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);text-align:center;line-height:1.6}
+  @media(max-width:640px){body{padding:20px 14px 60px}.comidas{grid-template-columns:1fr}.hdr-right{gap:14px}.tbl{font-size:11.5px}.tbl th,.tbl td{padding:6px}}
+</style>
+</head>
+<body><div class="wrap">
+
+<div class="header">
+ <div class="hdr-left">
+  <h1>Fight Week · Roger García</h1>
+  <div class="sub">2 – 10 Diciembre 2026 · Pesaje Mar 9 (8:00 AM) · Pelea Mié 10 (~4:00 PM)</div>
+ </div>
+ <div class="hdr-right">
+  <div class="stat"><div class="val">84.5</div><div class="lbl">Peso actual (kg)</div></div>
+  <div class="stat"><div class="val">74.0</div><div class="lbl">Objetivo pesaje (kg)</div></div>
+  <div class="stat"><div class="val red">10.5</div><div class="lbl">A cortar (kg · 12.4%)</div></div>
+  <div class="stat"><div class="val">~32 h</div><div class="lbl">Pesaje → pelea</div></div>
+ </div>
+</div>
+
+<nav class="nav">
+ <a href="#resumen">Resumen</a><a href="#agua">Agua</a><a href="#control">Control</a>
+ <a href="#f1">2–3 dic</a><a href="#f2">4–5 dic</a><a href="#f3">6–7 dic</a>
+ <a href="#f4">8 dic</a><a href="#rebound">Rebound</a><a href="#reglas">Reglas</a>
+</nav>
+
+<!-- RESUMEN -->
+<section id="resumen" class="phase">
+ <div class="phase-hd"><span class="phase-badge gold">Estrategia</span><div><div class="phase-title">Cómo llegamos a 74 kg</div><div class="phase-meta">Meta intermedia: llegar al lunes 8 a las 18:00 con ≤ 76.5 kg para el corte final nocturno.</div></div></div>
+ <div class="note warn">⚠️ <b>Corte de 10.5 kg (12.4%)</b> — Es un corte agresivo. Requiere disciplina total en agua, carbohidratos, sodio y fibra. Si el sábado 6 el peso en ayunas supera 82.5 kg, avisar de inmediato para ajustar.</div>
+ <table class="tbl"><thead><tr><th>Componente</th><th>Cómo</th><th>Estimado</th></tr></thead>
+ <tbody>
+  <tr><td>Glucógeno y su agua</td><td>Carbohidratos netos ≤ 50 g/día, solo alrededor del entreno</td><td>2.0 – 3.0 kg</td></tr>
+  <tr><td>Contenido intestinal</td><td>Fibra alta 2–4 (vaciar), baja desde el 5 (&lt; 8 g el 6–8)</td><td>0.6 – 1.2 kg</td></tr>
+  <tr><td>Agua corporal</td><td>Carga 7 L (2–7) → ~1 L el lun 8 + sodio &lt; 500 mg el 6–8</td><td>2.5 – 4.0 kg</td></tr>
+  <tr><td>Sudoración activa (lun 8 tarde)</td><td>Sesión con sweat suit o baño de vapor si queda margen</td><td>0.5 – 1.5 kg</td></tr>
+  <tr><td>Tejido</td><td>Déficit de ~1 000 kcal/día durante la semana</td><td>~0.8 kg</td></tr>
+  <tr><td><b>Subtotal lun 8 · 18:00</b></td><td></td><td><b>6.4 – 10.5 kg → 74–78 kg</b></td></tr>
+ </tbody></table>
+ <div class="note"><b>Creatina:</b> suspender desde hoy martes 2 (retiene agua intracelular). Retomar el jueves 11, después de la pelea. Extractor de betarraga: suspender durante toda la fightweek. <b>No usar diuréticos ni laxantes.</b></div>
+</section>
+
+<!-- AGUA -->
+<section id="agua" class="phase">
+ <div class="phase-hd"><span class="phase-badge gold">Agua</span><div><div class="phase-title">Protocolo hídrico</div><div class="phase-meta">Carga 7 L/día del 2 al 7 → suprime la ADH → al cortar el lunes, el riñón sigue eliminando</div></div></div>
+ <div class="water-grid">
+  <div class="wday"><div class="wd">Mar 2</div><div class="wv">7 L</div><div class="wt">Carga hídrica. Repartir ≈ 1 L por hora de vigilia, no todo junto.</div></div>
+  <div class="wday"><div class="wd">Mié 3</div><div class="wv">7 L</div><div class="wt">Carga hídrica.</div></div>
+  <div class="wday"><div class="wd">Jue 4</div><div class="wv">7 L</div><div class="wt">Carga hídrica.</div></div>
+  <div class="wday"><div class="wd">Vie 5</div><div class="wv">7 L</div><div class="wt">Carga hídrica. Fibra baja desde la cena.</div></div>
+  <div class="wday"><div class="wd">Sáb 6</div><div class="wv">7 L</div><div class="wt">Carga hídrica. Sodio &lt; 500 mg y fibra &lt; 8 g.</div></div>
+  <div class="wday"><div class="wd">Dom 7</div><div class="wv">7 L</div><div class="wt">Último día de carga. Sodio &lt; 500 mg. Fibra &lt; 5 g.</div></div>
+  <div class="wday cut"><div class="wd">Lun 8</div><div class="wv">~1 L</div><div class="wt">Hasta las 15:00. Después solo enjuagarse la boca. Desde las 20:00: nada.</div></div>
+  <div class="wday zero"><div class="wd">Mar 9</div><div class="wv">0</div><div class="wt">Nada hasta el pesaje (8:00 AM). Rebound inmediato al salir.</div></div>
+ </div>
+</section>
+
+<!-- CONTROL -->
+<section id="control" class="phase">
+ <div class="phase-hd"><span class="phase-badge gold">Control</span><div><div class="phase-title">Pesos de control</div><div class="phase-meta">Siempre en ayunas, después de orinar, en la misma balanza. Reportar por WhatsApp cada mañana.</div></div></div>
+ <table class="tbl"><thead><tr><th>Día</th><th>Peso esperado (kg)</th><th></th><th>Alerta</th></tr></thead>
+ <tbody>
+  <tr><td>Mar 2 (hoy)</td><td><b>84.5</b></td><td>Inicio</td><td>—</td></tr>
+  <tr><td>Jue 4 · ayunas</td><td><b>82.5 – 83.5</b></td><td></td><td>&gt; 84.0</td></tr>
+  <tr><td>Sáb 6 · ayunas</td><td><b>80.5 – 81.5</b></td><td></td><td>&gt; 82.5</td></tr>
+  <tr><td>Dom 7 · ayunas</td><td><b>79.0 – 80.5</b></td><td></td><td>&gt; 81.5 → avisar de inmediato</td></tr>
+  <tr><td>Lun 8 · ayunas</td><td><b>77.0 – 78.5</b></td><td></td><td>&gt; 79.0 → avisar de inmediato</td></tr>
+  <tr><td>Lun 8 · 18:00</td><td><b>≤ 76.0</b></td><td>Meta corte</td><td>&gt; 77.0 → sesión de sauna extra</td></tr>
+  <tr><td>Mar 9 · pesaje</td><td><b>74.0</b></td><td>Objetivo</td><td>—</td></tr>
+ </tbody></table>
+</section>
+
+<!-- FASE 1 -->
+<section id="f1" class="phase">
+ <div class="phase-hd"><span class="phase-badge gold">Fase 1</span><div><div class="phase-title">Mar 2 · Mié 3 — Fibra alta</div><div class="phase-meta">Agua 7 L · Sodio normal · Carbohidratos solo alrededor del entreno · Entreno normal</div></div></div>
+ <div class="macro-bar">
+  <div class="mac kcal"><div class="mv">1 480</div><div class="ml">kcal</div></div>
+  <div class="mac prot"><div class="mv">170</div><div class="ml">Prot (g)</div></div>
+  <div class="mac carb"><div class="mv">82</div><div class="ml">Carb (g)</div></div>
+  <div class="mac fat"><div class="mv">50</div><div class="ml">Grasa (g)</div></div>
+  <div class="mac fib"><div class="mv">28</div><div class="ml">Fibra (g)</div></div>
+  <div class="mac na"><div class="mv">1 800</div><div class="ml">Sodio (mg)</div></div>
+  <div class="mac water"><div class="mv">7 L</div><div class="ml">Agua</div></div>
+  <div class="mac carb"><div class="mv">54</div><div class="ml">Carb netos (g)</div></div>
+ </div>
+ <div class="comidas">
+  <div class="card">
+   <div class="card-hd"><span class="cn">Desayuno</span><span class="ct">~7:30</span></div>
+   <div class="card-body"><ul>
+    <li>Omelette: 3 huevos + 3 claras + 100 g de espinaca (sin sal agregada)</li>
+    <li>1 cda (15 g) de chía hidratada en agua</li>
+    <li>1 cda (10 g) de linaza molida</li>
+    <li>Café negro (máx 1 taza), sin azúcar</li>
+   </ul></div>
+   <div class="card-ft"><span><b>385</b> kcal</span><span>36P · 14C · 20G</span><span>Fib 10 g · Na 380 mg</span></div>
+  </div>
+  <div class="card">
+   <div class="card-hd"><span class="cn">Pre entreno</span><span class="ct">30–40 min antes</span></div>
+   <div class="card-body"><ul>
+    <li>1 plátano pequeño (80 g pelado) + 10 g de miel de abeja</li>
+   </ul><span class="tag-entreno">Solo días con entreno</span></div>
+   <div class="card-ft"><span><b>110</b> kcal</span><span>1P · 27C · 0G</span><span>Fib 2 g · Na 1 mg</span></div>
+  </div>
+  <div class="card">
+   <div class="card-hd"><span class="cn">Almuerzo</span><span class="ct">~13:00</span></div>
+   <div class="card-body"><ul>
+    <li>200 g de pechuga de pollo (peso crudo), a la plancha</li>
+    <li>100 g de brócoli + 150 g de ensalada (lechuga, pepino, tomate)</li>
+    <li>60 g de palta + 1 cdta de aceite de oliva</li>
+    <li>1.5 g de sal en el día</li>
+   </ul></div>
+   <div class="card-ft"><span><b>440</b> kcal</span><span>55P · 16C · 18G</span><span>Fib 8 g · Na 760 mg</span></div>
+  </div>
+  <div class="card">
+   <div class="card-hd"><span class="cn">Media tarde</span><span class="ct">~16:30</span></div>
+   <div class="card-body"><ul>
+    <li>200 g de Vakimú Quark natural</li>
+    <li>1 cda (15 g) de chía hidratada en agua</li>
+   </ul></div>
+   <div class="card-ft"><span><b>195</b> kcal</span><span>24P · 13C · 5G</span><span>Fib 5 g · Na 70 mg</span></div>
+  </div>
+  <div class="card">
+   <div class="card-hd"><span class="cn">Cena</span><span class="ct">~20:30</span></div>
+   <div class="card-body"><ul>
+    <li>200 g de pescado blanco (merluza o tilapia, peso crudo)</li>
+    <li>150 g de zucchini + 100 g de espinaca + 100 g de champiñones</li>
+    <li>1 cdta de aceite de oliva · 1 g de sal</li>
+   </ul></div>
+   <div class="card-ft"><span><b>350</b> kcal</span><span>55P · 12C · 8G</span><span>Fib 5 g · Na 590 mg</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- FASE 2 -->
+<section id="f2" class="phase">
+ <div class="phase-hd"><span class="phase-badge gold">Fase 2</span><div><div class="phase-title">Jue 4 · Vie 5 — Fibra moderada</div><div class="phase-meta">Agua 7 L · Sodio normal · Carbohidratos solo alrededor del entreno · <b>Viernes: cena ya sin verduras de volumen</b></div></div></div>
+ <div class="macro-bar">
+  <div class="mac kcal"><div class="mv">1 280</div><div class="ml">kcal</div></div>
+  <div class="mac prot"><div class="mv">162</div><div class="ml">Prot (g)</div></div>
+  <div class="mac carb"><div class="mv">60</div><div class="ml">Carb (g)</div></div>
+  <div class="mac fat"><div class="mv">42</div><div class="ml">Grasa (g)</div></div>
+  <div class="mac fib"><div class="mv">13</div><div class="ml">Fibra (g)</div></div>
+  <div class="mac na"><div class="mv">1 850</div><div class="ml">Sodio (mg)</div></div>
+  <div class="mac water"><div class="mv">7 L</div><div class="ml">Agua</div></div>
+  <div class="mac carb"><div class="mv">47</div><div class="ml">Carb netos (g)</div></div>
+ </div>
+ <div class="comidas">
+  <div class="card">
+   <div class="card-hd"><span class="cn">Desayuno</span><span class="ct">~7:30</span></div>
+   <div class="card-body"><ul>
+    <li>Omelette: 2 huevos + 4 claras + 50 g de espinaca</li>
+    <li>50 g de arándanos o fresas</li>
+    <li>0.5 g de sal</li>
+   </ul></div>
+   <div class="card-ft"><span><b>230</b> kcal</span><span>28P · 8C · 10G</span><span>Fib 2 g · Na 530 mg</span></div>
+  </div>
+  <div class="card">
+   <div class="card-hd"><span class="cn">Pre entreno</span><span class="ct">30–40 min antes</span></div>
+   <div class="card-body"><ul>
+    <li>1 plátano pequeño (80 g pelado) + 10 g de miel de abeja</li>
+   </ul><span class="tag-entreno">Solo días con entreno</span></div>
+   <div class="card-ft"><span><b>110</b> kcal</span><span>1P · 27C · 0G</span><span>Fib 2 g · Na 1 mg</span></div>
+  </div>
+  <div class="card">
+   <div class="card-hd"><span class="cn">Almuerzo</span><span class="ct">~13:00</span></div>
+   <div class="card-body"><ul>
+    <li>200 g de pechuga de pollo (peso crudo), a la plancha</li>
+    <li>100 g de zucchini + 100 g de brócoli, cocidos</li>
+    <li>60 g de palta + 1 cdta de aceite de oliva</li>
+    <li>1.5 g de sal</li>
+   </ul></div>
+   <div class="card-ft"><span><b>432</b> kcal</span><span>55P · 14C · 18G</span><span>Fib 7 g · Na 760 mg</span></div>
+  </div>
+  <div class="card">
+   <div class="card-hd"><span class="cn">Media tarde</span><span class="ct">~16:30</span></div>
+   <div class="card-body"><ul>
+    <li>200 g de Vakimú Quark natural + 10 g de mantequilla de maní sin sal</li>
+   </ul></div>
+   <div class="card-ft"><span><b>205</b> kcal</span><span>24P · 10C · 7G</span><span>Fib 1 g · Na 70 mg</span></div>
+  </div>
+  <div class="card">
+   <div class="card-hd"><span class="cn">Cena</span><span class="ct">~20:30</span></div>
+   <div class="card-body"><ul>
+    <li>200 g de pescado blanco (peso crudo)</li>
+    <li>150 g de zucchini cocido</li>
+    <li>1 cdta de aceite de oliva · 1 g de sal</li>
+   </ul></div>
+   <div class="card-ft"><span><b>303</b> kcal</span><span>55P · 5C · 7G</span><span>Fib 1 g · Na 490 mg</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- FASE 3 -->
+<section id="f3" class="phase">
+ <div class="phase-hd"><span class="phase-badge red">Fase 3</span><div><div class="phase-title">Sáb 6 · Dom 7 — Baja en residuos y sodio</div><div class="phase-meta">Agua 7 L · Fibra &lt; 8 g · Sodio &lt; 500 mg · Sin sal agregada · Entreno técnico suave</div></div></div>
+ <div class="macro-bar">
+  <div class="mac kcal"><div class="mv">1 100</div><div class="ml">kcal</div></div>
+  <div class="mac prot"><div class="mv">152</div><div class="ml">Prot (g)</div></div>
+  <div class="mac carb"><div class="mv">30</div><div class="ml">Carb (g)</div></div>
+  <div class="mac fat"><div class="mv">37</div><div class="ml">Grasa (g)</div></div>
+  <div class="mac fib"><div class="mv">1</div><div class="ml">Fibra (g)</div></div>
+  <div class="mac na"><div class="mv">430</div><div class="ml">Sodio (mg)</div></div>
+  <div class="mac water"><div class="mv">7 L</div><div class="ml">Agua</div></div>
+ </div>
+ <div class="comidas">
+  <div class="card">
+   <div class="card-hd"><span class="cn">Desayuno</span><span class="ct">~7:30</span></div>
+   <div class="card-body"><ul>
+    <li>3 huevos revueltos sin sal</li>
+    <li>3 claras de huevo adicionales</li>
+   </ul></div>
+   <div class="card-ft"><span><b>270</b> kcal</span><span>36P · 2C · 12G</span><span>Fib 0 g · Na 180 mg</span></div>
+  </div>
+  <div class="card">
+   <div class="card-hd"><span class="cn">Almuerzo</span><span class="ct">~13:00</span></div>
+   <div class="card-body"><ul>
+    <li>200 g de pechuga de pollo (peso crudo), a la plancha sin sal</li>
+    <li>100 g de arroz blanco cocido</li>
+    <li>1 cdta de aceite de oliva</li>
+   </ul></div>
+   <div class="card-ft"><span><b>385</b> kcal</span><span>52P · 25C · 7G</span><span>Fib 0 g · Na 110 mg</span></div>
+  </div>
+  <div class="card">
+   <div class="card-hd"><span class="cn">Media tarde</span><span class="ct">~16:30</span></div>
+   <div class="card-body"><ul>
+    <li>200 g de Vakimú Quark natural + 10 g de mantequilla de maní sin sal</li>
+   </ul></div>
+   <div class="card-ft"><span><b>205</b> kcal</span><span>24P · 10C · 7G</span><span>Fib 1 g · Na 70 mg</span></div>
+  </div>
+  <div class="card">
+   <div class="card-hd"><span class="cn">Cena</span><span class="ct">~20:00</span></div>
+   <div class="card-body"><ul>
+    <li>200 g de pescado blanco (peso crudo), sin sal</li>
+    <li>1 cda de aceite de oliva</li>
+    <li>Sazonar con limón, ajo, pimienta y hierbas</li>
+   </ul></div>
+   <div class="card-ft"><span><b>240</b> kcal</span><span>40P · 0C · 11G</span><span>Fib 0 g · Na 70 mg</span></div>
+  </div>
+ </div>
+ <div class="note">Evitar el 6 y 7: verduras de volumen, frutas, menestras, granos integrales, semillas, lácteos en cantidad, embutidos, quesos, salsas comerciales, bebidas deportivas y cualquier producto con sal.</div>
+</section>
+
+<!-- FASE 4 -->
+<section id="f4" class="phase">
+ <div class="phase-hd"><span class="phase-badge red">Fase 4</span><div><div class="phase-title">Lun 8 — Restricción + corte activo</div><div class="phase-meta">Agua ~1 L hasta las 15:00 · Fibra mínima · Sodio &lt; 350 mg · Sesión de sweat suit/sauna si es necesario</div></div></div>
+ <div class="macro-bar">
+  <div class="mac kcal"><div class="mv">820</div><div class="ml">kcal</div></div>
+  <div class="mac prot"><div class="mv">110</div><div class="ml">Prot (g)</div></div>
+  <div class="mac carb"><div class="mv">18</div><div class="ml">Carb (g)</div></div>
+  <div class="mac fat"><div class="mv">35</div><div class="ml">Grasa (g)</div></div>
+  <div class="mac fib"><div class="mv">0</div><div class="ml">Fibra (g)</div></div>
+  <div class="mac na"><div class="mv">340</div><div class="ml">Sodio (mg)</div></div>
+  <div class="mac water"><div class="mv">~1 L</div><div class="ml">Agua</div></div>
+ </div>
+ <div class="comidas">
+  <div class="card">
+   <div class="card-hd"><span class="cn">Desayuno</span><span class="ct">~7:00</span></div>
+   <div class="card-body"><ul>
+    <li>2 huevos revueltos sin sal + 1 cdta de aceite</li>
+   </ul></div>
+   <div class="card-ft"><span><b>190</b> kcal</span><span>13P · 1C · 15G</span><span>Fib 0 g · Na 124 mg</span></div>
+  </div>
+  <div class="card">
+   <div class="card-hd"><span class="cn">Media mañana</span><span class="ct">~10:30</span></div>
+   <div class="card-body"><ul>
+    <li>150 g de Vakimú Quark natural (cuenta dentro del litro de agua)</li>
+   </ul></div>
+   <div class="card-ft"><span><b>110</b> kcal</span><span>18P · 8C · 2G</span><span>Fib 0 g · Na 52 mg</span></div>
+  </div>
+  <div class="card">
+   <div class="card-hd"><span class="cn">Almuerzo</span><span class="ct">~13:00</span></div>
+   <div class="card-body"><ul>
+    <li>160 g de pechuga de pollo (peso crudo), sin sal</li>
+    <li>10 g de mantequilla de maní sin sal</li>
+   </ul></div>
+   <div class="card-ft"><span><b>240</b> kcal</span><span>40P · 2C · 7G</span><span>Fib 0 g · Na 95 mg</span></div>
+  </div>
+  <div class="card">
+   <div class="card-hd"><span class="cn">Última comida</span><span class="ct">~16:30</span></div>
+   <div class="card-body"><ul>
+    <li>160 g de pescado blanco (peso crudo), sin sal + 1 cda de aceite</li>
+    <li>2 galletas de arroz sin sal</li>
+   </ul>
+   <div class="cnote">Después de esta comida: solo enjuagarse la boca. Desde las 20:00 nada. Sesión de sweat suit o sauna si queda margen de peso.</div></div>
+   <div class="card-ft"><span><b>280</b> kcal</span><span>36P · 14C · 11G</span><span>Fib 0 g · Na 70 mg</span></div>
+  </div>
+ </div>
+ <div class="note danger">Si al despertar el lunes el peso está por encima de 79.0 kg → avisar de inmediato. Se puede agregar una sesión de sweat suit o sauna de 30–45 min en la tarde del lunes para eliminar 0.5–1.5 kg adicionales de agua.</div>
+</section>
+
+<!-- REBOUND -->
+<section id="rebound" class="phase">
+ <div class="phase-hd"><span class="phase-badge gold">Rebound</span><div><div class="phase-title">Mar 9 · post pesaje → Mié 10 · pelea (~4:00 PM)</div><div class="phase-meta">~32 h · Meta: recuperar 6–8 kg (≈ 80–82 kg al despertar mié) · Sodio alto el primer día · Fibra y grasa bajas</div></div></div>
+ <table class="tbl"><thead><tr><th>Meta</th><th>Mar 9 (post pesaje)</th><th>Mié 10 (hasta pelea)</th></tr></thead>
+ <tbody>
+  <tr><td>Carbohidratos</td><td>~700 g (≈ 9–10 g/kg)</td><td>~290 g (≈ 4–5 g/kg)</td></tr>
+  <tr><td>Proteína</td><td>~120 g</td><td>~100 g</td></tr>
+  <tr><td>Líquidos</td><td>7–8 L (primeras 4 h: ~3 L de suero)</td><td>A sed + 500 ml 2 h antes de la pelea</td></tr>
+  <tr><td>Sodio</td><td>6–8 g (suero + sal en comidas)</td><td>2–3 g</td></tr>
+  <tr><td>Fibra · grasa</td><td>&lt; 20 g · &lt; 60 g</td><td>&lt; 15 g · &lt; 40 g</td></tr>
+ </tbody></table>
+
+ <h3 class="sub-h">Martes 9 — Post pesaje</h3>
+ <table class="tbl"><thead><tr><th>Momento</th><th>Qué</th><th>Carb</th></tr></thead>
+ <tbody>
+  <tr><td><b>Inmediato (8:00 AM)</b></td><td>500 ml de suero de rehidratación (Electrolit / Sueroral) a sorbos + 1 plátano + 2 galletas de arroz con 20 g de miel</td><td>~60 g</td></tr>
+  <tr><td><b>Primeras 3–4 h</b></td><td>250 ml de suero cada 15–20 min (≈ 2–2.5 L total). Si hay náusea, bajar el ritmo pero no cortar.</td><td>~65 g</td></tr>
+  <tr><td><b>~11:00 · Desayuno</b></td><td>4 rebanadas de pan blanco (100 g) + 30 g de mermelada + 2 huevos + 300 ml de jugo de naranja</td><td>~115 g</td></tr>
+  <tr><td><b>~14:00 · Almuerzo</b></td><td>300 g de arroz blanco cocido + 180 g de pollo con sal + 500 ml de bebida deportiva</td><td>~120 g</td></tr>
+  <tr><td><b>~17:00 · Snack</b></td><td>3 galletas de arroz + 20 g de miel + 1 plátano + 200 g de Vakimú Quark</td><td>~65 g</td></tr>
+  <tr><td><b>~20:00 · Cena</b></td><td>250 g de fideos cocidos con salsa de tomate y sal + 150 g de pollo o carne + 50 g de pan blanco</td><td>~115 g</td></tr>
+  <tr><td><b>~23:00 · Antes de dormir</b></td><td>50 g de cereal (corn flakes) + 250 ml de leche descremada + 1 plátano</td><td>~80 g</td></tr>
+  <tr><td><b>Durante el día</b></td><td>1–1.5 L de bebida deportiva entre comidas, a sorbos</td><td>~70 g</td></tr>
+ </tbody></table>
+
+ <h3 class="sub-h">Miércoles 10 — Día de pelea</h3>
+ <table class="tbl"><thead><tr><th>Momento</th><th>Qué</th><th>Carb</th></tr></thead>
+ <tbody>
+  <tr><td><b>Al despertar</b></td><td>Pesarse en ayunas (meta: ≥ 80–82 kg) y revisar color de orina</td><td>—</td></tr>
+  <tr><td><b>~8:00 · Desayuno</b></td><td>80 g de avena + 1 plátano + 20 g de miel + 2 huevos</td><td>~95 g</td></tr>
+  <tr><td><b>~12:00 · Almuerzo</b></td><td>250 g de arroz blanco cocido + 180 g de pollo + sal</td><td>~70 g</td></tr>
+  <tr><td><b>~14:00 · Comida pre pelea (2 h antes)</b></td><td>150 g de arroz blanco o 3 rebanadas de pan blanco + 20 g de miel + 100 g de pollo. Baja en grasa y fibra.</td><td>~70 g</td></tr>
+  <tr><td><b>~15:30 · Snack</b></td><td>1 plátano o 30 g de gomitas de fruta</td><td>~25 g</td></tr>
+  <tr><td><b>Calentamiento</b></td><td>Sorbos de bebida deportiva (300–500 ml)</td><td>~25 g</td></tr>
+ </tbody></table>
+ <div class="note">Sin cafeína el día de la pelea — antecedente de ataques de pánico. Retomar creatina el jueves 11 después de la pelea.</div>
+</section>
+
+<!-- REGLAS -->
+<section id="reglas" class="phase">
+ <div class="phase-hd"><span class="phase-badge gold">Reglas</span><div><div class="phase-title">Indicaciones generales</div></div></div>
+ <ul class="rules">
+  <li>Todo se pesa en la balanza. Las carnes, en crudo; el arroz, cocido.</li>
+  <li>Carbohidratos netos ≤ 50 g por día del 2 al 5, concentrados alrededor del entreno.</li>
+  <li>Del 2 al 5, sal normal (≈ 1.5 g agregados en el día). Desde el 6, nada de sal ni productos salados.</li>
+  <li>Sazonar con limón, ajo, pimienta, comino, orégano, hierbas y vinagre.</li>
+  <li>Extractor de betarraga: suspender durante toda la fightweek (aporta carbohidratos y volumen).</li>
+  <li>Creatina: suspender desde hoy (mar 2). Retomar el jue 11 después de la pelea.</li>
+  <li>Café negro: máximo 1 taza al día hasta el dom 7. Sin cafeína el día de la pelea (mié 10).</li>
+  <li>Sin alcohol, sin chicles, sin bebidas con gas, sin gaseosas.</li>
+  <li>Reportar peso cada mañana en ayunas por WhatsApp. No esperar al día siguiente si algo no cuadra.</li>
+  <li>Dormir 8 h: el descanso ayuda a la diuresis y a la recuperación.</li>
+ </ul>
+</section>
+
+<div class="foot">Lic. Franjo Torres Bondy · Nutricionista Deportivo · @el_nutricionistafranjo<br>Elaborado: 2 Dic 2026 · Paciente: Roger García</div>
+</div></body></html>
