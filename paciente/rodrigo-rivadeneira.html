@@ -191,8 +191,10 @@ var ALM = { id:'alm', nombre:'🥗 Almuerzo', kcal:871, p:73, c:75, g:31, grupos
     '60 g de choclo',
     '⅓ taza de pasta cocida sin relleno (50 g)',
     '½ Rapidita XL',
+    '70 g de puré de camote',
   ]},
-  { label:'Escoge · Proteína (300 g, peso crudo)', max:1, ops:[
+  { label:'Escoge · Proteína (300 g peso crudo ≈ 225 g cocido)', max:1, ops:[
+    'Pechuga de pavo',
     'Langostinos',
     '1 filete de pierna, a la parrilla o en freidora de aire (si lo eliges, corta 1 porción de grasa)',
     'Lomo de res',
@@ -212,7 +214,7 @@ var ALM = { id:'alm', nombre:'🥗 Almuerzo', kcal:871, p:73, c:75, g:31, grupos
     '🐟 Ceviche o tiradito con camote y choclo',
     '🍣 Nigiris o sashimi con salsa de soya (sin salsas dulces ni acevichadas)',
   ]},
-], nota:'*Almuerzo ligero a propósito: los platos muy cargados de carbohidrato y grasa son los que dan sueño en la tarde.<br>*Escoge los intercambios <b>o</b> una de las opciones de fuera, no ambas.<br>🩺 <b>Carnes rojas máximo 1 vez por semana</b> por la hemocromatosis. Prioriza pollo, pavita y pescado.<br>📝 Anota si la distensión abdominal aparece los días de wrap: nos sirve para identificar qué la dispara.<br>🐟 <b>Peixe à delícia:</b> puedes comer 1 plato como todo tu almuerzo. Ese día eliminamos el snack de media tarde y en la cena sigues las porciones del plan tal cual.' };
+], nota:'*Almuerzo ligero a propósito: los platos muy cargados de carbohidrato y grasa son los que dan sueño en la tarde.<br>*Escoge los intercambios <b>o</b> una de las opciones de fuera, no ambas.<br>🩺 <b>Carnes rojas máximo 1 vez por semana</b> por la hemocromatosis. Prioriza pollo, pavita y pescado.<br>📝 Anota si la distensión abdominal aparece los días de wrap: nos sirve para identificar qué la dispara.<br>🐟 <b>Peixe à delícia:</b> puedes comer 1 plato como todo tu almuerzo. Ese día eliminamos el snack de media tarde y en la cena sigues las porciones del plan tal cual.<br>🍚 <b>Arroz árabe:</b> puedes reemplazar todas tus porciones de carbohidrato y grasa por 250 g de arroz árabe. Puedes acompañarlo con 1 Coca-Cola Zero.<br>🍗 <b>Pollo a la brasa:</b> puedes reemplazar tu porción de proteína por 210 g de pollo a la brasa sin piel. Si lo comes con piel, elimina las 2 porciones de grasa del almuerzo.' };
 
 var SNK = { id:'snk', nombre:'🍎 Snack', kcal:514, p:36, c:70, g:10, grupos:[
   { label:'Escoge 01 · Proteína', max:1, ops:[
@@ -228,6 +230,7 @@ var SNK = { id:'snk', nombre:'🍎 Snack', kcal:514, p:36, c:70, g:10, grupos:[
     '20 g de cereal',
     '1 Rapidita',
     '1 Rapidita XL',
+    '20 g de pop corn (peso crudo)',
   ]},
   { label:'Escoge 02 · Fruta', max:2, ops:[
     '1 porción de fruta (ver especificaciones)',
@@ -237,7 +240,7 @@ var SNK = { id:'snk', nombre:'🍎 Snack', kcal:514, p:36, c:70, g:10, grupos:[
     '1 porción de frutos secos enteros (ver especificaciones)',
     '40 g de palta',
   ]},
-], nota:'🍿 <b>Antojo de canchita:</b> 20 g de maíz para cancha reventado en olla sin aceite (o en air fryer) reemplaza la porción de carbohidrato del snack.<br>🥤 <b>Milkshake de lúcuma:</b> 200 ml de leche Slim + 60 g de pulpa de lúcuma + ½ scoop de proteína en polvo + Stevia + hielo. Reemplaza la proteína y la fruta del snack (los 60 g de lúcuma son tu porción de fruta).<br>🥛 Puedes reemplazar este snack por 1 Gloria Pro Power + 1 paquete de 4 galletas Oreo.<br>🥣 <b>Overnight oats:</b> 50 g de avena + 200 ml de leche Slim + 200 g de Quark + 3 cdas de chía + 1 cda de miel + 1 porción de fruta.' };
+], nota:'🍿 <b>Antojo de canchita:</b> 20 g de maíz para cancha reventado en olla sin aceite (o en air fryer) reemplaza la porción de carbohidrato del snack.<br>🥤 <b>Milkshake de lúcuma:</b> 200 ml de leche Slim + 60 g de pulpa de lúcuma + ½ scoop de proteína en polvo + Stevia + hielo. Reemplaza la proteína y la fruta del snack (los 60 g de lúcuma son tu porción de fruta).<br>🥛 Puedes reemplazar este snack por 1 Gloria Pro Power + 1 paquete de 4 galletas Oreo.<br>🎄 <b>Panetón:</b> puedes reemplazar este snack por 110 g de panetón Wong + 1 scoop de proteína o 200 g de Quark.<br>🥣 <b>Overnight oats:</b> 50 g de avena + 200 ml de leche Slim + 200 g de Quark + 3 cdas de chía + 1 cda de miel + 1 porción de fruta.' };
 
 var CEN = { id:'cen', nombre:'🌙 Cena', kcal:490, p:36, c:55, g:14, grupos:[
   { label:'Escoge 02 · Carbohidrato', max:2, ops:[
@@ -249,6 +252,7 @@ var CEN = { id:'cen', nombre:'🌙 Cena', kcal:490, p:36, c:55, g:14, grupos:[
     '1 tortilla rapidita integral',
     '30 g de pan (francés, ciabatta o masa madre)',
     '60 g de choclo',
+    '70 g de puré de camote',
   ]},
   { label:'Escoge · Proteína (150 g, peso crudo)', max:1, ops:[
     'Pechuga de pollo',
@@ -297,21 +301,26 @@ const PATIENT = {
     { label:'💧 Descanso',      valor:'3.0' },
   ],
   antro: {
-    fecha:'23.09.2026', peso:88.3, talla:170.0, imc:30.6,
-    tri:10.0, bi:4.5, sub:20.0, cresta:27.0, supra:13.0, abd:28.0, pierna:15.0, pant:10.0,
-    s6:96.0, s8:127.5,
-    brazRelaj:34.5, brazFlex:35.5, abdom:90.0, cadera:105.0, muslo:60.5, pantPer:38.5,
+    fecha:'02.12.2026', peso:87.6, talla:170.0, imc:30.3,
+    tri:8.0, bi:5.0, sub:21.0, cresta:15.0, supra:10.0, abd:25.0, pierna:14.0, pant:10.0,
+    s6:88.0, s8:108.0,
+    brazRelaj:34.5, brazFlex:36.0, abdom:91.0, cadera:106.0, muslo:59.0, pantPer:38.0,
     diam:{ humero:6.5, biEstiloideo:5.2, femur:9.8 },
-    pctGrasa:23.0, fatKg:20.3, pctMusc:38.8, muscKg:34.3, pctOseo:12.1, oseoKg:10.7, imo:3.21, icc:0.86,
-    somato:{ endo:4.4, meso:6.2, ecto:0.1 },
+    // Faulkner (hombre) y Rocha. Sin masa muscular (Lee): falta la fecha de nacimiento.
+    pctGrasa:15.6, fatKg:13.6, pctOseo:12.2, oseoKg:10.7, icc:0.86,
+    somato:{ endo:4.0, meso:6.3, ecto:0.1 },
   },
   antroHistorial: [
     { fecha:'09.09.2026', peso:88.5, tri:13.0, bi:8.0, sub:22.0, cresta:30.0, supra:18.0, abd:37.0, pierna:17.0, pant:16.0,
       s6:123.0, s8:161.0, brazRelaj:35.3, brazFlex:35.5, abdom:93.0, cadera:106.5, muslo:59.5, pantPer:39.0,
-      pctGrasa:27.1, fatKg:24.0, muscKg:33.2 },
+      pctGrasa:19.6, fatKg:17.3, muscKg:33.2 },
     { fecha:'23.09.2026', peso:88.3, tri:10.0, bi:4.5, sub:20.0, cresta:27.0, supra:13.0, abd:28.0, pierna:15.0, pant:10.0,
       s6:96.0, s8:127.5, brazRelaj:34.5, brazFlex:35.5, abdom:90.0, cadera:105.0, muslo:60.5, pantPer:38.5,
-      pctGrasa:23.0, fatKg:20.3, muscKg:34.3 },
+      pctGrasa:16.6, fatKg:14.7, muscKg:34.3 },
+    // 09.09 y 23.09: % grasa corregido a Faulkner de hombre (antes 27.1 y 23.0, calculados con la de mujer).
+    { fecha:'02.12.2026', peso:87.6, tri:8.0, bi:5.0, sub:21.0, cresta:15.0, supra:10.0, abd:25.0, pierna:14.0, pant:10.0,
+      s6:88.0, s8:108.0, brazRelaj:34.5, brazFlex:36.0, abdom:91.0, cadera:106.0, muslo:59.0, pantPer:38.0,
+      pctGrasa:15.6, fatKg:13.6 },
   ],
   objetivos: [
     'Disminución de grasa corporal',
