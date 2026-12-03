@@ -152,7 +152,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
 
 <div class="wrap">
   <header class="hero">
-    <div class="eyebrow">Plan Nutricional &nbsp;·&nbsp; 15.09.2026</div>
+    <div class="eyebrow" id="heroEyebrow">Plan Nutricional &nbsp;·&nbsp; 03.12.2026</div>
     <h1>Diego<br>Prado</h1>
     <div class="subhead">
       <span><b>2000</b> kcal &nbsp;·&nbsp; Hipocalórico · Hiperprotéico</span>
@@ -973,5 +973,6 @@ renderSpecs();
 <script src="recetario-plan.js"></script>
 <script src="plan-pdf.js"></script>
 <script src="peso-tracker.js?v=3"></script>
+<script>try{document.getElementById('heroEyebrow').innerHTML='Plan Nutricional &nbsp;·&nbsp; '+PATIENT.fecha;}catch(e){}</script>
 </body>
 </html>
