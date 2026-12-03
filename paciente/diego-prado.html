@@ -174,7 +174,7 @@ const PATIENT = {
   nombre:   'Diego\nPrado',
   sexo:     'm',
   nacimiento:'12.10.2009',
-  fecha:    '22.10.2026',
+  fecha:    '03.12.2026',
   tipoPlan: 'Hipocalórico · Hiperprotéico',
   macros:   { kcal:2150, p:148, c:251, g:60 },
 
@@ -184,13 +184,14 @@ const PATIENT = {
   ],
 
   antro: {
-    // 19.11.26: sin diámetros óseos (menor de 18 → se piden, no se reutilizan). Faulkner (hombre) y Lee con su edad (17.1 años, nac. 12.10.2009).
-    fecha:'19.11.2026', peso:94.2, talla:192.0, imc:25.6,
-    tri:5.0, bi:2.0, sub:5.0, cresta:18.0, supra:6.0, abd:13.0, pierna:16.0, pant:10.0,
-    s6:55.0, s8:75.0,
-    brazRelaj:34.0, brazFlex:36.0, abdom:84.0, cadera:108.0, muslo:59.0, pantPer:38.5,
-    diam:null,
-    pctGrasa:10.2, fatKg:9.6, pctMusc:42.4, muscKg:39.9, icc:0.78,
+    // 03.12.26: Faulkner (hombre), Lee con su edad (17.1 años, nac. 12.10.2009) y Rocha. La hoja ISAK venía sin sexo.
+    fecha:'03.12.2026', peso:94.4, talla:192.0, imc:25.6,
+    tri:5.0, bi:1.5, sub:6.0, cresta:14.0, supra:5.0, abd:11.0, pierna:14.0, pant:9.0,
+    s6:50.0, s8:65.5,
+    brazRelaj:32.0, brazFlex:36.0, abdom:86.0, cadera:108.0, muslo:59.0, pantPer:36.0,
+    diam:{ humero:5.7, biEstiloideo:6.5, femur:10.0 },
+    pctGrasa:9.9, fatKg:9.4, pctMusc:39.2, muscKg:37.0, pctOseo:16.0, oseoKg:15.1, imo:2.45, icc:0.80,
+    somato:{ endo:1.2, meso:2.6, ecto:2.3 },
   },
   antroHistorial: [
     { fecha:'15.09.2026', peso:89.0, talla:185, imc:26.0,
@@ -209,6 +210,10 @@ const PATIENT = {
       tri:7.0, bi:2.0, sub:8.0, cresta:21.0, supra:6.0, abd:16.0, pierna:19.0, pant:9.0,
       s6:64.0, s8:88.0,
       brazRelaj:33.3, brazFlex:36.1, abdom:85.0, cadera:109.0, muslo:59.0, pantPer:39.5 },
+    { fecha:'19.11.2026', peso:94.2, talla:192.0, imc:25.6,
+      tri:5.0, bi:2.0, sub:5.0, cresta:18.0, supra:6.0, abd:13.0, pierna:16.0, pant:10.0,
+      s6:55.0, s8:75.0,
+      brazRelaj:34.0, brazFlex:36.0, abdom:84.0, cadera:108.0, muslo:59.0, pantPer:38.5 },
   ],
 
   objetivos: [
