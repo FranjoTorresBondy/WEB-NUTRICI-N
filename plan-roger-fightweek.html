@@ -101,8 +101,8 @@
  <div class="note warn">⚠️ <b>Quedan 7.0 kg en 48 h (8.6%)</b> — Desde 81.0 kg (sáb 6 en ayunas) hasta 74.0 kg (lun 8, 8:00 AM). Es un corte agresivo: requiere disciplina total en agua, carbohidratos, sodio y fibra, y depende de la sudoración activa del domingo. Si el domingo 7 el peso en ayunas supera 80.0 kg, avisar de inmediato para ajustar.</div>
  <table class="tbl"><thead><tr><th>Componente</th><th>Cómo</th><th>Estimado</th></tr></thead>
  <tbody>
-  <tr><td>Glucógeno y su agua</td><td>Carbohidratos ≤ 30 g el sáb 6 y ≤ 20 g el dom 7</td><td>1.0 – 1.5 kg</td></tr>
-  <tr><td>Contenido intestinal</td><td>Fibra &lt; 5 g el sáb 6 y dom 7</td><td>0.5 – 1.0 kg</td></tr>
+  <tr><td>Glucógeno y su agua</td><td>Carbohidratos ~0 g el sáb 6 y ≤ 20 g el dom 7</td><td>1.0 – 1.5 kg</td></tr>
+  <tr><td>Contenido intestinal</td><td>Cero fibra y cero residuo el sáb 6; fibra mínima el dom 7</td><td>0.5 – 1.0 kg</td></tr>
   <tr><td>Agua corporal</td><td>Último día de carga 7 L el sáb 6 → ~1 L el dom 7 + sodio &lt; 500 mg + noche sin ingesta</td><td>2.5 – 3.5 kg</td></tr>
   <tr><td>Sudoración activa (dom 7 tarde)</td><td>Sesión con sweat suit o baño de vapor según el peso de las 18:00</td><td>1.0 – 2.0 kg</td></tr>
   <tr><td><b>Total al pesaje (lun 8 · 8:00)</b></td><td></td><td><b>5.0 – 8.0 kg → 73–76 kg</b></td></tr>
@@ -118,7 +118,7 @@
   <div class="wday"><div class="wd">Mié 3</div><div class="wv">7 L</div><div class="wt">Carga hídrica.</div></div>
   <div class="wday"><div class="wd">Jue 4</div><div class="wv">7 L</div><div class="wt">Carga hídrica.</div></div>
   <div class="wday"><div class="wd">Vie 5</div><div class="wv">7 L</div><div class="wt">Carga hídrica. Fibra baja desde la cena.</div></div>
-  <div class="wday"><div class="wd">Sáb 6</div><div class="wv">7 L</div><div class="wt">Último día de carga. Sodio &lt; 500 mg. Fibra &lt; 5 g.</div></div>
+  <div class="wday"><div class="wd">Sáb 6</div><div class="wv">7 L</div><div class="wt">Último día de carga. Sodio &lt; 500 mg. Cero fibra y cero residuo.</div></div>
   <div class="wday cut"><div class="wd">Dom 7</div><div class="wv">~1 L</div><div class="wt">Hasta las 15:00. Después solo enjuagarse la boca. Desde las 20:00: nada.</div></div>
   <div class="wday zero"><div class="wd">Lun 8</div><div class="wv">0</div><div class="wt">Nada hasta el pesaje (8:00 AM). Rebound inmediato al salir.</div></div>
  </div>
@@ -260,52 +260,51 @@
 
 <!-- FASE 3 -->
 <section id="f3" class="phase">
- <div class="phase-hd"><span class="phase-badge red">Fase 3</span><div><div class="phase-title">Sáb 6 — Baja en residuos y sodio</div><div class="phase-meta">Último día de carga: agua 7 L · Fibra &lt; 5 g · Sodio &lt; 500 mg · Sin sal agregada · Entreno técnico suave</div></div></div>
+ <div class="phase-hd"><span class="phase-badge red">Fase 3</span><div><div class="phase-title">Sáb 6 — Cero residuo · cero fibra</div><div class="phase-meta">Último día de carga: agua 7 L · Fibra 0 g · Carbohidratos ~0 g · Sodio &lt; 500 mg · Sin sal agregada · Última comida 19:00 · Entreno técnico suave</div></div></div>
  <div class="macro-bar">
-  <div class="mac kcal"><div class="mv">1 100</div><div class="ml">kcal</div></div>
-  <div class="mac prot"><div class="mv">152</div><div class="ml">Prot (g)</div></div>
-  <div class="mac carb"><div class="mv">30</div><div class="ml">Carb (g)</div></div>
-  <div class="mac fat"><div class="mv">37</div><div class="ml">Grasa (g)</div></div>
-  <div class="mac fib"><div class="mv">1</div><div class="ml">Fibra (g)</div></div>
-  <div class="mac na"><div class="mv">430</div><div class="ml">Sodio (mg)</div></div>
+  <div class="mac kcal"><div class="mv">840</div><div class="ml">kcal</div></div>
+  <div class="mac prot"><div class="mv">114</div><div class="ml">Prot (g)</div></div>
+  <div class="mac carb"><div class="mv">1</div><div class="ml">Carb (g)</div></div>
+  <div class="mac fat"><div class="mv">41</div><div class="ml">Grasa (g)</div></div>
+  <div class="mac fib"><div class="mv">0</div><div class="ml">Fibra (g)</div></div>
+  <div class="mac na"><div class="mv">~500</div><div class="ml">Sodio (mg)</div></div>
   <div class="mac water"><div class="mv">7 L</div><div class="ml">Agua</div></div>
  </div>
  <div class="comidas">
-  <div class="card">
+ <div class="card">
    <div class="card-hd"><span class="cn">Desayuno</span><span class="ct">~7:30</span></div>
    <div class="card-body"><ul>
-    <li>3 huevos revueltos sin sal</li>
-    <li>3 claras de huevo adicionales</li>
+    <li>3 huevos enteros revueltos sin sal, en sartén antiadherente (sin aceite)</li>
    </ul></div>
-   <div class="card-ft"><span><b>270</b> kcal</span><span>36P · 2C · 12G</span><span>Fib 0 g · Na 180 mg</span></div>
+   <div class="card-ft"><span><b>215</b> kcal</span><span>19P · 1C · 15G</span><span>Fib 0 g · Na ~210 mg</span></div>
   </div>
-  <div class="card">
-   <div class="card-hd"><span class="cn">Almuerzo</span><span class="ct">~13:00</span></div>
+ <div class="card">
+   <div class="card-hd"><span class="cn">Almuerzo</span><span class="ct">~12:30</span></div>
    <div class="card-body"><ul>
-    <li>200 g de pechuga de pollo (peso crudo), a la plancha sin sal</li>
-    <li>100 g de arroz blanco cocido</li>
+    <li>180 g de pechuga de pollo (peso crudo), a la plancha o airfryer, sin sal</li>
     <li>1 cdta de aceite de oliva</li>
    </ul></div>
-   <div class="card-ft"><span><b>385</b> kcal</span><span>52P · 25C · 7G</span><span>Fib 0 g · Na 110 mg</span></div>
+   <div class="card-ft"><span><b>255</b> kcal</span><span>41P · 0C · 9G</span><span>Fib 0 g · Na ~110 mg</span></div>
   </div>
-  <div class="card">
-   <div class="card-hd"><span class="cn">Media tarde</span><span class="ct">~16:30</span></div>
+ <div class="card">
+   <div class="card-hd"><span class="cn">Media tarde</span><span class="ct">~15:30</span></div>
    <div class="card-body"><ul>
-    <li>200 g de Vakimú Quark natural + 10 g de mantequilla de maní sin sal</li>
+    <li>150 g de pescado blanco (merluza o tilapia, peso crudo), al vapor o a la plancha, sin sal</li>
    </ul></div>
-   <div class="card-ft"><span><b>205</b> kcal</span><span>24P · 10C · 7G</span><span>Fib 1 g · Na 70 mg</span></div>
+   <div class="card-ft"><span><b>125</b> kcal</span><span>27P · 0C · 2G</span><span>Fib 0 g · Na ~90 mg</span></div>
   </div>
-  <div class="card">
-   <div class="card-hd"><span class="cn">Cena</span><span class="ct">~20:00</span></div>
+ <div class="card">
+   <div class="card-hd"><span class="cn">Cena · última comida</span><span class="ct">~19:00</span></div>
    <div class="card-body"><ul>
-    <li>200 g de pescado blanco (peso crudo), sin sal</li>
+    <li>150 g de pescado blanco o pechuga de pollo (peso crudo), sin sal</li>
     <li>1 cda de aceite de oliva</li>
-    <li>Sazonar con limón, ajo, pimienta y hierbas</li>
-   </ul></div>
-   <div class="card-ft"><span><b>240</b> kcal</span><span>40P · 0C · 11G</span><span>Fib 0 g · Na 70 mg</span></div>
+    <li>Sazonar solo con limón, ajo, pimienta y hierbas secas</li>
+   </ul>   <div class="cnote">Después de las 19:00 no se come nada más; solo agua hasta completar los 7 L.</div></div>
+   <div class="card-ft"><span><b>245</b> kcal</span><span>27P · 0C · 15G</span><span>Fib 0 g · Na ~90 mg</span></div>
   </div>
  </div>
- <div class="note">Evitar hoy sábado 6 y mañana domingo 7: verduras de volumen, frutas, menestras, granos integrales, semillas, lácteos en cantidad, embutidos, quesos, salsas comerciales, bebidas deportivas y cualquier producto con sal.</div>
+ <div class="note danger"><b>Hoy cero residuo:</b> nada de verduras (ni ensalada), frutas, arroz, pan, avena, galletas, menestras, semillas (chía, linaza), frutos secos ni mantequilla de maní, lácteos (Quark, yogurt, leche, queso), embutidos, salsas, bebidas deportivas, gaseosas o bebidas con gas, chicles ni productos con edulcorantes tipo sorbitol o xilitol.</div>
+ <div class="note">Cocinar solo a la plancha, al vapor o en airfryer, sin empanizar ni rebozar. Porciones pequeñas y masticar bien. Café negro: máximo 1 taza antes de las 12:00. Si hay mareo o baja de energía en el entreno, 1 cda de miel de abeja (no aporta fibra).</div>
 </section>
 
 <!-- FASE 4 -->
