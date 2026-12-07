@@ -219,7 +219,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
 const PATIENT = {
   slug:     'nilton-soto',
   nombre:   'Nilton\nSoto',
-  fecha:    '02.11.2026',
+  fecha:    '07.12.2026',
   sexo:     'm',
   tipoPlan: 'Hipocalórico · Hiperproteico',
   macros:   { kcal: 2342, p: 137, c: 314, g: 60 },
@@ -292,8 +292,9 @@ const PATIENT = {
         '40 g de palta',
         '1 porción de frutos secos*',
         '5 g de mantequilla',
+        '15 g de uchucuta (1 cda al ras)',
       ]},
-    ], nota:'*Tener en cuenta como porción de grasa el aceite usado en las preparaciones. &nbsp;·&nbsp; **Si eliges 3 huevos + ½ scoop de proteína, elimina las 3 porciones de grasa de esta ingesta.<br>🥩 <b>Parrilla (1 día a la semana):</b> puedes reemplazar esta comida por 300 g de picanha o tomahawk + ensalada, sin los demás alimentos de la comida. <b>Sin papas fritas ni chorizos.</b>' },
+    ], nota:'*Tener en cuenta como porción de grasa el aceite usado en las preparaciones. &nbsp;·&nbsp; **Si eliges 3 huevos + ½ scoop de proteína, elimina las 3 porciones de grasa de esta ingesta.<br>🥩 <b>Parrilla (1 día a la semana):</b> puedes reemplazar esta comida por 300 g de picanha o tomahawk + ensalada, sin los demás alimentos de la comida. <b>Sin papas fritas ni chorizos.</b><br>🌶️ Puedes hacerte un ají con cebolla, ají limo y limón, usando aceite de oliva como tu porción de grasa.' },
 
     { id:'snk', nombre:'🍎 Snack', kcal:165, p:13, c:26, g:1, grupos:[
       { label:'Escoge 01 · Proteína', max:1, ops:[
@@ -334,6 +335,7 @@ const PATIENT = {
         '40 g de palta',
         '1 porción de frutos secos*',
         '5 g de mantequilla',
+        '15 g de uchucuta (1 cda al ras)',
       ]},
       { label:'Escoge 01 · Verduras', max:1, ops:[
         '150 g de verduras cocidas',
@@ -355,6 +357,12 @@ const PATIENT = {
         '300 ml de jugo de naranja + 2 cdas de miel',
       ]},
     ], nota:'Consumir 45–60 min antes del entrenamiento de lucha.' },
+
+    { id:'intra', nombre:'💧 Intra Entreno', kcal:null, p:null, c:null, g:null, grupos:[
+      { label:'Durante el entrenamiento', max:1, ops:[
+        '1 tab de SiS Hydro + 500 ml de agua',
+      ]},
+    ], nota:'Además, agua a libre demanda.' },
   ],
 
   specs: [
