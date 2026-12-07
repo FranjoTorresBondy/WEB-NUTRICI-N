@@ -257,7 +257,8 @@ const PATIENT = {
   nombre:    'Natalia\nBendezu',
   fecha:     '07.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
-  macros:    { kcal: 1615, p: 101, c: 193, g: 51 },
+  // Recalculado por porciones (el PDF decía 1615 kcal · 101P / 193C / 51G).
+  macros:    { kcal: 1487, p: 94, c: 181, g: 43 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'3.0' },
     { label:'💧 Descanso',      valor:'2.5' },
@@ -288,7 +289,7 @@ const PATIENT = {
   ],
 
   comidas: [
-    { id:'des', nombre:'☀️ Desayuno', kcal:440, p:null, c:null, g:null, grupos:[
+    { id:'des', nombre:'☀️ Desayuno', kcal:376, p:16, c:60, g:8, grupos:[
       { label:'Escoge 02 · Carbohidrato', max:2, ops:[
         '1 tortilla rapidita',
         '1 rebanada de pan de molde o de camote (30 g)',
@@ -313,7 +314,7 @@ const PATIENT = {
       ]},
     ], nota:'Puedes reemplazar la palta o los frutos secos por 8 aceitunas.<br>Puedes agregar 200 ml de leche fresca Slim a tu desayuno o a tus preparaciones.<br>Puedes añadir mostaza.<br>Puedes usar miel de maple sin azúcar.' },
 
-    { id:'snk', nombre:'🍎 Snack Media Tarde', kcal:165, p:null, c:null, g:null, grupos:[
+    { id:'snk', nombre:'🍎 Snack Media Tarde', kcal:177, p:12, c:21, g:5, grupos:[
       { label:'Escoge 01 · Fruta', max:1, ops:[
         '1 porción de fruta (ver especificaciones)',
       ]},
@@ -327,7 +328,7 @@ const PATIENT = {
       ]},
     ], nota:'Puedes reemplazar este snack por 1 paquete de galletas NutriCo + 1 Gloria Pro Day.' },
 
-    { id:'alm', nombre:'🥗 Almuerzo', kcal:506, p:null, c:null, g:null, grupos:[
+    { id:'alm', nombre:'🥗 Almuerzo', kcal:467, p:33, c:50, g:15, grupos:[
       { label:'Escoge 03 · Carbohidrato', max:3, ops:[
         '60 g de arroz',
         '90 g de papa, camote o betarraga',
@@ -356,7 +357,7 @@ const PATIENT = {
       ]},
     ], nota:'Puedes añadir mostaza.<br>Puedes agregar 2 cdas de las salsas bajas en calorías (ver especificaciones).<br>Ten en cuenta el aceite que usan en las preparaciones de casa como parte de tus porciones de grasa<br>Puedes reemplazar tu almuerzo por 1 Flat Chicken Salad, 1 Flat de Roast Beef o 1 Flat de Pavo de Silvestre.' },
 
-    { id:'cen', nombre:'🌙 Cena', kcal:506, p:null, c:null, g:null, grupos:[
+    { id:'cen', nombre:'🌙 Cena', kcal:467, p:33, c:50, g:15, grupos:[
       { label:'Escoge 03 · Carbohidrato', max:3, ops:[
         '90 g de papa, camote o betarraga',
         '60 g de arroz',
