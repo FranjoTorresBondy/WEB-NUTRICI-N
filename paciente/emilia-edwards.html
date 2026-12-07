@@ -258,7 +258,7 @@ const PATIENT = {
   fecha:     '07.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   // Recalculado por porciones (el plan 3 del 20.02.26 decía 1830 kcal y sus comidas sumaban 1827).
-  macros:    { kcal: 1766, p: 131, c: 225, g: 38 },
+  macros:    { kcal: 1705, p: 127, c: 225, g: 33 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'3.5' },
     { label:'💧 Descanso',      valor:'2.5' },
@@ -295,14 +295,14 @@ const PATIENT = {
   ],
 
   comidas: [
-    { id:'des', nombre:'☀️ Desayuno', kcal:505, p:27, c:70, g:13, grupos:[
+    { id:'des', nombre:'☀️ Desayuno', kcal:444, p:23, c:70, g:8, grupos:[
       { label:'Escoge 02 · Carbohidrato', max:2, ops:[
         '1 rebanada de pan de molde integral (30 g)',
         '20 g de cereales sin azúcar',
         '20 g de avena',
         '1 rapidita cero',
       ]},
-      { label:'Escoge 02 · Proteína', max:2, ops:[
+      { label:'Escoge 01 · Proteína', max:1, ops:[
         '2 huevos enteros',
         '50 g de pollo o atún + ¼ de palta (40 g)',
         '30 g de queso mozzarella Cuisine & Co + 1 cdta de aceite de oliva',
