@@ -243,7 +243,7 @@ const PATIENT = {
   ],
   // Plan 1 (19.11.26) · Descanso. kcal y macros de cada comida según el documento; total = suma.
   planBase: {
-    macros: { kcal:2517, p:177, c:301, g:69 },
+    macros: { kcal:2577, p:177, c:316, g:69 },
     comidas: [
       { id:'des', nombre:'☀️ Desayuno', kcal:470, p:32, c:67, g:11, grupos:[
         { label:'Escoge 02 · Carbohidrato', max:2, ops:[
@@ -267,7 +267,10 @@ const PATIENT = {
           '1 scoop de proteína + 1 porción de frutos secos (ver especificaciones)',
         ]},
       ], nota:'*Puedes reemplazar la palta por 25 g de queso Philadelphia.' },
-      { id:'snk-mm', nombre:'🥪 Snack Media Mañana', kcal:177, p:12, c:17, g:7, grupos:[
+      { id:'snk-mm', nombre:'🥪 Snack Media Mañana', kcal:237, p:12, c:32, g:7, grupos:[
+        { label:'Escoge 01 · Fruta', max:1, ops:[
+          '1 porción de fruta (ver especificaciones)',
+        ]},
         { label:'Escoge 01 · Proteína', max:1, ops:[
           '100 g de yogurt Quark',
           '50 g de pollo',
@@ -293,7 +296,7 @@ const PATIENT = {
       { id:'alm', nombre:'🥗 Almuerzo', kcal:885, p:66, c:96, g:25, grupos:[
         { label:'Escoge 05 · Carbohidrato (peso cocido)', max:5, ops:[
           '60 g de arroz',
-          '90 g de papa, camote o betarraga',
+          '90 g de papa o camote',
           '60 g de quinua',
           '100 g de menestra',
           '60 g de puré',
