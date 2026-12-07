@@ -88,6 +88,7 @@ section{padding:30px 0}
 @media(max-width:760px){.specs{grid-template-columns:1fr}}
 .spec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
 .spec h4{font-family:'Libre Franklin',sans-serif;font-size:15px;font-weight:600;color:var(--navy);margin-bottom:10px}
+.spec .sub-title{font-family:'IBM Plex Mono';font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin:12px 0 6px;font-weight:600}
 .spec ul{list-style:none}
 .spec li{font-size:12.5px;color:var(--muted);margin:7px 0;padding-left:16px;position:relative}
 .spec li::before{content:"•";position:absolute;left:0;color:var(--faint)}
@@ -178,7 +179,7 @@ const PATIENT = {
   nombre:   'Gessell\nRobles',
   sexo:     'f',
   nacimiento:'22.09.1987',
-  fecha:    '02.11.2026',
+  fecha:    '07.12.2026',
   tipoPlan: 'Recomposición · Hiperprotéico',
   macros:   { kcal: 1746, p: 110, c: 228, g: 47 },
   hidratacion: [
@@ -321,6 +322,14 @@ const PATIENT = {
     ], nota:'*O puedes adicionar al snack de media mañana: 1 porción de carbo + 1 porción de fruta. Agregar a la dieta de descanso los días de Thai.' },
   ],
   specs: [
+    { titulo:'🎄 Indicaciones para Navidad', items:[
+      '##Desayuno',
+      'Tu desayuno de siempre, pero con 1 porción de carbohidrato menos.',
+      '##Snack de media mañana',
+      '200 g de Quark + 200 g de berries.',
+      '##Almuerzo',
+      'Tu porción de proteína + 2 porciones de carbohidrato + 1 porción de grasa.',
+    ]},
     { titulo:'🥤 Bebidas', items:[
       'Agua, infusiones (manzanilla, anís, té, muña, hierba luisa, flor de Jamaica)',
       'Refrescos no azucarados: emoliente, agua de piña, agua de manzana',
@@ -481,7 +490,7 @@ function renderEval() {
 
 function renderSpecs() {
   const specsHtml = PATIENT.specs.map(s => {
-    const items = s.items.map(it => `<li>${it}</li>`).join('');
+    const items = s.items.map(it => it.startsWith('##') ? `<div class="sub-title">${it.slice(2)}</div>` : `<li>${it}</li>`).join('');
     return `<div class="spec"><h4>${s.titulo}</h4><ul>${items}</ul></div>`;
   }).join('');
   const notaHtml = PATIENT.notaSpecs
