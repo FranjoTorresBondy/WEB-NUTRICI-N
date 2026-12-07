@@ -259,7 +259,7 @@ const PATIENT = {
   fecha:     '07.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   // Recalculado por porciones (el plan 6 del 17.06.26 decía 2055 kcal · 163P / 229C / 55G).
-  macros:    { kcal: 1939, p: 140, c: 248, g: 43 },
+  macros:    { kcal: 2100, p: 139, c: 278, g: 48 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'4.0' },
     { label:'💧 Descanso',      valor:'3.0' },
@@ -337,11 +337,28 @@ const PATIENT = {
       ]},
     ], nota:'Puedes meter 1 porción de fruta (intercambiándola por una del desayuno).<br>Puedes escoger cualquier salsa baja en calorías (ver especificaciones). También puedes comprar Ketchup En Línea sin azúcar: máx. 2 cdas (20 g c/u).' },
 
-    { id:'snk', nombre:'🍎 Snack', kcal:255, p:27, c:30, g:3, grupos:[
-      { label:'Opción 01', max:1, ops:[
-        '1 porción de fruta (ver especificaciones) + 1 scoop de proteína Lab Nutrition (30 g) + 20 g de avena',
+    { id:'snk', nombre:'🍎 Snack Media Tarde', kcal:416, p:26, c:60, g:8, grupos:[
+      { label:'Escoge 02 · Fruta', max:2, ops:[
+        '1 porción de fruta (ver especificaciones)',
       ]},
-    ]},
+      { label:'Escoge 02 · Carbohidrato', max:2, ops:[
+        '20 g de avena (peso crudo)',
+        '1 rebanada de pan de molde integral',
+        '20 g de cereales de tu preferencia',
+        '20 g de granola',
+      ]},
+      { label:'Escoge 01 · Proteína', max:1, ops:[
+        '1 scoop de proteína Lab Nutrition (30 g)',
+        '100 g de pollo',
+        '200 g de yogurt Quark',
+        '60 g de queso mozzarella light',
+      ]},
+      { label:'Escoge 01 · Grasa', max:1, ops:[
+        '1 cdta de aceite de oliva',
+        '55 g de palta',
+        '1 porción de frutos secos (ver especificaciones)',
+      ]},
+    ], nota:'Si vas a comer pan de molde Vital Bimbo, 2 tajadas son 1 porción de carbohidrato.' },
 
     { id:'cen', nombre:'🌙 Cena', kcal:482, p:40, c:49, g:14, grupos:[
       { label:'Escoge 03 · Carbohidrato', max:3, ops:[
