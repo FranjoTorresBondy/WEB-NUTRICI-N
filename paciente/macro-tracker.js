@@ -23,6 +23,7 @@
   function gramosUnidad(it) {
     if (it.unidad === 'porcion') return 100;
     if (it.unidad === 'paquete') return num(it.paquete_g) || 100;
+    if (it.unidad === 'etiqueta') return num(it.porcion_g) || 100;
     return 1;
   }
 
@@ -52,20 +53,17 @@
     if (q.length < 2) { res.hidden = true; return; }
     timers[mid] = setTimeout(async () => {
       await supabaseReady;
-      const { data, error } = await _supabase.from('alimentos_db')
-        .select('nombre,kcal,prot,carbs,fat,paquete_g')
-        .eq('revisar', false)
-        .ilike('nombre', `%${q.replace(/[%_]/g, '')}%`)
-        .order('fuente').limit(20);
+      // Función en Supabase: primero peruanos/curados, luego base USA
+      const { data, error } = await _supabase.rpc('buscar_alimentos', { q: q.replace(/[%_\\]/g, '') });
       if (input.value.trim() !== q) return;
       res.innerHTML = error ? '<div class="mt-empty">No se pudo buscar. Intenta de nuevo.</div>'
         : !data.length ? '<div class="mt-empty">Sin resultados. Prueba con otra palabra.</div>'
         : data.map((a, i) => `<button type="button" class="mt-res" data-i="${i}">
-            <span>${esc(a.nombre)}</span><small>por 100 g: ${num(a.kcal)} kcal · P ${a.prot ?? '?'} · C ${a.carbs ?? '?'} · G ${a.fat ?? '?'}</small></button>`).join('');
+            <span>${esc(a.nombre)}</span><small>por 100 ${a.unidad === 'ml' ? 'ml' : 'g'}: ${num(a.kcal)} kcal · P ${a.prot ?? '?'} · C ${a.carbs ?? '?'} · G ${a.fat ?? '?'}</small></button>`).join('');
       res.querySelectorAll('.mt-res').forEach(b => b.addEventListener('click', () => {
         const a = data[+b.dataset.i];
         items[mid] = items[mid] || [];
-        items[mid].push({ nombre: a.nombre, gramos: 100, cantidad: 100, unidad: 'g', paquete_g: num(a.paquete_g) || null,
+        items[mid].push({ nombre: a.nombre, gramos: 100, cantidad: 100, unidad: 'g', base: a.unidad === 'ml' ? 'ml' : 'g', paquete_g: num(a.paquete_g) || null, porcion_g: num(a.porcion_g) || null,
           kcal_100: num(a.kcal), prot_100: num(a.prot), carbs_100: num(a.carbs), fat_100: num(a.fat) });
         input.value = ''; res.hidden = true;
         pintar(mid);
@@ -83,8 +81,9 @@
         <span class="mt-name">${esc(it.nombre)}</span>
         <input type="number" min="0" step="any" value="${it.cantidad ?? it.gramos}" aria-label="Cantidad" data-i="${i}">
         <select aria-label="Unidad" data-i="${i}">
-          <option value="g">g</option>
-          <option value="porcion" ${it.unidad === 'porcion' ? 'selected' : ''}>porción (100 g)</option>
+          <option value="g">${it.base || 'g'}</option>
+          <option value="porcion" ${it.unidad === 'porcion' ? 'selected' : ''}>100 ${it.base || 'g'}</option>
+          ${it.porcion_g ? `<option value="etiqueta" ${it.unidad === 'etiqueta' ? 'selected' : ''}>porción etiqueta (${it.porcion_g} ${it.base || 'g'})</option>` : ''}
           ${it.paquete_g ? `<option value="paquete" ${it.unidad === 'paquete' ? 'selected' : ''}>paquete (${it.paquete_g} g)</option>` : ''}
         </select>
         <span class="mt-kcal" id="mt-k-${mid}-${i}">${Math.round(macrosDe(it).kcal)} kcal</span>
