@@ -486,7 +486,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     new Date().toLocaleDateString('es-PE', { weekday:'long', day:'numeric', month:'long' });
 
   // Default date in registro
-  document.getElementById('regFecha').value = new Date().toISOString().split('T')[0];
+  document.getElementById('regFecha').value = hoyLocal();
+  document.getElementById('regFecha').addEventListener('change', cargarDia);
 
   // Auth guard
   const session = await requirePacienteAuth();
@@ -527,7 +528,7 @@ function switchPanel(id, btn) {
     loadEvolucion();
     chartsCreated = true;
   }
-  if (id === 'registro') loadRegistros();
+  if (id === 'registro') { loadRegistros(); if (!diaCargado) cargarDia(); }
   if (id === 'entrenamiento' && !_entLoaded) loadEntrenamiento();
 
   // close mobile sidebar
@@ -959,11 +960,11 @@ function renderRegistros(regs) {
           const items = val.map(it => {
             const f = (it.gramos||100)/100;
             const kcal = Math.round((it.kcal_100||0)*f);
-            return `<span style="font-size:12px;color:var(--cream-2)">${it.nombre} <span style="color:var(--cream-4)">${it.gramos}g · ${kcal} kcal</span></span>`;
+            return `<span style="font-size:12px;color:var(--cream-2)">${esc(it.nombre)} <span style="color:var(--cream-4)">${it.gramos}g · ${kcal} kcal</span></span>`;
           }).join('<br/>');
           return `<div class="reg-comida-row"><span class="reg-comida-label">${label}</span><div>${items}</div></div>`;
         }
-        return `<div class="reg-comida-row"><span class="reg-comida-label">${label}</span><span>${val}</span></div>`;
+        return `<div class="reg-comida-row"><span class="reg-comida-label">${label}</span><span>${esc(val)}</span></div>`;
       })
       .join('');
     const metaHtml = [
@@ -994,6 +995,44 @@ function renderRegistros(regs) {
 const SLOTS = ['desayuno','media_m','almuerzo','media_t','cena','pre_entreno','post_entreno'];
 let trackerData = {}; // { slot: [{id, nombre, gramos, kcal_100, prot_100, carbs_100, fat_100}] }
 let slotActivo = 'desayuno';
+let diaCargado = null;
+
+function hoyLocal() { return new Date().toLocaleDateString('en-CA'); }
+function esc(t) { return String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+async function cargarDia() {
+  const g = id => document.getElementById(id);
+  const fecha = g('regFecha').value;
+  diaCargado = null;
+  SLOTS.forEach(s => { trackerData[s] = []; renderSlot(s); });
+  calcTotales();
+  ['regAdherencia','regAgua','regNota'].forEach(id => { g(id).value = ''; });
+  if (!fecha || !pacienteData?.id) return;
+
+  await supabaseReady;
+  const { data, error } = await _supabase.from('registro_diario').select('*')
+    .eq('cliente_id', pacienteData.id).eq('fecha', fecha).maybeSingle();
+  if (g('regFecha').value !== fecha) return;
+  if (error) { showToast('No se pudo cargar el día: ' + error.message, 'error'); return; }
+
+  let n = 0;
+  SLOTS.forEach(s => {
+    const v = data?.[s];
+    // Registros antiguos guardaban la comida como texto libre
+    const items = Array.isArray(v) ? v : v ? [{ nombre: v, gramos: 100, kcal_100: 0, prot_100: 0, carbs_100: 0, fat_100: 0 }] : [];
+    const previos = trackerData[s];
+    trackerData[s] = items.map(it => ({ ...it, id: ++n })).concat(previos);
+    renderSlot(s);
+  });
+  calcTotales();
+  if (data) {
+    if (!g('regAdherencia').value) g('regAdherencia').value = data.adherencia ?? '';
+    if (!g('regAgua').value) g('regAgua').value = data.agua_litros ?? '';
+    if (!g('regNota').value) g('regNota').value = data.nota ?? '';
+  }
+  diaCargado = fecha;
+}
+
 let searchTimer = null;
 
 SLOTS.forEach(s => { trackerData[s] = []; });
@@ -1029,18 +1068,23 @@ async function buscarAlimento() {
   if (q.length < 2) { res.style.display = 'none'; return; }
   searchTimer = setTimeout(async () => {
     await supabaseReady;
-    const { data } = await _supabase
+    const { data, error } = await _supabase
       .from('alimentos_db')
-      .select('id,nombre,kcal,prot,carbs,fat')
+      .select('id,nombre,kcal,prot,carbs,fat,paquete_g')
+      .eq('revisar', false)
       .ilike('nombre', `%${q}%`)
-      .limit(8);
-    if (!data || data.length === 0) {
+      .order('fuente')
+      .limit(20);
+    if (document.getElementById('alimentoBuscar').value.trim() !== q) return;
+    if (error) {
+      res.innerHTML = '<div class="alim-no-result">No se pudo buscar. Intenta de nuevo.</div>';
+    } else if (!data || data.length === 0) {
       res.innerHTML = '<div class="alim-no-result">Sin resultados</div>';
     } else {
       res.innerHTML = data.map(a => `
-        <div class="alim-result-row" onclick="agregarAlimento(${JSON.stringify(a).replace(/"/g,'&quot;')})">
-          <span class="alim-result-name">${a.nombre}</span>
-          <span class="alim-result-macro">${a.kcal} kcal · P${a.prot}g C${a.carbs}g G${a.fat}g</span>
+        <div class="alim-result-row" onclick="agregarAlimento(${esc(JSON.stringify(a))})">
+          <span class="alim-result-name">${esc(a.nombre)}</span>
+          <span class="alim-result-macro">por 100 g: ${a.kcal} kcal · P${a.prot ?? '?'}g C${a.carbs ?? '?'}g G${a.fat ?? '?'}g</span>
         </div>
       `).join('');
     }
@@ -1053,10 +1097,13 @@ function agregarAlimento(a) {
     id: Date.now(),
     nombre: a.nombre,
     gramos: 100,
-    kcal_100: a.kcal,
-    prot_100: a.prot,
-    carbs_100: a.carbs,
-    fat_100: a.fat,
+    cantidad: 100,
+    unidad: 'g',
+    paquete_g: Number(a.paquete_g) || null,
+    kcal_100: Number(a.kcal) || 0,
+    prot_100: Number(a.prot) || 0,
+    carbs_100: Number(a.carbs) || 0,
+    fat_100: Number(a.fat) || 0,
   };
   trackerData[slotActivo].push(item);
   document.getElementById('alimentoBuscar').value = '';
@@ -1071,9 +1118,29 @@ function quitarAlimento(slot, id) {
   calcTotales();
 }
 
+function gramosUnidad(item) {
+  if (item.unidad === 'porcion') return 100;
+  if (item.unidad === 'paquete') return item.paquete_g || 100;
+  return 1;
+}
+
+function onUnidadChange(slot, id, unidad) {
+  const item = trackerData[slot].find(x => x.id === id);
+  if (!item) return;
+  item.unidad = unidad;
+  item.cantidad = unidad === 'g' ? item.gramos : 1;
+  item.gramos = +(item.cantidad * gramosUnidad(item)).toFixed(1);
+  renderSlot(slot);
+  calcTotales();
+}
+
 function onGramosChange(slot, id, val) {
   const item = trackerData[slot].find(x => x.id === id);
-  if (item) item.gramos = parseFloat(val) || 0;
+  if (item) {
+    item.cantidad = Math.max(0, parseFloat(val) || 0);
+    item.gramos = +(item.cantidad * gramosUnidad(item)).toFixed(1);
+    document.getElementById(`kcal-${slot}-${id}`).textContent = calcItemMacros(item).kcal + ' kcal';
+  }
   calcSlotMacros(slot);
   calcTotales();
 }
@@ -1116,17 +1183,21 @@ function renderSlot(slot) {
   const container = document.getElementById('items-' + slot);
   if (!container) return;
   const items = trackerData[slot];
-  if (items.length === 0) { container.innerHTML = ''; return; }
+  if (items.length === 0) { container.innerHTML = ''; calcSlotMacros(slot); return; }
   container.innerHTML = items.map(item => {
     const m = calcItemMacros(item);
     return `
       <div class="slot-item">
-        <span class="slot-item-name">${item.nombre}</span>
-        <input class="slot-item-gramos" type="number" value="${item.gramos}" min="1" max="2000"
+        <span class="slot-item-name">${esc(item.nombre)}</span>
+        <input class="slot-item-gramos" type="number" value="${item.cantidad ?? item.gramos}" min="0" step="any" aria-label="Cantidad"
           onchange="onGramosChange('${slot}', ${item.id}, this.value)"
           oninput="onGramosChange('${slot}', ${item.id}, this.value)" />
-        <span class="slot-item-g">g</span>
-        <span class="slot-item-macros">${m.kcal} kcal</span>
+        <select class="slot-item-unidad" aria-label="Unidad" onchange="onUnidadChange('${slot}', ${item.id}, this.value)">
+          <option value="g">g</option>
+          <option value="porcion" ${item.unidad === 'porcion' ? 'selected' : ''}>porción (100 g)</option>
+          ${item.paquete_g ? `<option value="paquete" ${item.unidad === 'paquete' ? 'selected' : ''}>paquete (${item.paquete_g} g)</option>` : ''}
+        </select>
+        <span class="slot-item-macros" id="kcal-${slot}-${item.id}">${m.kcal} kcal</span>
         <button class="slot-item-del" onclick="quitarAlimento('${slot}', ${item.id})" title="Quitar">×</button>
       </div>
     `;
@@ -1141,6 +1212,8 @@ async function guardarRegistro() {
   const g = id => document.getElementById(id);
   const fecha = g('regFecha').value;
   if (!fecha) { showToast('Selecciona una fecha', 'error'); btn.disabled = false; btn.textContent = 'Guardar registro'; return; }
+
+  if (pacienteData?.id && diaCargado !== fecha) { showToast('El día aún no cargó. Espera un momento o recarga la página.', 'error'); btn.disabled = false; btn.textContent = 'Guardar registro'; return; }
 
   // Calcular totales
   let kcal_total=0, prot_total=0, carbs_total=0, fat_total=0;
@@ -1178,9 +1251,6 @@ async function guardarRegistro() {
     showToast('Error al guardar: ' + error.message, 'error');
   } else {
     showToast('Registro guardado ✓', 'success');
-    SLOTS.forEach(s => { trackerData[s] = []; renderSlot(s); });
-    calcTotales();
-    ['regAdherencia','regAgua','regNota'].forEach(id => { g(id).value = ''; });
     loadRegistros();
   }
 

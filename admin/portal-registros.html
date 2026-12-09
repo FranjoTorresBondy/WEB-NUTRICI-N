@@ -268,7 +268,7 @@ function renderRegistro(clienteId, nombre, fecha, reg) {
     <div class="meal-item">
       <div class="meal-label">${m.label}</div>
       ${reg?.[m.key]
-        ? `<div class="meal-text">${escHtml(reg[m.key])}</div>`
+        ? `<div class="meal-text">${mealToHtml(reg[m.key])}</div>`
         : `<div class="meal-empty">No registrado</div>`}
     </div>`).join('');
 
@@ -297,6 +297,7 @@ function renderRegistro(clienteId, nombre, fecha, reg) {
 
     ${reg ? `
     <div class="reg-card">
+      ${Number(reg.kcal_total) ? `<div class="meal-label" style="margin-bottom:12px">${Number(reg.kcal_total)} kcal · P ${Number(reg.prot_total)} g · C ${Number(reg.carbs_total)} g · G ${Number(reg.fat_total)} g</div>` : ''}
       <div class="meals-grid">${mealHtml}</div>
       ${(adherenciaVal || reg.agua_litros) ? `<hr class="divider"><div class="meta-row">${adherenciaHtml}${aguaHtml}</div>` : ''}
       ${reg.nota ? `<hr class="divider"><div><div class="meal-label" style="margin-bottom:6px">Nota del paciente</div><div class="nota-box">${escHtml(reg.nota)}</div></div>` : ''}
@@ -342,7 +343,16 @@ function jumpDate(val) {
   if (p) loadRegistro(selectedId, p.nombre, currentDate);
 }
 
-function todayISO() { return new Date().toISOString().split('T')[0]; }
+function todayISO() { return new Date().toLocaleDateString('en-CA'); }
+
+function mealToHtml(v) {
+  if (!Array.isArray(v)) return escHtml(String(v));
+  return v.map(it => {
+    const kcal = Math.round((Number(it.kcal_100) || 0) * (Number(it.gramos) || 0) / 100);
+    return `${escHtml(String(it.nombre ?? ''))} — ${Number(it.gramos) || 0} g · ${kcal} kcal`;
+  }).join('<br>');
+}
+
 
 function fmtFecha(f) {
   if (!f) return '—';

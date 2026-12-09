@@ -221,6 +221,8 @@
 const SB_URL = 'https://hmnjtbruliluctslkndq.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhtbmp0YnJ1bGlsdWN0c2xrbmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDcwODMzMzAsImV4cCI6MjA2MjY1OTMzMH0.5H_HUBMxoNqfxZUSWTOIjxr5EjSKE5dRPWn0AXJHSEE';
 const _supabase = supabase.createClient(SB_URL, SB_KEY);
+// Cliente aparte: signUp reemplazaría la sesión del admin por la del paciente
+const _signupClient = supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "signup-paciente" } });
 
 // ── AUTH ──
 (async () => {
@@ -370,7 +372,7 @@ async function confirmarAccion() {
     // Como usamos anon key, usamos signUp — el usuario queda pendiente de confirmación
     // Para un flujo sin confirmación, necesitas Service Role Key en un edge function
     // Por ahora: signUp + guardar auth_user_id cuando confirme
-    const { data, error } = await _supabase.auth.signUp({
+    const { data, error } = await _signupClient.auth.signUp({
       email, password: pass,
       options: { data: { role: 'paciente', nombre: document.getElementById('modalPatientName').textContent } }
     });

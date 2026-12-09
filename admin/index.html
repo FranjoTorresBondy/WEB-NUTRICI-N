@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="/admin/admin.css" />
 </head>
 <body>
 
@@ -47,7 +47,7 @@
 
 <!-- Supabase SDK -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="admin.js"></script>
+<script src="/admin/admin.js"></script>
 <script>
   // LOGIN LOGIC
   const form = document.getElementById('loginForm');
@@ -58,7 +58,7 @@
   (async () => {
     await supabaseReady;
     const { data: { session } } = await _supabase.auth.getSession();
-    if (session) window.location.href = 'dashboard.html';
+    if (session) window.location.href = '/admin/dashboard.html';
   })();
 
   form.addEventListener('submit', async (e) => {
@@ -78,7 +78,7 @@
       loginBtn.disabled = false;
       loginBtn.textContent = 'Ingresar';
     } else {
-      window.location.href = 'dashboard.html';
+      window.location.href = '/admin/dashboard.html';
     }
   });
 

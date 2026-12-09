@@ -755,9 +755,18 @@ canvas { display: block; width: 100% !important; }
   color: var(--cream); font-size: 13px; text-align: center;
   outline: none;
 }
-.slot-item-g {
-  font-size: 11px; color: var(--cream-3);
+.slot-item-unidad {
+  background: var(--bg-3); color: var(--cream-2);
+  border: 1px solid var(--border-l); border-radius: 6px;
+  padding: 4px 6px; font-size: 12px;
 }
+@media (max-width: 600px) {
+  .slot-item { flex-wrap: wrap; }
+  .slot-item-name { flex-basis: 100%; white-space: normal; }
+  .macro-totales-bar { flex-wrap: wrap; }
+  .macro-total-date { flex-basis: 100%; border-left: none; border-top: 1px solid var(--border); }
+}
+.alimento-results { max-height: 360px; overflow-y: auto; }
 .slot-item-macros {
   font-size: 11px; color: var(--gold); font-weight: 600;
   min-width: 60px; text-align: right;
