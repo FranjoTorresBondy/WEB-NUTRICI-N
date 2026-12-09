@@ -63,12 +63,14 @@ function _todayStr() {
 
 // Contador de kcal y macros por comida: se carga en todas las páginas de paciente
 (function () {
-  if (document.querySelector('script[src*="macro-tracker"]')) return;
+  // (también las fotos de progreso)
   const cargar = () => {
-    if (document.querySelector('script[src*="macro-tracker"]')) return;
-    const s = document.createElement('script');
-    s.src = 'macro-tracker.js';
-    document.body.appendChild(s);
+    ['macro-tracker', 'progreso-fotos'].forEach(n => {
+      if (document.querySelector(`script[src*="${n}"]`)) return;
+      const s = document.createElement('script');
+      s.src = n + '.js';
+      document.body.appendChild(s);
+    });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cargar);
   else cargar();
