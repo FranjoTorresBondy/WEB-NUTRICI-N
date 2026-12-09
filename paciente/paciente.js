@@ -58,8 +58,21 @@ const _notesDraft = {};   // mealId → string
 const _PHOTO_MAX = 10;
 
 function _todayStr() {
-  return new Date().toISOString().slice(0, 10);
+  return new Date().toLocaleDateString('en-CA'); // fecha local (Perú), no UTC
 }
+
+// Contador de kcal y macros por comida: se carga en todas las páginas de paciente
+(function () {
+  if (document.querySelector('script[src*="macro-tracker"]')) return;
+  const cargar = () => {
+    if (document.querySelector('script[src*="macro-tracker"]')) return;
+    const s = document.createElement('script');
+    s.src = 'macro-tracker.js';
+    document.body.appendChild(s);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cargar);
+  else cargar();
+}());
 
 function _noteKey(slug, mealId) {
   return `${slug}-note-${_todayStr()}-${mealId}`;
