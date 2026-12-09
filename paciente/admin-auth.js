@@ -27,14 +27,19 @@
 
   var tapa = document.createElement('div');
   tapa.id = 'admin-auth';
-  tapa.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#f6f4ef;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;padding:16px';
+  tapa.style.cssText = 'position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at top,#1a1408 0%,#080808 60%);display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif;padding:16px;color:#f0f0f0';
+  var campo = 'background:#1c1c1c;border:1px solid #2a2a2a;border-radius:10px;color:#f0f0f0;font-size:15px;padding:13px 14px;font-family:inherit;outline:none;width:100%;box-sizing:border-box';
   tapa.innerHTML =
-    '<form style="background:#fff;border-radius:14px;padding:28px;max-width:340px;width:100%;box-shadow:0 6px 30px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:12px">' +
-    '<h2 style="margin:0 0 4px;font-size:20px">Acceso admin</h2>' +
-    '<input type="email" name="e" placeholder="Correo" autocomplete="username" required style="padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px">' +
-    '<input type="password" name="p" placeholder="Contraseña" autocomplete="current-password" required style="padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px">' +
-    '<button style="padding:12px;border:0;border-radius:8px;background:#1f3d2b;color:#fff;font-size:15px;cursor:pointer">Entrar</button>' +
-    '<div class="msg" style="font-size:13px;color:#b42318;min-height:16px">Verificando…</div></form>';
+    '<style>#admin-auth input:focus{border-color:#C4973A!important}#admin-auth button:hover{filter:brightness(1.1)}</style>' +
+    '<form style="background:#141414;border:1px solid #2a2a2a;border-top:2px solid #C4973A;border-radius:16px;padding:34px 28px;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:14px">' +
+    '<div style="text-align:center;margin-bottom:6px">' +
+    '<div style="width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:rgba(196,151,58,.12);border:1px solid rgba(196,151,58,.35);display:flex;align-items:center;justify-content:center;font-family:\'Chakra Petch\',sans-serif;font-weight:700;font-size:19px;color:#C4973A">FT</div>' +
+    '<div style="font-family:\'Chakra Petch\',sans-serif;font-size:22px;font-weight:700;color:#C4973A;letter-spacing:.5px">PANEL ADMIN</div>' +
+    '<div style="font-size:13px;color:#888;margin-top:4px">Franjo Torres · Nutrición y entrenamiento</div></div>' +
+    '<input type="email" name="e" placeholder="Correo" autocomplete="username" required style="' + campo + '">' +
+    '<input type="password" name="p" placeholder="Contraseña" autocomplete="current-password" required style="' + campo + '">' +
+    '<button style="margin-top:4px;padding:13px;border:0;border-radius:10px;background:#C4973A;color:#000;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Entrar</button>' +
+    '<div class="msg" style="font-size:13px;color:#ef5350;min-height:16px;text-align:center">Verificando…</div></form>';
 
   function montar() { if (!document.getElementById('admin-auth')) document.body.appendChild(tapa); }
   if (document.body) montar(); else document.addEventListener('DOMContentLoaded', montar);
