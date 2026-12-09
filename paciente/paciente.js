@@ -194,10 +194,10 @@ async function guardarDia() {
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
         const ext = file.name.split('.').pop() || 'jpg';
-        const path = `${slug}/${fecha}/${mealId}-${i}.${ext}`;
+        const path = `${slug}/${fecha}/${mealId}-${Date.now()}-${i}.${ext}`;
         const { error: upErr } = await _supabase.storage
           .from('fotos-comidas')
-          .upload(path, file, { upsert: true, contentType: file.type });
+          .upload(path, file, { upsert: false, contentType: file.type });
         if (!upErr) {
           const { data: urlData } = _supabase.storage.from('fotos-comidas').getPublicUrl(path);
           urls.push(urlData.publicUrl);
@@ -219,6 +219,11 @@ async function guardarDia() {
         .rpc('leer_registro', { p_slug: slug, p_fecha: fecha });
       if (prevErr) throw prevErr;
       const ant = previo || {};
+      // Fotos: se suman a las que ya había en esa comida
+      Object.keys(datos.fotos || {}).forEach(mid => {
+        const previas = [].concat((ant.fotos || {})[mid] || []);
+        datos.fotos[mid] = previas.concat(datos.fotos[mid].filter(u => !previas.includes(u)));
+      });
       ['resumen', 'notas', 'fotos'].forEach(k => {
         const unido = { ...(ant[k] || {}), ...(datos[k] || {}) };
         if (Object.keys(unido).length) datos[k] = unido;

@@ -44,6 +44,24 @@
   function montar() { if (!document.getElementById('admin-auth')) document.body.appendChild(tapa); }
   if (document.body) montar(); else document.addEventListener('DOMContentLoaded', montar);
 
+  // Fotos de comidas (bucket privado): cambia el enlace público guardado por uno firmado de 1 hora
+  function verFotosPrivadas(sb) {
+    var RE = /\/storage\/v1\/object\/public\/fotos-comidas\/([^?#]+)/;
+    function firmar(img) {
+      var m = (img.getAttribute('src') || '').match(RE);
+      if (!m || img.dataset.firmada) return;
+      img.dataset.firmada = '1';
+      img.style.visibility = 'hidden';
+      sb.storage.from('fotos-comidas').createSignedUrl(decodeURIComponent(m[1]), 3600).then(function (r) {
+        if (r.data && r.data.signedUrl) img.src = r.data.signedUrl;
+        img.style.visibility = '';
+      });
+    }
+    function revisar() { document.querySelectorAll('img[src*="/fotos-comidas/"]').forEach(firmar); }
+    new MutationObserver(revisar).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+    revisar();
+  }
+
   function listo(fn) { if (window.supabase) fn(); else setTimeout(function () { listo(fn); }, 50); }
   listo(async function () {
     var sb = window.supabase.createClient(URL_SB, ANON);
@@ -51,7 +69,7 @@
     var ses = (await sb.auth.getSession()).data.session;
     if (ses) {
       var r = await sb.rpc('es_admin');
-      if (r.data === true) { tapa.remove(); return; }
+      if (r.data === true) { tapa.remove(); verFotosPrivadas(sb); return; }
       await sb.auth.signOut();
     }
     msg.textContent = '';
