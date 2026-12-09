@@ -6,6 +6,7 @@
   const SB_URL  = 'https://hmnjtbruliluctslkndq.supabase.co';
   const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhtbmp0YnJ1bGlsdWN0c2xrbmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE0NjAxNjksImV4cCI6MjA5NzAzNjE2OX0.IYmCcvjdlbH1L0QoSoGIpwudRehSQINR1hNoWG02Cc4';
   const HEADERS = { 'Content-Type':'application/json', apikey:SB_ANON, Authorization:'Bearer '+SB_ANON };
+  const rpc=(fn,args)=>fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:HEADERS,body:JSON.stringify(args)});
 
   let _sb=null, _pesos=[], _editId=null;
 
@@ -74,7 +75,7 @@
   }
 
   async function loadPesos(){
-    const r=await fetch(`${SB_URL}/rest/v1/registros_peso?paciente_slug=eq.${encodeURIComponent(PATIENT.slug)}&order=fecha.asc`,{headers:HEADERS});
+    const r=await rpc('listar_pesos',{p_slug:PATIENT.slug});
     _pesos=r.ok?(await r.json()):[];
     renderList();
     renderChart();
@@ -165,14 +166,8 @@
     const btn=document.getElementById('peso-submit-btn');
     btn.disabled=true; btn.textContent='Guardando...';
     const body={paciente_slug:PATIENT.slug,fecha,peso,nota:nota||null};
-    let ok=false;
-    if(_editId){
-      const r=await fetch(`${SB_URL}/rest/v1/registros_peso?id=eq.${_editId}`,{method:'PATCH',headers:{...HEADERS,Prefer:'return=minimal'},body:JSON.stringify(body)});
-      ok=r.ok;
-    } else {
-      const r=await fetch(`${SB_URL}/rest/v1/registros_peso`,{method:'POST',headers:{...HEADERS,Prefer:'return=minimal'},body:JSON.stringify(body)});
-      ok=r.ok;
-    }
+    const r=await rpc('guardar_peso',{p_slug:PATIENT.slug,p_id:_editId||null,p_fecha:fecha,p_peso:peso,p_nota:nota||null});
+    const ok=r.ok;
     btn.disabled=false; btn.textContent='Guardar';
     showMsg(ok?'✓ Guardado':'✗ Error al guardar',ok);
     if(ok){cancelEdit();_pesos=[];await loadPesos();}
@@ -192,7 +187,7 @@
 
   window._pesoDel=async function(id){
     if(!confirm('¿Eliminar este registro?')) return;
-    const r=await fetch(`${SB_URL}/rest/v1/registros_peso?id=eq.${id}`,{method:'DELETE',headers:HEADERS});
+    const r=await rpc('borrar_peso',{p_slug:PATIENT.slug,p_id:id});
     if(r.ok){_pesos=[];await loadPesos();}
   };
 

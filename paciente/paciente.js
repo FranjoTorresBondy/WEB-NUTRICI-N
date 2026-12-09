@@ -203,10 +203,9 @@ async function guardarDia() {
     // Si el día ya tenía registro, se conservan las comidas que no se volvieron a marcar
     if (window.macroTracker) {
       const { data: previo, error: prevErr } = await _supabase
-        .from('registros_diarios').select('datos')
-        .eq('paciente', slug).eq('fecha', fecha).maybeSingle();
+        .rpc('leer_registro', { p_slug: slug, p_fecha: fecha });
       if (prevErr) throw prevErr;
-      const ant = previo?.datos || {};
+      const ant = previo || {};
       ['resumen', 'notas', 'fotos'].forEach(k => {
         const unido = { ...(ant[k] || {}), ...(datos[k] || {}) };
         if (Object.keys(unido).length) datos[k] = unido;
@@ -215,8 +214,7 @@ async function guardarDia() {
 
     // Save to Supabase
     const { error } = await _supabase
-      .from('registros_diarios')
-      .upsert({ paciente: slug, fecha, datos }, { onConflict: 'paciente,fecha' });
+      .rpc('guardar_registro', { p_slug: slug, p_fecha: fecha, p_datos: datos });
 
     if (error) throw error;
     showToast(fecha === ((typeof window._fechaRegistro === 'function') ? new Date().toLocaleDateString('en-CA') : _todayStr()) ? '✅ Registro del día guardado' : `✅ Registro del ${fecha.split('-').reverse().join('/')} guardado`, 'success');

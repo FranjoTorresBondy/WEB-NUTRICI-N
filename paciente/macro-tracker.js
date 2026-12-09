@@ -127,9 +127,9 @@
     await supabaseReady;
     const slug = (typeof PATIENT !== 'undefined') ? PATIENT.slug : null;
     if (!slug) return;
-    const { data, error } = await _supabase.from('registros_diarios').select('datos')
-      .eq('paciente', slug).eq('fecha', fecha).maybeSingle();
+    const { data: datosDia, error } = await _supabase.rpc('leer_registro', { p_slug: slug, p_fecha: fecha });
     if (error || fecha !== fechaSel) return;
+    const data = datosDia ? { datos: datosDia } : null;
     const res = data?.datos?.resumen || {};
     const n = Object.values(res).reduce((t, a) => t + (a?.length || 0), 0);
     infoDia = data ? `Ya registraste este día${n ? ` (${n} ${n === 1 ? 'opción' : 'opciones'})` : ''}. Lo que guardes se suma.` : '';

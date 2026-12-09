@@ -515,7 +515,7 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-h
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin-auth.js"></script>
 <script>
 const SB_URL  = 'https://hmnjtbruliluctslkndq.supabase.co';
 const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhtbmp0YnJ1bGlsdWN0c2xrbmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE0NjAxNjksImV4cCI6MjA5NzAzNjE2OX0.IYmCcvjdlbH1L0QoSoGIpwudRehSQINR1hNoWG02Cc4';
@@ -555,7 +555,7 @@ const TODOS_PACIENTES = {
   'simone':'simone-krehof',
   'alexandra.lossio':'alexandra-lossio',
   'renzo.cano':'renzo-cano',
-  'jorge.aparcana':'jorge-aparcana','gonzalo.fernandez':'gonzalo-fernandez','ramon.abensur':'ramon-abensur','ana.paula.meier':'ana-paula-meier','natalia.bendezu':'natalia-bendezu','sebastian.casanova':'sebastian-casanova','emilia.edwards':'emilia-edwards','juanfra':'juanfra','albita.penagos':'albita-penagos',
+  'jorge.aparcana':'jorge-aparcana','gonzalo.fernandez':'gonzalo-fernandez','ramon.abensur':'ramon-abensur','ana.paula.meier':'ana-paula-meier','juanfra':'juanfra','albita.penagos':'albita-penagos',
   'gonzalo.rivera':'gonzalo-rivera','valeria.joya':'valeria-joya','vanessa.alvarez':'vanessa-alvarez','teresa.alvarado':'teresa-alvarado','cesar.granda':'cesar-granda','diego.prado':'diego-prado','alessandra.monzon':'alessandra-monzon','paula.bonifaz':'paula-bonifaz'
 };
 // All slugs: values from TODOS_PACIENTES
@@ -817,34 +817,46 @@ async function loadRegistrosPac(){
   document.getElementById('dias-list').innerHTML=regData.map((r,i)=>{
     const d=r.datos||{};const res=d.resumen||{};const total=Object.values(res).reduce((s,a)=>s+(a?.length||0),0);
     const tieneNota=d.notas&&Object.keys(d.notas).length>0;
+    const kc=d.macros&&Object.keys(d.macros.comidas||{}).length?` · ${Math.round(+d.macros.kcal||0)} kcal`:'';
     return `<div class="dia-row" onclick="verDia(${i})">
       <div class="dia-fecha">${fFecha(r.fecha)}</div>
-      <div class="dia-resumen">${total>0?total+' opciones registradas':'Sin selecciones'}</div>
+      <div class="dia-resumen">${total>0?total+' opciones registradas':'Sin selecciones'}${kc}</div>
       ${tieneNota?'<span class="chip nota">📝 nota</span>':''}
       <button class="ver-btn">Ver →</button>
     </div>`;
   }).join('');
 }
 
-function verDia(i){
-  const r=regData[i];const d=r.datos||{};const res=d.resumen||{};const notas=d.notas||{};const fotos=d.fotos||{};
-  const mids=new Set([...Object.keys(res),...Object.keys(notas),...Object.keys(fotos)]);
-  document.getElementById('mdia-title').textContent=fNombre(currentSlug);
+function escR(t){return String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function macrosLinea(m){return `${Math.round(+m.kcal||0)} kcal · P ${Math.round(+m.p||0)} · C ${Math.round(+m.c||0)} · G ${Math.round(+m.g||0)}`;}
+function renderDia(slug,r){
+  const d=r.datos||{};const res=d.resumen||{};const notas=d.notas||{};const fotos=d.fotos||{};const mac=d.macros?.comidas||{};
+  const mids=new Set([...Object.keys(res),...Object.keys(notas),...Object.keys(fotos),...Object.keys(mac)]);
+  document.getElementById('mdia-title').textContent=fNombre(slug);
   document.getElementById('mdia-sub').textContent=fFecha(r.fecha);
   let html='';
+  if(d.macros&&Object.keys(mac).length)html+=`<div class="nota-block" style="margin-bottom:12px"><b>Total marcado:</b> ${macrosLinea(d.macros)}</div>`;
   if(!mids.size){html='<div style="color:var(--faint);font-size:13px;font-style:italic">Sin datos registrados</div>';}
   else mids.forEach(mid=>{
-    const label=COMIDA_LABELS[mid]||mid;const textos=res[mid]||[];const nota=notas[mid];const foto=fotos[mid];
-    html+=`<div class="meal-block"><div class="meal-block-head">${label}${textos.length?` <span class="chip ok">✓ ${textos.length}</span>`:''}</div><div class="meal-block-body">`;
-    if(textos.length)html+=`<ul class="sel-list">${textos.map(t=>`<li>${t}</li>`).join('')}</ul>`;
-    if(nota)html+=`<div class="nota-block">${nota}</div>`;
-    if(foto)html+=`<img src="${foto}" style="border-radius:6px;max-width:100%;max-height:180px;object-fit:cover;margin-top:4px">`;
-    if(!textos.length&&!nota&&!foto)html+='<div style="color:var(--faint);font-size:12px;font-style:italic">Sin registro</div>';
+    const label=COMIDA_LABELS[mid]||mid;const textos=res[mid]||[];const nota=notas[mid];
+    const foto=[].concat(fotos[mid]||[]);const ali=Array.isArray(mac[mid])?mac[mid]:[];
+    html+=`<div class="meal-block"><div class="meal-block-head">${escR(label)}${textos.length?` <span class="chip ok">✓ ${textos.length}</span>`:''}</div><div class="meal-block-body">`;
+    if(textos.length)html+=`<ul class="sel-list">${textos.map(t=>`<li>${escR(t)}</li>`).join('')}</ul>`;
+    if(ali.length){
+      const t={kcal:0,p:0,c:0,g:0};
+      html+=`<ul class="sel-list">${ali.map(it=>{const k=(+it.gramos||0)/100;t.kcal+=(+it.kcal_100||0)*k;t.p+=(+it.prot_100||0)*k;t.c+=(+it.carbs_100||0)*k;t.g+=(+it.fat_100||0)*k;
+        return `<li>${escR(it.nombre)} — ${+it.gramos||0} g · ${Math.round((+it.kcal_100||0)*k)} kcal</li>`;}).join('')}</ul>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px">${macrosLinea(t)}</div>`;
+    }
+    if(nota)html+=`<div class="nota-block">${escR(nota)}</div>`;
+    foto.forEach(u=>{if(/^https:\/\//.test(u))html+=`<img src="${escR(u)}" style="border-radius:6px;max-width:100%;max-height:180px;object-fit:cover;margin-top:4px">`;});
+    if(!textos.length&&!nota&&!foto.length&&!ali.length)html+='<div style="color:var(--faint);font-size:12px;font-style:italic">Sin registro</div>';
     html+='</div></div>';
   });
   document.getElementById('mdia-body').innerHTML=html;
   document.getElementById('modal-dia').classList.remove('hidden');
 }
+function verDia(i){renderDia(currentSlug,regData[i]);}
 
 /* ══ MONITOREO ══════════════════════════════════════════════ */
 async function loadMonitoreo(){
@@ -1330,35 +1342,18 @@ async function cargarDiarios(){
   document.getElementById('diarios-body').innerHTML=diariosData.map((r,i)=>{
     const d=r.datos||{};const res=d.resumen||{};const total=Object.values(res).reduce((s,a)=>s+(a?.length||0),0);
     const tieneNota=d.notas&&Object.keys(d.notas).length>0;
+    const kc=d.macros&&Object.keys(d.macros.comidas||{}).length?` · ${Math.round(+d.macros.kcal||0)} kcal`:'';
     return `<div style="display:grid;grid-template-columns:120px 1fr 1fr 70px 100px;padding:10px 18px;border-bottom:1px solid var(--line);align-items:center;cursor:pointer;transition:background .12s" onmouseover="this.style.background='var(--gold-pale)'" onmouseout="this.style.background=''" onclick="abrirModalDia(diariosData[${i}])">
       <div style="font-family:'IBM Plex Mono';font-size:11px;color:var(--muted)">${fFecha(r.fecha)}</div>
       <div style="font-weight:600;font-size:13px">${fNombre(r.paciente)}</div>
-      <div style="font-size:12px;color:var(--muted)">${total>0?total+' opciones':'Sin selecciones'}</div>
+      <div style="font-size:12px;color:var(--muted)">${total>0?total+' opciones':'Sin selecciones'}${kc}</div>
       <div>${tieneNota?'<span class="chip nota">📝</span>':'—'}</div>
       <div><button class="ver-btn">Ver →</button></div>
     </div>`;
   }).join('');
 }
 function abrirModalDia(r){
-  currentSlug=r.paciente; verDia({fecha:r.fecha,datos:r.datos});
-  // We'll just open the modal directly
-  const d=r.datos||{};const res=d.resumen||{};const notas=d.notas||{};const fotos=d.fotos||{};
-  const mids=new Set([...Object.keys(res),...Object.keys(notas),...Object.keys(fotos)]);
-  document.getElementById('mdia-title').textContent=fNombre(r.paciente);
-  document.getElementById('mdia-sub').textContent=fFecha(r.fecha);
-  let html='';
-  mids.forEach(mid=>{
-    const label=COMIDA_LABELS[mid]||mid;const textos=res[mid]||[];const nota=notas[mid];const foto=fotos[mid];
-    html+=`<div class="meal-block"><div class="meal-block-head">${label}</div><div class="meal-block-body">`;
-    if(textos.length)html+=`<ul class="sel-list">${textos.map(t=>`<li>${t}</li>`).join('')}</ul>`;
-    if(nota)html+=`<div class="nota-block">${nota}</div>`;
-    if(foto)html+=`<img src="${foto}" style="border-radius:6px;max-width:100%;max-height:180px;object-fit:cover">`;
-    if(!textos.length&&!nota&&!foto)html+='<div style="color:var(--faint);font-size:12px;font-style:italic">Sin registro</div>';
-    html+='</div></div>';
-  });
-  if(!mids.size)html='<div style="color:var(--faint);font-size:13px">Sin datos</div>';
-  document.getElementById('mdia-body').innerHTML=html;
-  document.getElementById('modal-dia').classList.remove('hidden');
+  currentSlug=r.paciente;renderDia(r.paciente,r);
 }
 
 /* ══ COMER FUERA ════════════════════════════════════════════ */
