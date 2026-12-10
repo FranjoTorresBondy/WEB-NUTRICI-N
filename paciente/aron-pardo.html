@@ -258,7 +258,7 @@ const PATIENT = {
   fecha:     '10.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   // Misma base que el plan de Jean Carrasco, sin pre entreno, día de fondo ni suplementación.
-  macros:    { kcal: 2137, p: 143, c: 255, g: 61 },
+  macros:    { kcal: 2213, p: 145, c: 270, g: 62 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'2.5' },
     { label:'💧 Descanso',      valor:'2.2' },
@@ -276,8 +276,8 @@ const PATIENT = {
   ],
 
   comidas: [
-    { id:'des', nombre:'☀️ Desayuno', kcal:405, p:17, c:61, g:11, grupos:[
-      { label:'Escoge 02 · Carbohidrato', max:2, ops:[
+    { id:'des', nombre:'☀️ Desayuno', kcal:481, p:19, c:76, g:12, grupos:[
+      { label:'Escoge 03 · Carbohidrato', max:3, ops:[
         '1 tortilla rapidita',
         '1 rebanada de pan de molde (30 g)',
         '20 g de avena (peso crudo)',
@@ -349,7 +349,6 @@ const PATIENT = {
         'Bistec',
         'Carne molida de bistec',
         'Lomo de cerdo',
-        'Langostinos',
       ]},
       { label:'Escoge 01 · Verduras', max:1, ops:[
         '150 g de verduras a tu preferencia (crudas o cocidas)',
@@ -359,9 +358,8 @@ const PATIENT = {
         '40 g de palta',
         '1 porción de frutos secos (ver especificaciones)',
         '8 aceitunas',
-        '1 cda al ras de tari',
       ]},
-    ], nota:'🌶️ Puedes hacerte un ají con rocoto, limón, sal y vinagre.' },
+    ]},
 
     { id:'snk', nombre:'🥤 Snack Media Tarde', kcal:234, p:13, c:32, g:6, grupos:[
       { label:'Escoge 01 · Carbohidrato', max:1, ops:[
@@ -410,7 +408,6 @@ const PATIENT = {
         'Bistec',
         'Carne molida de bistec',
         'Lomo de cerdo',
-        'Langostinos',
       ]},
       { label:'Escoge 03 · Grasa', max:3, ops:[
         '1 cdta de aceite de oliva',
@@ -418,7 +415,6 @@ const PATIENT = {
         '1 porción de frutos secos (ver especificaciones)',
         '8 aceitunas',
         '5 g de mantequilla',
-        '1 cda al ras de tari',
       ]},
       { label:'Escoge 01 · Verduras / Berries', max:1, ops:[
         '150 g de verduras cocidas',
