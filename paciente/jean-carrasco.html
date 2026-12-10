@@ -412,13 +412,26 @@ const PATIENT = {
       ]},
     ]},
 
-    { id:'pre', nombre:'⚡ Pre Entreno · P. Física', kcal:177, p:2, c:40, g:1, grupos:[
+    { id:'pre', nombre:'⚡ Pre Entreno · Running', kcal:177, p:2, c:40, g:1, grupos:[
       { label:'Escoge 01 · Solo días de entrenamiento', max:1, ops:[
         '250 ml de jugo de naranja + 1 cda de miel',
         '1 rebanada de pan de molde blanco + 2 cdas de mermelada',
         '1 plátano o 2 porciones de fruta (ver especificaciones) + 1 cda de miel',
       ]},
     ]},
+
+    { id:'fondo', nombre:'🏃 Día de Fondo · Nutrición por hora', kcal:null, p:null, c:null, g:null, grupos:[
+      { label:'Leve', max:1, ops:[
+        '30 g de Tailwind en 500 ml de agua + 1 gel SiS Isotonic',
+      ]},
+      { label:'Moderado / Intenso', max:1, ops:[
+        '30 g de Tailwind en 500 ml de agua + 2 geles SiS Isotonic o 1 gel SiS Beta Fuel + 2 pastillas de sal o 1 tab de electrolitos',
+      ]},
+      { label:'Muy intenso · Escoge 01', max:1, ops:[
+        '50 g de Tailwind en 750 ml de agua + 2 geles SiS Isotonic o 1 gel SiS Beta Fuel + 2 pastillas de sal o 1 tab de electrolitos',
+        '50 g de Tailwind en 750 ml de agua + 1 gel SiS Isotonic o 1 gel SiS Beta Fuel + 30 g de SiS Beta Fuel Chews + 2 tabs de electrolitos',
+      ]},
+    ], nota:'Agregar a la dieta de running. Las cantidades son por cada hora de fondo.<br>☕ Puedes meter 1 gel SiS con 150 mg de cafeína 30–40 min antes de tu tirada final del fondo.' },
   ],
 
   specs: [
