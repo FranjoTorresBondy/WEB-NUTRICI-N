@@ -266,6 +266,8 @@ const PATIENT = {
   semanas: 1,
 
   antro: null,
+  // Consulta virtual: sin pliegues ni perímetros.
+  datosBasicos: { fecha:'10.12.2026', peso:112.0, talla:187, imc:32.0 },
   antroHistorial: [],
 
   objetivos: [
@@ -765,7 +767,7 @@ function renderEval() {
   if (!a) {
     $('tab-eval').innerHTML = `<div class="wrap"><section>
       <div class="sec-h"><span class="ix">01</span><h2>Evaluación Nutricional</h2><div class="rule"></div></div>
-      <div class="card" style="max-width:640px"><p style="font-size:13px;color:var(--muted)">Evaluación antropométrica pendiente.</p></div>
+      <div class="card" style="max-width:640px">${PATIENT.datosBasicos ? `<p style="font-size:14px;margin:0 0 8px"><b>Peso:</b> ${PATIENT.datosBasicos.peso.toFixed(1)} kg · <b>Talla:</b> ${PATIENT.datosBasicos.talla} cm · <b>IMC:</b> ${PATIENT.datosBasicos.imc.toFixed(1)}</p><p style="font-size:13px;color:var(--muted);margin:0">Consulta virtual (${PATIENT.datosBasicos.fecha}): sin pliegues ni perímetros. Evaluación antropométrica completa pendiente.</p>` : `<p style="font-size:13px;color:var(--muted)">Evaluación antropométrica pendiente.</p>`}</div>
       <div class="sec-h" style="margin-top:32px"><span class="ix">02</span><h2>Objetivos</h2><div class="rule"></div></div>
       <div class="card" style="max-width:600px"><ul class="obj">${PATIENT.objetivos.map(o=>`<li>${o}</li>`).join('')}</ul></div>
     </section></div>`;
