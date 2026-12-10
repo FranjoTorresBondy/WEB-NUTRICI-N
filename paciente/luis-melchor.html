@@ -259,7 +259,7 @@ const PATIENT = {
   fecha:     '10.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   // Recalculado por porciones (el plan 1 del 10.12.26 decía 2060 kcal · 134P / 270C / 51G).
-  macros:    { kcal: 2170, p: 146, c: 284, g: 50 },
+  macros:    { kcal: 2238, p: 148, c: 299, g: 50 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'2.5' },
     { label:'💧 Descanso',      valor:'2.2' },
@@ -378,7 +378,16 @@ const PATIENT = {
       ]},
     ], nota:'🌶️ Puedes hacerte un ají con rocoto, limón, sal y vinagre.' },
 
-    { id:'snk-mt', nombre:'🥤 Snack Media Tarde', kcal:121, p:11, c:17, g:1, grupos:[
+    { id:'snk-mt', nombre:'🥤 Snack Media Tarde', kcal:189, p:13, c:32, g:1, grupos:[
+      { label:'Escoge 01 · Carbohidrato', max:1, ops:[
+        '1 tortilla rapidita',
+        '1 rebanada de pan de molde (30 g)',
+        '20 g de avena (peso crudo)',
+        '20 g de cereales Dyfferent, Mamalama o NutriCo',
+        '20 g de granola',
+        '3 unidades de Salmas',
+        '1 pan pita (30 g)',
+      ]},
       { label:'Escoge 01 · Fruta', max:1, ops:[
         '1 porción de fruta (ver especificaciones)',
       ]},
