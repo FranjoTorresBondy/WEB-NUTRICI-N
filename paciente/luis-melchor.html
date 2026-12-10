@@ -254,11 +254,12 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
 const PATIENT = {
   slug:      'luis-melchor',
   sexo:      'm',
+  nacimiento:'26.08.2001',
   nombre:    'Luis\nMelchor',
   fecha:     '10.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   // Recalculado por porciones (el plan 1 del 10.12.26 decía 2060 kcal · 134P / 270C / 51G).
-  macros:    { kcal: 1868, p: 131, c: 237, g: 44 },
+  macros:    { kcal: 2283, p: 148, c: 299, g: 55 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'2.5' },
     { label:'💧 Descanso',      valor:'2.2' },
@@ -271,8 +272,8 @@ const PATIENT = {
     s6:62.0, s8:93.0,
     brazRelaj:34.0, brazFlex:35.5, abdom:88.0, cadera:100.0, muslo:55.0, pantPer:36.5,
     diam: { humero:7.0, biEstiloideo:5.8, femur:10.0 },
-    // Faulkner (hombre) y Rocha. Sin masa muscular (Lee): falta la fecha de nacimiento.
-    pctGrasa:13.1, fatKg:10.5, pctOseo:15.1, oseoKg:12.1,
+    // Faulkner (hombre), Lee con su edad real (25.3 años, nac. 26.08.2001) y Rocha.
+    pctGrasa:13.1, fatKg:10.5, pctMusc:44.7, muscKg:35.7, pctOseo:15.1, oseoKg:12.1, imo:2.95,
     icc:0.88,
     somato:{ endo:3.0, meso:6.1, ecto:1.1 },
   },
@@ -280,7 +281,7 @@ const PATIENT = {
     { fecha:'08.12.2026', peso:80.0, talla:174.0, imc:26.4,
       tri:7.0, bi:4.0, sub:10.0, cresta:27.0, supra:13.0, abd:18.0, pierna:10.0, pant:4.0,
       brazRelaj:34.0, brazFlex:35.5, abdom:88.0, cadera:100.0, muslo:55.0, pantPer:36.5,
-      s6:62.0, s8:93.0, pctGrasa:13.1, fatKg:10.5, pctOseo:15.1, oseoKg:12.1, icc:0.88 },
+      s6:62.0, s8:93.0, pctGrasa:13.1, fatKg:10.5, pctMusc:44.7, muscKg:35.7, pctOseo:15.1, oseoKg:12.1, imo:2.95, icc:0.88 },
   ],
 
   objetivos: [
@@ -289,8 +290,8 @@ const PATIENT = {
   ],
 
   comidas: [
-    { id:'des', nombre:'☀️ Desayuno', kcal:376, p:16, c:60, g:8, grupos:[
-      { label:'Escoge 02 · Carbohidrato', max:2, ops:[
+    { id:'des', nombre:'☀️ Desayuno', kcal:557, p:20, c:90, g:13, grupos:[
+      { label:'Escoge 04 · Carbohidrato', max:4, ops:[
         '1 tortilla rapidita',
         '1 rebanada de pan de molde (30 g)',
         '20 g de avena (peso crudo)',
@@ -311,9 +312,16 @@ const PATIENT = {
         '100 g de Vakimú Quark o skyr + 1 porción de frutos secos (ver especificaciones)',
         '½ scoop de proteína + 1 porción de frutos secos (ver especificaciones)',
       ]},
+      { label:'Escoge 01 · Grasa', max:1, ops:[
+        '1 cdta de aceite de oliva',
+        '40 g de palta',
+        '1 porción de frutos secos (ver especificaciones)',
+        '8 aceitunas',
+        '5 g de mantequilla',
+      ]},
     ], nota:'Puedes reemplazar la palta o los frutos secos por 8 aceitunas o 5 g de mantequilla.' },
 
-    { id:'snk', nombre:'🍎 Snack', kcal:166, p:11, c:17, g:6, grupos:[
+    { id:'snk', nombre:'🍎 Snack Media Mañana', kcal:166, p:11, c:17, g:6, grupos:[
       { label:'Escoge 01 · Fruta', max:1, ops:[
         '1 porción de fruta (ver especificaciones)',
       ]},
@@ -360,6 +368,34 @@ const PATIENT = {
         '1 cda al ras de tari',
       ]},
     ], nota:'🌶️ Puedes hacerte un ají con rocoto, limón, sal y vinagre.' },
+
+    { id:'snk-mt', nombre:'🥤 Snack Media Tarde', kcal:234, p:13, c:32, g:6, grupos:[
+      { label:'Escoge 01 · Carbohidrato', max:1, ops:[
+        '1 tortilla rapidita',
+        '1 rebanada de pan de molde (30 g)',
+        '20 g de avena (peso crudo)',
+        '20 g de cereales Dyfferent, Mamalama o NutriCo',
+        '20 g de granola',
+        '3 unidades de Salmas',
+        '1 pan pita (30 g)',
+      ]},
+      { label:'Escoge 01 · Fruta', max:1, ops:[
+        '1 porción de fruta (ver especificaciones)',
+      ]},
+      { label:'Escoge 01 · Grasa', max:1, ops:[
+        '1 cdta de aceite de oliva',
+        '40 g de palta',
+        '1 porción de frutos secos (ver especificaciones)',
+        '8 aceitunas',
+      ]},
+      { label:'Escoge 01 · Proteína', max:1, ops:[
+        '100 g de yogurt Quark',
+        '½ scoop de proteína',
+        '50 g de pollo',
+        '½ lata de atún',
+        '30 g de mozzarella light',
+      ]},
+    ]},
 
     { id:'cen', nombre:'🌙 Cena', kcal:663, p:52, c:80, g:15, grupos:[
       { label:'Escoge 05 · Carbohidrato', max:5, ops:[
