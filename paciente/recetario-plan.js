@@ -49,6 +49,13 @@
   if (!COMIDAS().length) return;
 
   var R   = RECETARIO_CATALOG;
+  // PATIENT.excluirAlimentos: claves de RECETARIO_ALIMENTOS que el paciente no
+  // come (ej. ['huevo','yema']). Se ocultan las recetas que las lleven.
+  if (P.excluirAlimentos && P.excluirAlimentos.length) {
+    R = R.filter(function (rec) {
+      return !(rec.ing || []).some(function (i) { return P.excluirAlimentos.indexOf(i.a) !== -1; });
+    });
+  }
   var A   = RECETARIO_ALIMENTOS;
   var MOM = (typeof RECETARIO_MOMENTOS !== 'undefined') ? RECETARIO_MOMENTOS : {};
   var TOL = 60;                       // margen de kcal para considerar que entra
