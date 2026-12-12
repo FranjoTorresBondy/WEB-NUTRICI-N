@@ -617,7 +617,9 @@ function pintarEnlace() {
   const a = document.getElementById('linkPaciente');
   a.style.display = clienteData?.slug ? '' : 'none';
   if (!clienteData?.slug) return;
-  a.href = WEB_PACIENTES + clienteData.slug;
+  // En la versión de prueba de Vercel el enlace abre esa misma versión
+  const base = location.hostname.endsWith('.vercel.app') ? location.origin + '/paciente/' : WEB_PACIENTES;
+  a.href = base + clienteData.slug;
   a.textContent = '/paciente/' + clienteData.slug;
 }
 
