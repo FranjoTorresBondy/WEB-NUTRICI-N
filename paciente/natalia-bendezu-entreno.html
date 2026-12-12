@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natalia Bendezú — Plan de Entrenamiento</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Franklin:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080808;--bg2:#111111;--panel:#141414;--panel2:#1c1c1c;
+  --line:#2a2a2a;--ink:#f0f0f0;--muted:#888;--faint:#555;
+  --gold:#C4973A;--cyan:#4fc3f7;--green:#a5d6a7;--red:#ef5350;--orange:#ffb74d;
+  --purple:#ce93d8;--blue:#90caf9;
+  --shadow:0 1px 4px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1100px 520px at 50% -12%,rgba(196,151,58,.06),transparent 62%);background-attachment:fixed}
+.wrap{max-width:960px;margin:0 auto;padding:0 28px;position:relative}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:30px;height:1px;background:var(--gold)}
+h1{font-family:'Chakra Petch',sans-serif;font-weight:700;line-height:1.02;font-size:clamp(38px,7vw,78px);margin:14px 0 6px;color:#fff;letter-spacing:.02em;text-transform:uppercase}
+header.hero{padding:60px 0 36px}
+.subhead{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--muted);font-size:14px;margin-top:12px}
+.subhead b{color:var(--ink);font-weight:600}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:24px;transition:.2s}
+.back-link:hover{color:var(--gold)}
+section{padding:36px 0}
+.sec-h{display:flex;align-items:baseline;gap:16px;margin:0 0 20px}
+.sec-h h2{font-family:'Libre Franklin',sans-serif;font-weight:600;font-size:22px}
+.sec-h .ix{font-family:'IBM Plex Mono';color:var(--gold);font-size:13px;font-weight:600}
+.sec-h .rule{flex:1;height:1px;background:var(--line)}
+
+/* Nav pills */
+.nav-pills{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:10;border-bottom:1px solid var(--line);margin-bottom:0}
+.nav-pills a{font-family:'IBM Plex Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;transition:.2s}
+.nav-pills a:hover{color:var(--gold);border-color:var(--gold)}
+
+/* Bloque cards */
+.bloques{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:28px}
+.bloque{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.bloque .bl{font-family:'IBM Plex Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.bloque .bn{font-family:'Libre Franklin',sans-serif;font-weight:700;font-size:17px;margin-bottom:4px}
+.bloque .bd{font-size:12px;color:var(--muted);line-height:1.5}
+.bloque.b1 .bn{color:var(--cyan)}
+.bloque.b2 .bn{color:var(--gold)}
+.bloque.b3 .bn{color:var(--orange)}
+.bloque.bd-{border-color:rgba(239,83,80,.3)}.bloque.bd- .bn{color:var(--red)}
+
+/* Semana visual */
+.week-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.wk{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:70px;text-align:center}
+.wk .wn{font-family:'IBM Plex Mono';font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.wk .wd{font-family:'Libre Franklin',sans-serif;font-weight:700;font-size:13px;margin-top:3px}
+.wk.cyan{border-color:rgba(79,195,247,.4)}.wk.cyan .wd{color:var(--cyan)}
+.wk.gold{border-color:rgba(196,151,58,.4)}.wk.gold .wd{color:var(--gold)}
+.wk.orange{border-color:rgba(255,183,77,.4)}.wk.orange .wd{color:var(--orange)}
+.wk.red{border-color:rgba(239,83,80,.3)}.wk.red .wd{color:var(--red)}
+
+/* Day cards */
+.daygrid{display:flex;flex-direction:column;gap:20px}
+.daycard{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.daycard.espalda{border-color:rgba(79,195,247,.25)}
+.daycard.piernas{border-color:rgba(165,214,167,.25)}
+.daycard.empuje{border-color:rgba(255,183,77,.2)}
+.dc-head{background:var(--panel2);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.daycard.espalda .dc-head{background:rgba(79,195,247,.05)}
+.daycard.piernas .dc-head{background:rgba(165,214,167,.05)}
+.daycard.empuje .dc-head{background:rgba(255,183,77,.04)}
+.dc-badge{font-family:'Chakra Petch',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:4px;border:1px solid;white-space:nowrap}
+.daycard.espalda .dc-badge{color:var(--cyan);border-color:rgba(79,195,247,.4);background:rgba(79,195,247,.08)}
+.daycard.piernas .dc-badge{color:var(--green);border-color:rgba(165,214,167,.4);background:rgba(165,214,167,.08)}
+.daycard.empuje .dc-badge{color:var(--orange);border-color:rgba(255,183,77,.4);background:rgba(255,183,77,.08)}
+.dc-title{font-family:'Libre Franklin',sans-serif;font-weight:700;font-size:18px}
+.dc-meta{font-size:12px;color:var(--muted);margin-left:auto}
+.dc-body{padding:0 20px 16px}
+
+/* Exercise table */
+.ex-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12.5px}
+.ex-table th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:8px 10px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ex-table td{padding:9px 10px;border-bottom:1px solid rgba(42,42,42,.7);vertical-align:top;line-height:1.4}
+.ex-table tr:last-child td{border-bottom:none}
+.ex-num{font-family:'IBM Plex Mono';font-size:10px;color:var(--muted);font-weight:600}
+.ex-name{color:var(--ink);font-weight:500}
+.ex-name .alt{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.ex-sets{font-family:'IBM Plex Mono';font-weight:700;color:var(--gold);white-space:nowrap}
+.ex-reps{font-family:'IBM Plex Mono';font-size:12px;color:var(--cyan);white-space:nowrap}
+.ex-rest{font-size:11px;color:var(--muted);white-space:nowrap}
+.ex-note{font-size:11px;color:var(--faint);font-style:italic}
+.priority-tag{display:inline-block;font-family:'IBM Plex Mono';font-size:9px;text-transform:uppercase;letter-spacing:.08em;background:rgba(79,195,247,.15);color:var(--cyan);border:1px solid rgba(79,195,247,.3);border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+
+/* Info box */
+.infobox{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin:0 0 16px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.infobox b{color:var(--ink)}
+.infobox.gold{border-color:rgba(196,151,58,.35);background:rgba(196,151,58,.05)}
+
+/* Progression table */
+.prog-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.prog-table th{text-align:left;font-family:'IBM Plex Mono';font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.prog-table td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+.prog-table tr:last-child td{border-bottom:none}
+.prog-table .s{font-family:'IBM Plex Mono';font-weight:700}
+
+/* Rules */
+.rules{list-style:none}
+.rules li{padding:7px 0 7px 18px;position:relative;font-size:12.5px;border-bottom:1px solid var(--line);color:var(--muted)}
+.rules li::before{content:"→";position:absolute;left:0;color:var(--gold);font-weight:700}
+.rules li b{color:var(--ink)}
+footer{padding:36px 0;border-top:1px solid var(--line);margin-top:12px}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.foot-brand{font-family:'IBM Plex Mono';font-size:11px;color:var(--faint);letter-spacing:.1em}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  header.hero{padding:32px 0 20px}
+  .ex-table{font-size:11.5px}
+  .ex-table th,.ex-table td{padding:7px 6px}
+  .dc-meta{display:none}
+  .bloques{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <a class="back-link" href="natalia-bendezu.html">← Plan nutricional</a>
+  <div class="eyebrow">Plan de Entrenamiento &nbsp;·&nbsp; Dic 2026</div>
+  <h1>Natalia<br>Bendezú</h1>
+  <div class="subhead">
+    <span><b>Objetivo:</b> Aumento progresivo de masa muscular</span>
+    <span><b>Prioridad:</b> Espalda · Core</span>
+    <span><b>Frecuencia:</b> 4 sesiones / semana</span>
+    <span><b>Duración:</b> 12 semanas</span>
+  </div>
+</header>
+
+<nav class="nav-pills">
+  <a href="#bloques">Bloques</a>
+  <a href="#diaA">Día A</a>
+  <a href="#diaB">Día B</a>
+  <a href="#diaC">Día C</a>
+  <a href="#diaD">Día D</a>
+  <a href="#progresion">Progresión</a>
+  <a href="#reglas">Reglas</a>
+</nav>
+
+<!-- BLOQUES -->
+<section id="bloques">
+  <div class="sec-h"><span class="ix">01</span><h2>Estructura del programa</h2><div class="rule"></div></div>
+
+  <div class="bloques">
+    <div class="bloque b1">
+      <div class="bl">Bloque 1 · Sem 1–3</div>
+      <div class="bn">Base</div>
+      <div class="bd">3 series · RPE 7–8 · Aprender técnica y encontrar cargas de trabajo.</div>
+    </div>
+    <div class="bloque bd-">
+      <div class="bl">Deload · Sem 4</div>
+      <div class="bn">Descarga</div>
+      <div class="bd">2 series · RPE 6 · Mismos ejercicios, carga reducida al 60 %.</div>
+    </div>
+    <div class="bloque b2">
+      <div class="bl">Bloque 2 · Sem 5–7</div>
+      <div class="bn">Hipertrofia</div>
+      <div class="bd">4 series · RPE 8–9 · Aumentar las cargas del Bloque 1.</div>
+    </div>
+    <div class="bloque bd-">
+      <div class="bl">Deload · Sem 8</div>
+      <div class="bn">Descarga</div>
+      <div class="bd">2–3 series · RPE 6 · Recuperación activa.</div>
+    </div>
+    <div class="bloque b3">
+      <div class="bl">Bloque 3 · Sem 9–11</div>
+      <div class="bn">Intensificación</div>
+      <div class="bd">4–5 series · RPE 9+ · Variantes más exigentes, máxima carga controlada.</div>
+    </div>
+    <div class="bloque bd-">
+      <div class="bl">Deload · Sem 12</div>
+      <div class="bn">Cierre</div>
+      <div class="bd">2 series · Evaluar progreso y definir siguiente etapa.</div>
+    </div>
+  </div>
+
+  <div class="week-row">
+    <div class="wk cyan"><div class="wn">Sem 1</div><div class="wd">Base</div></div>
+    <div class="wk cyan"><div class="wn">Sem 2</div><div class="wd">Base</div></div>
+    <div class="wk cyan"><div class="wn">Sem 3</div><div class="wd">Base</div></div>
+    <div class="wk red"><div class="wn">Sem 4</div><div class="wd">Deload</div></div>
+    <div class="wk gold"><div class="wn">Sem 5</div><div class="wd">Hiper.</div></div>
+    <div class="wk gold"><div class="wn">Sem 6</div><div class="wd">Hiper.</div></div>
+    <div class="wk gold"><div class="wn">Sem 7</div><div class="wd">Hiper.</div></div>
+    <div class="wk red"><div class="wn">Sem 8</div><div class="wd">Deload</div></div>
+    <div class="wk orange"><div class="wn">Sem 9</div><div class="wd">Intens.</div></div>
+    <div class="wk orange"><div class="wn">Sem 10</div><div class="wd">Intens.</div></div>
+    <div class="wk orange"><div class="wn">Sem 11</div><div class="wd">Intens.</div></div>
+    <div class="wk red"><div class="wn">Sem 12</div><div class="wd">Cierre</div></div>
+  </div>
+
+  <div class="infobox gold">
+    <b>Distribución semanal sugerida:</b> Día A (lunes) · Día B (martes) · descanso (miércoles) · Día C (jueves) · Día D (viernes) · descanso fin de semana. Se puede ajustar según disponibilidad, manteniendo al menos 1 día de descanso entre sesiones de espalda (A y C).
+  </div>
+</section>
+
+<!-- DÍA A -->
+<section id="diaA" style="padding-top:0">
+  <div class="sec-h"><span class="ix">02</span><h2>Día A — Espalda + Core</h2><div class="rule"></div></div>
+  <div class="daygrid">
+    <div class="daycard espalda">
+      <div class="dc-head">
+        <span class="dc-badge">Día A</span>
+        <div class="dc-title">Espalda pesada · Core de estabilidad</div>
+        <div class="dc-meta">~60–70 min</div>
+      </div>
+      <div class="dc-body">
+        <div class="infobox" style="margin-top:14px">Sesión principal de espalda. Foco en ancho (jalones) y grosor (remos). El core se trabaja al final con ejercicios de estabilización.</div>
+        <table class="ex-table">
+          <thead><tr><th>#</th><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Descanso</th><th>Notas</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="ex-num">01</td>
+              <td><div class="ex-name">Jalón al pecho — agarre prono ancho <span class="priority-tag">prioridad</span><span class="alt">Lat pulldown · polea alta</span></div></td>
+              <td class="ex-sets">4×</td>
+              <td class="ex-reps">10–12</td>
+              <td class="ex-rest">90 s</td>
+              <td class="ex-note">Codos hacia abajo y atrás. Pecho arriba. No usar momentum.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">02</td>
+              <td><div class="ex-name">Remo con barra T (o mancuerna a dos brazos) <span class="priority-tag">prioridad</span><span class="alt">Remo al pecho, codo en 45°</span></div></td>
+              <td class="ex-sets">4×</td>
+              <td class="ex-reps">10–12</td>
+              <td class="ex-rest">90 s</td>
+              <td class="ex-note">Espalda neutra, contraer escápulas al final del recorrido.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">03</td>
+              <td><div class="ex-name">Remo con mancuerna a un brazo<span class="alt">Apoyo en banco · codo hacia techo</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">12–15</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Rango completo. No rotar el torso.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">04</td>
+              <td><div class="ex-name">Pull-over con mancuerna<span class="alt">En banco plano · codos ligeramente flexionados</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">12–15</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Estira el dorsal, no el hombro. Movimiento lento.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">05</td>
+              <td><div class="ex-name">Face pull con polea (cuerda)<span class="alt">Polea a altura de cara · codos altos</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">15–20</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Separar las manos al final. Trabaja manguito y trapecio medio.</td>
+            </tr>
+            <tr style="background:rgba(79,195,247,.03)">
+              <td class="ex-num">C1</td>
+              <td><div class="ex-name">Plancha frontal<span class="alt">Progresión: 30s → 45s → 60s por semana</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">30–60 s</td>
+              <td class="ex-rest">45 s</td>
+              <td class="ex-note">Glúteos apretados, no dejar caer la cadera.</td>
+            </tr>
+            <tr style="background:rgba(79,195,247,.03)">
+              <td class="ex-num">C2</td>
+              <td><div class="ex-name">Plancha lateral<span class="alt">Ambos lados</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">20–30 s/lado</td>
+              <td class="ex-rest">45 s</td>
+              <td class="ex-note">Cadera arriba en línea recta con el cuerpo.</td>
+            </tr>
+            <tr style="background:rgba(79,195,247,.03)">
+              <td class="ex-num">C3</td>
+              <td><div class="ex-name">Crunch con cable o disco<span class="alt">En polea alta, de rodillas</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">15</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Flexionar solo la columna, no caer con las caderas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DÍA B -->
+<section id="diaB" style="padding-top:0">
+  <div class="sec-h"><span class="ix">03</span><h2>Día B — Piernas + Glúteos</h2><div class="rule"></div></div>
+  <div class="daygrid">
+    <div class="daycard piernas">
+      <div class="dc-head">
+        <span class="dc-badge">Día B</span>
+        <div class="dc-title">Tren inferior completo</div>
+        <div class="dc-meta">~55–65 min</div>
+      </div>
+      <div class="dc-body">
+        <table class="ex-table" style="margin-top:14px">
+          <thead><tr><th>#</th><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Descanso</th><th>Notas</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="ex-num">01</td>
+              <td><div class="ex-name">Sentadilla con barra (o goblet squat)<span class="alt">Iniciar con goblet si es principiante</span></div></td>
+              <td class="ex-sets">4×</td>
+              <td class="ex-reps">10–12</td>
+              <td class="ex-rest">2 min</td>
+              <td class="ex-note">Profundidad paralela o más. Rodillas sobre pies.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">02</td>
+              <td><div class="ex-name">Hip thrust con barra<span class="alt">Espalda apoyada en banco</span></div></td>
+              <td class="ex-sets">4×</td>
+              <td class="ex-reps">12–15</td>
+              <td class="ex-rest">90 s</td>
+              <td class="ex-note">Squeeze glúteo en la parte alta. Barbilla al pecho.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">03</td>
+              <td><div class="ex-name">Peso muerto rumano con mancuernas<span class="alt">RDL · piernas casi extendidas</span></div></td>
+              <td class="ex-sets">4×</td>
+              <td class="ex-reps">10–12</td>
+              <td class="ex-rest">90 s</td>
+              <td class="ex-note">Bajar hasta sentir estiramiento en isquiotibiales. Espalda neutra.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">04</td>
+              <td><div class="ex-name">Prensa de piernas<span class="alt">Pies a altura media, ancho de hombros</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">12–15</td>
+              <td class="ex-rest">90 s</td>
+              <td class="ex-note">No bloquear rodillas arriba. Rango completo.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">05</td>
+              <td><div class="ex-name">Curl femoral tumbado (máquina)<span class="alt">Leg curl</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">12–15</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Tempo 2–0–2. No usar impulso.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">06</td>
+              <td><div class="ex-name">Abducción de cadera (máquina)<span class="alt">Abductor machine</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">20</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Movimiento controlado, no rebotar al abrir.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">07</td>
+              <td><div class="ex-name">Extensión de cadera en polea baja (kickback)<span class="alt">O patada de glúteo con banda</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">15/lado</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Estabilizar tronco. No abrir la cadera.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DÍA C -->
+<section id="diaC" style="padding-top:0">
+  <div class="sec-h"><span class="ix">04</span><h2>Día C — Espalda accesorios + Core funcional</h2><div class="rule"></div></div>
+  <div class="daygrid">
+    <div class="daycard espalda">
+      <div class="dc-head">
+        <span class="dc-badge">Día C</span>
+        <div class="dc-title">Segunda sesión de espalda · Core funcional</div>
+        <div class="dc-meta">~55–65 min</div>
+      </div>
+      <div class="dc-body">
+        <div class="infobox" style="margin-top:14px">Segunda sesión de espalda en la semana. Foco en dominadas (ancho) y remo bajo (grosor). El core incluye ejercicios anti-rotación y de fuerza real.</div>
+        <table class="ex-table">
+          <thead><tr><th>#</th><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Descanso</th><th>Notas</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="ex-num">01</td>
+              <td><div class="ex-name">Dominadas asistidas (máquina o banda) <span class="priority-tag">prioridad</span><span class="alt">Progresión: reducir asistencia semana a semana</span></div></td>
+              <td class="ex-sets">4×</td>
+              <td class="ex-reps">6–10</td>
+              <td class="ex-rest">2 min</td>
+              <td class="ex-note">Pecho al borde de la barra. Bajar lento (3 s).</td>
+            </tr>
+            <tr>
+              <td class="ex-num">02</td>
+              <td><div class="ex-name">Remo en polea baja con barra recta <span class="priority-tag">prioridad</span><span class="alt">Seated cable row</span></div></td>
+              <td class="ex-sets">4×</td>
+              <td class="ex-reps">10–12</td>
+              <td class="ex-rest">90 s</td>
+              <td class="ex-note">Codo paralelo al cuerpo, apoyar en tronco. Palmas hacia arriba.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">03</td>
+              <td><div class="ex-name">Remo con mancuerna agarre supino (palma arriba)<span class="alt">Biceps + dorsal</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">12–15</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Codo pegado al cuerpo, recorrido completo.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">04</td>
+              <td><div class="ex-name">Encogimiento de hombros con mancuernas<span class="alt">Trapecio superior</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">15</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Subir y mantener 1 s arriba. No rotar hombros.</td>
+            </tr>
+            <tr style="background:rgba(79,195,247,.03)">
+              <td class="ex-num">C1</td>
+              <td><div class="ex-name">Dead bug <span class="priority-tag">prioridad</span><span class="alt">En el suelo · espalda baja pegada al piso</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">10/lado</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Exhalar al bajar. La zona lumbar no se despega.</td>
+            </tr>
+            <tr style="background:rgba(79,195,247,.03)">
+              <td class="ex-num">C2</td>
+              <td><div class="ex-name">Pallof press en polea <span class="priority-tag">prioridad</span><span class="alt">Anti-rotación · polea a altura de pecho</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">12/lado</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Resistir que la polea gire el tronco. Núcleo rígido.</td>
+            </tr>
+            <tr style="background:rgba(79,195,247,.03)">
+              <td class="ex-num">C3</td>
+              <td><div class="ex-name">Elevación de piernas colgada en barra<span class="alt">O en paralelas si no llega a la barra</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">10–12</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Sin balanceo. Rodillas ligeramente flexionadas si es necesario.</td>
+            </tr>
+            <tr style="background:rgba(79,195,247,.03)">
+              <td class="ex-num">C4</td>
+              <td><div class="ex-name">Hiperextensión de espalda baja (banco romano)<span class="alt">O extensión en máquina</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">15</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Bajar hasta 90° y subir hasta neutro, no hiperextender.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DÍA D -->
+<section id="diaD" style="padding-top:0">
+  <div class="sec-h"><span class="ix">05</span><h2>Día D — Pecho + Hombros + Brazos + Core</h2><div class="rule"></div></div>
+  <div class="daygrid">
+    <div class="daycard empuje">
+      <div class="dc-head">
+        <span class="dc-badge">Día D</span>
+        <div class="dc-title">Empuje + Brazos + Core de fuerza</div>
+        <div class="dc-meta">~55–65 min</div>
+      </div>
+      <div class="dc-body">
+        <table class="ex-table" style="margin-top:14px">
+          <thead><tr><th>#</th><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Descanso</th><th>Notas</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="ex-num">01</td>
+              <td><div class="ex-name">Press con mancuernas en banco plano<span class="alt">Pecho · empuje horizontal</span></div></td>
+              <td class="ex-sets">4×</td>
+              <td class="ex-reps">10–12</td>
+              <td class="ex-rest">90 s</td>
+              <td class="ex-note">Bajar hasta pecho, codos en 45°. No abrir al máximo.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">02</td>
+              <td><div class="ex-name">Press militar con mancuernas (sentado)<span class="alt">Hombros · empuje vertical</span></div></td>
+              <td class="ex-sets">4×</td>
+              <td class="ex-reps">10–12</td>
+              <td class="ex-rest">90 s</td>
+              <td class="ex-note">No arquear la espalda baja. Subir con potencia, bajar lento.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">03</td>
+              <td><div class="ex-name">Elevaciones laterales con mancuernas<span class="alt">Deltoides medial</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">15–20</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Codo ligeramente flexionado. No pasar la altura del hombro.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">04</td>
+              <td><div class="ex-name">Pec deck / mariposa en máquina<span class="alt">O aperturas con mancuernas en banco plano</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">12–15</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Estira el pecho en la apertura, apretar al cerrar.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">05</td>
+              <td><div class="ex-name">Curl de bíceps con mancuernas<span class="alt">Alterno o simultáneo</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">12</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">No balancear el tronco. Supinación en la subida.</td>
+            </tr>
+            <tr>
+              <td class="ex-num">06</td>
+              <td><div class="ex-name">Extensión de tríceps en polea alta (cuerda)<span class="alt">Tríceps</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">12–15</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Codos fijos al lado del cuerpo. Separar la cuerda al final.</td>
+            </tr>
+            <tr style="background:rgba(255,183,77,.03)">
+              <td class="ex-num">C1</td>
+              <td><div class="ex-name">Rueda abdominal (ab wheel)<span class="alt">O rodillos en el suelo</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">8–12</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Espalda plana durante todo el recorrido. Rango parcial si es necesario.</td>
+            </tr>
+            <tr style="background:rgba(255,183,77,.03)">
+              <td class="ex-num">C2</td>
+              <td><div class="ex-name">Russian twist con disco o mancuerna<span class="alt">Sentada en el suelo, pies elevados</span></div></td>
+              <td class="ex-sets">3×</td>
+              <td class="ex-reps">15/lado</td>
+              <td class="ex-rest">60 s</td>
+              <td class="ex-note">Movimiento desde el tronco, no desde los brazos.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESIÓN -->
+<section id="progresion" style="padding-top:0">
+  <div class="sec-h"><span class="ix">06</span><h2>Progresión de cargas</h2><div class="rule"></div></div>
+  <div class="infobox gold" style="margin-bottom:16px">
+    <b>Regla de oro:</b> Cuando puedas completar las repeticiones máximas del rango (ej. 12) en las 4 series con buena técnica y sin llegar al fallo, aumentar el peso en la siguiente sesión. Para ejercicios con mancuernas, subir 1–2 kg. Para máquinas y poleas, subir 1 step (placa).
+  </div>
+  <table class="prog-table">
+    <thead><tr><th>Bloque</th><th>Series</th><th>RPE objetivo</th><th>Descanso</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td><span class="s" style="color:var(--cyan)">Bloque 1 · Sem 1–3</span></td><td>3</td><td>7–8 · 2–3 reps en reserva</td><td>60–90 s</td><td>Registrar carga usada cada sesión. Priorizar técnica.</td></tr>
+      <tr><td><span class="s" style="color:var(--red)">Deload · Sem 4</span></td><td>2</td><td>6 · 4 reps en reserva</td><td>60 s</td><td>60 % de la carga del Bloque 1. Mismos ejercicios.</td></tr>
+      <tr><td><span class="s" style="color:var(--gold)">Bloque 2 · Sem 5–7</span></td><td>4</td><td>8–9 · 1–2 reps en reserva</td><td>90 s</td><td>Comenzar con la carga máxima del Bloque 1 y progresar.</td></tr>
+      <tr><td><span class="s" style="color:var(--red)">Deload · Sem 8</span></td><td>2–3</td><td>6</td><td>60 s</td><td>60–70 % carga. Descanso activo.</td></tr>
+      <tr><td><span class="s" style="color:var(--orange)">Bloque 3 · Sem 9–11</span></td><td>4–5</td><td>9+ · 0–1 rep en reserva</td><td>2 min</td><td>Máxima carga controlada. Algunos ejercicios con variantes avanzadas.</td></tr>
+      <tr><td><span class="s" style="color:var(--red)">Cierre · Sem 12</span></td><td>2</td><td>6</td><td>60 s</td><td>Evaluar 1RM estimado. Comparar con semana 1.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="infobox" style="margin-top:16px">
+    <b>Variantes progresivas para dominadas (Día C, ejercicio 01):</b><br>
+    Sem 1–3: Dominada asistida con mucho peso (máquina o banda gruesa) · Sem 5–7: Reducir asistencia en 5–10 kg · Sem 9–11: Mínima asistencia o dominadas libres. Meta al mes 3: 3 dominadas libres consecutivas.
+  </div>
+</section>
+
+<!-- REGLAS -->
+<section id="reglas" style="padding-top:0">
+  <div class="sec-h"><span class="ix">07</span><h2>Indicaciones generales</h2><div class="rule"></div></div>
+  <ul class="rules">
+    <li><b>Calentamiento:</b> 5–8 min de cardio suave + 1–2 series livianas (50 % de la carga de trabajo) antes de cada ejercicio principal.</li>
+    <li><b>Registro:</b> Anotar en cada sesión los kilos usados y las reps completadas. Sin registro no hay progresión real.</li>
+    <li><b>Técnica antes que carga:</b> Si la forma falla, bajar el peso. Es más productivo 3×12 con buen recorrido que 3×6 con mal patrón.</li>
+    <li><b>RPE:</b> Escala del 1 al 10. RPE 7 = puedo hacer 3 repeticiones más. RPE 9 = puedo hacer 1 repetición más. RPE 10 = fallo muscular.</li>
+    <li><b>Núcleo activo siempre:</b> En todos los ejercicios de pie o sentada, activar el core antes de iniciar el movimiento.</li>
+    <li><b>Hidratación:</b> Mínimo 500 mL de agua durante la sesión. No entrenar con menos de 2 h de haber comido.</li>
+    <li><b>Pre entreno:</b> Usar el pre entreno del plan nutricional (el que corresponda según el tipo de sesión).</li>
+    <li><b>Dolor vs. molestia:</b> Molestia muscular (ardor) es normal. Dolor articular o en un punto específico: parar y avisar.</li>
+    <li><b>Deload:</b> No es opcional. Es parte del programa. Sin semana de descarga no hay supercompensación.</li>
+  </ul>
+</section>
+
+</div>
+<footer><div class="wrap"><div class="foot-inner">
+  <div class="foot-brand">FRANJO TORRES BONDY · NUTRICIÓN Y ENTRENAMIENTO</div>
+  <div class="foot-brand">Elaborado: Dic 2026 · Natalia Bendezú</div>
+</div></div></footer>
+</body>
+</html>
