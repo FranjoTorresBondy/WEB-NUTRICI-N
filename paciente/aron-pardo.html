@@ -255,7 +255,7 @@ const PATIENT = {
   slug:      'aron-pardo',
   sexo:      'm',
   nombre:    'Aron\nPardo',
-  fecha:     '10.12.2026',
+  fecha:     '12.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   // Misma base que el plan de Jean Carrasco, sin pre entreno, día de fondo ni suplementación.
   macros:    { kcal: 2213, p: 145, c: 270, g: 62 },
@@ -472,7 +472,69 @@ const PATIENT = {
 
   notaSpecs: 'Las cantidades pueden ser variables: siempre intenta que tus orinas sean claras, sobre todo antes de los entrenamientos, donde debes estar bien hidratado. Es normal que la primera orina sea un poco más oscura por todas las horas sin tomar agua; apenas te levantes, comienza a hidratarte.',
 
-  entrenamiento: null,
+  entrenamiento: {
+    fases: [
+      { label:'Readaptación', semanas:4, color:'#4fc3f7', bg:'#0d47a1' },
+    ],
+    sesiones: [
+      { id:'s1', icon:'💪', label:'Sesión 1 — Upper A', nota:'Pecho · Espalda · Hombros · Brazos', ejercicios:[
+        { nombre:'Press de pecho en máquina', img:'anim', s1:'Leverage_Chest_Press/0.jpg', s2:'Leverage_Chest_Press/1.jpg', reps:'10', descanso:'2:30',
+          prog:[[2,3],[3,3],[3,2],[3,2]] },
+        { nombre:'Jalón al pecho agarre amplio', img:'anim', s1:'Wide-Grip_Lat_Pulldown/0.jpg', s2:'Wide-Grip_Lat_Pulldown/1.jpg', reps:'10', descanso:'2:30',
+          prog:[[2,3],[3,3],[3,2],[3,2]] },
+        { nombre:'Press de hombro con mancuernas sentado', img:'anim', s1:'Dumbbell_Shoulder_Press/0.jpg', s2:'Dumbbell_Shoulder_Press/1.jpg', reps:'10', descanso:'2:00',
+          prog:[[2,3],[3,3],[3,2],[3,2]] },
+        { nombre:'Remo sentado en polea', img:'anim', s1:'Seated_Cable_Rows/0.jpg', s2:'Seated_Cable_Rows/1.jpg', reps:'12', descanso:'2:00',
+          prog:[[2,3],[3,3],[3,2],[3,2]] },
+        { nombre:'Extensión de tríceps en polea con cuerda', img:'anim', s1:'Triceps_Pushdown_-_Rope_Attachment/0.jpg', s2:'Triceps_Pushdown_-_Rope_Attachment/1.jpg', reps:'12', descanso:'1:30',
+          prog:[[2,3],[3,2],[3,2],[3,2]] },
+        { nombre:'Curl de bícep con mancuernas sentado', img:'anim', s1:'Seated_Dumbbell_Curl/0.jpg', s2:'Seated_Dumbbell_Curl/1.jpg', reps:'12', descanso:'1:30',
+          prog:[[2,3],[3,2],[3,2],[3,2]] },
+      ]},
+      { id:'s2', icon:'🦵', label:'Sesión 2 — Lower A', nota:'Cuádriceps · Isquiotibiales · Glúteos · Core', ejercicios:[
+        { nombre:'Prensa 45°', img:'anim', s1:'Leg_Press/0.jpg', s2:'Leg_Press/1.jpg', reps:'10', descanso:'2:30',
+          prog:[[2,3],[3,3],[3,2],[3,2]] },
+        { nombre:'Curl de isquiotibiales sentado', img:'anim', s1:'Seated_Leg_Curl/0.jpg', s2:'Seated_Leg_Curl/1.jpg', reps:'12', descanso:'1:30',
+          prog:[[2,3],[3,2],[3,2],[3,2]] },
+        { nombre:'Extensión de cuádriceps en máquina', img:'anim', s1:'Leg_Extensions/0.jpg', s2:'Leg_Extensions/1.jpg', reps:'12', descanso:'1:30',
+          prog:[[2,3],[3,2],[3,2],[3,2]] },
+        { nombre:'Hip thrust con barra', img:'anim', s1:'Barbell_Hip_Thrust/0.jpg', s2:'Barbell_Hip_Thrust/1.jpg', reps:'10', descanso:'2:00',
+          prog:[[2,3],[3,3],[3,2],[3,2]] },
+        { nombre:'Pantorrilla de pie en máquina', img:'anim', s1:'Standing_Calf_Raises/0.jpg', s2:'Standing_Calf_Raises/1.jpg', reps:'15', descanso:'1:00',
+          prog:[[2,3],[3,2],[3,2],[3,2]] },
+        { nombre:'Plancha prona', img:'anim', s1:'Plank/0.jpg', s2:'Plank/1.jpg', reps:'30s', descanso:'1:00',
+          prog:[[2,3],[3,2],[3,2],[3,2]] },
+      ]},
+      { id:'s3', icon:'🔝', label:'Sesión 3 — Upper B', nota:'Espalda · Pecho · Deltoides · Brazos', ejercicios:[
+        { nombre:'Press inclinado con mancuernas', img:'anim', s1:'Dumbbell_Incline_Bench_Press/0.jpg', s2:'Dumbbell_Incline_Bench_Press/1.jpg', reps:'10', descanso:'2:30',
+          prog:[[2,3],[3,3],[3,2],[3,2]] },
+        { nombre:'Remo con mancuerna a una mano', img:'anim', s1:'One-Arm_Dumbbell_Row/0.jpg', s2:'One-Arm_Dumbbell_Row/1.jpg', reps:'10 c/lado', descanso:'2:00',
+          prog:[[2,3],[3,3],[3,2],[3,2]] },
+        { nombre:'Jalón al pecho agarre cerrado', img:'anim', s1:'Close-Grip_Front_Lat_Pulldown/0.jpg', s2:'Close-Grip_Front_Lat_Pulldown/1.jpg', reps:'12', descanso:'2:00',
+          prog:[[2,3],[3,3],[3,2],[3,2]] },
+        { nombre:'Elevaciones laterales con mancuernas', img:'anim', s1:'Side_Lateral_Raise/0.jpg', s2:'Side_Lateral_Raise/1.jpg', reps:'15', descanso:'1:30',
+          prog:[[2,3],[3,2],[3,2],[3,2]] },
+        { nombre:'Face pull en polea', img:'anim', s1:'Face_Pull/0.jpg', s2:'Face_Pull/1.jpg', reps:'15', descanso:'1:30',
+          prog:[[2,3],[3,2],[3,2],[3,2]] },
+        { nombre:'Curl martillo con mancuernas', img:'anim', s1:'Hammer_Curls/0.jpg', s2:'Hammer_Curls/1.jpg', reps:'12', descanso:'1:30',
+          prog:[[2,3],[3,2],[3,2],[3,2]] },
+      ]},
+      { id:'s4', icon:'🔄', label:'Sesión 4 — Lower B', nota:'Cadena posterior · Cuádriceps · Glúteos · Core', ejercicios:[
+        { nombre:'Hack squat en máquina', img:'anim', s1:'Hack_Squat/0.jpg', s2:'Hack_Squat/1.jpg', reps:'10', descanso:'2:30',
+          prog:[[2,3],[3,3],[3,2],[3,2]] },
+        { nombre:'Peso muerto rumano con mancuernas', img:'anim', s1:'Stiff-Legged_Dumbbell_Deadlift/0.jpg', s2:'Stiff-Legged_Dumbbell_Deadlift/1.jpg', reps:'10', descanso:'2:30',
+          prog:[[2,3],[3,3],[3,2],[3,2]] },
+        { nombre:'Split squat con mancuernas', img:'anim', s1:'Split_Squat_with_Dumbbells/0.jpg', s2:'Split_Squat_with_Dumbbells/1.jpg', reps:'10 c/pierna', descanso:'2:00', nota:'Si pierdes el equilibrio, apóyate con una mano y sostén una sola mancuerna.',
+          prog:[[2,3],[3,3],[3,2],[3,2]] },
+        { nombre:'Abductores en máquina', img:'anim', s1:'Hip_Abductor_Machine/0.jpg', s2:'Hip_Abductor_Machine/1.jpg', reps:'15', descanso:'1:30',
+          prog:[[2,3],[3,2],[3,2],[3,2]] },
+        { nombre:'Pantorrilla sentado en máquina', img:'anim', s1:'Seated_Calf_Raise/0.jpg', s2:'Seated_Calf_Raise/1.jpg', reps:'15', descanso:'1:00',
+          prog:[[2,3],[3,2],[3,2],[3,2]] },
+        { nombre:'Crunch en polea', img:'anim', s1:'Cable_Crunch/0.jpg', s2:'Cable_Crunch/1.jpg', reps:'12', descanso:'1:00',
+          prog:[[2,3],[3,2],[3,2],[3,2]] },
+      ]},
+    ],
+  },
 };
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -648,8 +710,8 @@ function renderTrain() {
   WEEKS = buildWeeks();
   $('tab-train').innerHTML = `<div class="wrap">
     <section style="padding-top:24px">
-      <div class="sec-h"><span class="ix">01</span><h2>Mesociclo 1 · 6 Semanas</h2><div class="rule"></div></div>
-      <p class="train-intro">Progresión basada en Israetel et al. (MEV/MRV). Volumen incrementa semana a semana en músculos de alta tolerancia: deltoides, bíceps, tríceps, espalda (isolaciones), pantorrilla y core. Compuestos pesados progresan via RIR. <b>Anota el peso de cada serie</b> — se guarda automáticamente.</p>
+      <div class="sec-h"><span class="ix">01</span><h2>Mesociclo 1 · 4 Semanas · Upper / Lower</h2><div class="rule"></div></div>
+      <p class="train-intro">Upper / Lower con frecuencia 2: 4 sesiones por semana (ej. lun Upper A · mar Lower A · jue Upper B · vie Lower B). Como estás retomando el entrenamiento, la mayoría de series se hace en <b>RIR 2–3</b> (te quedan 2–3 repeticiones en reserva): la semana 1 es de técnica con 2 series, luego subimos a 3 series y la exigencia aumenta poco a poco. Prioriza la técnica y el rango de movimiento antes que el peso. <b>Anota el peso de cada serie</b> — se guarda automáticamente.</p>
       <div class="weeksel" id="weeksel"></div>
     </section>
     <section style="padding-top:6px">
