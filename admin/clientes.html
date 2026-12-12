@@ -299,6 +299,7 @@ function renderTabla(lista) {
         <a href="historia.html?cliente=${c.id}"><button class="action-btn">Historia</button></a>
         <a href="antropometria.html?cliente=${c.id}"><button class="action-btn">ISAK</button></a>
         <a href="plan.html?cliente=${c.id}"><button class="action-btn" style="background:rgba(196,151,58,.15);color:var(--gold);border-color:var(--gold)">Plan</button></a>
+        ${c.slug ? `<a href="https://web-nutrici-n.vercel.app/paciente/${c.slug}" target="_blank" rel="noopener"><button class="action-btn">Página</button></a>` : ''}
         <button class="action-btn" onclick="editarCliente('${c.id}')">Editar</button>
         <button class="action-btn action-btn-danger" onclick="pedirEliminar('${c.id}','${c.nombre.replace(/'/g,"\\'")}')">Eliminar</button>
       </td>
@@ -349,7 +350,9 @@ async function confirmarEliminar() {
   btn.disabled = true;
   btn.textContent = 'Eliminando…';
 
-  const { error } = await _supabase.from('clientes').delete().eq('id', clienteParaEliminar);
+  // Su página publicada no se borra sola: hay que ocultarla
+  const web = await _supabase.from('planes_web').update({ publicado: false }).eq('cliente_id', clienteParaEliminar);
+  const { error } = web.error ? web : await _supabase.from('clientes').delete().eq('id', clienteParaEliminar);
   if (error) {
     showToast('Error al eliminar', 'error');
   } else {

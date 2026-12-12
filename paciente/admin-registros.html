@@ -671,6 +671,9 @@ let pacientesData={};
 
 async function cargarPacientes(){
   document.getElementById('pacientes-grid').innerHTML='<div class="loading">Cargando...</div>';
+  // Pacientes publicados desde el armador: no están en la lista fija
+  const {data:webs}=await _sb.from('planes_web').select('slug').eq('publicado',true);
+  (webs||[]).forEach(w=>{if(!ALL_SLUGS.includes(w.slug))ALL_SLUGS.push(w.slug);});
   const {data}=await _sb.from('registros_diarios').select('paciente,fecha,datos').order('fecha',{ascending:false});
   const rows=data||[];
   pacientesData={};
