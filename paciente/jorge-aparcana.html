@@ -471,7 +471,52 @@ const PATIENT = {
 
   notaSpecs: 'Este es un esquema que puede variar: procura beber líquido durante el día frecuentemente y que tus orinas sean siempre claras. Llega bien hidratado a los entrenamientos.',
 
-  entrenamiento: null,
+  entrenamiento: {
+    fases: [
+      { label:'Adaptación',      semanas:1, color:'var(--cyan)',  bg:'#0d3d50' },
+      { label:'Acumulación',     semanas:2, color:'#4fc3f7',      bg:'#0d3d50' },
+      { label:'Intensificación', semanas:2, color:'var(--coral)', bg:'#5c2020' },
+      { label:'Descarga',        semanas:1, color:'#9e9e9e',      bg:'#333333' },
+    ],
+    sesiones: [
+      { id:'low1', icon:'🦵', label:'Lower 1', nota:'Pierna · Core', ejercicios:[
+        { nombre:'Tibiales con mancuerna', img:'static', s1:'../img/ejercicios/tibiales-mancuerna.jpg', reps:'15', descanso:'1:00', prog:[[4,3],[4,2],[4,2],[4,1],[4,1],[2,3]] },
+        { nombre:'Sentadilla isométrica bipodal con apoyo en pared', img:'none', icon:'🧱', reps:'40–60 s', descanso:'1:30', nota:'Muslos paralelos al suelo, espalda pegada a la pared', prog:[[3,null],[3,null],[3,null],[3,null],[3,null],[2,null]] },
+        { nombre:'Sentadillas búlgaras con mancuernas en ambas manos', img:'anim', s1:'Split_Squat_with_Dumbbells/0.jpg', s2:'Split_Squat_with_Dumbbells/1.jpg', reps:'10 c/pierna', descanso:'2:00', prog:[[4,3],[4,2],[4,2],[4,1],[4,1],[2,3]] },
+        { nombre:'Peso muerto rumano (RDL) unipodal con barra', img:'static', s1:'../img/ejercicios/rdl-unilateral-mancuerna.png', reps:'8 c/pierna', descanso:'2:00', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+        { nombre:'Goblet squat con mancuerna pesada', img:'anim', s1:'Goblet_Squat/0.jpg', s2:'Goblet_Squat/1.jpg', reps:'10', descanso:'2:00', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+        { nombre:'Elevación de piernas con excéntrica controlada', img:'anim', s1:'Flat_Bench_Lying_Leg_Raise/0.jpg', s2:'Flat_Bench_Lying_Leg_Raise/1.jpg', reps:'12', descanso:'1:00', nota:'Baja en 3–4 segundos', prog:[[3,null],[3,null],[3,null],[3,null],[3,null],[2,null]] },
+        { nombre:'Rotación de tronco desde polea', img:'anim', s1:'Standing_Cable_Wood_Chop/0.jpg', s2:'Standing_Cable_Wood_Chop/1.jpg', reps:'12 c/lado', descanso:'1:00', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+      ]},
+      { id:'up1', icon:'💪', label:'Upper 1', nota:'Empuje y tirón horizontal', ejercicios:[
+        { nombre:'Press de banca con mancuernas', img:'anim', s1:'Dumbbell_Bench_Press/0.jpg', s2:'Dumbbell_Bench_Press/1.jpg', reps:'8', descanso:'2:00', prog:[[4,3],[4,2],[4,2],[4,1],[4,1],[2,3]] },
+        { nombre:'Remo con barra', img:'anim', s1:'Bent_Over_Barbell_Row/0.jpg', s2:'Bent_Over_Barbell_Row/1.jpg', reps:'8', descanso:'2:00', prog:[[4,3],[4,2],[4,2],[4,1],[4,1],[2,3]] },
+        { nombre:'Press inclinado con mancuernas', img:'anim', s1:'Incline_Dumbbell_Press/0.jpg', s2:'Incline_Dumbbell_Press/1.jpg', reps:'10', descanso:'1:30', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+        { nombre:'Jalón al pecho', img:'anim', s1:'Wide-Grip_Lat_Pulldown/0.jpg', s2:'Wide-Grip_Lat_Pulldown/1.jpg', reps:'10', descanso:'1:30', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+        { nombre:'Elevaciones laterales con mancuernas', img:'anim', s1:'Side_Lateral_Raise/0.jpg', s2:'Side_Lateral_Raise/1.jpg', reps:'15', descanso:'1:00', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+        { nombre:'Curl de bíceps con mancuernas', img:'anim', s1:'Dumbbell_Bicep_Curl/0.jpg', s2:'Dumbbell_Bicep_Curl/1.jpg', reps:'12', descanso:'1:00', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+        { nombre:'Extensión de tríceps en polea', img:'anim', s1:'Triceps_Pushdown/0.jpg', s2:'Triceps_Pushdown/1.jpg', reps:'12', descanso:'1:00', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+      ]},
+      { id:'low2', icon:'🦵', label:'Lower 2', nota:'Pierna · Core', ejercicios:[
+        { nombre:'Tibiales con mancuerna', img:'static', s1:'../img/ejercicios/tibiales-mancuerna.jpg', reps:'15', descanso:'1:00', prog:[[4,3],[4,2],[4,2],[4,1],[4,1],[2,3]] },
+        { nombre:'Sentadilla isométrica bipodal con apoyo en pared', img:'none', icon:'🧱', reps:'40–60 s', descanso:'1:30', nota:'Muslos paralelos al suelo, espalda pegada a la pared', prog:[[3,null],[3,null],[3,null],[3,null],[3,null],[2,null]] },
+        { nombre:'Sentadillas búlgaras con mancuernas en ambas manos', img:'anim', s1:'Split_Squat_with_Dumbbells/0.jpg', s2:'Split_Squat_with_Dumbbells/1.jpg', reps:'10 c/pierna', descanso:'2:00', prog:[[4,3],[4,2],[4,2],[4,1],[4,1],[2,3]] },
+        { nombre:'Peso muerto rumano (RDL) unipodal con barra', img:'static', s1:'../img/ejercicios/rdl-unilateral-mancuerna.png', reps:'8 c/pierna', descanso:'2:00', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+        { nombre:'Goblet squat con mancuerna pesada', img:'anim', s1:'Goblet_Squat/0.jpg', s2:'Goblet_Squat/1.jpg', reps:'10', descanso:'2:00', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+        { nombre:'Elevación de piernas con excéntrica controlada', img:'anim', s1:'Flat_Bench_Lying_Leg_Raise/0.jpg', s2:'Flat_Bench_Lying_Leg_Raise/1.jpg', reps:'12', descanso:'1:00', nota:'Baja en 3–4 segundos', prog:[[3,null],[3,null],[3,null],[3,null],[3,null],[2,null]] },
+        { nombre:'Rotación de tronco desde polea', img:'anim', s1:'Standing_Cable_Wood_Chop/0.jpg', s2:'Standing_Cable_Wood_Chop/1.jpg', reps:'12 c/lado', descanso:'1:00', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+      ]},
+      { id:'up2', icon:'💪', label:'Upper 2', nota:'Empuje y tirón vertical', ejercicios:[
+        { nombre:'Dominadas', img:'anim', s1:'Pullups/0.jpg', s2:'Pullups/1.jpg', reps:'6–8', descanso:'2:00', nota:'Si no llegas a 6, usa liga de asistencia', prog:[[4,3],[4,2],[4,2],[4,1],[4,1],[2,3]] },
+        { nombre:'Press de hombro con mancuernas', img:'anim', s1:'Dumbbell_Shoulder_Press/0.jpg', s2:'Dumbbell_Shoulder_Press/1.jpg', reps:'8', descanso:'2:00', prog:[[4,3],[4,2],[4,2],[4,1],[4,1],[2,3]] },
+        { nombre:'Remo sentado en polea', img:'anim', s1:'Seated_Cable_Rows/0.jpg', s2:'Seated_Cable_Rows/1.jpg', reps:'10', descanso:'1:30', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+        { nombre:'Remo a un brazo con mancuerna', img:'anim', s1:'One-Arm_Dumbbell_Row/0.jpg', s2:'One-Arm_Dumbbell_Row/1.jpg', reps:'10 c/brazo', descanso:'1:30', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+        { nombre:'Face pull en polea', img:'anim', s1:'Face_Pull/0.jpg', s2:'Face_Pull/1.jpg', reps:'15', descanso:'1:00', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+        { nombre:'Curl martillo', img:'anim', s1:'Hammer_Curls/0.jpg', s2:'Hammer_Curls/1.jpg', reps:'12', descanso:'1:00', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+        { nombre:'Extensión de tríceps sobre la cabeza en polea', img:'anim', s1:'Cable_Rope_Overhead_Triceps_Extension/0.jpg', s2:'Cable_Rope_Overhead_Triceps_Extension/1.jpg', reps:'12', descanso:'1:00', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
+      ]},
+    ],
+  },
 };
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -647,8 +692,8 @@ function renderTrain() {
   WEEKS = buildWeeks();
   $('tab-train').innerHTML = `<div class="wrap">
     <section style="padding-top:24px">
-      <div class="sec-h"><span class="ix">01</span><h2>Mesociclo 1 · 6 Semanas</h2><div class="rule"></div></div>
-      <p class="train-intro">Progresión basada en Israetel et al. (MEV/MRV). Volumen incrementa semana a semana en músculos de alta tolerancia: deltoides, bíceps, tríceps, espalda (isolaciones), pantorrilla y core. Compuestos pesados progresan via RIR. <b>Anota el peso de cada serie</b> — se guarda automáticamente.</p>
+      <div class="sec-h"><span class="ix">01</span><h2>Mesociclo · ${WEEKS.length} Semanas</h2><div class="rule"></div></div>
+      <p class="train-intro">Mesociclo de ${WEEKS.length} semanas · 4 sesiones por semana (2 Lower + 2 Upper). Orden sugerido: Lower 1 → Upper 1 → descanso → Lower 2 → Upper 2. <b>Anota el peso de cada serie</b> (en la sentadilla isométrica, los segundos) — se guarda automáticamente.</p>
       <div class="weeksel" id="weeksel"></div>
     </section>
     <section style="padding-top:6px">
@@ -690,6 +735,7 @@ function setWeek(n, btn) {
 function saveSession(){document.querySelectorAll('#sessions input[data-key]').forEach(function(inp){if(inp.value!=='')localStorage.setItem(inp.dataset.key,inp.value);});var btn=document.getElementById('saveSessionBtn');if(btn){btn.textContent='✓ Guardado';btn.style.background='#26a69a';setTimeout(function(){btn.textContent='Guardar sesión';btn.style.background='';},2000);}}
 
 function buildThumb(ex) {
+  if (ex.img === 'none') return `<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:38px">${ex.icon||'🏋️'}</div>`;
   if (ex.img === 'anim') {
     return `<div class="thumb" style="position:relative">
       <img src="${BASE_IMG}${ex.s1}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s" onmouseover="this.style.opacity=0;this.nextElementSibling.style.opacity=1" onmouseout="this.style.opacity=1;this.nextElementSibling.style.opacity=0" loading="lazy">
@@ -700,6 +746,7 @@ function buildThumb(ex) {
 }
 
 function rirLabel(rir) {
+  if (rir === null || rir === undefined) return { text: 'Técnica controlada', cls: '' };
   if (rir === 'F') return { text: 'A fallo', cls: 'rir-f' };
   if (rir === 0)   return { text: 'RIR 0', cls: 'rir' };
   return { text: `RIR ${rir}`, cls: '' };
