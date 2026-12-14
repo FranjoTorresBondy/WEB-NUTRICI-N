@@ -515,6 +515,9 @@ const PATIENT = {
         { nombre:'Curl martillo', img:'anim', s1:'Hammer_Curls/0.jpg', s2:'Hammer_Curls/1.jpg', reps:'12', descanso:'1:00', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
         { nombre:'Extensión de tríceps sobre la cabeza en polea', img:'anim', s1:'Cable_Rope_Overhead_Triceps_Extension/0.jpg', s2:'Cable_Rope_Overhead_Triceps_Extension/1.jpg', reps:'12', descanso:'1:00', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
       ]},
+      { id:'noche', icon:'🌙', label:'Todos los días · Noche', nota:'Dominadas', ejercicios:[
+        { nombre:'Dominadas', img:'anim', s1:'Pullups/0.jpg', s2:'Pullups/1.jpg', reps:'1', descanso:'1:00', nota:'Comienza colgado desde abajo (brazos estirados) y controla la negativa al bajar', prog:[[10,null],[10,null],[10,null],[10,null],[10,null],[10,null]] },
+      ]},
     ],
   },
 };
@@ -693,7 +696,7 @@ function renderTrain() {
   $('tab-train').innerHTML = `<div class="wrap">
     <section style="padding-top:24px">
       <div class="sec-h"><span class="ix">01</span><h2>Mesociclo · ${WEEKS.length} Semanas</h2><div class="rule"></div></div>
-      <p class="train-intro">Mesociclo de ${WEEKS.length} semanas · 4 sesiones por semana (2 Lower + 2 Upper). Orden sugerido: Lower 1 → Upper 1 → descanso → Lower 2 → Upper 2. <b>Anota el peso de cada serie</b> (en la sentadilla isométrica, los segundos) — se guarda automáticamente.</p>
+      <p class="train-intro">Mesociclo de ${WEEKS.length} semanas · 4 sesiones por semana (2 Lower + 2 Upper). Orden sugerido: Lower 1 → Upper 1 → descanso → Lower 2 → Upper 2. Además, <b>todas las noches</b>: 10 series de 1 dominada. <b>Anota el peso de cada serie</b> (en la sentadilla isométrica, los segundos) — se guarda automáticamente.</p>
       <div class="weeksel" id="weeksel"></div>
     </section>
     <section style="padding-top:6px">
