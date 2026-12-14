@@ -662,27 +662,32 @@ function renderSpecs() {
       </ul></div>
     </div>`;
 
-  const fodmapHtml = PATIENT.fodmapSpec ? (() => {
+  let fodmapHtml = '';
+  if (PATIENT.fodmapSpec) {
     const f = PATIENT.fodmapSpec;
-    const rows = f.filas.map(r => `<tr>
-      <td style="padding:9px 14px;border-top:1px solid var(--line);color:var(--ink);font-weight:600;font-size:12.5px;white-space:nowrap">${r.grupo}</td>
-      <td style="padding:9px 14px;border-top:1px solid var(--line);color:#ef9a9a;font-size:12px;line-height:1.5">${r.altos}</td>
-      <td style="padding:9px 14px;border-top:1px solid var(--line);color:#a5d6a7;font-size:12px;line-height:1.5">${r.bajos}</td>
-    </tr>`).join('');
-    const thStyle = `background:var(--panel2);padding:10px 14px;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--line)`;
-    return `<div class="sec-h" style="margin-top:32px"><span class="ix">05</span><h2>Alimentos según FODMAPs</h2><div class="rule"></div></div>
-      <p style="font-size:13px;color:var(--muted);margin:-8px 0 16px">${f.indicacion}</p>
-      <div style="overflow-x:auto;border-radius:12px;border:1px solid var(--line)">
-        <table style="width:100%;border-collapse:collapse">
-          <thead><tr>
-            <th style="${thStyle};color:var(--faint)">Grupo</th>
-            <th style="${thStyle};color:#ef5350">ALTOS en FODMAPs</th>
-            <th style="${thStyle};color:#a5d6a7">BAJOS en FODMAPs</th>
-          </tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>`;
-  })() : '';
+    const thBase = 'background:#1c1c1c;padding:10px 14px;text-align:left;font-family:IBM Plex Mono,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #2a2a2a';
+    const tdBase = 'padding:9px 14px;border-top:1px solid #2a2a2a;font-size:12px;line-height:1.5';
+    let rows = '';
+    for (let i = 0; i < f.filas.length; i++) {
+      const r = f.filas[i];
+      rows += '<tr>'
+        + '<td style="' + tdBase + ';color:#f0f0f0;font-weight:600;white-space:nowrap">' + r.grupo + '</td>'
+        + '<td style="' + tdBase + ';color:#ef9a9a">' + r.altos + '</td>'
+        + '<td style="' + tdBase + ';color:#a5d6a7">' + r.bajos + '</td>'
+        + '</tr>';
+    }
+    fodmapHtml = '<div class="sec-h" style="margin-top:32px"><span class="ix">05</span><h2>Alimentos según FODMAPs</h2><div class="rule"></div></div>'
+      + '<p style="font-size:13px;color:#888;margin:-8px 0 16px">' + f.indicacion + '</p>'
+      + '<div style="overflow-x:auto;border-radius:12px;border:1px solid #2a2a2a">'
+      + '<table style="width:100%;border-collapse:collapse">'
+      + '<thead><tr>'
+      + '<th style="' + thBase + ';color:#888">Grupo</th>'
+      + '<th style="' + thBase + ';color:#ef5350">ALTOS en FODMAPs</th>'
+      + '<th style="' + thBase + ';color:#a5d6a7">BAJOS en FODMAPs</th>'
+      + '</tr></thead>'
+      + '<tbody>' + rows + '</tbody>'
+      + '</table></div>';
+  }
 
   $('tab-specs').innerHTML = `<div class="wrap"><section>
     <div class="sec-h"><span class="ix">01</span><h2>Especificaciones</h2><div class="rule"></div></div>
