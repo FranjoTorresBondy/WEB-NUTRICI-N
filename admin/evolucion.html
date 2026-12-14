@@ -17,11 +17,11 @@
     .kpi-label{font-size:13px;color:var(--cream-3);margin-bottom:6px}
     .kpi-val{font-size:22px;font-weight:700;color:var(--cream)}
     .kpi-val.gold{color:var(--gold-2)}
-    .kpi-val.blue{color:#60a5fa}
-    .kpi-val.green{color:#34d399}
+    .kpi-val.blue{color:var(--info)}
+    .kpi-val.green{color:var(--ok)}
     .kpi-delta{font-size:13px;margin-top:4px}
-    .kpi-delta.pos{color:#34d399}
-    .kpi-delta.neg{color:#f87171}
+    .kpi-delta.pos{color:var(--ok)}
+    .kpi-delta.neg{color:var(--danger)}
     .kpi-delta.neu{color:var(--cream-3)}
     .kpi-sub{font-size:13px;color:var(--cream-3);margin-top:2px}
 
@@ -44,14 +44,14 @@
     td.hi{color:var(--cream);font-weight:600}
     tr:last-child td{border-bottom:none}
     .delta-pill{display:inline-block;font-size:12px;padding:1px 6px;border-radius:20px;font-weight:600}
-    .dp-pos{background:rgba(52,211,153,.15);color:#6ee7b7}
-    .dp-neg{background:rgba(248,113,113,.15);color:#fca5a5}
+    .dp-pos{background:rgba(52,211,153,.15);color:var(--ok)}
+    .dp-neg{background:rgba(248,113,113,.15);color:var(--danger)}
     .dp-neu{background:rgba(148,163,184,.1);color:var(--cream-3)}
 
     .empty-state{text-align:center;padding:60px 20px;color:var(--cream-3);font-size:14px}
     .empty-state p{margin-top:8px;font-size:13px}
-    .btn-back{display:inline-flex;align-items:center;gap:6px;background:rgba(196,151,58,.12);border:1px solid rgba(196,151,58,.3);border-radius:8px;color:var(--gold);font-size:13px;padding:6px 12px;text-decoration:none;font-family:inherit;cursor:pointer;transition:background .15s}
-    .btn-back:hover{background:rgba(196,151,58,.2)}
+    .btn-back{display:inline-flex;align-items:center;gap:6px;background:rgba(var(--acento-rgb),.12);border:1px solid rgba(var(--acento-rgb),.3);border-radius:8px;color:var(--gold);font-size:13px;padding:6px 12px;text-decoration:none;font-family:inherit;cursor:pointer;transition:background .15s}
+    .btn-back:hover{background:rgba(var(--acento-rgb),.2)}
   </style>
 </head>
 <body>
@@ -237,8 +237,8 @@ async function loadPatient() {
 
   // ── CHARTS ──
   const co = { responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{ labels:{ color:'#C8C3B8', font:{size:11}, boxWidth:12 } }, tooltip:{ backgroundColor:'#161520', borderColor:'#2A2735', borderWidth:1, titleColor:'#F2EDE0', bodyColor:'#C8C3B8' } },
-    scales:{ x:{ ticks:{color:'#7A7670',font:{size:11}}, grid:{color:'#1a1920'} }, y:{ ticks:{color:'#7A7670',font:{size:11}}, grid:{color:'#1a1920'} } }
+    plugins:{ legend:{ labels:{ color:tono('--cream-2'), font:{size:11}, boxWidth:12 } }, tooltip:{ backgroundColor:tono('--bg-2'), borderColor:tono('--border-l'), borderWidth:1, titleColor:tono('--cream'), bodyColor:tono('--cream-2') } },
+    scales:{ x:{ ticks:{color:tono('--cream-3'),font:{size:11}}, grid:{color:tinta(.07)} }, y:{ ticks:{color:tono('--cream-3'),font:{size:11}}, grid:{color:tinta(.07)} } }
   };
 
   // Composición (masa magra + masa grasa apiladas)
@@ -258,7 +258,7 @@ async function loadPatient() {
   if (rows.some(r => r.peso)) {
     charts.push(new Chart(document.getElementById('chartPeso'), {
       type:'line',
-      data:{ labels, datasets:[{ label:'Peso kg', data:rows.map(r=>r.peso), borderColor:'#C4973A', backgroundColor:'rgba(196,151,58,.12)', tension:.35, pointBackgroundColor:'#C4973A', pointRadius:4, fill:true }]},
+      data:{ labels, datasets:[{ label:'Peso kg', data:rows.map(r=>r.peso), borderColor:tono('--gold'), backgroundColor:'rgba(' + tono('--acento-rgb') + ',.1)', tension:.35, pointBackgroundColor:tono('--gold'), pointRadius:4, fill:true }]},
       options:co
     }));
   }
@@ -267,7 +267,7 @@ async function loadPatient() {
   if (rows.some(r => r.pct_grasa_yuhasz)) {
     charts.push(new Chart(document.getElementById('chartGrasa'), {
       type:'line',
-      data:{ labels, datasets:[{ label:'% Grasa', data:rows.map(r=>r.pct_grasa_yuhasz), borderColor:'#f87171', backgroundColor:'rgba(248,113,113,.1)', tension:.35, pointBackgroundColor:'#f87171', pointRadius:4, fill:true }]},
+      data:{ labels, datasets:[{ label:'% Grasa', data:rows.map(r=>r.pct_grasa_yuhasz), borderColor:tono('--danger'), backgroundColor:'rgba(248,113,113,.1)', tension:.35, pointBackgroundColor:tono('--danger'), pointRadius:4, fill:true }]},
       options:co
     }));
   }
@@ -276,7 +276,7 @@ async function loadPatient() {
   if (rows.some(r => r.per_cintura)) {
     charts.push(new Chart(document.getElementById('chartCintura'), {
       type:'line',
-      data:{ labels, datasets:[{ label:'Cintura cm', data:rows.map(r=>r.per_cintura), borderColor:'#a78bfa', backgroundColor:'rgba(167,139,250,.1)', tension:.35, pointBackgroundColor:'#a78bfa', pointRadius:4, fill:true }]},
+      data:{ labels, datasets:[{ label:'Cintura cm', data:rows.map(r=>r.per_cintura), borderColor:tono('--violeta'), backgroundColor:'rgba(167,139,250,.1)', tension:.35, pointBackgroundColor:tono('--violeta'), pointRadius:4, fill:true }]},
       options:co
     }));
   }
@@ -285,8 +285,8 @@ async function loadPatient() {
   const hasSigma = rows.some(r => r.sigma8_isak || r.sigma6_yuhasz);
   if (hasSigma) {
     const ds = [];
-    if (rows.some(r => r.sigma8_isak)) ds.push({ label:'Σ8 ISAK', data:rows.map(r=>r.sigma8_isak), borderColor:'#34d399', backgroundColor:'rgba(52,211,153,.1)', tension:.35, pointRadius:4, fill:false });
-    if (rows.some(r => r.sigma6_yuhasz)) ds.push({ label:'Σ6 Yuhasz', data:rows.map(r=>r.sigma6_yuhasz), borderColor:'#fbbf24', backgroundColor:'rgba(251,191,36,.1)', tension:.35, pointRadius:4, fill:false });
+    if (rows.some(r => r.sigma8_isak)) ds.push({ label:'Σ8 ISAK', data:rows.map(r=>r.sigma8_isak), borderColor:tono('--ok'), backgroundColor:'rgba(52,211,153,.1)', tension:.35, pointRadius:4, fill:false });
+    if (rows.some(r => r.sigma6_yuhasz)) ds.push({ label:'Σ6 Yuhasz', data:rows.map(r=>r.sigma6_yuhasz), borderColor:tono('--warn'), backgroundColor:'rgba(251,191,36,.1)', tension:.35, pointRadius:4, fill:false });
     charts.push(new Chart(document.getElementById('chartSigma'), {
       type:'line', data:{ labels, datasets:ds }, options:co
     }));

@@ -4,6 +4,27 @@
 //  Va justo después de <aside class="sidebar">.
 // ══════════════════════════════════════════
 (() => {
+  // ── Diseño (paleta de colores). Mientras eliges, se puede cambiar con ?tema=… o con el selector ──
+  const TEMAS = [
+    ['', 'Marino', '#FFFFFF', '#1E3A8A'],
+    ['contraste', 'Menú negro', '#0C0D10', '#2563EB'],
+    ['tarjetas', 'Tarjetas', '#111418', '#2563EB'],
+    ['petroleo', 'Petróleo', '#FFFFFF', '#0F6B88'],
+    ['oscuro', 'Oscuro (antes)', '#0A0A0A', '#C4973A'],
+  ];
+  const guardado = () => { try { return localStorage.getItem('admin-tema') || ''; } catch { return ''; } };
+  let tema = new URLSearchParams(location.search).get('tema') ?? guardado();
+  if (!TEMAS.some(t => t[0] === tema)) tema = '';
+  const ponerTema = t => {
+    tema = t;
+    if (t) document.documentElement.dataset.tema = t; else delete document.documentElement.dataset.tema;
+    try { localStorage.setItem('admin-tema', t); } catch {}
+  };
+  ponerTema(tema);
+  // Para los gráficos, que no entienden var(--…)
+  window.tono = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  window.tinta = a => `rgba(${window.tono('--tinta')},${a})`;
+
   const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const MENU = [
     ['dashboard', 'Inicio', '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],
@@ -56,7 +77,28 @@
     fondo.onclick = () => abrir(false);
 
     if (esCarpeta) armarCarpeta(barra);
+    if (location.hostname !== 'web-nutrici-n.vercel.app') selectorTema();
   });
+
+  // Selector flotante para comparar paletas (nunca en la web real)
+  function selectorTema() {
+    const caja = document.createElement('details');
+    caja.className = 'selector-tema';
+    const pintar = () => {
+      const actual = TEMAS.find(t => t[0] === tema);
+      caja.innerHTML = `<summary>Diseño <small>${actual[1]}</small></summary><div>${TEMAS.map(([id, n, a, b]) =>
+        `<button type="button" data-t="${id}" aria-pressed="${id === tema}"><i style="background:${a}"></i><i style="background:${b}"></i>${n}</button>`).join('')}</div>`;
+    };
+    pintar();
+    caja.addEventListener('click', e => {
+      const b = e.target.closest('button[data-t]');
+      if (!b) return;
+      ponerTema(b.dataset.t);
+      if (window.Chart) return location.reload(); // los gráficos se vuelven a dibujar con los colores nuevos
+      pintar(); caja.open = true;
+    });
+    document.body.append(caja);
+  }
 
   // Encabezado del paciente: volver, nombre y las mismas pestañas en todas sus pantallas
   async function armarCarpeta(barra) {

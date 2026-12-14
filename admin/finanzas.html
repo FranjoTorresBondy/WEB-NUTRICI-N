@@ -104,15 +104,15 @@
       padding: 3px 9px;
       border-radius: 99px;
     }
-    .mb-yape        { background: rgba(130,80,255,.18); color: #a78bfa; }
-    .mb-plin        { background: rgba(52,211,153,.18); color: #6ee7b7; }
-    .mb-transferencia { background: rgba(96,165,250,.18); color: #93c5fd; }
-    .mb-efectivo    { background: rgba(251,191,36,.18); color: #fcd34d; }
-    .mb-tarjeta     { background: rgba(248,113,113,.18); color: #fca5a5; }
+    .mb-yape        { background: rgba(130,80,255,.18); color: var(--violeta); }
+    .mb-plin        { background: rgba(52,211,153,.18); color: var(--ok); }
+    .mb-transferencia { background: rgba(96,165,250,.18); color: var(--info); }
+    .mb-efectivo    { background: rgba(251,191,36,.18); color: var(--warn); }
+    .mb-tarjeta     { background: rgba(248,113,113,.18); color: var(--danger); }
     .mb-otro        { background: var(--bg-4); color: var(--cream-3); }
 
     .moneda-pen { color: var(--gold); }
-    .moneda-usd { color: #34d399; }
+    .moneda-usd { color: var(--ok); }
 
     .row-actions { display: flex; gap: 6px; }
     .btn-icon {
@@ -126,13 +126,13 @@
       transition: all .15s;
     }
     .btn-icon:hover { border-color: var(--gold-dim); color: var(--gold); }
-    .btn-icon.danger:hover { border-color: rgba(248,113,113,.4); color: #f87171; }
+    .btn-icon.danger:hover { border-color: rgba(248,113,113,.4); color: var(--danger); }
     .btn-icon svg { width: 14px; height: 14px; }
 
     /* ── MODAL ── */
     .modal-backdrop {
       position: fixed; inset: 0;
-      background: rgba(0,0,0,.7);
+      background: var(--velo);
       z-index: 100;
       display: flex; align-items: center; justify-content: center;
       padding: 20px;
@@ -221,7 +221,7 @@
         </div>
         <div class="res-card">
           <div class="res-label">Total en US$</div>
-          <div class="res-value" style="color:#34d399" id="totalUsd">—</div>
+          <div class="res-value" style="color:var(--ok)" id="totalUsd">—</div>
           <div class="res-sub" id="totalUsdCount">— ingresos</div>
         </div>
         <div class="res-card">

@@ -117,10 +117,10 @@
       cursor: pointer;
       line-height: 1.4;
     }
-    .cal-event.tipo-primera  { background: rgba(96,165,250,.18); color: #93c5fd; }
-    .cal-event.tipo-control  { background: rgba(52,211,153,.18); color: #6ee7b7; }
-    .cal-event.tipo-entrega  { background: rgba(251,191,36,.18); color: #fcd34d; }
-    .cal-event.tipo-otra     { background: rgba(167,139,250,.18); color: #c4b5fd; }
+    .cal-event.tipo-primera  { background: rgba(96,165,250,.18); color: var(--info); }
+    .cal-event.tipo-control  { background: rgba(52,211,153,.18); color: var(--ok); }
+    .cal-event.tipo-entrega  { background: rgba(251,191,36,.18); color: var(--warn); }
+    .cal-event.tipo-otra     { background: rgba(167,139,250,.18); color: var(--violeta); }
     .cal-event.cancelada     { opacity: .45; text-decoration: line-through; }
     .cal-more { font-size:12px; color: var(--cream-3); margin-top: 2px; }
 
@@ -157,12 +157,12 @@
       border-radius: 99px;
       font-weight: 500;
     }
-    .cita-tag.primera  { background: rgba(96,165,250,.18); color: #93c5fd; }
-    .cita-tag.control  { background: rgba(52,211,153,.18); color: #6ee7b7; }
-    .cita-tag.entrega  { background: rgba(251,191,36,.18); color: #fcd34d; }
-    .cita-tag.otra     { background: rgba(167,139,250,.18); color: #c4b5fd; }
-    .cita-tag.online   { background: rgba(96,165,250,.12); color: #60a5fa; }
-    .cita-tag.presencial { background: rgba(16,185,129,.12); color: #34d399; }
+    .cita-tag.primera  { background: rgba(96,165,250,.18); color: var(--info); }
+    .cita-tag.control  { background: rgba(52,211,153,.18); color: var(--ok); }
+    .cita-tag.entrega  { background: rgba(251,191,36,.18); color: var(--warn); }
+    .cita-tag.otra     { background: rgba(167,139,250,.18); color: var(--violeta); }
+    .cita-tag.online   { background: rgba(96,165,250,.12); color: var(--info); }
+    .cita-tag.presencial { background: rgba(16,185,129,.12); color: var(--ok); }
     .cita-nota { font-size:13px; color: var(--cream-3); margin-top: 4px; }
     .cita-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .btn-icon {
@@ -177,8 +177,8 @@
     }
     .btn-icon:hover { border-color: var(--gold-dim); color: var(--gold); }
     .btn-icon svg { width: 15px; height: 15px; }
-    .btn-icon.danger:hover { border-color: rgba(248,113,113,.4); color: #f87171; }
-    .btn-icon.whatsapp:hover { border-color: rgba(37,211,102,.4); color: #25d366; }
+    .btn-icon.danger:hover { border-color: rgba(248,113,113,.4); color: var(--danger); }
+    .btn-icon.whatsapp:hover { border-color: rgba(37,211,102,.4); color: var(--wa); }
 
     /* ── DAY SEPARATOR ── */
     .day-sep {
@@ -200,7 +200,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,.7);
+      background: var(--velo);
       z-index: 100;
       display: flex;
       align-items: center;
@@ -268,7 +268,7 @@
     .btn-danger {
       background: rgba(248,113,113,.12);
       border: 1px solid rgba(248,113,113,.25);
-      color: #f87171;
+      color: var(--danger);
       padding: 8px 14px;
       border-radius: var(--r);
       cursor: pointer;
@@ -635,7 +635,7 @@ function renderList() {
         <div class="cita-meta">
           <span class="cita-tag ${c.tipo}">${TIPOS_LABEL[c.tipo]||c.tipo}</span>
           <span class="cita-tag ${c.modalidad}">${c.modalidad==='online'?'Online':'Presencial'}</span>
-          ${c.estado==='cancelada'?'<span class="cita-tag" style="background:rgba(248,113,113,.12);color:#f87171">Cancelada</span>':''}
+          ${c.estado==='cancelada'?'<span class="cita-tag" style="background:rgba(248,113,113,.12);color:var(--danger)">Cancelada</span>':''}
         </div>
         ${c.nota ? `<div class="cita-nota">${c.nota}</div>` : ''}
       </div>

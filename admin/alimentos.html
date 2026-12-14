@@ -32,9 +32,9 @@
     .calc-macro .val { font-size:18px; font-weight: 700; color: var(--cream); }
     .calc-macro .lbl { font-size:12px; color: var(--cream-3); }
     .calc-macro .val.kcal-col { color: var(--gold-2); }
-    .calc-macro .val.p-col { color: #60a5fa; }
-    .calc-macro .val.c-col { color: #f59e0b; }
-    .calc-macro .val.g-col { color: #34d399; }
+    .calc-macro .val.p-col { color: var(--info); }
+    .calc-macro .val.c-col { color: var(--warn); }
+    .calc-macro .val.g-col { color: var(--ok); }
     .btn-clear { background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--cream-3); font-size:13px; padding: 6px 12px; cursor: pointer; font-family: inherit; transition: color .15s, border-color .15s; }
     .btn-clear:hover { color: var(--cream); border-color: var(--cream-3); }
 
@@ -50,19 +50,19 @@
     th.num { text-align: right; }
     td { padding: 11px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(196,151,58,.04); cursor: pointer; }
-    tr.selected td { background: rgba(196,151,58,.10); }
+    tr:hover td { background: rgba(var(--acento-rgb),.04); cursor: pointer; }
+    tr.selected td { background: rgba(var(--acento-rgb),.10); }
     td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--cream-2); }
     td.num.hi { color: var(--cream); font-weight: 600; }
     .food-name { font-weight: 500; color: var(--cream); }
     .food-cat  { font-size:13px; color: var(--cream-3); margin-top: 1px; }
     .badge { display: inline-block; font-size:12px; padding: 2px 7px; border-radius: 20px; font-weight: 500; }
-    .badge-p { background: rgba(96,165,250,.15); color: #93c5fd; }
-    .badge-c { background: rgba(245,158,11,.15); color: #fbbf24; }
-    .badge-g { background: rgba(52,211,153,.15); color: #6ee7b7; }
-    .badge-v { background: rgba(167,139,250,.15); color: #c4b5fd; }
-    .badge-f { background: rgba(251,113,133,.15); color: #fca5a5; }
-    .badge-o { background: rgba(148,163,184,.15); color: #94a3b8; }
+    .badge-p { background: rgba(96,165,250,.15); color: var(--info); }
+    .badge-c { background: rgba(245,158,11,.15); color: var(--warn); }
+    .badge-g { background: rgba(52,211,153,.15); color: var(--ok); }
+    .badge-v { background: rgba(167,139,250,.15); color: var(--violeta); }
+    .badge-f { background: rgba(251,113,133,.15); color: var(--danger); }
+    .badge-o { background: rgba(148,163,184,.15); color: var(--cream-3); }
     .empty { text-align: center; padding: 60px 20px; color: var(--cream-3); font-size:14px; }
 
     /* ── KCAL BAR ── */
@@ -277,7 +277,7 @@ function render() {
       <td class="num ${f.c >= 40 ? 'hi' : ''}">${fmt1(f.c)}</td>
       <td class="num ${f.g >= 20 ? 'hi' : ''}">${fmt1(f.g)}</td>
       <td style="text-align:right">
-        <button onclick="event.stopPropagation();selectFood('${f.key}')" style="background:rgba(196,151,58,.12);border:none;border-radius:6px;color:var(--gold);font-size:13px;padding:4px 10px;cursor:pointer;font-family:inherit;">Calcular</button>
+        <button onclick="event.stopPropagation();selectFood('${f.key}')" style="background:rgba(var(--acento-rgb),.12);border:none;border-radius:6px;color:var(--gold);font-size:13px;padding:4px 10px;cursor:pointer;font-family:inherit;">Calcular</button>
       </td>
     </tr>`;
   }).join('');

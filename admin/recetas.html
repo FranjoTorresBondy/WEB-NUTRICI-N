@@ -33,11 +33,11 @@
     .food-list { max-height: 420px; overflow-y: auto; }
     .food-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background .12s; gap: 12px; }
     .food-item:last-child { border-bottom: none; }
-    .food-item:hover { background: rgba(196,151,58,.06); }
+    .food-item:hover { background: rgba(var(--acento-rgb),.06); }
     .food-item-name { font-size:13px; color: var(--cream); flex: 1; }
     .food-item-macro { font-size:13px; color: var(--cream-3); white-space: nowrap; }
-    .food-item-add { width: 26px; height: 26px; border-radius: 50%; background: rgba(196,151,58,.15); border: none; color: var(--gold); font-size:18px; line-height: 1; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; transition: background .12s; }
-    .food-item-add:hover { background: var(--gold); color: #000; }
+    .food-item-add { width: 26px; height: 26px; border-radius: 50%; background: rgba(var(--acento-rgb),.15); border: none; color: var(--gold); font-size:18px; line-height: 1; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; transition: background .12s; }
+    .food-item-add:hover { background: var(--gold); color:var(--on-gold); }
 
     .food-empty { padding: 32px 20px; text-align: center; color: var(--cream-3); font-size:13px; }
 
@@ -60,7 +60,7 @@
     .macro-totals-head h4 { font-family: var(--serif); font-size:14px; color: var(--cream); }
     .macro-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .macro-box { background: var(--bg-3); border-radius: 8px; padding: 10px 12px; text-align: center; }
-    .macro-box.gold { border: 1px solid rgba(196,151,58,.3); }
+    .macro-box.gold { border: 1px solid rgba(var(--acento-rgb),.3); }
     .macro-box-val { font-size:20px; font-weight: 700; color: var(--cream); font-family: var(--serif); }
     .macro-box.gold .macro-box-val { color: var(--gold); }
     .macro-box-label { font-size:12px; font-weight: 600; color: var(--cream-3); margin-top: 2px; }
@@ -78,7 +78,7 @@
     .ing-macros { font-size:13px; color: var(--cream-3); }
     .ing-g-input { background: var(--bg-3); border: 1px solid var(--border); border-radius: 6px; color: var(--cream); font-size:13px; padding: 6px 10px; outline: none; font-family: inherit; width: 100%; text-align: right; }
     .ing-g-input:focus { border-color: var(--gold); }
-    .ing-remove { width: 26px; height: 26px; border-radius: 6px; background: rgba(248,113,113,.1); border: 1px solid rgba(248,113,113,.2); color: #f87171; font-size:14px; cursor: pointer; display: grid; place-items: center; }
+    .ing-remove { width: 26px; height: 26px; border-radius: 6px; background: rgba(248,113,113,.1); border: 1px solid rgba(248,113,113,.2); color: var(--danger); font-size:14px; cursor: pointer; display: grid; place-items: center; }
     .ing-remove:hover { background: rgba(248,113,113,.25); }
 
     .ing-empty { padding: 32px 20px; text-align: center; color: var(--cream-3); font-size:13px; }
@@ -95,7 +95,7 @@
     .saved-card-cat { font-size:13px; color: var(--cream-3); margin-bottom: 10px; }
     .saved-card-macros { display: flex; gap: 10px; flex-wrap: wrap; }
     .saved-macro-pill { font-size:13px; padding: 3px 8px; border-radius: 20px; background: var(--bg-3); color: var(--cream-2); }
-    .saved-macro-pill.kcal { background: rgba(196,151,58,.12); color: var(--gold); }
+    .saved-macro-pill.kcal { background: rgba(var(--acento-rgb),.12); color: var(--gold); }
     .saved-card-actions { display: flex; gap: 6px; margin-top: 12px; }
   </style>
 </head>
@@ -572,7 +572,7 @@ async function loadSaved() {
       </div>
       <div class="saved-card-actions">
         <button class="btn btn-secondary" style="font-size:13px;padding:5px 10px" onclick="editReceta('${r.id}')">Editar</button>
-        <button class="btn" style="font-size:13px;padding:5px 10px;background:rgba(248,113,113,.1);color:#f87171;border:1px solid rgba(248,113,113,.2)" onclick="deleteReceta('${r.id}','${r.nombre.replace(/'/g,"\\'")}')">Eliminar</button>
+        <button class="btn" style="font-size:13px;padding:5px 10px;background:rgba(248,113,113,.1);color:var(--danger);border:1px solid rgba(248,113,113,.2)" onclick="deleteReceta('${r.id}','${r.nombre.replace(/'/g,"\\'")}')">Eliminar</button>
       </div>
     </div>
   `).join('');

@@ -173,7 +173,7 @@
     .fat-bar-fill {
       height: 100%;
       border-radius: 5px;
-      background: linear-gradient(90deg, #4ade80, #facc15, #f87171);
+      background: linear-gradient(90deg, var(--ok), var(--warn), var(--danger));
       transition: width 0.4s ease;
       max-width: 100%;
     }
@@ -511,18 +511,18 @@
 // ══════════════════════════════════════════
 const FAT_RANGES = {
   masculino: [
-    { label: 'Atlético', max: 10,  color: '#4ade80' },
-    { label: 'Óptimo',   max: 15,  color: '#a3e635' },
-    { label: 'Aceptable',max: 20,  color: '#facc15' },
-    { label: 'Sobrepeso',max: 25,  color: '#fb923c' },
-    { label: 'Obesidad', max: 100, color: '#f87171' },
+    { label: 'Atlético', max: 10,  color: 'var(--ok)' },
+    { label: 'Óptimo',   max: 15,  color: 'var(--lima)' },
+    { label: 'Aceptable',max: 20,  color: 'var(--warn)' },
+    { label: 'Sobrepeso',max: 25,  color: 'var(--naranja)' },
+    { label: 'Obesidad', max: 100, color: 'var(--danger)' },
   ],
   femenino: [
-    { label: 'Atlético', max: 17,  color: '#4ade80' },
-    { label: 'Óptimo',   max: 22,  color: '#a3e635' },
-    { label: 'Aceptable',max: 28,  color: '#facc15' },
-    { label: 'Sobrepeso',max: 33,  color: '#fb923c' },
-    { label: 'Obesidad', max: 100, color: '#f87171' },
+    { label: 'Atlético', max: 17,  color: 'var(--ok)' },
+    { label: 'Óptimo',   max: 22,  color: 'var(--lima)' },
+    { label: 'Aceptable',max: 28,  color: 'var(--warn)' },
+    { label: 'Sobrepeso',max: 33,  color: 'var(--naranja)' },
+    { label: 'Obesidad', max: 100, color: 'var(--danger)' },
   ],
 };
 

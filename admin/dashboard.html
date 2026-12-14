@@ -180,7 +180,7 @@ async function pendientes(clientes) {
 }
 
 async function registros(clientes) {
-  const { data, error } = await _supabase.from('registros_diarios').select('paciente,fecha,updated_at').order('updated_at', { ascending: false }).limit(40);
+  const { data, error } = await _supabase.from('registros_diarios').select('paciente,fecha,created_at').order('fecha', { ascending: false }).order('created_at', { ascending: false }).limit(60);
   if (error) return vacio('#registros', 'No se pudieron cargar los registros.');
   const porSlug = Object.fromEntries(clientes.filter(c => c.slug).map(c => [c.slug, c.nombre]));
   const nombre = s => porSlug[s] || s.split('-').map(w => w[0]?.toUpperCase() + w.slice(1)).join(' ');
@@ -191,19 +191,15 @@ async function registros(clientes) {
     <div class="fila">
       <div class="fila-datos">
         <a class="fila-nombre" href="../paciente/admin-registros.html?p=${encodeURIComponent(r.paciente)}">${escapar(nombre(r.paciente))}</a>
-        <span class="fila-sub">Registró el día ${new Date(r.fecha + 'T12:00').toLocaleDateString('es-PE', { day: 'numeric', month: 'long' })}</span>
+        <span class="fila-sub">Último día registrado: ${new Date(r.fecha + 'T12:00').toLocaleDateString('es-PE', { day: 'numeric', month: 'long' })}</span>
       </div>
-      <span class="fila-cuando">${haceCuanto(r.updated_at)}</span>
+      <span class="fila-cuando">${haceCuanto(r.fecha)}</span>
     </div>`).join('');
 }
 
-function haceCuanto(iso) {
-  const min = Math.round((Date.now() - new Date(iso)) / 6e4);
-  if (min < 60) return min <= 1 ? 'hace un momento' : `hace ${min} min`;
-  const h = Math.round(min / 60);
-  if (h < 24) return `hace ${h} h`;
-  const d = Math.round(h / 24);
-  return d === 1 ? 'ayer' : `hace ${d} días`;
+function haceCuanto(fecha) {
+  const d = Math.round((new Date(fechaISO(hoy) + 'T12:00') - new Date(fecha + 'T12:00')) / 864e5);
+  return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : `hace ${d} días`;
 }
 </script>
 </body>

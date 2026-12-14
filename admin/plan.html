@@ -27,7 +27,7 @@
     .motor-card .mc-label { font-size:13px; font-weight:600; color:var(--cream-3); margin-bottom:6px; }
     .motor-card .mc-val { font-size:22px; font-weight:700; color:var(--cream); font-family:var(--serif); }
     .motor-card .mc-sub { font-size:13px; color:var(--cream-3); margin-top:3px; }
-    .motor-card.highlight { border-color:var(--gold); background:rgba(196,151,58,.07); }
+    .motor-card.highlight { border-color:var(--gold); background:rgba(var(--acento-rgb),.07); }
     .motor-card.highlight .mc-val { color:var(--gold); }
 
     /* ── PARAMS ── */
@@ -44,14 +44,14 @@
     .dia-card { scroll-margin-top:70px; background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r); overflow:hidden; }
     .dia-header { background:var(--bg-3); padding:14px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:12px; }
     .dia-header h2 { font-family:var(--serif); font-size:16px; font-weight:700; color:var(--cream); flex:1; }
-    .dia-badge { font-size:13px; font-weight:700; background:var(--gold); color:#000; padding:3px 10px; border-radius:20px; white-space:nowrap; }
-    .dia-badge.extra { background:rgba(196,151,58,.15); color:var(--gold); border:1px solid var(--gold); }
+    .dia-badge { font-size:13px; font-weight:700; background:var(--gold); color:var(--on-gold); padding:3px 10px; border-radius:20px; white-space:nowrap; }
+    .dia-badge.extra { background:rgba(var(--acento-rgb),.15); color:var(--gold); border:1px solid var(--gold); }
 
     .comida-block { border-bottom:1px solid var(--border); padding:16px 20px; }
     .comida-block:last-child { border-bottom:none; }
     .comida-title { font-size:13px; font-weight:700; color:var(--cream-3); margin-bottom:10px; background:var(--bg-3); padding:5px 10px; border-radius:4px; display:inline-block; }
 
-    .instruccion-fija { font-size:13px; color:var(--cream); margin-bottom:12px; line-height:1.6; padding:8px 10px; background:rgba(196,151,58,.06); border-left:3px solid var(--gold); border-radius:0 4px 4px 0; }
+    .instruccion-fija { font-size:13px; color:var(--cream); margin-bottom:12px; line-height:1.6; padding:8px 10px; background:rgba(var(--acento-rgb),.06); border-left:3px solid var(--gold); border-radius:0 4px 4px 0; }
     .instruccion-fija textarea { width:100%; background:transparent; border:none; color:var(--cream); font-family:var(--font); font-size:13px; line-height:1.6; resize:vertical; min-height:40px; outline:none; }
 
     .escoge-group { margin-bottom:10px; }
@@ -78,15 +78,15 @@
     .ar-macros label { font-size:13px; color:var(--cream-3); display:flex; align-items:center; gap:6px; }
     .ar-macros input { width:76px; }
     .ar-nombre, .ar-grupo, .ar-gramos, .ar-macros input, .escoge-num, .dist-input { background:var(--bg-3); border:1px solid var(--border); border-radius:6px; padding:7px 9px; color:var(--cream); font-family:var(--font); font-size:13px; }
-    .ar-aviso { margin:12px 20px; padding:10px 14px; border-left:3px solid var(--gold); background:rgba(196,151,58,.07); color:var(--cream-2); font-size:13px; line-height:1.5; }
-    .ar-aviso.rojo { border-color:#e05555; background:rgba(224,85,85,.08); }
+    .ar-aviso { margin:12px 20px; padding:10px 14px; border-left:3px solid var(--gold); background:rgba(var(--acento-rgb),.07); color:var(--cream-2); font-size:13px; line-height:1.5; }
+    .ar-aviso.rojo { border-color:var(--danger); background:rgba(224,85,85,.08); }
 
     /* ── ACTION BAR ── */
     .action-bar { position:sticky; bottom:0; background:var(--bg); border-top:1px solid var(--border); padding:12px 32px; display:flex; align-items:center; gap:10px; z-index:40; flex-wrap:wrap; }
     @media (max-width:860px) { .action-bar { padding:10px 16px; } }
     .estado-badge { font-size:13px; padding:4px 12px; border-radius:20px; font-weight:600; }
-    .estado-borrador { background:rgba(255,255,255,.08); color:var(--cream-3); }
-    .estado-publicado { background:rgba(46,200,100,.15); color:#2ec864; }
+    .estado-borrador { background:rgba(var(--tinta),.08); color:var(--cream-3); }
+    .estado-publicado { background:rgba(46,200,100,.15); color:var(--ok); }
     .action-bar .spacer { flex:1; }
 
     /* ── EMPTY STATE ── */
@@ -98,13 +98,13 @@
     .resumen-chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
     .chip { font-size:13px; padding:4px 10px; border-radius:20px; background:var(--bg-3); border:1px solid var(--border); color:var(--cream-3); }
     .chip.gold { border-color:var(--gold); color:var(--gold); }
-    .chip.red { border-color:#e05555; color:#e05555; }
+    .chip.red { border-color:var(--danger); color:var(--danger); }
 
     /* ── SECTION CARD ── */
     .section-card { background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r); padding:20px 24px; margin-bottom:20px; }
     .section-card h3 { font-family:var(--serif); font-size:16px; color:var(--cream); margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--border); }
 
-    .btn-generar { background:var(--gold); color:#000; border:none; padding:10px 24px; border-radius:var(--r); font-weight:700; font-size:14px; cursor:pointer; transition:opacity .15s; }
+    .btn-generar { background:var(--gold); color:var(--on-gold); border:none; padding:10px 24px; border-radius:var(--r); font-weight:700; font-size:14px; cursor:pointer; transition:opacity .15s; }
     .btn-generar:hover { opacity:.88; }
     .btn-generar:disabled { opacity:.4; cursor:not-allowed; }
 
@@ -127,7 +127,7 @@
     .btn-wa {
       background: rgba(37,211,102,.12);
       border: 1px solid rgba(37,211,102,.3);
-      color: #25d366;
+      color: var(--wa);
       padding: 8px 16px;
       border-radius: var(--r);
       font-size:13px;
@@ -314,7 +314,7 @@
     <div class="modal-body">
       <p style="color:var(--cream-3);font-size:14px;margin-bottom:14px">El paciente verá este plan en su página:</p>
       <div class="form-group"><label for="pubSlug">web-nutrici-n.vercel.app/paciente/</label><input type="text" id="pubSlug" spellcheck="false" autocapitalize="off"/></div>
-      <p id="pubError" style="color:#e05555;font-size:13px"></p>
+      <p id="pubError" style="color:var(--danger);font-size:13px"></p>
     </div>
     <div class="modal-footer" style="display:flex;gap:10px;justify-content:flex-end">
       <button class="btn-ghost" onclick="closeModal('modalPublicar')">Cancelar</button>
@@ -503,7 +503,7 @@ function validarDistribucion() {
   const el = document.getElementById('dist-suma');
   const ok = suma === 100;
   el.textContent = `Suma: ${suma}% ${ok ? '✓' : `(falta ${100-suma}%)`}`;
-  el.style.color = ok ? '#2ec864' : '#e05555';
+  el.style.color = ok ? 'var(--ok)' : 'var(--danger)';
 
   // Update kcal
   const motor = calcularMotor();
