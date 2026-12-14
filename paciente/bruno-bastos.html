@@ -98,6 +98,7 @@ section{padding:30px 0}
 @media(max-width:760px){.specs{grid-template-columns:1fr}}
 .spec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
 .spec h4{font-family:'Libre Franklin',sans-serif;font-size:15px;font-weight:600;color:var(--navy);margin-bottom:10px}
+.spec .sub-title{font-family:'IBM Plex Mono';font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin:12px 0 6px;font-weight:600}
 .spec ul{list-style:none}
 .spec li{font-size:12.5px;color:var(--muted);margin:7px 0;padding-left:16px;position:relative}
 .spec li::before{content:"•";position:absolute;left:0;color:var(--faint)}
@@ -413,6 +414,30 @@ const PATIENT = {
   ],
 
   specs: [
+    { titulo:'✈️ Lineamientos para el viaje', items:[
+      '##Desayuno',
+      '1 shake de proteína o 1 yogurt alto en proteína (20 g de proteína aprox.) + 2 porciones de fruta.',
+      '##Almuerzo / Cena',
+      'Elige una proteína magra: pollo a la plancha, pescado, mariscos, pavo o cortes magros de res.',
+      'Acompaña tu plato con carbohidratos no fritos: arroz, papa al horno, camote, quinua o pan.',
+      'Incluye siempre una porción de verduras o ensalada.',
+      'Prefiere métodos de cocción a la plancha, al horno, a la parrilla o al vapor.',
+      'Evita preparaciones fritas y salsas a base de aceites.',
+      'Pide los aderezos y salsas aparte para controlar la cantidad.',
+      'Elige bebidas sin azúcar: agua, agua con gas, té o café sin azúcar, o bebidas light/zero.',
+      'Si comes fuera, una opción es Chipotle: arma un bowl o wrap según tus porciones del plan, con pollo o carne, sin salsas y con cuidado con las salsas a base de aceite.',
+      '##Si comes parrilla',
+      'Elige carnes magras de res: colita de cuadril, lomo fino, asado de tira magro o bistec sin grasa visible.',
+      'Acompaña con ensalada fresca o verduras a la parrilla.',
+      'Prefiere papa sancochada o choclo como fuente de carbohidratos.',
+      'Evita cremas y salsas como mayonesa, golf o tártara.',
+      'Consume el chimichurri con moderación, especialmente si lleva aceite.',
+      '##Snacks',
+      'La fruta que quieras + 1 scoop de proteína en polvo con leche descremada, leche vegetal o agua.',
+      'Puedes reemplazar el scoop de proteína por barritas de proteína.',
+      'También puedes comer yogures altos en proteína y bajos en calorías, acompañados de 40 g de cereales.',
+      'Puedes comer como snack 1 medialuna o factura.',
+    ]},
     { titulo:'🥤 Bebidas', items:[
       'Agua, infusiones (manzanilla, anís, té, muña, hierba luisa, flor de Jamaica)',
       'Refrescos no azucarados: emoliente, agua de piña, agua de manzana',
@@ -661,7 +686,7 @@ function renderEval() {
 
 function renderSpecs() {
   const specsHtml = PATIENT.specs.map(s => {
-    const items = s.items.map(it => `<li>${it}</li>`).join('');
+    const items = s.items.map(it => it.startsWith('##') ? `<div class="sub-title">${it.slice(2)}</div>` : `<li>${it}</li>`).join('');
     return `<div class="spec"><h4>${s.titulo}</h4><ul>${items}</ul></div>`;
   }).join('');
 
