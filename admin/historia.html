@@ -284,6 +284,7 @@
 
     .save-status { font-size: 13px; color: var(--cream-3); }
     .save-status.saved { color: #4ade80; }
+    .save-status.fallo { color: #F0807A; }
 
     @media (max-width: 768px) {
       .form-row-3, .form-row-4 { grid-template-columns: 1fr; }
@@ -1050,15 +1051,56 @@ async function cargarCliente() {
 }
 
 async function cargarHistoria() {
-  const { data } = await _supabase
+  const { data, error } = await _supabase
     .from('historias_clinicas')
     .select('*')
     .eq('cliente_id', clienteId)
-    .single();
+    .order('updated_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) { avisarFallo('No se pudo abrir la historia. Recarga la página antes de escribir.', error); return; }
 
-  if (!data) return;
-  historiaId = data.id;
+  let acts = [];
+  if (data) {
+    historiaId = data.id;
+    const r = await _supabase.from('actividades_deportivas').select('*').eq('historia_id', historiaId);
+    if (r.error) { avisarFallo('No se pudieron abrir los entrenamientos. Recarga la página antes de escribir.', r.error); return; }
+    acts = r.data || [];
+  }
 
+  // Si quedó algo escrito sin guardar en este navegador, se recupera
+  const b = leerBorrador();
+  if (b && (!data || new Date(b.cuando) > new Date(data.updated_at))) {
+    rellenar(b.datos, b.actividades);
+    document.getElementById('saveStatus').textContent = 'Recuperamos lo que escribiste. Falta guardarlo.';
+    showToast('Recuperamos lo que habías escrito. Presiona "Guardar historia".', 'success');
+  } else if (data) {
+    rellenar(data, acts);
+    document.getElementById('saveStatus').textContent = `Última actualización: ${formatDate(data.updated_at)}`;
+  }
+  cargado = true;
+}
+
+// Copia de seguridad de lo escrito, por si el guardado falla o se cierra la página
+let cargado = false;
+const claveBorrador = () => 'historia-sin-guardar-' + clienteId;
+function leerBorrador() { try { return JSON.parse(localStorage.getItem(claveBorrador())); } catch { return null; } }
+function guardarCopia() {
+  if (!cargado) return;
+  try { localStorage.setItem(claveBorrador(), JSON.stringify({ cuando: new Date().toISOString(), datos: leerFormulario(), actividades: leerActividades() })); } catch {}
+}
+let esperaCopia;
+['input', 'change', 'click'].forEach(ev => document.querySelector('.page-content').addEventListener(ev, () => { clearTimeout(esperaCopia); esperaCopia = setTimeout(guardarCopia, 400); }));
+
+function avisarFallo(texto, error) {
+  console.error(texto, error);
+  const s = document.getElementById('saveStatus');
+  s.className = 'save-status fallo';
+  s.textContent = texto;
+  showToast(texto, 'error');
+}
+
+function rellenar(data, acts) {
   // Campos simples
   const simpleFields = ['fecha_nacimiento','genero','dni','escolaridad','direccion',
     'deporte_principal','nivel_deportivo','competencias_proximas',
@@ -1068,7 +1110,7 @@ async function cargarHistoria() {
     'alcohol_frecuencia','alcohol_cantidad','desordenes_obs','otras_intolerancias',
     'alimentos_preferidos','alimentos_no_gustan','hidratacion_diaria',
     'calidad_sueno','objetivo_tratamiento','notas_adicionales',
-    'obs_peri_entreno','pre_entreno_ventana','intra_entreno','post_entreno'];
+    'obs_peri_entreno','pre_entreno_ventana','intra_entreno','post_entreno','peso_total','pct_grasa'];
 
   simpleFields.forEach(f => {
     const el = document.getElementById(f);
@@ -1118,7 +1160,7 @@ async function cargarHistoria() {
   if (data.bioquimica?.length) {
     bioquimicaEntradas = data.bioquimica;
     document.getElementById('bioEntradas').innerHTML = '';
-    bioquimicaEntradas.forEach((b, i) => addBioEntrada(b, i));
+    bioquimicaEntradas.forEach(b => addBioEntrada(b));
   }
 
   if (data.consumo_habitual?.length) {
@@ -1127,42 +1169,17 @@ async function cargarHistoria() {
     comidasHabituales.forEach(c => addComida(c));
   }
 
-  // Cargar actividades deportivas
-  const { data: acts } = await _supabase
-    .from('actividades_deportivas')
-    .select('*')
-    .eq('historia_id', historiaId)
-    .order('dia');
-
-  if (acts?.length) {
-    acts.forEach(a => {
-      if (a.dia) {
-        const emptyMsg = document.getElementById(`empty-${a.dia}`);
-        if (emptyMsg) emptyMsg.remove();
-        addSesion(a.dia, {
-          deporte: a.deporte,
-          tipo_entrenamiento: a.tipo_entrenamiento,
-          duracion_min: a.duracion_min,
-          intensidad: a.intensidad,
-          notas: a.notas,
-        });
-      }
-    });
-    recalcularResumen();
-  }
-
-  document.getElementById('saveStatus').textContent = `Última actualización: ${formatDate(data.updated_at)}`;
+  // Entrenamientos de la semana
+  (acts || []).forEach(a => { if (a.dia) addSesion(a.dia, a); });
+  calcularMasaMagra();
+  recalcularResumen();
 }
 
 // ══════════════════════════════════════════
 //  GUARDAR
 // ══════════════════════════════════════════
-async function guardarHistoria() {
-  const btn = document.getElementById('btnSave');
-  btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span> Guardando…';
-
-  const payload = {
+function leerFormulario() {
+  return {
     cliente_id: clienteId,
     fecha_nacimiento: v('fecha_nacimiento') || null,
     genero: v('genero') || null,
@@ -1206,47 +1223,56 @@ async function guardarHistoria() {
     pre_entreno_ventana: v('pre_entreno_ventana') || null,
     intra_entreno: v('intra_entreno') || null,
     post_entreno: v('post_entreno') || null,
+    peso_total: parseFloat(v('peso_total')) || null,
+    pct_grasa: parseFloat(v('pct_grasa')) || null,
     patologias,
     bioquimica: collectBioquimica(),
     consumo_habitual: collectComidas(),
     frecuencia_consumo: collectFrecuencia(),
     updated_at: new Date().toISOString(),
   };
+}
 
-  let error, newId;
+async function guardarHistoria() {
+  const btn = document.getElementById('btnSave'), antes = btn.innerHTML;
+  btn.disabled = true;
+  btn.textContent = 'Guardando…';
+  guardarCopia();
 
-  if (historiaId) {
-    ({ error } = await _supabase.from('historias_clinicas').update(payload).eq('id', historiaId));
-  } else {
-    const { data, error: e } = await _supabase.from('historias_clinicas').insert(payload).select().single();
-    error = e;
-    if (data) { historiaId = data.id; newId = data.id; }
-  }
-
-  if (error) {
-    showToast('Error al guardar: ' + error.message, 'error');
-  } else {
-    // Guardar actividades deportivas
-    await guardarActividades();
-    showToast('Historia guardada correctamente', 'success');
-    document.getElementById('saveStatus').textContent = `Guardado: ${new Date().toLocaleTimeString('es-PE')}`;
-    document.getElementById('saveStatus').className = 'save-status saved';
-  }
+  let error;
+  try {
+    const payload = leerFormulario();
+    if (historiaId) {
+      ({ error } = await _supabase.from('historias_clinicas').update(payload).eq('id', historiaId));
+    } else {
+      const r = await _supabase.from('historias_clinicas').insert(payload).select('id').single();
+      error = r.error;
+      if (r.data) historiaId = r.data.id;
+    }
+    if (!error) error = await guardarActividades();
+  } catch (e) { error = e; }
 
   btn.disabled = false;
-  btn.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Guardar historia`;
-  return !error;
+  btn.innerHTML = antes;
+
+  if (error) {
+    avisarFallo('No se guardó, pero lo que escribiste no se pierde: queda en este navegador. (' + error.message + ')', error);
+    return false;
+  }
+  clearTimeout(esperaCopia);
+  localStorage.removeItem(claveBorrador());
+  showToast('Historia guardada', 'success');
+  const s = document.getElementById('saveStatus');
+  s.textContent = `Guardado: ${new Date().toLocaleTimeString('es-PE')}`;
+  s.className = 'save-status saved';
+  return true;
 }
 
 async function irAlPlan() {
   if (await guardarHistoria()) window.location.href = 'plan.html?cliente=' + clienteId;
 }
 
-async function guardarActividades() {
-  if (!historiaId) return;
-
-  await _supabase.from('actividades_deportivas').delete().eq('historia_id', historiaId);
-
+function leerActividades() {
   const acts = [];
   document.querySelectorAll('[id^="sesion-"]').forEach(div => {
     const n = div.id.split('-')[1];
@@ -1263,7 +1289,6 @@ async function guardarActividades() {
 
     if (dia && (deporte || tipo)) {
       acts.push({
-        historia_id: historiaId,
         dia,
         deporte,
         tipo_entrenamiento: tipo,
@@ -1275,14 +1300,27 @@ async function guardarActividades() {
     }
   });
 
+  return acts;
+}
+
+// Primero escribe los nuevos y recién después borra los anteriores
+async function guardarActividades() {
+  const previas = await _supabase.from('actividades_deportivas').select('id').eq('historia_id', historiaId);
+  if (previas.error) return previas.error;
+  const acts = leerActividades().map(a => ({ historia_id: historiaId, ...a }));
   if (acts.length) {
-    await _supabase.from('actividades_deportivas').insert(acts);
+    const { error } = await _supabase.from('actividades_deportivas').insert(acts);
+    if (error) return error;
   }
+  const ids = previas.data.map(a => a.id);
+  if (!ids.length) return null;
+  return (await _supabase.from('actividades_deportivas').delete().in('id', ids)).error;
 }
 
 // ══════════════════════════════════════════
 //  HELPERS
 // ══════════════════════════════════════════
+const esc = t => String(t ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 function v(id) { return document.getElementById(id)?.value?.trim() || ''; }
 
 function calcularEdad(fecha) {
@@ -1392,7 +1430,7 @@ function addSesion(dia, data = {}) {
 
     <div class="form-group" style="margin-top:10px;margin-bottom:0">
       <label>Notas de sesión</label>
-      <input type="text" id="s-notas-${n}" value="${data.notas||''}" placeholder="Ej: doble jornada, pre-competencia, cansancio acumulado…" />
+      <input type="text" id="s-notas-${n}" value="${esc(data.notas)}" placeholder="Ej: doble jornada, pre-competencia, cansancio acumulado…" />
     </div>
   `;
 
@@ -1560,9 +1598,9 @@ function buildPatologias() {
         <div class="check-box"></div>
         <span class="check-label">${item}</span>
       `;
-      label.addEventListener('click', () => {
-        label.classList.toggle('checked');
-        patologias[key] = label.classList.contains('checked');
+      label.querySelector('input').addEventListener('change', e => {
+        label.classList.toggle('checked', e.target.checked);
+        patologias[key] = e.target.checked;
       });
       container.appendChild(label);
     });
@@ -1601,9 +1639,9 @@ const BIO_CAMPOS = [
 
 let bioCount = 0;
 
-function addBioEntrada(data = {}, idx = null) {
+function addBioEntrada(data = {}) {
   const container = document.getElementById('bioEntradas');
-  const n = idx !== null ? idx : bioCount++;
+  const n = bioCount++;
   const div = document.createElement('div');
   div.className = 'section-block';
   div.style.marginBottom = '12px';
@@ -1697,10 +1735,10 @@ function addComida(data = {}) {
   div.innerHTML = `
     <div class="meal-row">
       <div class="form-group" style="margin-bottom:0">
-        <input type="text" id="comida-nombre-${n}" value="${data.nombre||''}" placeholder="Comida" style="background:var(--bg-3);border:1px solid var(--border);border-radius:6px;padding:8px 10px;color:var(--cream);font-size:13px;width:100%;outline:none" />
+        <input type="text" id="comida-nombre-${n}" value="${esc(data.nombre)}" placeholder="Comida" style="background:var(--bg-3);border:1px solid var(--border);border-radius:6px;padding:8px 10px;color:var(--cream);font-size:13px;width:100%;outline:none" />
       </div>
       <div class="form-group" style="margin-bottom:0">
-        <input type="text" id="comida-desc-${n}" value="${data.descripcion||''}" placeholder="Descripción de lo que come…" style="background:var(--bg-3);border:1px solid var(--border);border-radius:6px;padding:8px 10px;color:var(--cream);font-size:13px;width:100%;outline:none" />
+        <input type="text" id="comida-desc-${n}" value="${esc(data.descripcion)}" placeholder="Descripción de lo que come…" style="background:var(--bg-3);border:1px solid var(--border);border-radius:6px;padding:8px 10px;color:var(--cream);font-size:13px;width:100%;outline:none" />
       </div>
       <div style="display:flex;gap:6px">
         <input type="time" id="comida-hora-${n}" value="${data.hora||''}" style="background:var(--bg-3);border:1px solid var(--border);border-radius:6px;padding:8px 10px;color:var(--cream);font-size:13px;flex:1;outline:none" />
