@@ -5,16 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Plan Nutricional — Franjo Nutrición</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="admin.css"/>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <style>
+    /* ── OBJETIVO CALÓRICO ── */
+    .objetivo-fila { display:flex; flex-wrap:wrap; gap:20px 32px; align-items:flex-end; }
+    .objetivo-cifra { display:flex; flex-direction:column; min-width:180px; }
+    .objetivo-label { font-size:14px; color:var(--cream-2); }
+    .objetivo-num { font-family:var(--serif); font-size:44px; font-weight:700; line-height:1.1; color:var(--gold-light); }
+    .objetivo-sub { font-size:14px; color:var(--cream-3); }
+    .objetivo-ajustes { display:flex; flex-wrap:wrap; gap:0 16px; flex:1; }
+    .objetivo-ajustes .form-group { flex:1 1 220px; margin:0; }
+    .calculo { margin-top:16px; border-top:1px solid var(--border); padding-top:12px; }
+    .calculo summary { cursor:pointer; color:var(--cream-2); font-size:14px; width:max-content; }
+    .calculo summary:hover { color:var(--cream); }
+    .calculo .motor-grid { margin:14px 0 0; }
     /* ── MOTOR CARDS ── */
     .motor-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:24px; }
     .motor-card { background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r); padding:14px 16px; }
-    .motor-card .mc-label { font-size:11px; font-weight:600; letter-spacing:.06em; color:var(--cream-3); text-transform:uppercase; margin-bottom:6px; }
+    .motor-card .mc-label { font-size:13px; font-weight:600; color:var(--cream-3); margin-bottom:6px; }
     .motor-card .mc-val { font-size:22px; font-weight:700; color:var(--cream); font-family:var(--serif); }
-    .motor-card .mc-sub { font-size:11px; color:var(--cream-3); margin-top:3px; }
+    .motor-card .mc-sub { font-size:13px; color:var(--cream-3); margin-top:3px; }
     .motor-card.highlight { border-color:var(--gold); background:rgba(196,151,58,.07); }
     .motor-card.highlight .mc-val { color:var(--gold); }
 
@@ -22,56 +34,57 @@
     .params-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; }
     .dist-grid { display:grid; gap:8px; }
     .dist-row { display:flex; align-items:center; gap:10px; }
-    .dist-row label { font-size:12px; color:var(--cream-3); min-width:110px; }
+    .dist-row label { font-size:13px; color:var(--cream-3); min-width:110px; }
     .dist-row input[type=number] { width:68px; }
-    .dist-row .dist-kcal { font-size:12px; color:var(--gold); min-width:60px; }
-    #dist-suma { font-size:12px; margin-top:6px; }
+    .dist-row .dist-kcal { font-size:13px; color:var(--gold); min-width:60px; }
+    #dist-suma { font-size:13px; margin-top:6px; }
 
     /* ── PLAN EDITOR ── */
     .plan-container { margin-top:8px; display:flex; flex-direction:column; gap:24px; }
     .dia-card { scroll-margin-top:70px; background:var(--bg-2); border:1px solid var(--border); border-radius:var(--r); overflow:hidden; }
     .dia-header { background:var(--bg-3); padding:14px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:12px; }
-    .dia-header h2 { font-family:var(--serif); font-size:16px; font-weight:700; color:var(--cream); text-transform:uppercase; letter-spacing:.04em; flex:1; }
-    .dia-badge { font-size:11px; font-weight:700; background:var(--gold); color:#000; padding:3px 10px; border-radius:20px; white-space:nowrap; }
+    .dia-header h2 { font-family:var(--serif); font-size:16px; font-weight:700; color:var(--cream); flex:1; }
+    .dia-badge { font-size:13px; font-weight:700; background:var(--gold); color:#000; padding:3px 10px; border-radius:20px; white-space:nowrap; }
     .dia-badge.extra { background:rgba(196,151,58,.15); color:var(--gold); border:1px solid var(--gold); }
 
     .comida-block { border-bottom:1px solid var(--border); padding:16px 20px; }
     .comida-block:last-child { border-bottom:none; }
-    .comida-title { font-size:11px; font-weight:700; letter-spacing:.1em; color:var(--cream-3); text-transform:uppercase; margin-bottom:10px; background:var(--bg-3); padding:5px 10px; border-radius:4px; display:inline-block; }
+    .comida-title { font-size:13px; font-weight:700; color:var(--cream-3); margin-bottom:10px; background:var(--bg-3); padding:5px 10px; border-radius:4px; display:inline-block; }
 
     .instruccion-fija { font-size:13px; color:var(--cream); margin-bottom:12px; line-height:1.6; padding:8px 10px; background:rgba(196,151,58,.06); border-left:3px solid var(--gold); border-radius:0 4px 4px 0; }
     .instruccion-fija textarea { width:100%; background:transparent; border:none; color:var(--cream); font-family:var(--font); font-size:13px; line-height:1.6; resize:vertical; min-height:40px; outline:none; }
 
     .escoge-group { margin-bottom:10px; }
     .escoge-row { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
-    .escoge-tag { font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--gold); text-transform:uppercase; white-space:nowrap; }
+    .escoge-tag { font-size:13px; font-weight:700; color:var(--gold); white-space:nowrap; }
     .escoge-num { width:50px; padding:4px 8px; font-size:14px; font-weight:700; text-align:center; }
-    .escoge-cat-label { font-size:12px; color:var(--cream-3); }
+    .escoge-cat-label { font-size:13px; color:var(--cream-3); }
     .opciones-box { width:100%; min-height:36px; background:var(--bg-3); border:1px solid var(--border); border-radius:6px; padding:8px 10px; font-family:var(--font); font-size:13px; color:var(--cream); line-height:1.6; resize:vertical; }
     .opciones-box:focus { border-color:var(--gold); outline:none; }
 
     .opcion-bloque { margin-bottom:10px; }
-    .opcion-titulo { font-size:11px; font-weight:700; color:var(--gold); letter-spacing:.04em; margin-bottom:4px; }
+    .opcion-titulo { font-size:13px; font-weight:700; color:var(--gold); margin-bottom:4px; }
     .opcion-texto textarea { width:100%; background:var(--bg-3); border:1px solid var(--border); border-radius:6px; padding:8px 10px; font-family:var(--font); font-size:13px; color:var(--cream); resize:vertical; min-height:50px; }
     .opcion-texto textarea:focus { border-color:var(--gold); outline:none; }
 
-    .nota-plan { font-size:12px; color:var(--cream-3); font-style:italic; margin-top:4px; padding:4px 8px; border-left:2px solid var(--border); }
-    .nota-plan textarea { width:100%; background:transparent; border:none; color:var(--cream-3); font-family:var(--font); font-size:12px; font-style:italic; resize:vertical; min-height:30px; outline:none; }
+    .nota-plan { font-size:13px; color:var(--cream-3); font-style:italic; margin-top:4px; padding:4px 8px; border-left:2px solid var(--border); }
+    .nota-plan textarea { width:100%; background:transparent; border:none; color:var(--cream-3); font-family:var(--font); font-size:13px; font-style:italic; resize:vertical; min-height:30px; outline:none; }
 
     .ar-fila { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px; }
     .ar-nombre { flex:1; min-width:180px; font-weight:700; }
     .ar-grupo { flex:1; min-width:120px; }
     .ar-gramos { width:72px; }
     .ar-macros { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:12px; }
-    .ar-macros label { font-size:12px; color:var(--cream-3); display:flex; align-items:center; gap:6px; }
+    .ar-macros label { font-size:13px; color:var(--cream-3); display:flex; align-items:center; gap:6px; }
     .ar-macros input { width:76px; }
     .ar-nombre, .ar-grupo, .ar-gramos, .ar-macros input, .escoge-num, .dist-input { background:var(--bg-3); border:1px solid var(--border); border-radius:6px; padding:7px 9px; color:var(--cream); font-family:var(--font); font-size:13px; }
     .ar-aviso { margin:12px 20px; padding:10px 14px; border-left:3px solid var(--gold); background:rgba(196,151,58,.07); color:var(--cream-2); font-size:13px; line-height:1.5; }
     .ar-aviso.rojo { border-color:#e05555; background:rgba(224,85,85,.08); }
 
     /* ── ACTION BAR ── */
-    .action-bar { position:sticky; bottom:0; background:var(--bg); border-top:1px solid var(--border); padding:12px 24px; display:flex; align-items:center; gap:12px; z-index:10; flex-wrap:wrap; }
-    .estado-badge { font-size:12px; padding:4px 12px; border-radius:20px; font-weight:600; }
+    .action-bar { position:sticky; bottom:0; background:var(--bg); border-top:1px solid var(--border); padding:12px 32px; display:flex; align-items:center; gap:10px; z-index:40; flex-wrap:wrap; }
+    @media (max-width:860px) { .action-bar { padding:10px 16px; } }
+    .estado-badge { font-size:13px; padding:4px 12px; border-radius:20px; font-weight:600; }
     .estado-borrador { background:rgba(255,255,255,.08); color:var(--cream-3); }
     .estado-publicado { background:rgba(46,200,100,.15); color:#2ec864; }
     .action-bar .spacer { flex:1; }
@@ -83,7 +96,7 @@
 
     /* ── RESUMEN DATOS ── */
     .resumen-chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
-    .chip { font-size:12px; padding:4px 10px; border-radius:20px; background:var(--bg-3); border:1px solid var(--border); color:var(--cream-3); }
+    .chip { font-size:13px; padding:4px 10px; border-radius:20px; background:var(--bg-3); border:1px solid var(--border); color:var(--cream-3); }
     .chip.gold { border-color:var(--gold); color:var(--gold); }
     .chip.red { border-color:#e05555; color:#e05555; }
 
@@ -101,7 +114,7 @@
       color: var(--cream-2);
       padding: 8px 16px;
       border-radius: var(--r);
-      font-size: 13px;
+      font-size:13px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -117,7 +130,7 @@
       color: #25d366;
       padding: 8px 16px;
       border-radius: var(--r);
-      font-size: 13px;
+      font-size:13px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -131,57 +144,19 @@
   </style>
 </head>
 <body>
-<div id="toastContainer" style="position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none"></div>
+<div id="toastContainer" class="toast-container"></div>
 
 <!-- SIDEBAR -->
 <div id="sidebarOverlay" class="sidebar-overlay"></div>
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-logo">
-    <div class="brand">
-      <div class="brand-icon"><svg viewBox="0 0 24 24"><path d="M12 2L3 7l9 5 9-5-9-5zM3 17l9 5 9-5M3 12l9 5 9-5"/></svg></div>
-      <div><div class="brand-text">Franjo</div><div class="brand-sub">Nutrición Deportiva</div></div>
-    </div>
-  </div>
-  <nav class="sidebar-nav">
-    <div class="nav-section-label">Principal</div>
-    <a href="dashboard.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
-    <a href="clientes.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clientes</a>
-    <a href="agenda.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Agenda</a>
-    <a href="finanzas.html" class="nav-item"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Finanzas</a>
-    <div class="nav-section-label">Contenido</div>
-    <a href="plan.html" class="nav-item active"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Planes Nutricionales</a>
-    <a href="entrenamiento.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>Planes Entrenamiento</a>
-      <a href="alimentos.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 2l1.5 15.5a3 3 0 0 0 3 2.5h7a3 3 0 0 0 3-2.5L19 2"/><path d="M2 7h20"/></svg>Base de Alimentos</a>
-      <a href="recetas.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 8v4l3 3"/></svg>Constructor Recetas</a>
-    <div class="nav-section-label">Historial</div>
-    <a href="antropometria.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Antropometría</a>
-    <a href="evolucion.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Evolución</a>
-    <a href="historia.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Historial Clínico</a>
-    <div class="nav-section-label">Ajustes</div>
-    <a href="#" class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Configuración</a>
-  </nav>
-  <div class="sidebar-footer">
-    <div class="user-chip" onclick="logout()">
-      <div class="user-avatar" id="sidebarAvatar">F</div>
-      <div class="user-info"><div class="user-name" id="sidebarName">Franjo Torres</div><div class="user-role">Administrador</div></div>
-      <svg class="logout-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-    </div>
-  </div>
-</aside>
+<aside class="sidebar" id="sidebar"></aside>
+<script src="menu.js"></script>
 
 <div class="main-area">
   <!-- TOPBAR -->
   <header class="topbar">
-    <button class="burger-btn" id="burgerBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
-    <div style="display:flex;align-items:center;gap:12px;">
-      <a href="clientes.html" style="color:var(--cream-3);font-size:13px;text-decoration:none;">← Clientes</a>
-      <span style="color:var(--border)">/</span>
-      <span style="font-size:14px;color:var(--cream)" id="topbarClienteNombre">Plan Nutricional</span>
-    </div>
-    <div style="margin-left:auto;display:flex;align-items:center;gap:12px;">
-      <span class="estado-badge" id="estadoBadge" style="display:none"></span>
-      <div class="user-avatar" id="topbarAvatar" style="width:34px;height:34px;font-size:13px">F</div>
-    </div>
+    <button class="burger-btn" id="burgerBtn" aria-label="Abrir menú"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="topbar-title">Plan</div>
+    <div class="topbar-actions"><span class="estado-badge" id="estadoBadge" style="display:none"></span></div>
   </header>
 
   <main class="page-content" id="mainContent">
@@ -190,10 +165,41 @@
       <div class="resumen-chips" id="resumenChips"></div>
     </div>
 
-    <!-- MOTOR CALÓRICO -->
-    <div class="section-card">
-      <h3>Motor calórico</h3>
-      <div class="motor-grid">
+
+    <section class="section-card objetivo-card">
+      <div class="objetivo-fila">
+        <div class="objetivo-cifra">
+          <span class="objetivo-label">Calorías al día</span>
+          <span class="objetivo-num" id="mc-objetivo">—</span>
+          <span class="objetivo-sub" id="mc-objetivo-sub">kcal/día ajustadas</span>
+        </div>
+        <div class="objetivo-ajustes">
+        <div class="form-group">
+          <label for="fa_base">Actividad fuera del entrenamiento</label>
+          <select id="fa_base" onchange="calcularMotor()">
+            <option value="1.2">Sedentario (1.2)</option>
+            <option value="1.35" selected>Ligeramente activo (1.35)</option>
+            <option value="1.5">Moderadamente activo (1.5)</option>
+            <option value="1.65">Muy activo (1.65)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="objetivo_ajuste">Objetivo</label>
+          <select id="objetivo_ajuste" onchange="calcularMotor();sincronizarTipo()">
+            <option value="-25">Déficit agresivo (−25%)</option>
+            <option value="-20">Déficit moderado (−20%)</option>
+            <option value="-15" selected>Déficit leve (−15%)</option>
+            <option value="-10">Déficit muy leve (−10%)</option>
+            <option value="0">Mantenimiento (0%)</option>
+            <option value="10">Superávit leve (+10%)</option>
+            <option value="20">Superávit moderado (+20%)</option>
+          </select>
+        </div>
+        </div>
+      </div>
+      <details class="calculo">
+        <summary>Ver cómo se calculó</summary>
+        <div class="motor-grid">
         <div class="motor-card">
           <div class="mc-label">LBM</div>
           <div class="mc-val" id="mc-lbm">—</div>
@@ -219,38 +225,9 @@
           <div class="mc-val" id="mc-get-total">—</div>
           <div class="mc-sub">kcal/día sin ajuste</div>
         </div>
-        <div class="motor-card highlight">
-          <div class="mc-label">Objetivo</div>
-          <div class="mc-val" id="mc-objetivo">—</div>
-          <div class="mc-sub" id="mc-objetivo-sub">kcal/día ajustadas</div>
         </div>
-      </div>
-
-      <!-- Ajustes motor -->
-      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;">
-        <div class="form-group" style="margin:0;min-width:180px">
-          <label>Factor actividad general (NEAT)</label>
-          <select id="fa_base" onchange="calcularMotor()">
-            <option value="1.2">Sedentario (1.2)</option>
-            <option value="1.35" selected>Ligeramente activo (1.35)</option>
-            <option value="1.5">Moderadamente activo (1.5)</option>
-            <option value="1.65">Muy activo (1.65)</option>
-          </select>
-        </div>
-        <div class="form-group" style="margin:0;min-width:180px">
-          <label>Ajuste objetivo</label>
-          <select id="objetivo_ajuste" onchange="calcularMotor();sincronizarTipo()">
-            <option value="-25">Déficit agresivo (−25%)</option>
-            <option value="-20">Déficit moderado (−20%)</option>
-            <option value="-15" selected>Déficit leve (−15%)</option>
-            <option value="-10">Déficit muy leve (−10%)</option>
-            <option value="0">Mantenimiento (0%)</option>
-            <option value="10">Superávit leve (+10%)</option>
-            <option value="20">Superávit moderado (+20%)</option>
-          </select>
-        </div>
-      </div>
-    </div>
+      </details>
+    </section>
 
     <!-- PARÁMETROS DEL PLAN -->
     <div class="section-card">
@@ -294,7 +271,7 @@
 
       <!-- Distribución calórica -->
       <div style="margin-top:16px">
-        <label style="display:block;font-size:12px;font-weight:600;color:var(--cream-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Distribución calórica por comida</label>
+        <label style="display:block;font-size:13px;font-weight:600;color:var(--cream-3);margin-bottom:10px">Distribución calórica por comida</label>
         <div class="dist-grid" id="distGrid"></div>
         <div id="dist-suma" style="margin-top:8px"></div>
       </div>
@@ -313,10 +290,7 @@
       </div>
     </div>
 
-    <div style="height:80px"></div>
   </main>
-</div>
-
 <!-- ACTION BAR -->
 <div class="action-bar" id="actionBar" style="display:none">
   <span style="font-size:13px;color:var(--cream-3)">Plan:</span>
@@ -330,6 +304,7 @@
   <button class="btn-pdf" onclick="vistaPrevia()">👁 Vista previa</button>
   <button class="btn-ghost" onclick="guardarBorrador()">Guardar borrador</button>
   <button class="btn-sm" onclick="confirmarPublicar()">✓ Aprobar y publicar</button>
+</div>
 </div>
 
 <!-- MODAL CONFIRMAR PUBLICAR -->
@@ -373,7 +348,6 @@ let planActual = null, planId = null;
 async function init() {
   const session = await requireAuth();
   if (!session) return;
-  initSidebar();
 
   const params = new URLSearchParams(location.search);
   clienteId = params.get('cliente');
@@ -414,10 +388,6 @@ async function cargarDatosCliente() {
 
   // Update UI
   const nombre = clienteData?.nombre || 'Cliente';
-  document.getElementById('topbarClienteNombre').textContent = `Plan — ${nombre}`;
-  document.getElementById('topbarAvatar').textContent = getInitials(nombre);
-  document.getElementById('sidebarAvatar').textContent = getInitials(nombre);
-  document.getElementById('sidebarName').textContent = nombre.split(' ')[0];
 
   // Resumen chips
   renderResumen();
@@ -517,7 +487,7 @@ function actualizarDistribucion() {
     <div class="dist-row">
       <label>${nombre}</label>
       <input type="number" class="dist-input" id="dist-${i}" value="${dists[i]}" min="5" max="60" step="1" oninput="validarDistribucion()"/>
-      <span style="color:var(--cream-3);font-size:12px">%</span>
+      <span style="color:var(--cream-3);font-size:13px">%</span>
       <span class="dist-kcal" id="dkcal-${i}">— kcal</span>
     </div>
   `).join('');

@@ -6,34 +6,14 @@
   <title>Historia Clínica — Franjo Nutrición</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="admin.css" />
   <style>
-    /* TABS */
-    .tabs-nav {
-      display: flex;
-      gap: 4px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
-      overflow-x: auto;
-      padding-bottom: 0;
-    }
-    .tab-btn {
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid transparent;
-      padding: 10px 16px;
-      font-family: var(--font);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--cream-3);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.15s, border-color 0.15s;
-      margin-bottom: -1px;
-    }
-    .tab-btn:hover { color: var(--cream); }
-    .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+    /* SECCIONES DE LA HISTORIA */
+    .tabs-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .tab-btn { background: var(--bg-2); border: 1px solid var(--border); border-radius: 999px; padding: 8px 15px; font-size: 14px; font-weight: 500; color: var(--cream-2); cursor: pointer; white-space: nowrap; }
+    .tab-btn:hover { color: var(--cream); border-color: var(--border-l); }
+    .tab-btn.active { background: var(--cream); border-color: var(--cream); color: #0A0A0A; }
 
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
@@ -41,7 +21,7 @@
     /* SECTION HEADERS */
     .section-title {
       font-family: var(--serif);
-      font-size: 17px;
+      font-size:17px;
       font-weight: 600;
       color: var(--cream);
       margin-bottom: 16px;
@@ -109,12 +89,12 @@
 
     .check-item.checked .check-box::after {
       content: '✓';
-      font-size: 10px;
+      font-size:12px;
       color: #07060A;
       font-weight: 700;
     }
 
-    .check-label { font-size: 12.5px; color: var(--cream-2); }
+    .check-label { font-size:13px; color: var(--cream-2); }
     .check-item.checked .check-label { color: var(--cream); }
 
     /* TABLA ACTIVIDADES DEPORTIVAS */
@@ -126,11 +106,9 @@
 
     .sport-table th {
       text-align: left;
-      font-size: 11px;
+      font-size:13px;
       font-weight: 600;
       color: var(--cream-3);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
       padding: 8px 10px;
       background: var(--bg-3);
       border-bottom: 1px solid var(--border);
@@ -152,7 +130,7 @@
       padding: 6px 8px;
       color: var(--cream);
       font-family: var(--font);
-      font-size: 12.5px;
+      font-size:13px;
       outline: none;
     }
 
@@ -168,7 +146,7 @@
       border-radius: 7px;
       color: var(--gold);
       padding: 7px 14px;
-      font-size: 12px;
+      font-size:13px;
       font-weight: 500;
       cursor: pointer;
       transition: background 0.15s;
@@ -185,7 +163,7 @@
       color: var(--cream-4);
       cursor: pointer;
       padding: 4px;
-      font-size: 16px;
+      font-size:16px;
       line-height: 1;
       transition: color 0.15s;
     }
@@ -194,7 +172,7 @@
 
     /* MET BADGE */
     .met-display {
-      font-size: 11px;
+      font-size:13px;
       color: var(--gold);
       font-weight: 600;
       text-align: center;
@@ -204,16 +182,14 @@
     .freq-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size:13px;
     }
 
     .freq-table th {
       text-align: center;
-      font-size: 10.5px;
+      font-size:12px;
       font-weight: 600;
       color: var(--cream-3);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
       padding: 8px 6px;
       background: var(--bg-3);
       border: 1px solid var(--border);
@@ -226,7 +202,7 @@
       border: 1px solid var(--border);
       text-align: center;
       color: var(--cream-2);
-      font-size: 12.5px;
+      font-size:13px;
     }
 
     .freq-table td:first-child { text-align: left; font-weight: 500; }
@@ -273,16 +249,20 @@
     .save-footer {
       position: sticky;
       bottom: 0;
-      background: var(--bg-2);
+      background: var(--bg);
       border-top: 1px solid var(--border);
-      padding: 14px 28px;
+      padding: 12px 32px;
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
       justify-content: space-between;
       align-items: center;
       z-index: 40;
     }
+    .save-footer .acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 860px) { .save-footer { padding: 10px 16px; } }
 
-    .save-status { font-size: 13px; color: var(--cream-3); }
+    .save-status { font-size:13px; color: var(--cream-3); }
     .save-status.saved { color: #4ade80; }
     .save-status.fallo { color: #F0807A; }
 
@@ -297,86 +277,26 @@
 <div class="admin-layout">
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-logo">
-      <div class="brand">
-        <div class="brand-icon">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="var(--gold)">
-            <path d="M12 2L3 7l9 5 9-5-9-5zM3 17l9 5 9-5M3 12l9 5 9-5"/>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-text">Franjo</div>
-          <div class="brand-sub">Nutrición Deportiva</div>
-        </div>
-      </div>
-    </div>
-    <nav class="sidebar-nav">
-      <div class="nav-section-label">Principal</div>
-      <a href="dashboard.html" class="nav-item">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        Dashboard
-      </a>
-      <a href="clientes.html" class="nav-item active">
-        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        Clientes
-      </a>
-      <a href="agenda.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Agenda</a>
-      <a href="finanzas.html" class="nav-item"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Finanzas</a>
-      <div class="nav-section-label">Contenido</div>
-      <a href="#" class="nav-item">
-        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        Planes Nutricionales
-      </a>
-      <a href="entrenamiento.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>Planes Entrenamiento</a>
-      <a href="alimentos.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 2l1.5 15.5a3 3 0 0 0 3 2.5h7a3 3 0 0 0 3-2.5L19 2"/><path d="M2 7h20"/></svg>Base de Alimentos</a>
-      <a href="recetas.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 8v4l3 3"/></svg>Constructor Recetas</a>
-      <div class="nav-section-label">Historial</div>
-      <a href="antropometria.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Antropometr&#237;a</a>
-      <a href="evolucion.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Evoluci&#243;n</a>
-      <a href="historia.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Historial Cl&#237;nico</a>
-      <div class="nav-section-label">Ajustes</div>
-      <a href="#" class="nav-item">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
-        Configuración
-      </a>
-    </nav>
-    <div class="sidebar-footer">
-      <div class="user-chip" onclick="logout()">
-        <div class="user-avatar" id="sidebarAvatar">F</div>
-        <div class="user-info">
-          <div class="user-name" id="sidebarName">Franjo Torres</div>
-          <div class="user-role">Administrador</div>
-        </div>
-        <svg class="logout-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-      </div>
-    </div>
-  </aside>
+  <aside class="sidebar" id="sidebar"></aside>
+<script src="menu.js"></script>
 
-  <div class="main-area" style="padding-bottom:70px">
+  <div class="main-area">
     <header class="topbar">
-      <button class="burger-btn" id="burgerBtn">
-        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
+      <button class="burger-btn" id="burgerBtn" aria-label="Abrir menú"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       <div class="topbar-title" id="topbarTitle">Historia Clínica</div>
-      <div class="topbar-actions">
-        <a href="clientes.html"><button class="btn-ghost">← Volver</button></a>
-      </div>
     </header>
 
     <main class="page-content">
 
-      <!-- CLIENTE INFO -->
-      <div id="clienteInfo" style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding:14px 18px;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-lg)">
+      <div id="clienteInfo" hidden style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding:14px 18px;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-lg)">
         <div class="user-avatar" id="clienteAvatar" style="width:44px;height:44px;font-size:16px">?</div>
         <div>
           <div style="font-size:16px;font-weight:600;color:var(--cream)" id="clienteNombreDisplay">Cargando…</div>
-          <div style="font-size:12px;color:var(--cream-3)" id="clienteMetaDisplay"></div>
+          <div style="font-size:13px;color:var(--cream-3)" id="clienteMetaDisplay"></div>
         </div>
       </div>
 
-      <!-- PROGRESS -->
-      <div class="progress-bar" id="progressBar"></div>
+      <div class="progress-bar" id="progressBar" hidden></div>
 
       <!-- TABS -->
       <div class="tabs-nav" id="tabsNav"></div>
@@ -511,35 +431,35 @@
         <div class="section-block" style="margin-bottom:16px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
             <div class="section-title" style="margin-bottom:0">Resumen semanal</div>
-            <div style="display:flex;gap:16px;font-size:12px;color:var(--cream-3)" id="weekSummary">
+            <div style="display:flex;gap:16px;font-size:13px;color:var(--cream-3)" id="weekSummary">
               <span>Sesiones: <strong id="sumSesiones" style="color:var(--cream)">0</strong></span>
               <span>Horas totales: <strong id="sumHoras" style="color:var(--cream)">0h</strong></span>
               <span>GET entreno: <strong id="sumGET" style="color:var(--gold)">— kcal</strong></span>
             </div>
           </div>
-          <p style="font-size:12px;color:var(--cream-4)">El gasto energético se calcula con MET × peso × tiempo. El peso se toma del módulo antropométrico cuando esté disponible.</p>
+          <p style="font-size:13px;color:var(--cream-4)">El gasto energético se calcula con MET × peso × tiempo. El peso se toma del módulo antropométrico cuando esté disponible.</p>
           <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end">
             <div>
-              <label style="font-size:11px;color:var(--cream-3);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:5px">Peso total (kg)</label>
+              <label style="font-size:13px;color:var(--cream-3);display:block;margin-bottom:5px">Peso total (kg)</label>
               <input type="number" id="peso_total" placeholder="Ej: 80" step="0.1" min="30" max="200"
                 style="width:100px;background:var(--bg-3);border:1px solid var(--border);border-radius:6px;padding:7px 10px;color:var(--cream);font-size:13px;outline:none"
                 oninput="calcularMasaMagra()" />
             </div>
             <div>
-              <label style="font-size:11px;color:var(--cream-3);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:5px">% Grasa corporal</label>
+              <label style="font-size:13px;color:var(--cream-3);display:block;margin-bottom:5px">% Grasa corporal</label>
               <input type="number" id="pct_grasa" placeholder="Ej: 18" step="0.1" min="3" max="60"
                 style="width:100px;background:var(--bg-3);border:1px solid var(--border);border-radius:6px;padding:7px 10px;color:var(--cream);font-size:13px;outline:none"
                 oninput="calcularMasaMagra()" />
             </div>
             <div style="background:var(--bg-4);border:1px solid var(--border-l);border-radius:8px;padding:8px 14px;min-width:140px">
-              <div style="font-size:10px;color:var(--cream-3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:3px">Masa magra (usada en cálculo)</div>
+              <div style="font-size:12px;color:var(--cream-3);margin-bottom:3px">Masa magra (usada en cálculo)</div>
               <div style="display:flex;align-items:baseline;gap:6px">
                 <span id="masa_magra_display" style="font-size:20px;font-weight:700;font-family:var(--serif);color:var(--gold)">—</span>
-                <span style="font-size:12px;color:var(--cream-3)">kg LBM</span>
+                <span style="font-size:13px;color:var(--cream-3)">kg LBM</span>
               </div>
-              <div id="masa_grasa_display" style="font-size:11px;color:var(--cream-3);margin-top:2px">— kg grasa</div>
+              <div id="masa_grasa_display" style="font-size:13px;color:var(--cream-3);margin-top:2px">— kg grasa</div>
             </div>
-            <div style="font-size:11px;color:var(--cream-4);max-width:200px;line-height:1.5">
+            <div style="font-size:13px;color:var(--cream-4);max-width:200px;line-height:1.5">
               Fórmula: MET × <strong style="color:var(--cream-3)">masa magra</strong> × horas.<br>
               Evita sobreestimar en personas con alto % graso.
             </div>
@@ -670,16 +590,16 @@
         <div class="section-block">
           <div class="section-title">Patologías Relacionadas con la Nutrición</div>
 
-          <p style="font-size:12px;color:var(--cream-3);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em">Sistema Cardiovascular</p>
+          <p style="font-size:13px;color:var(--cream-3);margin-bottom:10px;">Sistema Cardiovascular</p>
           <div class="checklist-grid" style="margin-bottom:16px" id="check-cardiovascular"></div>
 
-          <p style="font-size:12px;color:var(--cream-3);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em">Sistema Digestivo</p>
+          <p style="font-size:13px;color:var(--cream-3);margin-bottom:10px;">Sistema Digestivo</p>
           <div class="checklist-grid" style="margin-bottom:16px" id="check-digestivo"></div>
 
-          <p style="font-size:12px;color:var(--cream-3);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em">Sistema Urinario</p>
+          <p style="font-size:13px;color:var(--cream-3);margin-bottom:10px;">Sistema Urinario</p>
           <div class="checklist-grid" style="margin-bottom:16px" id="check-urinario"></div>
 
-          <p style="font-size:12px;color:var(--cream-3);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em">Otros</p>
+          <p style="font-size:13px;color:var(--cream-3);margin-bottom:10px;">Otros</p>
           <div class="checklist-grid" id="check-otros"></div>
         </div>
 
@@ -687,7 +607,7 @@
           <div class="section-title">Desórdenes Alimenticios e Intolerancias</div>
           <div class="form-row" style="margin-bottom:14px">
             <div>
-              <p style="font-size:12px;color:var(--cream-3);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em">Desórdenes</p>
+              <p style="font-size:13px;color:var(--cream-3);margin-bottom:10px;">Desórdenes</p>
               <div style="display:flex;gap:10px;flex-wrap:wrap">
                 <label class="check-item" id="ci-anorexia"><input type="checkbox" id="anorexia"><div class="check-box"></div><span class="check-label">Anorexia</span></label>
                 <label class="check-item" id="ci-bulimia"><input type="checkbox" id="bulimia"><div class="check-box"></div><span class="check-label">Bulimia</span></label>
@@ -695,7 +615,7 @@
               </div>
             </div>
             <div>
-              <p style="font-size:12px;color:var(--cream-3);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em">Intolerancias</p>
+              <p style="font-size:13px;color:var(--cream-3);margin-bottom:10px;">Intolerancias</p>
               <div style="display:flex;gap:10px;flex-wrap:wrap">
                 <label class="check-item" id="ci-lactosa"><input type="checkbox" id="intolerancia_lactosa"><div class="check-box"></div><span class="check-label">Lactosa</span></label>
                 <label class="check-item" id="ci-gluten"><input type="checkbox" id="intolerancia_gluten"><div class="check-box"></div><span class="check-label">Gluten</span></label>
@@ -719,7 +639,7 @@
       <div class="tab-pane" id="tab-bioquimica">
         <div class="section-block">
           <div class="section-title">Registro Bioquímico</div>
-          <p style="font-size:12.5px;color:var(--cream-3);margin-bottom:16px">Agrega tantas fechas de análisis como necesites. Deja en blanco los valores no disponibles.</p>
+          <p style="font-size:13px;color:var(--cream-3);margin-bottom:16px">Agrega tantas fechas de análisis como necesites. Deja en blanco los valores no disponibles.</p>
 
           <div id="bioEntradas"></div>
 
@@ -791,20 +711,16 @@
       </div>
 
     </main>
-  </div>
 
-  <!-- SAVE FOOTER -->
   <div class="save-footer">
-    <div class="save-status" id="saveStatus">Sin cambios guardados</div>
-    <div style="display:flex;gap:10px">
-      <button class="btn-ghost" onclick="prevTab()">← Anterior</button>
-      <button class="btn-ghost" onclick="nextTab()">Siguiente →</button>
-      <button class="btn-sm" onclick="guardarHistoria()" id="btnSave">
-        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-        Guardar historia
-      </button>
-      <button class="btn-sm" onclick="irAlPlan()">Guardar y crear plan →</button>
+    <div class="save-status" id="saveStatus" role="status">Sin cambios guardados</div>
+    <div class="acciones">
+      <button class="btn-ghost" onclick="prevTab()" aria-label="Sección anterior">‹</button>
+      <button class="btn-ghost" onclick="nextTab()">Siguiente sección ›</button>
+      <button class="btn-ghost" onclick="guardarHistoria()" id="btnSave">Guardar</button>
+      <button class="btn-sm" onclick="irAlSiguiente()" id="btnSeguir">Guardar y tomar medidas →</button>
     </div>
+  </div>
   </div>
 </div>
 
@@ -974,9 +890,6 @@ const FREQ_COLS = ['Diario','4-6/sem','2-3/sem','1/sem','2-3/mes','1/mes','Nunca
 
   const email = session.user.email || '';
   const name  = session.user.user_metadata?.full_name || email.split('@')[0];
-  document.getElementById('sidebarName').textContent = name;
-  document.getElementById('sidebarAvatar').textContent = getInitials(name);
-  initSidebar();
 
   // Obtener cliente_id de URL
   const params = new URLSearchParams(window.location.search);
@@ -995,6 +908,7 @@ const FREQ_COLS = ['Diario','4-6/sem','2-3/sem','1/sem','2-3/mes','1/mes','Nunca
 
   await cargarCliente();
   await cargarHistoria();
+  revisarMedidas();
 })();
 
 // ══════════════════════════════════════════
@@ -1047,7 +961,6 @@ async function cargarCliente() {
   document.getElementById('clienteAvatar').textContent = getInitials(data.nombre);
   document.getElementById('clienteMetaDisplay').textContent =
     [data.especialidad, data.estado].filter(Boolean).join(' · ');
-  document.getElementById('topbarTitle').textContent = `Historia — ${data.nombre}`;
 }
 
 async function cargarHistoria() {
@@ -1268,8 +1181,15 @@ async function guardarHistoria() {
   return true;
 }
 
-async function irAlPlan() {
-  if (await guardarHistoria()) window.location.href = 'plan.html?cliente=' + clienteId;
+// Después de la historia: medidas si todavía no tiene, si no el plan
+let yaTieneMedidas = false;
+async function irAlSiguiente() {
+  if (await guardarHistoria()) window.location.href = (yaTieneMedidas ? 'plan.html' : 'antropometria.html') + '?cliente=' + encodeURIComponent(clienteId);
+}
+async function revisarMedidas() {
+  const { data } = await _supabase.from('sesiones_antropometricas').select('id').eq('cliente_id', clienteId).limit(1);
+  yaTieneMedidas = !!data?.length;
+  if (yaTieneMedidas) document.getElementById('btnSeguir').textContent = 'Guardar y crear plan →';
 }
 
 function leerActividades() {
@@ -1348,14 +1268,14 @@ function buildSemana() {
     block.id = `dia-block-${dia}`;
     block.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <div style="font-size:14px;font-weight:700;color:var(--cream);letter-spacing:0.04em">${dia.toUpperCase()}</div>
+        <div style="font-size:14px;font-weight:700;color:var(--cream);">${dia.toUpperCase()}</div>
         <button class="btn-add-row" onclick="addSesion('${dia}')">
           <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Agregar sesión
         </button>
       </div>
       <div id="sesiones-${dia}" style="display:flex;flex-direction:column;gap:8px">
-        <div style="padding:10px;background:var(--bg-3);border-radius:7px;font-size:12px;color:var(--cream-4);text-align:center" id="empty-${dia}">
+        <div style="padding:10px;background:var(--bg-3);border-radius:7px;font-size:13px;color:var(--cream-4);text-align:center" id="empty-${dia}">
           Descanso — sin sesiones registradas
         </div>
       </div>
@@ -1399,14 +1319,14 @@ function addSesion(dia, data = {}) {
       <button class="btn-del-row" style="align-self:flex-end;margin-bottom:2px;font-size:18px" onclick="removeSesion(${n},'${dia}')">×</button>
     </div>
 
-    <div id="s-desc-${n}" style="font-size:11.5px;color:var(--cream-3);margin-bottom:10px;min-height:14px;font-style:italic"></div>
+    <div id="s-desc-${n}" style="font-size:13px;color:var(--cream-3);margin-bottom:10px;min-height:14px;font-style:italic"></div>
 
     <div style="display:grid;grid-template-columns:100px 1fr 80px;gap:12px;align-items:end">
       <div class="form-group" style="margin-bottom:0">
         <label>Duración</label>
         <div style="position:relative">
           <input type="number" id="s-dur-${n}" min="5" max="600" value="${data.duracion_min||''}" placeholder="min" oninput="recalcMET(${n})" style="padding-right:32px" />
-          <span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--cream-3)">min</span>
+          <span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--cream-3)">min</span>
         </div>
       </div>
 
@@ -1416,15 +1336,15 @@ function addSesion(dia, data = {}) {
           <input type="range" id="s-rpe-${n}" min="1" max="10" value="${data.intensidad||5}" step="1"
             oninput="onRPEChange(${n})"
             style="flex:1;accent-color:var(--gold);height:4px;cursor:pointer" />
-          <div id="s-rpe-label-${n}" style="font-size:11px;color:var(--cream-3);width:100px;text-align:right">${rpeLabel(data.intensidad||5)}</div>
+          <div id="s-rpe-label-${n}" style="font-size:13px;color:var(--cream-3);width:100px;text-align:right">${rpeLabel(data.intensidad||5)}</div>
         </div>
-        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--cream-4);margin-top:2px"><span>Muy suave</span><span>Máximo</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--cream-4);margin-top:2px"><span>Muy suave</span><span>Máximo</span></div>
       </div>
 
       <div style="text-align:center;background:var(--bg-4);border:1px solid var(--border-l);border-radius:8px;padding:8px 6px">
-        <div style="font-size:10px;color:var(--cream-3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px">MET</div>
+        <div style="font-size:12px;color:var(--cream-3);margin-bottom:2px">MET</div>
         <div id="s-met-${n}" style="font-size:20px;font-weight:700;font-family:var(--serif);color:var(--gold)">—</div>
-        <div id="s-kcal-${n}" style="font-size:10px;color:var(--cream-3);margin-top:1px">— kcal</div>
+        <div id="s-kcal-${n}" style="font-size:12px;color:var(--cream-3);margin-top:1px">— kcal</div>
       </div>
     </div>
 
@@ -1651,7 +1571,7 @@ function addBioEntrada(data = {}) {
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
       <div style="display:flex;align-items:center;gap:10px">
         <span style="font-size:13px;font-weight:600;color:var(--cream)">Análisis ${n+1}</span>
-        <input type="date" id="bio-fecha-${n}" value="${data.fecha||''}" style="background:var(--bg-3);border:1px solid var(--border);border-radius:6px;padding:5px 10px;color:var(--cream);font-size:12px;outline:none" />
+        <input type="date" id="bio-fecha-${n}" value="${data.fecha||''}" style="background:var(--bg-3);border:1px solid var(--border);border-radius:6px;padding:5px 10px;color:var(--cream);font-size:13px;outline:none" />
       </div>
       <button class="btn-del-row" onclick="document.getElementById('bio-entry-${n}').remove()">× Eliminar</button>
     </div>

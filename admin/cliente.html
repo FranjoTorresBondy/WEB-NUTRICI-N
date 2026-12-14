@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paciente — Franjo Nutrición</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <script src="menu.js"></script>
+
+  <div class="main-area">
+    <header class="topbar">
+      <button class="burger-btn" id="burgerBtn" aria-label="Abrir menú"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <div class="topbar-title">Paciente</div>
+      <div class="topbar-actions">
+        <a class="btn-ghost" id="btnEditar" href="clientes.html">Editar datos</a>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div id="siguiente"></div>
+
+      <div class="ficha-grid">
+        <section class="panel">
+          <div class="panel-header"><h2 class="panel-title">Pasos para su plan</h2></div>
+          <ol class="pasos" id="pasos"><li class="fila-vacia"><span class="spinner"></span></li></ol>
+        </section>
+
+        <aside>
+          <section class="panel">
+            <div class="panel-header"><h2 class="panel-title">Datos</h2></div>
+            <dl class="datos" id="datos"></dl>
+          </section>
+          <section class="panel" id="panelRegistros" hidden>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Lo que registra</h2>
+                <div class="panel-subtitle" id="registrosSub"></div>
+              </div>
+            </div>
+            <div class="panel-body"><a class="btn-ghost" id="linkRegistros" href="../paciente/admin-registros.html">Ver sus registros</a></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="admin.js"></script>
+<script>
+const clienteId = new URLSearchParams(location.search).get('cliente');
+const ESP = { endurance: 'Endurance', mma: 'MMA / Combate', general: 'General' };
+const ESTADO = { activo: 'Activo', pendiente: 'Pendiente', inactivo: 'Inactivo' };
+const fecha = d => d ? new Date(d.length === 10 ? d + 'T12:00' : d).toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+(async () => {
+  const session = await requireAuth();
+  if (!session || !clienteId) return;
+
+  const [{ data: c, error }, r] = await Promise.all([
+    _supabase.from('clientes').select('*').eq('id', clienteId).maybeSingle(),
+    cargarAvance([clienteId]),
+  ]);
+  if (error || !c) { document.getElementById('pasos').innerHTML = '<li class="fila-vacia">No se encontró este paciente.</li>'; return; }
+  const a = r.av[clienteId] || {};
+  const p = pasoSiguiente(c, a);
+  const id = encodeURIComponent(clienteId);
+  document.getElementById('btnEditar').href = 'clientes.html?editar=' + id;
+
+  // Lo que toca hacer ahora
+  document.getElementById('siguiente').innerHTML = `
+    <div class="siguiente${p.listo ? ' listo' : ''}">
+      <div class="siguiente-txt">
+        <small>${p.listo ? 'Todo listo' : 'Siguiente paso'}</small>
+        <strong>${p.listo ? 'Su plan ya está publicado' : p.estado}</strong>
+      </div>
+      <a class="${p.listo ? 'btn-ghost' : 'btn-sm'}" href="${p.href}"${p.externo ? ' target="_blank" rel="noopener"' : ''}>${p.texto}</a>
+    </div>`;
+
+  // Los tres pasos
+  const m = a.medidas?.[0];
+  const pasos = [
+    { hecho: !!a.historia, titulo: 'Historia clínica', href: `historia.html?cliente=${id}`,
+      txt: a.historia ? 'Actualizada el ' + fecha(a.historia.updated_at) : 'Deporte, horarios, salud, lo que come y lo que no le gusta.' },
+    { hecho: !!m, titulo: 'Medidas (ISAK)', href: `antropometria.html?cliente=${id}`,
+      txt: m ? `Última: ${fecha(m.fecha)}${m.peso ? ' · ' + m.peso + ' kg' : ''}${m.pct_grasa_yuhasz ? ' · ' + m.pct_grasa_yuhasz + ' % grasa' : ''}${a.medidas.length > 1 ? ` · ${a.medidas.length} mediciones` : ''}` : 'Peso, talla y pliegues. Sin pliegues, el plan estima la masa magra con el peso de la historia.' },
+    { hecho: !!a.web, titulo: 'Plan nutricional', href: `plan.html?cliente=${id}`,
+      txt: a.web ? `Publicado · ${URL_WEB.replace('https://', '')}${escapar(a.web.slug)}` : a.plan ? 'En borrador. Revísalo y publícalo cuando esté listo.' : 'Se arma solo con la historia y las medidas. Lo revisas, ajustas y publicas.' },
+  ];
+  document.getElementById('pasos').innerHTML = pasos.map((s, i) => `
+    <li class="paso${s.hecho ? ' hecho' : ''}">
+      <span class="paso-num" aria-hidden="true">${s.hecho ? '✓' : i + 1}</span>
+      <div class="paso-datos"><a href="${s.href}">${s.titulo}</a><p>${s.txt}</p></div>
+    </li>`).join('') + (m && a.medidas.length > 1 ? `
+    <li class="paso"><span class="paso-num" aria-hidden="true">↗</span>
+      <div class="paso-datos"><a href="evolucion.html?cliente=${id}">Ver su evolución</a><p>Cómo cambiaron peso, grasa y pliegues entre mediciones.</p></div>
+    </li>` : '');
+
+  // Datos de contacto
+  const tel = (c.telefono || '').replace(/\D/g, '');
+  const filas = [
+    ['Objetivo', escapar(c.objetivo)],
+    ['Deportista', ESP[c.especialidad]],
+    ['Edad', c.edad ? c.edad + ' años' : ''],
+    ['Celular', c.telefono ? `${escapar(c.telefono)} · <a href="https://wa.me/${tel.length === 9 ? '51' + tel : tel}" target="_blank" rel="noopener">WhatsApp</a>` : ''],
+    ['Correo', escapar(c.email)],
+    ['Estado', ESTADO[c.estado]],
+    ['Desde', fecha(c.created_at)],
+    ['Notas', escapar(c.notas)],
+  ].filter(f => f[1]);
+  document.getElementById('datos').innerHTML = filas.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+
+  // Registros diarios que llena en su página
+  const slug = a.web?.slug || c.slug;
+  if (slug) {
+    const { data: regs } = await _supabase.from('registros_diarios').select('fecha').eq('paciente', slug).order('fecha', { ascending: false }).limit(60);
+    document.getElementById('panelRegistros').hidden = false;
+    document.getElementById('registrosSub').textContent = regs?.length ? `Último registro: ${fecha(regs[0].fecha)}` : 'Todavía no registra nada';
+    document.getElementById('linkRegistros').href = '../paciente/admin-registros.html?p=' + encodeURIComponent(slug);
+  }
+})();
+</script>
+</body>
+</html>

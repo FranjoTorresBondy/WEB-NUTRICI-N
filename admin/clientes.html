@@ -3,180 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clientes — Franjo Nutrición</title>
+  <title>Pacientes — Franjo Nutrición</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="admin.css" />
 </head>
 <body>
 
 <div class="admin-layout">
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-logo">
-      <div class="brand">
-        <div class="brand-icon">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="var(--gold)">
-            <path d="M12 2L3 7l9 5 9-5-9-5zM3 17l9 5 9-5M3 12l9 5 9-5"/>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-text">Franjo</div>
-          <div class="brand-sub">Nutrición Deportiva</div>
-        </div>
-      </div>
-    </div>
-
-    <nav class="sidebar-nav">
-      <div class="nav-section-label">Principal</div>
-      <a href="dashboard.html" class="nav-item">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        Dashboard
-      </a>
-      <a href="clientes.html" class="nav-item active">
-        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        Clientes
-      </a>
-      <a href="agenda.html" class="nav-item">
-        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        Agenda
-      </a>
-      <div class="nav-section-label">Contenido</div>
-      <a href="#" class="nav-item">
-        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        Planes Nutricionales
-      </a>
-      <a href="#" class="nav-item">
-        <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-        Planes Entrenamiento
-      </a>
-      <a href="alimentos.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 2l1.5 15.5a3 3 0 0 0 3 2.5h7a3 3 0 0 0 3-2.5L19 2"/><path d="M2 7h20"/></svg>Base de Alimentos</a>
-      <a href="recetas.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 8v4l3 3"/></svg>Constructor Recetas</a>
-      <div class="nav-section-label">Historial</div>
-      <a href="antropometria.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Antropometr&#237;a</a>
-      <a href="evolucion.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Evoluci&#243;n</a>
-      <a href="historia.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Historial Cl&#237;nico</a>
-      <div class="nav-section-label">Ajustes</div>
-      <a href="#" class="nav-item">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
-        Configuración
-      </a>
-    </nav>
-
-    <div class="sidebar-footer">
-      <div class="user-chip" onclick="logout()">
-        <div class="user-avatar" id="sidebarAvatar">F</div>
-        <div class="user-info">
-          <div class="user-name" id="sidebarName">Franjo Torres</div>
-          <div class="user-role">Administrador</div>
-        </div>
-        <svg class="logout-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-      </div>
-    </div>
-  </aside>
+  <aside class="sidebar" id="sidebar"></aside>
+  <script src="menu.js"></script>
 
   <div class="main-area">
     <header class="topbar">
-      <button class="burger-btn" id="burgerBtn">
-        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
-      <div class="topbar-title">Clientes</div>
+      <button class="burger-btn" id="burgerBtn" aria-label="Abrir menú"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <div class="topbar-title">Pacientes</div>
       <div class="topbar-actions">
-        <button class="btn-sm" onclick="openModal('modalCliente')">
-          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Nuevo cliente
+        <button class="btn-sm" onclick="nuevoCliente()">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          Nuevo paciente
         </button>
       </div>
     </header>
 
     <main class="page-content">
 
-      <!-- FILTROS -->
       <div class="filter-bar">
         <div class="search-wrap">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="searchInput" placeholder="Buscar cliente…" oninput="filterClientes()" />
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" id="searchInput" placeholder="Buscar por nombre, correo o teléfono" aria-label="Buscar paciente" oninput="pintar()" />
         </div>
-        <select class="filter-select" id="filterEsp" onchange="filterClientes()">
-          <option value="">Todas las especialidades</option>
-          <option value="endurance">Endurance</option>
-          <option value="mma">MMA / Combate</option>
-          <option value="general">General</option>
-        </select>
-        <select class="filter-select" id="filterEstado" onchange="filterClientes()">
-          <option value="">Todos los estados</option>
-          <option value="activo">Activo</option>
-          <option value="pendiente">Pendiente</option>
-          <option value="inactivo">Inactivo</option>
-        </select>
+        <div class="segmento" role="group" aria-label="Mostrar">
+          <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-f="pendiente" aria-pressed="false">Por completar</button>
+          <button type="button" data-f="plan" aria-pressed="false">Con plan</button>
+          <button type="button" data-f="inactivo" aria-pressed="false">Inactivos</button>
+        </div>
       </div>
 
-      <!-- TABLA -->
-      <div class="panel">
+      <section class="panel">
         <div class="panel-header">
-          <div>
-            <div class="panel-title">Todos los clientes</div>
-            <div class="panel-subtitle" id="clientesCount">Cargando…</div>
-          </div>
+          <div class="panel-subtitle" id="clientesCount">Cargando…</div>
         </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Cliente</th>
-              <th>Teléfono</th>
-              <th>Especialidad</th>
-              <th>Objetivo</th>
-              <th>Estado</th>
-              <th>Registro</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="clientesTbody">
-            <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--cream-3)"><span class="spinner"></span></td></tr>
-          </tbody>
-        </table>
-      </div>
+        <div id="lista"><p class="fila-vacia"><span class="spinner"></span></p></div>
+      </section>
 
     </main>
   </div>
 </div>
 
-<!-- MODAL NUEVO CLIENTE -->
+<!-- NUEVO / EDITAR -->
 <div class="modal-overlay" id="modalCliente">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalClienteTitle">
     <div class="modal-header">
-      <div class="modal-title" id="modalClienteTitle">Nuevo cliente</div>
-      <button class="modal-close" onclick="closeModal('modalCliente')">
-        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      <h3 class="modal-title" id="modalClienteTitle">Nuevo paciente</h3>
+      <button class="modal-close" onclick="closeModal('modalCliente')" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
-    <div class="modal-body">
+    <form class="modal-body" onsubmit="event.preventDefault(); guardarCliente()">
       <input type="hidden" id="clienteId" />
+      <div class="form-group">
+        <label for="clienteNombre">Nombre completo</label>
+        <input type="text" id="clienteNombre" placeholder="Ej: Juan Pérez" required autocomplete="off" />
+      </div>
       <div class="form-row">
         <div class="form-group">
-          <label>Nombre completo *</label>
-          <input type="text" id="clienteNombre" placeholder="Juan Pérez" required />
+          <label for="clienteTelefono">Celular (WhatsApp)</label>
+          <input type="tel" id="clienteTelefono" placeholder="+51 999 000 000" />
         </div>
         <div class="form-group">
-          <label>Correo electrónico</label>
+          <label for="clienteEmail">Correo <span class="ayuda">(opcional)</span></label>
           <input type="email" id="clienteEmail" placeholder="juan@ejemplo.com" />
         </div>
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label>Teléfono</label>
-          <input type="tel" id="clienteTelefono" placeholder="+51 999 000 000" />
-        </div>
-        <div class="form-group">
-          <label>Edad</label>
-          <input type="number" id="clienteEdad" placeholder="30" min="10" max="80" />
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Especialidad *</label>
+          <label for="clienteEspecialidad">Tipo de deportista</label>
           <select id="clienteEspecialidad">
             <option value="endurance">Endurance</option>
             <option value="mma">MMA / Combate</option>
@@ -184,44 +88,46 @@
           </select>
         </div>
         <div class="form-group">
-          <label>Estado</label>
-          <select id="clienteEstado">
-            <option value="activo">Activo</option>
-            <option value="pendiente">Pendiente</option>
-            <option value="inactivo">Inactivo</option>
-          </select>
+          <label for="clienteEdad">Edad</label>
+          <input type="number" id="clienteEdad" placeholder="30" min="10" max="90" />
         </div>
       </div>
       <div class="form-group">
-        <label>Objetivo principal</label>
-        <input type="text" id="clienteObjetivo" placeholder="Ej: Completar ultramaratón 50K, bajar al peso peleador…" />
+        <label for="clienteObjetivo">Objetivo principal</label>
+        <input type="text" id="clienteObjetivo" placeholder="Ej: Completar ultramaratón 50K, dar el peso en 70 kg…" />
       </div>
       <div class="form-group">
-        <label>Notas</label>
-        <textarea id="clienteNotas" placeholder="Alergias, condiciones médicas, preferencias alimenticias…"></textarea>
+        <label for="clienteNotas">Notas</label>
+        <textarea id="clienteNotas" placeholder="Lo que quieras recordar de este paciente"></textarea>
+      </div>
+      <div class="form-group" id="grupoEstado">
+        <label for="clienteEstado">Estado</label>
+        <select id="clienteEstado">
+          <option value="activo">Activo</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="inactivo">Inactivo (ya no lo atiendes)</option>
+        </select>
       </div>
       <div class="modal-footer">
-        <button class="btn-ghost" onclick="closeModal('modalCliente')">Cancelar</button>
-        <button class="btn-sm" onclick="guardarCliente()" id="btnGuardar">Guardar cliente</button>
+        <button type="button" class="btn-ghost" onclick="closeModal('modalCliente')">Cancelar</button>
+        <button type="submit" class="btn-sm" id="btnGuardar">Guardar</button>
       </div>
-    </div>
+    </form>
   </div>
 </div>
 
-<!-- MODAL CONFIRMAR ELIMINAR -->
+<!-- ELIMINAR -->
 <div class="modal-overlay" id="modalEliminar">
-  <div class="modal" style="max-width:380px">
+  <div class="modal" style="max-width:420px" role="alertdialog" aria-modal="true" aria-labelledby="tituloEliminar">
     <div class="modal-header">
-      <div class="modal-title">Eliminar cliente</div>
-      <button class="modal-close" onclick="closeModal('modalEliminar')">
-        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
+      <h3 class="modal-title" id="tituloEliminar">¿Eliminar a <span id="eliminarNombre"></span>?</h3>
     </div>
     <div class="modal-body">
-      <p style="color:var(--cream-2);margin-bottom:20px;">¿Estás seguro de que deseas eliminar a <strong id="eliminarNombre" style="color:var(--cream)"></strong>? Esta acción no se puede deshacer.</p>
+      <p style="color:var(--cream-2)">Sale de tu lista y su página deja de verse. No se puede deshacer.</p>
+      <p style="color:var(--cream-3);margin-top:10px">Si solo dejaste de atenderlo, mejor márcalo como <strong>inactivo</strong> en "Editar datos".</p>
       <div class="modal-footer">
         <button class="btn-ghost" onclick="closeModal('modalEliminar')">Cancelar</button>
-        <button class="btn-sm" style="background:#ef4444" onclick="confirmarEliminar()" id="btnEliminar">Eliminar</button>
+        <button class="btn btn-peligro" onclick="confirmarEliminar()" id="btnEliminar">Eliminar</button>
       </div>
     </div>
   </div>
@@ -232,199 +138,159 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="admin.js"></script>
 <script>
-let todosLosClientes = [];
-let clienteParaEliminar = null;
+let todos = [], avance = {}, filtro = 'todos', paraEliminar = null;
+const ESP = { endurance: 'Endurance', mma: 'MMA / Combate', general: 'General' };
+const params = new URLSearchParams(location.search);
 
 (async () => {
   const session = await requireAuth();
   if (!session) return;
-
-  const email = session.user.email || '';
-  const name  = session.user.user_metadata?.full_name || email.split('@')[0];
-  document.getElementById('sidebarName').textContent = name;
-  document.getElementById('sidebarAvatar').textContent = getInitials(name);
-
-  initSidebar();
+  if (['pendiente', 'plan', 'inactivo'].includes(params.get('filtro'))) elegirFiltro(params.get('filtro'));
   await cargarClientes();
+  if (params.has('nuevo')) nuevoCliente();
+  if (params.get('editar')) editarCliente(params.get('editar'));
 })();
 
+document.querySelectorAll('.segmento button').forEach(b => b.addEventListener('click', () => { elegirFiltro(b.dataset.f); pintar(); }));
+function elegirFiltro(f) {
+  filtro = f;
+  document.querySelectorAll('.segmento button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+}
+
 async function cargarClientes() {
-  const { data, error } = await _supabase
-    .from('clientes')
-    .select('*')
-    .order('created_at', { ascending: false });
-
-  if (error) {
-    showToast('Error al cargar clientes', 'error');
-    return;
-  }
-
-  todosLosClientes = data || [];
-  renderTabla(todosLosClientes);
+  const [{ data, error }, r] = await Promise.all([
+    _supabase.from('clientes').select('*').order('created_at', { ascending: false }),
+    cargarAvance(),
+  ]);
+  if (error) { showToast('No se pudieron cargar los pacientes', 'error'); return; }
+  todos = data || [];
+  avance = r.av;
+  if (r.error) showToast('No se pudo revisar el avance de cada paciente', 'error');
+  pintar();
 }
 
-function renderTabla(lista) {
-  const tbody = document.getElementById('clientesTbody');
-  const count = document.getElementById('clientesCount');
-  count.textContent = `${lista.length} cliente${lista.length !== 1 ? 's' : ''}`;
-
-  if (!lista.length) {
-    tbody.innerHTML = `<tr><td colspan="7">
-      <div class="empty-state">
-        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-        <h3>Sin clientes</h3>
-        <p>Agrega tu primer cliente con el botón de arriba.</p>
-      </div>
-    </td></tr>`;
-    return;
-  }
-
-  tbody.innerHTML = lista.map(c => `
-    <tr>
-      <td>
-        <div class="table-avatar">
-          <div class="mini-avatar">${getInitials(c.nombre)}</div>
-          <div>
-            <div class="cell-name">${c.nombre}</div>
-            <div class="cell-meta">${c.email || '—'}</div>
-          </div>
-        </div>
-      </td>
-      <td style="color:var(--cream-2);font-size:13px">${c.telefono || '—'}</td>
-      <td>${badgeEsp(c.especialidad)}</td>
-      <td style="color:var(--cream-3);font-size:13px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.objetivo || '—'}</td>
-      <td>${badgeEstado(c.estado)}</td>
-      <td style="color:var(--cream-3);font-size:13px">${formatDate(c.created_at)}</td>
-      <td style="display:flex;gap:6px">
-        <a href="historia.html?cliente=${c.id}"><button class="action-btn">Historia</button></a>
-        <a href="antropometria.html?cliente=${c.id}"><button class="action-btn">ISAK</button></a>
-        <a href="plan.html?cliente=${c.id}"><button class="action-btn" style="background:rgba(196,151,58,.15);color:var(--gold);border-color:var(--gold)">Plan</button></a>
-        ${c.slug ? `<a href="https://web-nutrici-n.vercel.app/paciente/${c.slug}" target="_blank" rel="noopener"><button class="action-btn">Página</button></a>` : ''}
-        <button class="action-btn" onclick="editarCliente('${c.id}')">Editar</button>
-        <button class="action-btn action-btn-danger" onclick="pedirEliminar('${c.id}','${c.nombre.replace(/'/g,"\\'")}')">Eliminar</button>
-      </td>
-    </tr>
-  `).join('');
-}
-
-function filterClientes() {
-  const q     = document.getElementById('searchInput').value.toLowerCase();
-  const esp   = document.getElementById('filterEsp').value;
-  const estado = document.getElementById('filterEstado').value;
-
-  const filtrados = todosLosClientes.filter(c => {
-    const matchQ   = !q || c.nombre?.toLowerCase().includes(q) || c.email?.toLowerCase().includes(q);
-    const matchEsp = !esp || c.especialidad === esp;
-    const matchEst = !estado || c.estado === estado;
-    return matchQ && matchEsp && matchEst;
+function pintar() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const lista = todos.map(c => ({ c, p: pasoSiguiente(c, avance[c.id]) })).filter(({ c, p }) => {
+    if (q && ![c.nombre, c.email, c.telefono].some(x => x?.toLowerCase().includes(q))) return false;
+    if (filtro === 'inactivo') return c.estado === 'inactivo';
+    if (c.estado === 'inactivo') return filtro === 'todos';
+    if (filtro === 'pendiente') return !p.listo;
+    if (filtro === 'plan') return p.listo;
+    return true;
   });
 
-  renderTabla(filtrados);
+  document.getElementById('clientesCount').textContent = lista.length === 1 ? '1 paciente' : `${lista.length} pacientes`;
+  const caja = document.getElementById('lista');
+  if (!lista.length) {
+    caja.innerHTML = `<p class="fila-vacia">${todos.length ? 'Ningún paciente coincide con la búsqueda.' : 'Todavía no tienes pacientes. Agrega el primero con "Nuevo paciente".'}</p>`;
+    return;
+  }
+
+  caja.innerHTML = lista.map(({ c, p }) => {
+    const id = encodeURIComponent(c.id);
+    const web = avance[c.id]?.web?.slug || c.slug;
+    const sub = [c.objetivo || ESP[c.especialidad], c.telefono].filter(Boolean).map(escapar).join(' · ');
+    return `<div class="fila">
+      <div class="fila-datos">
+        <a class="fila-nombre" href="cliente.html?cliente=${id}">${escapar(c.nombre)}</a>
+        <span class="fila-sub">${c.estado === 'inactivo' ? 'Inactivo · ' : ''}${sub || '&nbsp;'}</span>
+      </div>
+      ${avanceHTML(p)}
+      <a class="btn-ghost" href="${p.href}"${p.externo ? ' target="_blank" rel="noopener"' : ''}>${p.texto}</a>
+      <details class="mas">
+        <summary aria-label="Más opciones de ${escapar(c.nombre)}">⋯</summary>
+        <div class="mas-lista">
+          <a href="cliente.html?cliente=${id}">Abrir ficha</a>
+          <button type="button" onclick="editarCliente('${c.id}')">Editar datos</button>
+          ${web ? `<a href="${URL_WEB}${encodeURIComponent(web)}" target="_blank" rel="noopener">Ver su página</a>` : ''}
+          <button type="button" class="peligro" onclick="pedirEliminar('${c.id}')">Eliminar…</button>
+        </div>
+      </details>
+    </div>`;
+  }).join('');
+}
+
+// Solo un menú "⋯" abierto a la vez
+document.addEventListener('click', e => {
+  document.querySelectorAll('details.mas[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.mas-lista')) d.open = false; });
+});
+
+function nuevoCliente() {
+  ['clienteId', 'clienteNombre', 'clienteEmail', 'clienteTelefono', 'clienteEdad', 'clienteObjetivo', 'clienteNotas'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('clienteEspecialidad').value = 'general';
+  document.getElementById('clienteEstado').value = 'activo';
+  document.getElementById('grupoEstado').hidden = true;
+  document.getElementById('modalClienteTitle').textContent = 'Nuevo paciente';
+  document.getElementById('btnGuardar').textContent = 'Crear y llenar historia';
+  openModal('modalCliente');
+  setTimeout(() => document.getElementById('clienteNombre').focus(), 50);
 }
 
 function editarCliente(id) {
-  const c = todosLosClientes.find(x => x.id === id);
+  const c = todos.find(x => x.id === id);
   if (!c) return;
-  document.getElementById('clienteId').value          = c.id;
-  document.getElementById('clienteNombre').value      = c.nombre || '';
-  document.getElementById('clienteEmail').value       = c.email || '';
-  document.getElementById('clienteTelefono').value    = c.telefono || '';
-  document.getElementById('clienteEdad').value        = c.edad || '';
-  document.getElementById('clienteEspecialidad').value = c.especialidad || 'general';
-  document.getElementById('clienteEstado').value      = c.estado || 'activo';
-  document.getElementById('clienteObjetivo').value    = c.objetivo || '';
-  document.getElementById('clienteNotas').value       = c.notas || '';
-  document.getElementById('modalClienteTitle').textContent = 'Editar cliente';
+  const pon = (k, v) => document.getElementById(k).value = v ?? '';
+  pon('clienteId', c.id); pon('clienteNombre', c.nombre); pon('clienteEmail', c.email); pon('clienteTelefono', c.telefono);
+  pon('clienteEdad', c.edad); pon('clienteObjetivo', c.objetivo); pon('clienteNotas', c.notas);
+  pon('clienteEspecialidad', c.especialidad || 'general'); pon('clienteEstado', c.estado || 'activo');
+  document.getElementById('grupoEstado').hidden = false;
+  document.getElementById('modalClienteTitle').textContent = 'Editar datos';
+  document.getElementById('btnGuardar').textContent = 'Guardar cambios';
   openModal('modalCliente');
 }
 
-function pedirEliminar(id, nombre) {
-  clienteParaEliminar = id;
-  document.getElementById('eliminarNombre').textContent = nombre;
+async function guardarCliente() {
+  const id = document.getElementById('clienteId').value;
+  const nombre = document.getElementById('clienteNombre').value.trim();
+  if (!nombre) { showToast('Falta el nombre', 'error'); return; }
+  const v = k => document.getElementById(k).value.trim() || null;
+  const payload = {
+    nombre,
+    email: v('clienteEmail'),
+    telefono: v('clienteTelefono'),
+    edad: parseInt(v('clienteEdad')) || null,
+    especialidad: v('clienteEspecialidad'),
+    estado: v('clienteEstado') || 'activo',
+    objetivo: v('clienteObjetivo'),
+    notas: v('clienteNotas'),
+  };
+
+  const btn = document.getElementById('btnGuardar'), texto = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Guardando…';
+  const r = id
+    ? await _supabase.from('clientes').update(payload).eq('id', id)
+    : await _supabase.from('clientes').insert(payload).select('id').single();
+  btn.disabled = false; btn.textContent = texto;
+
+  if (r.error) { showToast('No se guardó: ' + r.error.message, 'error'); return; }
+  closeModal('modalCliente');
+  if (!id) { location.href = 'historia.html?cliente=' + encodeURIComponent(r.data.id); return; }
+  showToast('Datos guardados', 'success');
+  await cargarClientes();
+}
+
+function pedirEliminar(id) {
+  const c = todos.find(x => x.id === id);
+  if (!c) return;
+  paraEliminar = id;
+  document.getElementById('eliminarNombre').textContent = c.nombre;
   openModal('modalEliminar');
 }
 
 async function confirmarEliminar() {
-  if (!clienteParaEliminar) return;
+  if (!paraEliminar) return;
   const btn = document.getElementById('btnEliminar');
-  btn.disabled = true;
-  btn.textContent = 'Eliminando…';
-
+  btn.disabled = true; btn.textContent = 'Eliminando…';
   // Su página publicada no se borra sola: hay que ocultarla
-  const web = await _supabase.from('planes_web').update({ publicado: false }).eq('cliente_id', clienteParaEliminar);
-  const { error } = web.error ? web : await _supabase.from('clientes').delete().eq('id', clienteParaEliminar);
-  if (error) {
-    showToast('Error al eliminar', 'error');
-  } else {
-    showToast('Cliente eliminado', 'success');
-    closeModal('modalEliminar');
-    await cargarClientes();
-  }
-  btn.disabled = false;
-  btn.textContent = 'Eliminar';
-  clienteParaEliminar = null;
-}
-
-async function guardarCliente() {
-  const id     = document.getElementById('clienteId').value;
-  const nombre = document.getElementById('clienteNombre').value.trim();
-  if (!nombre) { showToast('El nombre es obligatorio', 'error'); return; }
-
-  const payload = {
-    nombre,
-    email:        document.getElementById('clienteEmail').value.trim() || null,
-    telefono:     document.getElementById('clienteTelefono').value.trim() || null,
-    edad:         parseInt(document.getElementById('clienteEdad').value) || null,
-    especialidad: document.getElementById('clienteEspecialidad').value,
-    estado:       document.getElementById('clienteEstado').value,
-    objetivo:     document.getElementById('clienteObjetivo').value.trim() || null,
-    notas:        document.getElementById('clienteNotas').value.trim() || null,
-  };
-
-  const btn = document.getElementById('btnGuardar');
-  btn.disabled = true;
-  btn.textContent = 'Guardando…';
-
-  let error;
-  if (id) {
-    ({ error } = await _supabase.from('clientes').update(payload).eq('id', id));
-  } else {
-    ({ error } = await _supabase.from('clientes').insert(payload));
-  }
-
-  if (error) {
-    showToast('Error al guardar: ' + error.message, 'error');
-  } else {
-    showToast(id ? 'Cliente actualizado' : 'Cliente agregado', 'success');
-    closeModal('modalCliente');
-    resetForm();
-    await cargarClientes();
-  }
-  btn.disabled = false;
-  btn.textContent = 'Guardar cliente';
-}
-
-function resetForm() {
-  ['clienteId','clienteNombre','clienteEmail','clienteTelefono','clienteEdad','clienteObjetivo','clienteNotas']
-    .forEach(id => document.getElementById(id).value = '');
-  document.getElementById('clienteEspecialidad').value = 'endurance';
-  document.getElementById('clienteEstado').value = 'activo';
-  document.getElementById('modalClienteTitle').textContent = 'Nuevo cliente';
-}
-
-// Limpiar form al abrir para nuevo cliente
-document.querySelector('[onclick="openModal(\'modalCliente\')"]')?.addEventListener('click', resetForm);
-
-function badgeEstado(estado) {
-  const map = { activo: 'badge-active', pendiente: 'badge-pending', inactivo: 'badge-inactive' };
-  const lbl = { activo: 'Activo', pendiente: 'Pendiente', inactivo: 'Inactivo' };
-  return `<span class="badge ${map[estado]||'badge-inactive'}">${lbl[estado]||estado||'—'}</span>`;
-}
-
-function badgeEsp(esp) {
-  const map = { endurance: 'badge-endurance', mma: 'badge-mma', general: 'badge-general' };
-  const lbl = { endurance: 'Endurance', mma: 'MMA', general: 'General' };
-  return `<span class="badge ${map[esp]||'badge-general'}">${lbl[esp]||esp||'—'}</span>`;
+  const web = await _supabase.from('planes_web').update({ publicado: false }).eq('cliente_id', paraEliminar);
+  const { error } = web.error ? web : await _supabase.from('clientes').delete().eq('id', paraEliminar);
+  btn.disabled = false; btn.textContent = 'Eliminar';
+  if (error) { showToast('No se pudo eliminar: ' + error.message, 'error'); return; }
+  showToast('Paciente eliminado', 'success');
+  closeModal('modalEliminar');
+  paraEliminar = null;
+  await cargarClientes();
 }
 </script>
 </body>
