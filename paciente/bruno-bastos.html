@@ -184,7 +184,7 @@ const PATIENT = {
   slug:     'bruno-bastos',
   sexo:     'm',
   nombre:   'Bruno\nBastos',
-  fecha:    '11.12.2026',
+  fecha:    '14.12.2026',
   tipoPlan: 'Hipocalórico · Hiperprotéico',
 
   hidratacion: [
@@ -193,7 +193,7 @@ const PATIENT = {
   ],
 
   antro: {
-    fecha:    '11.12.2026',
+    fecha:    '14.12.2026',
     peso:     82.9,
     talla:    175.0,
     imc:      27.1,
@@ -204,8 +204,8 @@ const PATIENT = {
     abdom:     81.5, cadera:105.0, muslo:56.0, pantPer:38.8,
     diam: { humero:6.4, biEstiloideo:5.1, femur:9.5 },
     icc:      0.78, somato: { endo:1.4, meso:6.6, ecto:1.0 },
-    pctGrasa: 10.2, fatKg: 8.5,
-    pctMusc:  47.4, muscKg: 39.3,
+    pctGrasa: 10.5, fatKg: 8.7,
+    pctMusc:  40.1, muscKg: 33.2,
     pctOseo:  12.9, oseoKg: 10.7,
   },
   antroHistorial: [
@@ -239,6 +239,11 @@ const PATIENT = {
       s6:49.0, s8:61.5,
       brazRelaj:38.0, brazFlex:41.6, abdom:83.0, cadera:101.0, muslo:56.5, pantPer:39.0,
       pctGrasa:14.9, fatKg:12.6, pctMusc:47.3, muscKg:40.0, pctOseo:12.7, oseoKg:10.7, icc:0.82 },
+    { fecha:'11.12.2026', peso:82.9, talla:175.0, imc:27.1,
+      tri:4.0, bi:2.0, sub:7.0, cresta:10.0, supra:5.0, abd:13.0, pierna:7.0, pant:9.0,
+      s6:45.0, s8:57.0,
+      brazRelaj:37.5, brazFlex:41.4, abdom:81.5, cadera:105.0, muslo:56.0, pantPer:38.8,
+      pctGrasa:10.5, fatKg:8.7, pctMusc:40.1, muscKg:33.2, pctOseo:12.9, oseoKg:10.7, icc:0.78 },
   ],
 
   objetivos: [
@@ -263,7 +268,7 @@ const PATIENT = {
           { label:'Escoge 01 · Fruta', max:1, ops:[
             '2 porciones de fruta* (ver especificaciones) — puedes hacer jugo con estas porciones',
           ]},
-          { label:'Escoge 03 · Carbohidrato', max:3, ops:[
+          { label:'Escoge 01 · Carbohidrato', max:1, ops:[
             '20 g de avena',
             '20 g de cereales Dyfferent',
             '1 rebanada de pan de molde (30 g)',
@@ -281,7 +286,7 @@ const PATIENT = {
         ], nota:'*Puedes agregar cebolla y tomate con tu atún.\n*Puedes reemplazar el desayuno por un pan con chicharrón: no consumir las porciones de grasa del almuerzo ni de la cena, que el almuerzo-cena sean cárnicos magros (pechuga de pollo o pavo) y solo consumir 03 porciones de carbohidratos en almuerzo y cena.' },
 
         { id:'alm', nombre:'🥗 Almuerzo', kcal:null, grupos:[
-          { label:'Escoge 04 · Carbohidrato (pesos cocidos)', max:4, ops:[
+          { label:'Escoge 05 · Carbohidrato (pesos cocidos)', max:5, ops:[
             '90 g de papa',
             '90 g de camote',
             '60 g de arroz',
@@ -309,7 +314,7 @@ const PATIENT = {
         ], nota:'*Si escoges carne molida de bistec, consumir la mitad de la porción de grasas.\n*Si vas a comer fuera revisar cuadro de especificaciones.\n🍢 ANTICUCHOS como reemplazo del almuerzo completo: 4 palitos (≈250 g de corazón, peso crudo) + 395 g de papa sancochada, unas 2½ papas medianas. Son 605 kcal · 50 P / 79 C / 10 G, lo mismo que tu almuerzo armado.\n→ Pide que no le echen aceite extra al pincel: el ají panca va bien, la salsa cremosa de la casa no.\n→ La ensalada o el choclo que viene al costado cuenta como tu porción de verduras. Si te comes el choclo entero, ese día no lleves la papa completa: 1 choclo reemplaza 1 papa mediana.' },
 
         { id:'cen', nombre:'🌙 Cena', kcal:null, grupos:[
-          { label:'Escoge 04 · Carbohidrato (pesos cocidos)', max:4, ops:[
+          { label:'Escoge 05 · Carbohidrato (pesos cocidos)', max:5, ops:[
             '90 g de papa',
             '90 g de camote',
             '60 g de arroz',
