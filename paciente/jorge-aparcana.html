@@ -516,7 +516,7 @@ const PATIENT = {
         { nombre:'Extensión de tríceps sobre la cabeza en polea', img:'anim', s1:'Cable_Rope_Overhead_Triceps_Extension/0.jpg', s2:'Cable_Rope_Overhead_Triceps_Extension/1.jpg', reps:'12', descanso:'1:00', prog:[[3,3],[3,2],[3,2],[3,1],[3,1],[2,3]] },
       ]},
       { id:'noche', icon:'🌙', label:'Todos los días · Noche', nota:'Dominadas', ejercicios:[
-        { nombre:'Dominadas', img:'anim', s1:'Pullups/0.jpg', s2:'Pullups/1.jpg', reps:'1', descanso:'0:30', nota:'Comienza colgado desde abajo (brazos estirados) y controla la negativa al bajar', prog:[[10,null],[10,null],[10,null],[10,null],[10,null],[10,null]] },
+        { nombre:'Dominadas', img:'anim', s1:'Pullups/0.jpg', s2:'Pullups/1.jpg', reps:'1', un:'reps', descanso:'0:30', nota:'Comienza colgado desde abajo (brazos estirados) y controla la negativa al bajar', prog:[[10,null],[10,null],[10,null],[10,null],[10,null],[10,null]] },
       ]},
     ],
   },
@@ -764,7 +764,7 @@ function buildSessions(week) {
         const k = trainKey(sess.id, ei, si2);
         return `<div class="setbox"><div class="sl">Serie ${si2+1}</div>
           <input type="number" inputmode="decimal" placeholder="—" data-key="${k}" oninput="saveTrainInput(this)" onchange="saveTrainInput(this)" onblur="saveTrainInput(this)">
-          <div class="un">kg</div></div>`;
+          <div class="un">${ex.un||'kg'}</div></div>`;
       }).join('');
       const notaHtml = ex.nota ? `<span style="font-size:11px;color:var(--faint);display:block;margin-top:3px">${ex.nota}</span>` : '';
       return `<div class="exq">${buildThumb(ex)}
