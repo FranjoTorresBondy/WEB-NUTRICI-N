@@ -251,7 +251,7 @@ const PATIENT = {
         '170 g yogurt Quark/Skyr + 20 g granola + 1 porción de fruta',
         '150 g pechuga de pollo + 1 tortilla integral + 50 g palta',
       ]},
-    ], nota:'🌿 En ayunas: 50 ml de suero de tocosh (30 min antes de desayunar). · 🔬 Suplemento: Creatina 5 g (disuelto en agua o jugo). · 🌱 Agregar 2 cdas de chía o linaza molida a cualquiera de las opciones del desayuno.' },
+    ], nota:'🌿 En ayunas (30 min antes de desayunar): 5 g de glutamina + 10 ml de suero de tocosh + aloe vera. · 🔬 Suplemento: Creatina 5 g (disuelto en agua o jugo). · 🌱 Agregar 2 cdas de chía o linaza molida a cualquiera de las opciones del desayuno. · ⚠️ Por 2 semanas: no consumir café con leche de coco.' },
 
     { id:'alm', nombre:'🥗 Almuerzo', kcal:695, p:51, c:92, g:17, grupos:[
       { label:'Escoge 01 · Proteína (150 g peso crudo)', max:1, ops:[
@@ -288,6 +288,7 @@ const PATIENT = {
         '100 g cottage + 1 rebanada de pan campesino masa madre (30 g)',
         '½ scoop proteína en polvo + 150 ml leche de almendra + 1 porción de fruta',
         '100 g yogurt Quark o Skyr + 2 cdas de chía entera (sin moler) + 150 ml leche descremada + 50 g de berries + Stevia y canela al gusto → mezclar y dejar reposar mínimo 20 min o toda la noche en la refri · Chía pudding',
+        '30 g de pop corn (peso crudo) + ½ scoop de proteína o 100 g de quark o skyr',
       ]},
     ], nota:'Consumir entre las 16:00 y 18:00.' },
 
@@ -320,6 +321,7 @@ const PATIENT = {
         '50 g de pasta sin relleno',
         '1 rapidita integral',
         '1 rebanada de pan de molde integral (30 g)',
+        '20 g de pop corn (peso crudo)',
       ]},
       { label:'Escoge 01 · Verduras', max:1, ops:[
         '150 g de verduras al gusto (lechuga, tomate, pepino, zucchini, brócoli…)',
@@ -330,7 +332,7 @@ const PATIENT = {
         '1 porción de frutos secos (Ver especificaciones)',
         '8 aceitunas',
       ]},
-    ], nota:'🔬 Suplementos: Omega 3 (2 cápsulas) + Vitamina D (1 cápsula). Ver batidos en Especificaciones como alternativa a la cena sólida.' },
+    ], nota:'🔬 Suplementos: Omega 3 (2 cápsulas) + Vitamina D (1 cápsula). Ver batidos en Especificaciones como alternativa a la cena sólida. · 🍵 Puede incorporar: emoliente, aromática o té con linaza.' },
   ],
 
   specs: [
@@ -408,6 +410,21 @@ const PATIENT = {
   ],
 
   notaSpecs: null,
+
+  fodmapSpec: {
+    indicacion: '🔍 Identificá si alguno de los alimentos <b>ALTOS en FODMAPs</b> te genera malestar digestivo (hinchazón, gases, dolor abdominal) y comunicáselo a Franjo.',
+    filas: [
+      { grupo:'Frutas',               altos:'Manzana, pera, mango, sandía, durazno, ciruela, cerezas, higos, damasco y frutas deshidratadas.', bajos:'Fresas, arándanos, kiwi, naranja, mandarina, piña, papaya, uvas, limón y maracuyá.' },
+      { grupo:'Verduras',             altos:'Cebolla, ajo, poro (parte blanca), coliflor, espárragos, alcachofa y champiñones.', bajos:'Zanahoria, zapallito italiano, pepino, espinaca, tomate, berenjena, lechuga, pimiento y vainitas.' },
+      { grupo:'Cereales y derivados', altos:'Pan de trigo, pan de centeno, pasta de trigo, galletas de trigo y productos con inulina.', bajos:'Arroz, quinua, avena, maíz, polenta, tortillas de maíz y productos sin trigo con ingredientes bajos en FODMAPs.' },
+      { grupo:'Tubérculos',           altos:'Camote en porciones grandes.', bajos:'Papa, yuca y camote en porciones controladas.' },
+      { grupo:'Legumbres',            altos:'Lentejas, garbanzos, frejoles, pallares, habas y arvejas partidas.', bajos:'Lentejas y garbanzos en conserva, escurridos y enjuagados, en porciones controladas.' },
+      { grupo:'Lácteos',              altos:'Leche convencional, leche evaporada, leche condensada, yogurt convencional, ricotta y cottage.', bajos:'Leche y yogurt sin lactosa, parmesano, cheddar y otros quesos maduros.' },
+      { grupo:'Frutos secos',         altos:'Pistachos y castañas de cajú.', bajos:'Maní, nueces, pecanas, macadamias, chía y semillas de calabaza.' },
+      { grupo:'Endulzantes',          altos:'Miel, jarabe de agave, sorbitol, manitol, xilitol y maltitol.', bajos:'Azúcar común, jarabe de arce y stevia pura sin polioles añadidos.' },
+      { grupo:'Proteínas',            altos:'No hay proteínas animales naturalmente altas en FODMAPs; revisar marinados y aderezos con ajo o cebolla.', bajos:'Pollo, pavo, pescado, atún, huevo, carne de res, cerdo y mariscos.' },
+    ],
+  },
 };
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -643,11 +660,34 @@ function renderSpecs() {
       </ul></div>
     </div>`;
 
+  const fodmapHtml = PATIENT.fodmapSpec ? (() => {
+    const f = PATIENT.fodmapSpec;
+    const rows = f.filas.map(r => `<tr>
+      <td style="padding:9px 14px;border-top:1px solid var(--line);color:var(--ink);font-weight:600;font-size:12.5px;white-space:nowrap">${r.grupo}</td>
+      <td style="padding:9px 14px;border-top:1px solid var(--line);color:#ef9a9a;font-size:12px;line-height:1.5">${r.altos}</td>
+      <td style="padding:9px 14px;border-top:1px solid var(--line);color:#a5d6a7;font-size:12px;line-height:1.5">${r.bajos}</td>
+    </tr>`).join('');
+    const thStyle = `background:var(--panel2);padding:10px 14px;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--line)`;
+    return `<div class="sec-h" style="margin-top:32px"><span class="ix">05</span><h2>Alimentos según FODMAPs</h2><div class="rule"></div></div>
+      <p style="font-size:13px;color:var(--muted);margin:-8px 0 16px">${f.indicacion}</p>
+      <div style="overflow-x:auto;border-radius:12px;border:1px solid var(--line)">
+        <table style="width:100%;border-collapse:collapse">
+          <thead><tr>
+            <th style="${thStyle};color:var(--faint)">Grupo</th>
+            <th style="${thStyle};color:#ef5350">ALTOS en FODMAPs</th>
+            <th style="${thStyle};color:#a5d6a7">BAJOS en FODMAPs</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  })() : '';
+
   $('tab-specs').innerHTML = `<div class="wrap"><section>
     <div class="sec-h"><span class="ix">01</span><h2>Especificaciones</h2><div class="rule"></div></div>
     <div class="specs">${specsHtml}</div>
     ${batinosHtml}
     ${vinagHtml}
+    ${fodmapHtml}
     ${entrenHtml}
 
     <div style="margin-top:32px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
