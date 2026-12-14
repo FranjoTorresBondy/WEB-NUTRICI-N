@@ -27,19 +27,19 @@
 
   var tapa = document.createElement('div');
   tapa.id = 'admin-auth';
-  tapa.style.cssText = 'position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at top,#1a1408 0%,#080808 60%);display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif;padding:16px;color:#f0f0f0';
-  var campo = 'background:#1c1c1c;border:1px solid #2a2a2a;border-radius:10px;color:#f0f0f0;font-size:15px;padding:13px 14px;font-family:inherit;outline:none;width:100%;box-sizing:border-box';
+  tapa.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#F5F6F8;display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif;padding:16px;color:#111418';
+  var campo = 'background:#FFFFFF;border:1px solid #D6D9DF;border-radius:10px;color:#111418;font-size:15px;padding:13px 14px;font-family:inherit;outline:none;width:100%;box-sizing:border-box';
   tapa.innerHTML =
-    '<style>#admin-auth input:focus{border-color:#C4973A!important}#admin-auth button:hover{filter:brightness(1.1)}</style>' +
-    '<form style="background:#141414;border:1px solid #2a2a2a;border-top:2px solid #C4973A;border-radius:16px;padding:34px 28px;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:14px">' +
+    '<style>#admin-auth input:focus{border-color:#1E3A8A!important}#admin-auth button:hover{filter:brightness(1.1)}</style>' +
+    '<form style="background:#FFFFFF;border:1px solid #E8EAEE;border-radius:16px;padding:34px 28px;max-width:360px;width:100%;box-shadow:0 12px 32px rgba(17,20,24,.10);display:flex;flex-direction:column;gap:14px">' +
     '<div style="text-align:center;margin-bottom:6px">' +
-    '<div style="width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:rgba(196,151,58,.12);border:1px solid rgba(196,151,58,.35);display:flex;align-items:center;justify-content:center;font-family:\'Chakra Petch\',sans-serif;font-weight:700;font-size:19px;color:#C4973A">FT</div>' +
-    '<div style="font-family:\'Chakra Petch\',sans-serif;font-size:22px;font-weight:700;color:#C4973A;letter-spacing:.5px">PANEL ADMIN</div>' +
-    '<div style="font-size:13px;color:#888;margin-top:4px">Franjo Torres · Nutrición y entrenamiento</div></div>' +
+    '<div style="width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:rgba(30,58,138,.07);border:1px solid rgba(30,58,138,.25);display:flex;align-items:center;justify-content:center;font-family:\'Libre Franklin\',Inter,sans-serif;font-weight:700;font-size:19px;color:#1E3A8A">FT</div>' +
+    '<div style="font-family:\'Libre Franklin\',Inter,sans-serif;font-size:22px;font-weight:700;color:#111418">Panel de administración</div>' +
+    '<div style="font-size:13px;color:#646A73;margin-top:4px">Franjo Torres · Nutrición y entrenamiento</div></div>' +
     '<input type="email" name="e" placeholder="Correo" autocomplete="username" required style="' + campo + '">' +
     '<input type="password" name="p" placeholder="Contraseña" autocomplete="current-password" required style="' + campo + '">' +
-    '<button style="margin-top:4px;padding:13px;border:0;border-radius:10px;background:#C4973A;color:#000;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Entrar</button>' +
-    '<div class="msg" style="font-size:13px;color:#ef5350;min-height:16px;text-align:center">Verificando…</div></form>';
+    '<button style="margin-top:4px;padding:13px;border:0;border-radius:10px;background:#1E3A8A;color:#FFFFFF;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Entrar</button>' +
+    '<div class="msg" style="font-size:13px;color:#C62828;min-height:16px;text-align:center">Verificando…</div></form>';
 
   function montar() { if (!document.getElementById('admin-auth')) document.body.appendChild(tapa); }
   if (document.body) montar(); else document.addEventListener('DOMContentLoaded', montar);

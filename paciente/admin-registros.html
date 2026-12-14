@@ -4,34 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin — Registros</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Franklin:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../admin/admin.css">
 <style>
 :root{
-  --bg:#080808;--panel:#141414;--panel2:#1c1c1c;--panel3:#222;
-  --line:#2a2a2a;--ink:#f0f0f0;--muted:#888;--faint:#444;
-  --amber:#C4973A;--gold-pale:rgba(196,151,58,.07);
-  --green:#4caf50;--green-bg:rgba(76,175,80,.1);--green-line:#1a3a1a;
-  --blue:#4fc3f7;--red:#ef5350;
+  --panel:#FFFFFF;--panel2:#F5F6F8;--panel3:#ECEEF2;
+  --line:#E8EAEE;--ink:#111418;--muted:#646A73;--faint:#9AA0A8;
+  --amber:#1E3A8A;--gold-pale:rgba(30,58,138,.06);
+  --green:#15803D;--green-bg:rgba(21,128,61,.09);--green-line:#CFE6D6;
+  --blue:#1D4ED8;--red:#C62828;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100vh}
-body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.5}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
 
-/* ── Header ── */
-.header{background:var(--panel);border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;gap:12px;flex-wrap:wrap}
-.header h1{font-family:'Chakra Petch',sans-serif;font-size:18px;color:var(--amber);white-space:nowrap}
-.header .sub{font-size:11px;color:var(--muted)}
+/* ── Encabezado ── */
+.topbar .sub{font-size:14px;color:var(--muted)}
 .tabs{display:flex;gap:5px;flex-wrap:wrap}
-.tab-btn{background:none;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;padding:6px 13px;border-radius:8px;transition:.15s;font-family:'Inter',sans-serif;white-space:nowrap}
-.tab-btn.active{background:var(--amber);border-color:var(--amber);color:#000}
+.tab-btn{background:none;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;padding:6px 13px;border-radius:8px;transition:.15s;font-family:var(--font);white-space:nowrap}
+.tab-btn.active{background:var(--panel3);border-color:var(--panel3);color:var(--ink)}
 .tab-btn:not(.active):hover{color:var(--ink)}
 
 /* ── Layout ── */
-.wrap{max-width:1100px;margin:0 auto;padding:20px 18px}
-.btn{background:var(--amber);color:#000;border:none;border-radius:8px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif}
+.wrap{width:100%;max-width:1180px;padding:12px 32px 64px}
+@media(max-width:860px){.wrap{padding:8px 16px 56px}}
+.topbar-title .sub{font-family:var(--font);font-weight:400}
+.btn{background:var(--amber);color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.btn-sm{padding:5px 12px;font-size:12px}
-.btn-ghost{background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-sm{padding:5px 12px;font-size:13px}
+.btn-ghost{background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font)}
 .btn-ghost:hover{color:var(--ink)}
 .btn-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .loading{text-align:center;padding:40px;color:var(--muted);font-size:14px}
@@ -40,37 +41,37 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-h
 /* ── Stats ── */
 .stats{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 18px;flex:1;min-width:120px}
-.stat .val{font-family:'Libre Franklin',sans-serif;font-size:24px;font-weight:700;color:var(--amber)}
-.stat .lbl{font-size:11px;color:var(--muted);margin-top:2px}
+.stat .val{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--amber)}
+.stat .lbl{font-size:13px;color:var(--muted);margin-top:2px}
 
 /* ── Search / Filters ── */
 .search-bar{display:flex;gap:10px;align-items:center;margin-bottom:18px}
-.search-bar input,.fi{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13px;padding:9px 13px;font-family:'Inter',sans-serif;outline:none}
+.search-bar input,.fi{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13px;padding:9px 13px;font-family:var(--font);outline:none}
 .search-bar input{flex:1;max-width:300px}
 .search-bar input:focus,.fi:focus{border-color:var(--amber)}
 .filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-.filters label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-right:4px}
+.filters label{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px}
 .fi{width:auto}
 
 /* ── Patient grid ── */
 .pacientes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .pac-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer;transition:.15s}
 .pac-card:hover{border-color:var(--amber);background:var(--panel2)}
-.pac-avatar{width:42px;height:42px;border-radius:50%;background:rgba(196,151,58,.12);border:1px solid rgba(196,151,58,.25);display:flex;align-items:center;justify-content:center;font-family:'Chakra Petch',sans-serif;font-size:15px;font-weight:700;color:var(--amber);margin-bottom:10px}
+.pac-avatar{width:42px;height:42px;border-radius:50%;background:rgba(30,58,138,.12);border:1px solid rgba(30,58,138,.25);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--amber);margin-bottom:10px}
 .pac-name{font-weight:700;font-size:14px;margin-bottom:3px}
-.pac-dias{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--amber);margin-bottom:2px}
-.pac-last{font-size:11px;color:var(--muted)}
-.pac-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;margin-top:6px;background:var(--green-bg);color:var(--green)}
-.pac-badge.nuevo{background:rgba(196,151,58,.1);color:var(--amber)}
+.pac-dias{font-family:var(--font);font-size:13px;color:var(--amber);margin-bottom:2px}
+.pac-last{font-size:13px;color:var(--muted)}
+.pac-badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;border-radius:5px;margin-top:6px;background:var(--green-bg);color:var(--green)}
+.pac-badge.nuevo{background:rgba(30,58,138,.1);color:var(--amber)}
 
 /* ── Patient folder ── */
-.back-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;margin-bottom:16px;background:none;border:none;font-family:'Inter',sans-serif;padding:0}
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;margin-bottom:16px;background:none;border:none;font-family:var(--font);padding:0}
 .back-btn:hover{color:var(--ink)}
 .pac-folder-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
-.pac-folder-head h2{font-family:'Chakra Petch',sans-serif;font-size:22px;font-weight:700}
-.pac-folder-head .pac-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.pac-folder-head h2{font-family:var(--serif);font-size:22px;font-weight:700}
+.pac-folder-head .pac-sub{font-size:13px;color:var(--muted);margin-top:4px}
 .sub-tabs{display:flex;gap:4px;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:0}
-.sub-tab{background:none;border:none;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;padding:9px 16px;border-bottom:2px solid transparent;font-family:'Inter',sans-serif;transition:.15s;white-space:nowrap}
+.sub-tab{background:none;border:none;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;padding:9px 16px;border-bottom:2px solid transparent;font-family:var(--font);transition:.15s;white-space:nowrap}
 .sub-tab.active{color:var(--amber);border-bottom-color:var(--amber)}
 .sub-tab:hover:not(.active){color:var(--ink)}
 
@@ -78,19 +79,19 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-h
 .dias-list{display:flex;flex-direction:column;gap:8px}
 .dia-row{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:14px}
 .dia-row:hover{border-color:var(--amber);background:var(--panel2)}
-.dia-fecha{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--amber);min-width:110px;font-weight:600}
-.dia-resumen{flex:1;font-size:12px;color:var(--muted)}
-.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 7px;border-radius:5px;font-weight:600}
-.chip.nota{background:#1a2a3a;color:var(--blue)}
+.dia-fecha{font-family:var(--font);font-size:13px;color:var(--amber);min-width:110px;font-weight:600}
+.dia-resumen{flex:1;font-size:13px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;padding:3px 7px;border-radius:5px;font-weight:600}
+.chip.nota{background:rgba(29,78,216,.08);color:var(--blue)}
 .chip.ok{background:var(--green-bg);color:var(--green)}
-.ver-btn{font-size:12px;font-weight:600;color:var(--amber);background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap}
+.ver-btn{font-size:13px;font-weight:600;color:var(--amber);background:none;border:none;cursor:pointer;font-family:var(--font);white-space:nowrap}
 
 /* ── Clinical form sections ── */
 .section{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden}
 .section-head{padding:12px 18px;display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none;border-bottom:1px solid var(--line)}
 .section-head h3{font-size:13px;font-weight:700;flex:1}
 .section-head .ico{font-size:15px}
-.section-head .chev{color:var(--muted);font-size:12px;transition:.2s}
+.section-head .chev{color:var(--muted);font-size:13px;transition:.2s}
 .section.collapsed .chev{transform:rotate(-90deg)}
 .section-body{padding:16px 18px;display:grid;gap:12px}
 .section.collapsed .section-body{display:none}
@@ -99,49 +100,49 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-h
 .fg.c1{grid-template-columns:1fr}
 @media(max-width:600px){.fg,.fg.c3{grid-template-columns:1fr}}
 .f{display:flex;flex-direction:column;gap:4px}
-.f label{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.f input,.f textarea,.f select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13px;padding:8px 11px;font-family:'Inter',sans-serif;outline:none;width:100%;transition:border-color .15s;resize:vertical}
+.f label{font-size:12px;font-weight:700;color:var(--muted)}
+.f input,.f textarea,.f select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13px;padding:8px 11px;font-family:var(--font);outline:none;width:100%;transition:border-color .15s;resize:vertical}
 .f input:focus,.f textarea:focus,.f select:focus{border-color:var(--amber)}
 .f select option{background:var(--panel2)}
 .f textarea{min-height:65px}
 .sw{display:flex;align-items:center;gap:10px}
 .sw input[type=range]{flex:1;accent-color:var(--amber)}
-.sw-val{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:var(--amber);min-width:26px;text-align:center}
-.sub-lbl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.sw-val{font-family:var(--font);font-size:14px;font-weight:600;color:var(--amber);min-width:26px;text-align:center}
+.sub-lbl{font-size:12px;font-weight:700;color:var(--muted);margin-top:4px}
 .checks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:5px}
 .check-item{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;padding:3px 0}
 .check-item input[type=checkbox]{accent-color:var(--amber);width:13px;height:13px;flex-shrink:0}
-.data-table{width:100%;border-collapse:collapse;font-size:12px}
-.data-table th{background:var(--panel2);padding:8px 9px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{background:var(--panel2);padding:8px 9px;text-align:left;font-size:12px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
 .data-table td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
 .data-table tr:last-child td{border-bottom:none}
-.data-table input{background:var(--panel3);border:1px solid var(--line);border-radius:5px;color:var(--ink);font-size:12px;padding:4px 7px;width:100%;min-width:55px;font-family:'Inter',sans-serif;outline:none}
+.data-table input{background:var(--panel3);border:1px solid var(--line);border-radius:5px;color:var(--ink);font-size:13px;padding:4px 7px;width:100%;min-width:55px;font-family:var(--font);outline:none}
 .data-table input:focus{border-color:var(--amber)}
-.data-table .calc{color:var(--amber);font-family:'IBM Plex Mono',monospace;font-size:12px}
+.data-table .calc{color:var(--amber);font-family:var(--font);font-size:13px}
 .table-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--line)}
-.saved-ok{background:var(--green-bg);border:1px solid rgba(76,175,80,.3);color:var(--green);border-radius:8px;padding:9px 14px;font-size:13px;font-weight:600;display:none}
+.saved-ok{background:var(--green-bg);border:1px solid rgba(21,128,61,.3);color:var(--green);border-radius:8px;padding:9px 14px;font-size:13px;font-weight:600;display:none}
 .saved-ok.show{display:block}
 
 /* ── Sessions ── */
 .session-row{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 16px;display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.session-row .sdate{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--amber);min-width:100px;font-weight:600}
-.session-row .ssub{flex:1;font-size:12px;color:var(--muted)}
+.session-row .sdate{font-family:var(--font);font-size:13px;color:var(--amber);min-width:100px;font-weight:600}
+.session-row .ssub{flex:1;font-size:13px;color:var(--muted)}
 .sdel{background:none;border:none;color:var(--faint);cursor:pointer;font-size:16px;line-height:1;padding:0 4px}
 .sdel:hover{color:var(--red)}
 
 /* ── Medidas calc stats ── */
 .med-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin-bottom:12px}
 .med-stat{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;text-align:center}
-.med-stat .val{font-family:'Libre Franklin',sans-serif;font-size:18px;font-weight:700;color:var(--amber)}
-.med-stat .lbl{font-size:10px;color:var(--muted);margin-top:2px}
+.med-stat .val{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--amber)}
+.med-stat .lbl{font-size:12px;color:var(--muted);margin-top:2px}
 
 /* ── Modals ── */
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:28px 12px;overflow-y:auto}
+.modal-bg{position:fixed;inset:0;background:rgba(17,20,24,.45);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:28px 12px;overflow-y:auto}
 .modal-bg.hidden{display:none}
 .modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;width:100%;max-width:680px}
 .modal-head{background:var(--panel2);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
-.modal-head h2{font-family:'Libre Franklin',sans-serif;font-size:16px;font-weight:700}
-.modal-head .meta{font-size:12px;color:var(--muted);margin-top:2px}
+.modal-head h2{font-family:var(--serif);font-size:16px;font-weight:700}
+.modal-head .meta{font-size:13px;color:var(--muted);margin-top:2px}
 .modal-close{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1;padding:0}
 .modal-body{padding:18px 20px;display:flex;flex-direction:column;gap:12px;max-height:72vh;overflow-y:auto}
 .modal-foot{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
@@ -149,13 +150,13 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-h
 .meal-block-head{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px}
 .meal-block-body{padding:10px 14px;display:flex;flex-direction:column;gap:7px}
 .sel-list{list-style:none}
-.sel-list li{font-size:12px;color:var(--muted);margin-bottom:4px;padding-left:16px;position:relative}
-.sel-list li::before{content:"✓";position:absolute;left:0;color:var(--amber);font-size:10px;font-weight:700;top:2px}
-.nota-block{background:var(--panel3);border-left:3px solid var(--blue);border-radius:5px;padding:8px 10px;font-size:12px}
+.sel-list li{font-size:13px;color:var(--muted);margin-bottom:4px;padding-left:16px;position:relative}
+.sel-list li::before{content:"✓";position:absolute;left:0;color:var(--amber);font-size:12px;font-weight:700;top:2px}
+.nota-block{background:var(--panel3);border-left:3px solid var(--blue);border-radius:5px;padding:8px 10px;font-size:13px}
 
 /* ── Fuera table ── */
 .fuera-grid{display:grid;grid-template-columns:150px 1fr 75px 75px 90px;gap:0}
-.fuera-head{background:var(--panel2);border-bottom:1px solid var(--line);padding:10px 18px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fuera-head{background:var(--panel2);border-bottom:1px solid var(--line);padding:10px 18px;font-size:12px;font-weight:700;color:var(--muted)}
 .fuera-row{padding:12px 18px;border-bottom:1px solid var(--line);align-items:center;cursor:pointer;transition:background .15s}
 .fuera-row:hover{background:var(--gold-pale)}
 .fuera-row:last-child{border-bottom:none}
@@ -163,20 +164,20 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-h
 </head>
 <body>
 
-<div class="header">
-  <div>
-    <h1>📊 Registros</h1>
-    <div class="sub">Panel · Franjo Torres</div>
-  </div>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<div class="admin-layout">
+<aside class="sidebar" id="sidebar"></aside>
+<script src="../admin/menu.js"></script>
+<div class="main-area">
+<header class="topbar">
+  <div class="topbar-title">Registros diarios<div class="sub">Lo que tus pacientes anotan cada día en su página</div></div>
+  <div class="topbar-actions">
     <div class="tabs">
       <button class="tab-btn active" id="tb-pacientes" onclick="setTab('pacientes')">Por Paciente</button>
       <button class="tab-btn" id="tb-diarios" onclick="setTab('diarios')">Todos los registros</button>
       <button class="tab-btn" id="tb-fuera" onclick="setTab('fuera')">Comer Fuera</button>
     </div>
-    <a href="../admin/dashboard.html" style="font-size:12px;color:var(--muted);text-decoration:none">← Volver al admin</a>
   </div>
-</div>
+</header>
 
 <div class="wrap">
 
@@ -306,7 +307,7 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-h
 
       <div class="btn-row" style="margin-top:6px">
         <button class="btn" id="btn-save-hist" onclick="saveHistoria()">💾 Guardar historia</button>
-        <span style="font-size:11px;color:var(--muted)" id="hist-ts"></span>
+        <span style="font-size:13px;color:var(--muted)" id="hist-ts"></span>
       </div>
     </div><!-- /stab-historia -->
 
@@ -325,8 +326,8 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-h
 
     <!-- SUB: PROGRESO (fotos) -->
     <div id="stab-progreso" style="display:none">
-      <div id="prog-comp" style="background:var(--panel2,#1a1a1a);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px;display:none">
-        <div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Comparar</div>
+      <div id="prog-comp" style="background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px;display:none">
+        <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:12px">Comparar</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
           <select id="prog-a" class="fi" onchange="renderProgresoComp()"></select>
           <span style="color:var(--muted)">vs</span>
@@ -340,22 +341,22 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-h
     <!-- SUB: PESOS -->
     <div id="stab-pesos" style="display:none">
       <!-- Formulario nuevo registro -->
-      <div style="background:var(--panel2,#1a1a1a);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px">
-        <div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Registrar peso</div>
+      <div style="background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px">
+        <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:12px">Registrar peso</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
           <div style="display:flex;flex-direction:column;gap:4px">
-            <label style="font-size:11px;color:var(--muted);font-weight:600">Fecha</label>
-            <input type="date" id="peso-fecha" style="background:#111;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink);font-size:13px;font-family:'Inter',sans-serif">
+            <label style="font-size:13px;color:var(--muted);font-weight:600">Fecha</label>
+            <input type="date" id="peso-fecha" style="background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink);font-size:13px;font-family:var(--font)">
           </div>
           <div style="display:flex;flex-direction:column;gap:4px">
-            <label style="font-size:11px;color:var(--muted);font-weight:600">Peso (kg)</label>
-            <input type="number" id="peso-kg" step="0.1" min="30" max="250" placeholder="ej: 78.5" style="background:#111;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink);font-size:14px;font-family:'IBM Plex Mono',monospace;width:110px">
+            <label style="font-size:13px;color:var(--muted);font-weight:600">Peso (kg)</label>
+            <input type="number" id="peso-kg" step="0.1" min="30" max="250" placeholder="ej: 78.5" style="background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink);font-size:14px;font-family:var(--font);width:110px">
           </div>
           <div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:160px">
-            <label style="font-size:11px;color:var(--muted);font-weight:600">Nota (opcional)</label>
-            <input type="text" id="peso-nota" placeholder="ej: post-entreno, en ayunas…" style="background:#111;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink);font-size:13px;font-family:'Inter',sans-serif;width:100%">
+            <label style="font-size:13px;color:var(--muted);font-weight:600">Nota (opcional)</label>
+            <input type="text" id="peso-nota" placeholder="ej: post-entreno, en ayunas…" style="background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink);font-size:13px;font-family:var(--font);width:100%">
           </div>
-          <button onclick="guardarPeso()" style="background:var(--amber);color:#000;border:none;border-radius:8px;padding:9px 20px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">Guardar peso</button>
+          <button onclick="guardarPeso()" style="background:var(--amber);color:#fff;border:none;border-radius:8px;padding:9px 20px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">Guardar peso</button>
         </div>
       </div>
       <!-- Gráfico -->
@@ -390,7 +391,7 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-h
     <div class="stat"><div class="val" id="sd-hoy">—</div><div class="lbl">Hoy</div></div>
   </div>
   <div class="table-wrap">
-    <div style="display:grid;grid-template-columns:120px 1fr 1fr 70px 100px;background:var(--panel2);border-bottom:1px solid var(--line);padding:10px 18px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">
+    <div style="display:grid;grid-template-columns:120px 1fr 1fr 70px 100px;background:var(--panel2);border-bottom:1px solid var(--line);padding:10px 18px;font-size:12px;font-weight:700;color:var(--muted)">
       <div>Fecha</div><div>Paciente</div><div>Resumen</div><div>Notas</div><div></div>
     </div>
     <div id="diarios-body"><div class="loading">Cargando...</div></div>
@@ -421,6 +422,8 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-h
 </div>
 
 </div><!-- /wrap -->
+</div><!-- /main-area -->
+</div><!-- /admin-layout -->
 
 <!-- ── Modal: detalle día registros ── -->
 <div class="modal-bg hidden" id="modal-dia" onclick="if(event.target===this)this.classList.add('hidden')">
@@ -499,17 +502,17 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-h
       </div>
       <div class="sub-lbl">Resultados calculados</div>
       <div class="med-stats" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">
-        <div class="med-stat"><div class="val" id="c-imc">—</div><div class="lbl">IMC kg/m²</div><div id="c-imc-i" style="font-size:9px;margin-top:3px;color:var(--muted)"></div></div>
-        <div class="med-stat"><div class="val" id="c-whr">—</div><div class="lbl">Cin/Cad (ICC)</div><div id="c-whr-i" style="font-size:9px;margin-top:3px;color:var(--muted)"></div></div>
-        <div class="med-stat"><div class="val" id="c-ict">—</div><div class="lbl">Cin/Talla</div><div id="c-ict-i" style="font-size:9px;margin-top:3px;color:var(--muted)"></div></div>
+        <div class="med-stat"><div class="val" id="c-imc">—</div><div class="lbl">IMC kg/m²</div><div id="c-imc-i" style="font-size:12px;margin-top:3px;color:var(--muted)"></div></div>
+        <div class="med-stat"><div class="val" id="c-whr">—</div><div class="lbl">Cin/Cad (ICC)</div><div id="c-whr-i" style="font-size:12px;margin-top:3px;color:var(--muted)"></div></div>
+        <div class="med-stat"><div class="val" id="c-ict">—</div><div class="lbl">Cin/Talla</div><div id="c-ict-i" style="font-size:12px;margin-top:3px;color:var(--muted)"></div></div>
         <div class="med-stat"><div class="val" id="c-s6">—</div><div class="lbl">Σ6 Yuhasz (mm)</div></div>
         <div class="med-stat"><div class="val" id="c-s8">—</div><div class="lbl">Σ8 ISAK (mm)</div></div>
-        <div class="med-stat"><div class="val" id="c-pgra">—</div><div class="lbl">% Grasa</div><div id="c-pgra-i" style="font-size:9px;margin-top:3px;color:var(--muted)"></div></div>
+        <div class="med-stat"><div class="val" id="c-pgra">—</div><div class="lbl">% Grasa</div><div id="c-pgra-i" style="font-size:12px;margin-top:3px;color:var(--muted)"></div></div>
         <div class="med-stat"><div class="val" id="c-kgra">—</div><div class="lbl">kg Grasa</div></div>
-        <div class="med-stat"><div class="val" id="c-pmus">—</div><div class="lbl">% Músculo (Lee)</div><div id="c-pmus-i" style="font-size:9px;margin-top:3px;color:var(--muted)"></div></div>
+        <div class="med-stat"><div class="val" id="c-pmus">—</div><div class="lbl">% Músculo (Lee)</div><div id="c-pmus-i" style="font-size:12px;margin-top:3px;color:var(--muted)"></div></div>
         <div class="med-stat"><div class="val" id="c-kmus">—</div><div class="lbl">kg Músculo</div></div>
         <div class="med-stat"><div class="val" id="c-mose">—</div><div class="lbl">kg Masa ósea</div></div>
-        <div class="med-stat"><div class="val" id="c-imo">—</div><div class="lbl">Índice músculo-óseo</div><div id="c-imo-i" style="font-size:9px;margin-top:3px;color:var(--muted)"></div></div>
+        <div class="med-stat"><div class="val" id="c-imo">—</div><div class="lbl">Índice músculo-óseo</div><div id="c-imo-i" style="font-size:12px;margin-top:3px;color:var(--muted)"></div></div>
         <div class="med-stat"><div class="val" id="c-aks">—</div><div class="lbl">Área musc. brazo cm²</div></div>
         <div class="med-stat"><div class="val" id="c-mlm">—</div><div class="lbl">Masa libre de grasa</div></div>
       </div>
@@ -658,13 +661,13 @@ async function loadProgresoPac(){
     </div>`).join('');
 }
 function progFig(x,n){
-  return `<figure style="margin:0"><a href="${escR(x.url)}" target="_blank" rel="noopener"><img src="${escR(x.url)}" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;background:var(--panel3)"></a><figcaption style="font-size:11px;color:var(--muted);margin-top:4px">${n}</figcaption></figure>`;
+  return `<figure style="margin:0"><a href="${escR(x.url)}" target="_blank" rel="noopener"><img src="${escR(x.url)}" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;background:var(--panel3)"></a><figcaption style="font-size:13px;color:var(--muted);margin-top:4px">${n}</figcaption></figure>`;
 }
 function renderProgresoComp(){
   const fa=document.getElementById('prog-a').value,fb=document.getElementById('prog-b').value;
-  const celda=(f,v)=>progData[f]?.[v]?progFig(progData[f][v],fFecha(f)):`<div style="aspect-ratio:3/4;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--faint)">Sin foto</div>`;
+  const celda=(f,v)=>progData[f]?.[v]?progFig(progData[f][v],fFecha(f)):`<div style="aspect-ratio:3/4;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--faint)">Sin foto</div>`;
   document.getElementById('prog-comp-grid').innerHTML=VISTAS_PROG.map(([v,n])=>`
-    <div style="margin-bottom:14px"><div style="font-size:12px;font-weight:600;margin-bottom:6px">${n}</div>
+    <div style="margin-bottom:14px"><div style="font-size:13px;font-weight:600;margin-bottom:6px">${n}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px">${celda(fa,v)}${celda(fb,v)}</div></div>`).join('');
 }
 
@@ -757,7 +760,7 @@ const COMIDAS_HAB=['Comida 1','Comida 2','Comida 3','Comida 4','Comida 5','Comid
 function buildHistoriaUI(){
   // Sport table
   document.getElementById('sport-body').innerHTML=DIAS.map(d=>`<tr>
-    <td style="font-weight:600;font-size:12px;white-space:nowrap">${d}</td>
+    <td style="font-weight:600;font-size:13px;white-space:nowrap">${d}</td>
     <td><input type="number" min="0" max="5" data-s="${d}-v" style="width:50px"></td>
     <td><input type="text" data-s="${d}-t" placeholder="Tipo"></td>
     <td><input type="number" min="0" data-s="${d}-d" style="width:70px"></td>
@@ -771,13 +774,13 @@ function buildHistoriaUI(){
     <div class="checks-grid">${g.items.map(it=>`<label class="check-item"><input type="checkbox" data-pato="${it.toLowerCase().replace(/[^a-z0-9]/g,'_')}"> ${it}</label>`).join('')}</div></div>`).join('');
   // Frecuencia
   document.getElementById('freq-body').innerHTML=FREQ_ITEMS.map(it=>`<tr>
-    <td style="font-weight:600;white-space:nowrap;font-size:12px">${it}</td>
+    <td style="font-weight:600;white-space:nowrap;font-size:13px">${it}</td>
     ${['diario','4a6','2a3s','1s','2a3m','1m'].map(k=>`<td><input type="checkbox" data-freq="${it}-${k}" style="width:auto"></td>`).join('')}
     <td><input type="text" data-freq-obs="${it}" placeholder="ej: solo fines de semana" style="min-width:150px"></td>
   </tr>`).join('');
   // Consumo habitual
   document.getElementById('hab-body').innerHTML=COMIDAS_HAB.map(c=>`<tr>
-    <td style="font-weight:600;font-size:12px;white-space:nowrap">${c}</td>
+    <td style="font-weight:600;font-size:13px;white-space:nowrap">${c}</td>
     <td><input type="time" data-hab="${c}-hora" style="width:80px"></td>
     <td><input type="text" data-hab="${c}-desc" style="min-width:170px"></td>
     <td><input type="number" data-hab="${c}-kcal" style="width:65px"></td>
@@ -907,11 +910,11 @@ function renderDia(slug,r){
       const t={kcal:0,p:0,c:0,g:0};
       html+=`<ul class="sel-list">${ali.map(it=>{const k=(+it.gramos||0)/100;t.kcal+=(+it.kcal_100||0)*k;t.p+=(+it.prot_100||0)*k;t.c+=(+it.carbs_100||0)*k;t.g+=(+it.fat_100||0)*k;
         return `<li>${escR(it.nombre)} — ${+it.gramos||0} g · ${Math.round((+it.kcal_100||0)*k)} kcal</li>`;}).join('')}</ul>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:6px">${macrosLinea(t)}</div>`;
+        <div style="font-size:13px;color:var(--muted);margin-bottom:6px">${macrosLinea(t)}</div>`;
     }
     if(nota)html+=`<div class="nota-block">${escR(nota)}</div>`;
     foto.forEach(u=>{if(/^https:\/\//.test(u))html+=`<img src="${escR(u)}" style="border-radius:6px;max-width:100%;max-height:180px;object-fit:cover;margin-top:4px">`;});
-    if(!textos.length&&!nota&&!foto.length&&!ali.length)html+='<div style="color:var(--faint);font-size:12px;font-style:italic">Sin registro</div>';
+    if(!textos.length&&!nota&&!foto.length&&!ali.length)html+='<div style="color:var(--faint);font-size:13px;font-style:italic">Sin registro</div>';
     html+='</div></div>';
   });
   document.getElementById('mdia-body').innerHTML=html;
@@ -1012,8 +1015,8 @@ function renderPesosPac(){
   for(let i=0;i<=steps;i++){
     const v=minP+(maxP-minP)*(i/steps);
     const y=yS(v);
-    gridLines+=`<line x1="${PL}" x2="${W-PR}" y1="${y}" y2="${y}" stroke="#2a2a2a" stroke-width="1"/>`;
-    gridLabels+=`<text x="${PL-4}" y="${y+4}" text-anchor="end" fill="#666" font-size="9" font-family="IBM Plex Mono">${v.toFixed(1)}</text>`;
+    gridLines+=`<line x1="${PL}" x2="${W-PR}" y1="${y}" y2="${y}" stroke="#E8EAEE" stroke-width="1"/>`;
+    gridLabels+=`<text x="${PL-4}" y="${y+4}" text-anchor="end" fill="#646A73" font-size="9" font-family="Inter">${v.toFixed(1)}</text>`;
   }
   // Polyline
   const pts=pesos.map((v,i)=>`${xS(i)},${yS(v)}`).join(' ');
@@ -1022,7 +1025,7 @@ function renderPesosPac(){
   // X labels (show max 8)
   let xLabels='';
   const step=Math.ceil(pesos.length/8);
-  fechas.forEach((f,i)=>{if(i%step===0||i===fechas.length-1){const[,m,day]=f.split('-');xLabels+=`<text x="${xS(i)}" y="${H-4}" text-anchor="middle" fill="#666" font-size="9" font-family="IBM Plex Mono">${day}/${MESES[+m-1]}</text>`;}});
+  fechas.forEach((f,i)=>{if(i%step===0||i===fechas.length-1){const[,m,day]=f.split('-');xLabels+=`<text x="${xS(i)}" y="${H-4}" text-anchor="middle" fill="#646A73" font-size="9" font-family="Inter">${day}/${MESES[+m-1]}</text>`;}});
   // Dots + tooltip data
   const dots=pesos.map((v,i)=>`<circle cx="${xS(i)}" cy="${yS(v)}" r="3.5" fill="var(--amber)" stroke="#111" stroke-width="1.5"><title>${fF(fechas[i])}: ${v.toFixed(1)} kg${pesosData[i].nota?' — '+pesosData[i].nota:''}</title></circle>`).join('');
   // Trend line (linear regression)
@@ -1036,16 +1039,16 @@ function renderPesosPac(){
   // Change badge
   const delta=pesos[pesos.length-1]-pesos[0];
   const deltaStr=(delta>0?'+':'')+delta.toFixed(1)+' kg';
-  const deltaCol=delta<0?'#26a69a':delta>0?'#ef5350':'#888';
-  chartWrap.innerHTML=`<div style="background:var(--panel2,#1a1a1a);border:1px solid var(--line);border-radius:12px;padding:16px 18px">
+  const deltaCol=delta<0?'#26a69a':delta>0?'var(--red)':'#888';
+  chartWrap.innerHTML=`<div style="background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px 18px">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
-      <span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Tendencia de peso</span>
-      <span style="font-family:'IBM Plex Mono';font-size:13px;font-weight:700;color:${deltaCol}">${deltaStr}</span>
-      <span style="font-size:11px;color:var(--muted)">${pesos.length} registros · ${fF(fechas[0])} → ${fF(fechas[fechas.length-1])}</span>
+      <span style="font-size:13px;font-weight:700;color:var(--muted)">Tendencia de peso</span>
+      <span style="font-family:var(--font);font-size:13px;font-weight:700;color:${deltaCol}">${deltaStr}</span>
+      <span style="font-size:13px;color:var(--muted)">${pesos.length} registros · ${fF(fechas[0])} → ${fF(fechas[fechas.length-1])}</span>
     </div>
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;display:block">
       ${gridLines}${gridLabels}
-      <polygon points="${fillPts}" fill="rgba(196,151,58,.08)"/>
+      <polygon points="${fillPts}" fill="rgba(30,58,138,.08)"/>
       <polyline points="${pts}" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linejoin="round"/>
       ${trend}${dots}${xLabels}
     </svg>
@@ -1053,10 +1056,10 @@ function renderPesosPac(){
   // Table (newest first for display)
   const sorted=[...pesosData].reverse();
   const rows=sorted.map((p,i)=>{const realI=pesosData.length-1-i;return `<tr>
-    <td style="font-family:'IBM Plex Mono';font-size:12px;color:var(--amber)">${fF(p.fecha)}</td>
-    <td style="font-family:'IBM Plex Mono';font-size:14px;font-weight:700">${parseFloat(p.peso).toFixed(1)} kg</td>
-    <td style="font-size:12px;color:var(--muted)">${p.nota||'—'}</td>
-    <td><button style="background:none;border:none;color:#ef5350;cursor:pointer;font-size:15px;padding:0 4px" onclick="deletePeso('${p.id}',${realI})">✕</button></td>
+    <td style="font-family:var(--font);font-size:13px;color:var(--amber)">${fF(p.fecha)}</td>
+    <td style="font-family:var(--font);font-size:14px;font-weight:700">${parseFloat(p.peso).toFixed(1)} kg</td>
+    <td style="font-size:13px;color:var(--muted)">${p.nota||'—'}</td>
+    <td><button style="background:none;border:none;color:var(--red);cursor:pointer;font-size:15px;padding:0 4px" onclick="deletePeso('${p.id}',${realI})">✕</button></td>
   </tr>`;}).join('');
   el.innerHTML=`<div class="table-wrap"><table class="data-table">
     <thead><tr><th>Fecha</th><th>Peso</th><th>Nota</th><th></th></tr></thead>
@@ -1076,7 +1079,7 @@ function renderMedidas(){
   document.getElementById('med-list').innerHTML=`<div class="table-wrap"><table class="data-table">
     <thead><tr><th>Fecha</th><th>Peso kg</th><th>Talla cm</th><th>IMC</th><th>% Grasa</th><th>Σ6 Pliegues</th><th>Cintura cm</th><th></th></tr></thead>
     <tbody>${medData.map((m,i)=>{const d=m.datos||{};return`<tr>
-      <td style="font-family:'IBM Plex Mono';font-size:12px;color:var(--amber)">${fFecha(m.fecha)}</td>
+      <td style="font-family:var(--font);font-size:13px;color:var(--amber)">${fFecha(m.fecha)}</td>
       <td class="calc">${d.masa||'—'}</td><td class="calc">${d.talla||'—'}</td>
       <td class="calc">${d.calc_imc||'—'}</td><td class="calc">${d.calc_pgra?d.calc_pgra+'%':'—'}</td>
       <td class="calc">${d.calc_s6||'—'}</td><td class="calc">${d.gcin||'—'}</td>
@@ -1130,10 +1133,10 @@ function calcMed(){
   S('c-imc',imc);
   if(imcN>0){
     let ii='', ic='var(--muted)';
-    if(imcN<18.5){ii='Bajo peso';ic='#ef9a9a';}
+    if(imcN<18.5){ii='Bajo peso';ic='var(--red)';}
     else if(imcN<25){ii='Normopeso';ic='var(--green)';}
     else if(imcN<30){ii='Sobrepeso';ic='var(--amber)';}
-    else if(imcN<35){ii='Obesidad I';ic='#ef5350';}
+    else if(imcN<35){ii='Obesidad I';ic='var(--red)';}
     else{ii='Obesidad II+';ic='#b71c1c';}
     SI('c-imc-i',ii,ic);
   }
@@ -1147,7 +1150,7 @@ function calcMed(){
     let wi='', wc='var(--muted)';
     if(whrN<corteH[0]){wi='Sin riesgo';wc='var(--green)';}
     else if(whrN<corteH[1]){wi='Riesgo mod.';wc='var(--amber)';}
-    else{wi='Riesgo alto';wc='#ef5350';}
+    else{wi='Riesgo alto';wc='var(--red)';}
     SI('c-whr-i',wi,wc);
   }
 
@@ -1159,7 +1162,7 @@ function calcMed(){
     let ii='', ic='var(--muted)';
     if(ictN<0.50){ii='Saludable';ic='var(--green)';}
     else if(ictN<0.60){ii='Riesgo mod.';ic='var(--amber)';}
-    else{ii='Riesgo alto';ic='#ef5350';}
+    else{ii='Riesgo alto';ic='var(--red)';}
     SI('c-ict-i',ii,ic);
   }
 
@@ -1190,7 +1193,7 @@ function calcMed(){
     const rangos=sexo==='f'
       ?[[17,'Atlético'],[22,'Óptimo'],[28,'Aceptable'],[33,'Sobrepeso'],[999,'Obesidad']]
       :[[10,'Atlético'],[15,'Óptimo'],[20,'Aceptable'],[25,'Sobrepeso'],[999,'Obesidad']];
-    const colores=['#4fc3f7','var(--green)','var(--amber)','#ef5350','#b71c1c'];
+    const colores=['var(--blue)','var(--green)','var(--amber)','var(--red)','#b71c1c'];
     let idx=rangos.findIndex(r=>pgraN<r[0]);if(idx<0)idx=4;
     SI('c-pgra-i',rangos[idx][1],colores[idx]);
   }
@@ -1222,7 +1225,7 @@ function calcMed(){
     const rangosM=sexo==='f'
       ?[[24,'Sarcopenia'],[28,'Bajo'],[32,'Normal'],[36,'Bueno'],[999,'Atlético']]
       :[[29,'Sarcopenia'],[34,'Bajo'],[40,'Normal'],[45,'Bueno'],[999,'Atlético']];
-    const colM=['#ef5350','#ef9a9a','var(--muted)','var(--green)','var(--blue)'];
+    const colM=['var(--red)','var(--red)','var(--muted)','var(--green)','var(--blue)'];
     let idx=rangosM.findIndex(r=>pmusN<r[0]);if(idx<0)idx=4;
     SI('c-pmus-i',rangosM[idx][1],colM[idx]);
   }
@@ -1243,7 +1246,7 @@ function calcMed(){
   S('c-imo',imoStr);
   if(imoN>0){
     let ii='',ic='var(--muted)';
-    if(imoN<3){ii='Bajo';ic='#ef9a9a';}
+    if(imoN<3){ii='Bajo';ic='var(--red)';}
     else if(imoN<5){ii='Normal';ic='var(--green)';}
     else if(imoN<7){ii='Alto';ic='var(--blue)';}
     else{ii='Muy alto';ic='var(--amber)';}
@@ -1265,22 +1268,22 @@ function calcMed(){
   if(pgraN>0&&masa>0){
     const kgra=(masa*pgraN/100).toFixed(1);
     const kmlg=(masa-masa*pgraN/100).toFixed(1);
-    msgs.push({t:`Composición corporal: ${kgra} kg de grasa · ${kmlg} kg de masa libre de grasa`,c:'#555'});
+    msgs.push({t:`Composición corporal: ${kgra} kg de grasa · ${kmlg} kg de masa libre de grasa`,c:'var(--muted)'});
     const metaH=sexo==='f'?[17,22]:[10,15];
     if(pgraN>metaH[1])msgs.push({t:`Para llegar a zona óptima (${metaH[0]}–${metaH[1]}%) necesita perder ≈ ${Math.max(0,((pgraN-metaH[1])/100*masa)).toFixed(1)} kg de grasa`,c:'var(--amber)'});
-    else if(pgraN<metaH[0])msgs.push({t:`% grasa por debajo del óptimo — evaluar salud hormonal y densidad ósea`,c:'#ef9a9a'});
+    else if(pgraN<metaH[0])msgs.push({t:`% grasa por debajo del óptimo — evaluar salud hormonal y densidad ósea`,c:'var(--red)'});
     else msgs.push({t:`% grasa en zona óptima para rendimiento deportivo`,c:'var(--green)'});
   }
-  if(kmusN>0&&moseN>0)msgs.push({t:`Músculo: ${kmusN.toFixed(1)} kg · Hueso: ${moseN.toFixed(1)} kg · IMO: ${imoN.toFixed(2)} (ratio músculo/hueso)`,c:'#555'});
+  if(kmusN>0&&moseN>0)msgs.push({t:`Músculo: ${kmusN.toFixed(1)} kg · Hueso: ${moseN.toFixed(1)} kg · IMO: ${imoN.toFixed(2)} (ratio músculo/hueso)`,c:'var(--muted)'});
   if(whrN>0){
     const rio=sexo==='f'?0.85:1.00;
-    if(whrN>rio)msgs.push({t:`ICC elevado (${whr}) → distribución androide de grasa, mayor riesgo metabólico`,c:'#ef5350'});
+    if(whrN>rio)msgs.push({t:`ICC elevado (${whr}) → distribución androide de grasa, mayor riesgo metabólico`,c:'var(--red)'});
   }
   if(ictN>=0.5)msgs.push({t:`Índice cintura/talla ≥ 0.50 → riesgo cardiometabólico aumentado (meta: < 0.50)`,c:'var(--amber)'});
   if(s6>0){
     const refH=sexo==='f'?[55,80,100,130]:[40,60,80,110];
     let nivelS='deportista de élite'; let cS='var(--blue)';
-    if(s6>refH[3]){nivelS='sedentario';cS='#ef5350';}
+    if(s6>refH[3]){nivelS='sedentario';cS='var(--red)';}
     else if(s6>refH[2]){nivelS='activo/fitness';cS='var(--amber)';}
     else if(s6>refH[1]){nivelS='atleta entrenado';cS='var(--green)';}
     msgs.push({t:`Σ6 Yuhasz: ${s6.toFixed(1)} mm → nivel ${nivelS}`,c:cS});
@@ -1299,7 +1302,7 @@ function calcMed(){
     const bRef=sexo==='f'?[4.9,5.7]:[5.6,6.4];
 
     const frameLabel=(val,[lo,hi])=>val>0?(val<lo?'pequeño':val<=hi?'medio':'grande'):'—';
-    const frameColor=(val,[lo,hi])=>val>0?(val<lo?'#4fc3f7':val<=hi?'var(--green)':'var(--amber)'):'var(--muted)';
+    const frameColor=(val,[lo,hi])=>val>0?(val<lo?'var(--blue)':val<=hi?'var(--green)':'var(--amber)'):'var(--muted)';
 
     const hL=frameLabel(dhum,hRef), fL=frameLabel(dfem,fRef), bL=frameLabel(dest,bRef);
     const hC=frameColor(dhum,hRef), fC=frameColor(dfem,fRef);
@@ -1348,7 +1351,7 @@ function calcMed(){
   }
 
   document.getElementById('c-interpret').innerHTML=msgs.map(m=>
-    `<div style="background:var(--panel2);border-left:3px solid ${m.c};border-radius:6px;padding:7px 12px;font-size:12px;color:var(--ink)">${m.t}</div>`
+    `<div style="background:var(--panel2);border-left:3px solid ${m.c};border-radius:6px;padding:7px 12px;font-size:13px;color:var(--ink)">${m.t}</div>`
   ).join('');
 }
 async function saveMedidas(){
@@ -1405,9 +1408,9 @@ async function cargarDiarios(){
     const tieneNota=d.notas&&Object.keys(d.notas).length>0;
     const kc=d.macros&&Object.keys(d.macros.comidas||{}).length?` · ${Math.round(+d.macros.kcal||0)} kcal`:'';
     return `<div style="display:grid;grid-template-columns:120px 1fr 1fr 70px 100px;padding:10px 18px;border-bottom:1px solid var(--line);align-items:center;cursor:pointer;transition:background .12s" onmouseover="this.style.background='var(--gold-pale)'" onmouseout="this.style.background=''" onclick="abrirModalDia(diariosData[${i}])">
-      <div style="font-family:'IBM Plex Mono';font-size:11px;color:var(--muted)">${fFecha(r.fecha)}</div>
+      <div style="font-family:var(--font);font-size:13px;color:var(--muted)">${fFecha(r.fecha)}</div>
       <div style="font-weight:600;font-size:13px">${fNombre(r.paciente)}</div>
-      <div style="font-size:12px;color:var(--muted)">${total>0?total+' opciones':'Sin selecciones'}${kc}</div>
+      <div style="font-size:13px;color:var(--muted)">${total>0?total+' opciones':'Sin selecciones'}${kc}</div>
       <div>${tieneNota?'<span class="chip nota">📝</span>':'—'}</div>
       <div><button class="ver-btn">Ver →</button></div>
     </div>`;
@@ -1438,10 +1441,10 @@ async function cargarFuera(){
     const items=r.items||[];const res=items.slice(0,2).map(it=>it.dish).join(', ')+(items.length>2?` +${items.length-2} más`:'');
     const fecha=new Date(r.fecha);const fechaStr=fecha.toLocaleDateString('es-PE',{day:'2-digit',month:'short'})+' '+fecha.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});
     return `<div class="fuera-grid fuera-row" onclick="verFuera(${i})">
-      <div style="font-family:'IBM Plex Mono';font-size:11px;color:var(--muted)">${fechaStr}</div>
-      <div><div style="font-weight:600;font-size:13px">${fNombre(r.paciente)}</div><div style="font-size:11px;color:var(--muted);margin-top:2px">${res||'—'}</div></div>
-      <div style="font-family:'IBM Plex Mono';font-size:12px;color:var(--amber)">${r.kcal_total||'—'}</div>
-      <div style="font-family:'IBM Plex Mono';font-size:12px;color:#a5d6a7">${r.proteina_total?r.proteina_total+'g':'—'}</div>
+      <div style="font-family:var(--font);font-size:13px;color:var(--muted)">${fechaStr}</div>
+      <div><div style="font-weight:600;font-size:13px">${fNombre(r.paciente)}</div><div style="font-size:13px;color:var(--muted);margin-top:2px">${res||'—'}</div></div>
+      <div style="font-family:var(--font);font-size:13px;color:var(--amber)">${r.kcal_total||'—'}</div>
+      <div style="font-family:var(--font);font-size:13px;color:var(--green)">${r.proteina_total?r.proteina_total+'g':'—'}</div>
       <div><button class="ver-btn">Ver →</button></div>
     </div>`;
   }).join('');
@@ -1452,12 +1455,12 @@ function verFuera(i){
   document.getElementById('mf-meta').textContent=new Date(r.fecha).toLocaleString('es-PE')+' · '+(r.comidas||[]).join(' + ');
   document.getElementById('mf-body').innerHTML=`
     <div style="display:flex;gap:10px;margin-bottom:8px">
-      <div style="flex:1;background:var(--panel2);border-radius:8px;padding:12px;text-align:center"><div style="font-size:22px;font-weight:700;color:var(--amber)">${r.kcal_total||0}</div><div style="font-size:10px;color:var(--muted)">kcal</div></div>
-      <div style="flex:1;background:var(--panel2);border-radius:8px;padding:12px;text-align:center"><div style="font-size:22px;font-weight:700;color:#a5d6a7">${r.proteina_total||0}g</div><div style="font-size:10px;color:var(--muted)">proteína</div></div>
+      <div style="flex:1;background:var(--panel2);border-radius:8px;padding:12px;text-align:center"><div style="font-size:22px;font-weight:700;color:var(--amber)">${r.kcal_total||0}</div><div style="font-size:12px;color:var(--muted)">kcal</div></div>
+      <div style="flex:1;background:var(--panel2);border-radius:8px;padding:12px;text-align:center"><div style="font-size:22px;font-weight:700;color:var(--green)">${r.proteina_total||0}g</div><div style="font-size:12px;color:var(--muted)">proteína</div></div>
     </div>
     ${items.map(it=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--panel2);border-radius:7px;margin-bottom:6px">
-      <div><div style="font-weight:600;font-size:13px">${it.qty>1?it.qty+'× ':''}${it.dish}</div><div style="font-size:11px;color:var(--muted)">${it.rest||''}</div></div>
-      <div style="text-align:right;font-family:'IBM Plex Mono';font-size:11px"><div style="color:var(--amber)">${it.kcal*(it.qty||1)} kcal</div><div style="color:#a5d6a7">${it.p*(it.qty||1)}g P</div></div>
+      <div><div style="font-weight:600;font-size:13px">${it.qty>1?it.qty+'× ':''}${it.dish}</div><div style="font-size:13px;color:var(--muted)">${it.rest||''}</div></div>
+      <div style="text-align:right;font-family:var(--font);font-size:13px"><div style="color:var(--amber)">${it.kcal*(it.qty||1)} kcal</div><div style="color:var(--green)">${it.p*(it.qty||1)}g P</div></div>
     </div>`).join('')}`;
   document.getElementById('modal-fuera').classList.remove('hidden');
 }

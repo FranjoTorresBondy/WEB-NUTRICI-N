@@ -4,24 +4,7 @@
 //  Va justo después de <aside class="sidebar">.
 // ══════════════════════════════════════════
 (() => {
-  // ── Diseño (paleta de colores). Mientras eliges, se puede cambiar con ?tema=… o con el selector ──
-  const TEMAS = [
-    ['', 'Marino', '#FFFFFF', '#1E3A8A'],
-    ['contraste', 'Menú negro', '#0C0D10', '#2563EB'],
-    ['tarjetas', 'Tarjetas', '#111418', '#2563EB'],
-    ['petroleo', 'Petróleo', '#FFFFFF', '#0F6B88'],
-    ['oscuro', 'Oscuro (antes)', '#0A0A0A', '#C4973A'],
-  ];
-  const guardado = () => { try { return localStorage.getItem('admin-tema') || ''; } catch { return ''; } };
-  let tema = new URLSearchParams(location.search).get('tema') ?? guardado();
-  if (!TEMAS.some(t => t[0] === tema)) tema = '';
-  const ponerTema = t => {
-    tema = t;
-    if (t) document.documentElement.dataset.tema = t; else delete document.documentElement.dataset.tema;
-    try { localStorage.setItem('admin-tema', t); } catch {}
-  };
-  ponerTema(tema);
-  // Para los gráficos, que no entienden var(--…)
+  // Colores para los gráficos, que no entienden var(--…): los leen de admin.css
   window.tono = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   window.tinta = a => `rgba(${window.tono('--tinta')},${a})`;
 
@@ -46,6 +29,8 @@
   const clienteId = new URLSearchParams(location.search).get('cliente');
   const esCarpeta = TABS.some(([p]) => p === pagina);
   const activa = esCarpeta ? 'clientes' : pagina;
+  // Desde páginas fuera de /admin/ (Registros diarios) los enlaces parten de ../admin/
+  const base = location.pathname.includes('/admin/') ? '' : '../admin/';
 
   const aside = document.querySelector('.sidebar');
   aside.id = 'sidebar';
@@ -53,7 +38,7 @@
     <div class="menu-marca">Franjo Torres<small>Nutrición deportiva</small></div>
     <nav class="menu-lista" aria-label="Menú principal">
       ${MENU.map(m => typeof m === 'string' ? `<div class="menu-grupo">${m}</div>`
-        : `<a href="${m[0]}.html" class="nav-item${m[0] === activa ? ' active" aria-current="page' : ''}">${ico(m[2])}${m[1]}</a>`).join('')}
+        : `<a href="${base}${m[0]}.html" class="nav-item${m[0].split('/').pop() === activa ?' active" aria-current="page' : ''}">${ico(m[2])}${m[1]}</a>`).join('')}
     </nav>
     <div class="menu-pie">
       <button type="button" class="nav-item" id="menuSalir">${ico('<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>')}Cerrar sesión</button>
@@ -62,7 +47,7 @@
   document.getElementById('menuSalir').onclick = () => {
     if (typeof logout === 'function') return logout();
     localStorage.removeItem('sb-hmnjtbruliluctslkndq-auth-token');
-    location.href = 'index.html';
+    location.href = base + 'index.html';
   };
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -77,28 +62,7 @@
     fondo.onclick = () => abrir(false);
 
     if (esCarpeta) armarCarpeta(barra);
-    if (location.hostname !== 'web-nutrici-n.vercel.app') selectorTema();
   });
-
-  // Selector flotante para comparar paletas (nunca en la web real)
-  function selectorTema() {
-    const caja = document.createElement('details');
-    caja.className = 'selector-tema';
-    const pintar = () => {
-      const actual = TEMAS.find(t => t[0] === tema);
-      caja.innerHTML = `<summary>Diseño <small>${actual[1]}</small></summary><div>${TEMAS.map(([id, n, a, b]) =>
-        `<button type="button" data-t="${id}" aria-pressed="${id === tema}"><i style="background:${a}"></i><i style="background:${b}"></i>${n}</button>`).join('')}</div>`;
-    };
-    pintar();
-    caja.addEventListener('click', e => {
-      const b = e.target.closest('button[data-t]');
-      if (!b) return;
-      ponerTema(b.dataset.t);
-      if (window.Chart) return location.reload(); // los gráficos se vuelven a dibujar con los colores nuevos
-      pintar(); caja.open = true;
-    });
-    document.body.append(caja);
-  }
 
   // Encabezado del paciente: volver, nombre y las mismas pestañas en todas sus pantallas
   async function armarCarpeta(barra) {

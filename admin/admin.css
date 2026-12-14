@@ -11,7 +11,7 @@
 ══════════════════════════════════════════ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* A · Marino: todo blanco, botones azul marino */
+/* Paleta Marino: todo blanco, texto casi negro y azul marino */
 :root {
   color-scheme: light;
 
@@ -76,47 +76,6 @@
 
   --sidebar-w: 224px;
   --topbar-h:  68px;
-}
-
-/* B · Contraste: menú negro, contenido blanco, azul vivo */
-:root[data-tema="contraste"] {
-  --gold: #2563EB; --gold-hover: #1D4ED8; --gold-light: #1D4ED8; --gold-dim: #BCD0FA;
-  --gold-pale: rgba(37,99,235,.07); --gold-glow: rgba(37,99,235,.22); --acento-rgb: 37,99,235;
-  --menu-bg: #0C0D10; --menu-borde: #0C0D10; --menu-linea: #1E2026;
-  --menu-txt: #F4F5F7; --menu-txt-2: #9EA3AD; --menu-hover: #17191E; --menu-activo: #22252C; --menu-icono: #6EA0FF;
-}
-
-/* C · Tarjetas: fondo gris muy claro, tarjetas blancas, botones negros y el azul solo de detalle */
-:root[data-tema="tarjetas"] {
-  --bg: #F6F7F9; --bg-3: #F1F3F6; --bg-4: #E8EBF0;
-  --gold: #2563EB; --gold-hover: #1D4ED8; --gold-light: #1D4ED8; --gold-dim: #BCD0FA;
-  --gold-pale: rgba(37,99,235,.07); --gold-glow: rgba(37,99,235,.22); --acento-rgb: 37,99,235;
-  --boton: #111418; --boton-hover: #2C3038; --on-boton: #FFFFFF;
-  --border: #E4E7EC; --border-l: #D3D7DE;
-  --sombra: 0 1px 2px rgba(17,20,24,.05), 0 1px 1px rgba(17,20,24,.03);
-  --menu-bg: #FFFFFF; --menu-borde: #E4E7EC; --menu-linea: #E4E7EC; --menu-activo: #EEF3FE; --menu-icono: #2563EB;
-}
-
-/* D · Petróleo: todo blanco, azul verdoso (más "salud") */
-:root[data-tema="petroleo"] {
-  --gold: #0F6B88; --gold-hover: #0B5870; --gold-light: #0E6480; --gold-dim: #B5D5E0;
-  --gold-pale: rgba(15,107,136,.08); --gold-glow: rgba(15,107,136,.22); --acento-rgb: 15,107,136;
-  --menu-activo: #EAF3F6; --menu-icono: #0F6B88;
-}
-
-/* E · El diseño oscuro anterior (solo para comparar) */
-:root[data-tema="oscuro"] {
-  color-scheme: dark;
-  --bg: #0A0A0A; --bg-2: #131313; --bg-3: #1B1B1B; --bg-4: #242424; --bg-5: #2E2E2E; --campo: #0A0A0A;
-  --gold: #C4973A; --gold-hover: #D9AF57; --gold-light: #D9AF57; --gold-dim: #8F6F2C;
-  --gold-pale: rgba(196,151,58,.12); --gold-glow: rgba(196,151,58,.30); --acento-rgb: 196,151,58; --on-gold: #0A0A0A;
-  --cream: #F3F1EC; --cream-2: #CBC8C0; --cream-3: #9D9A92; --cream-4: #7C7972;
-  --border: rgba(255,255,255,.09); --border-l: rgba(255,255,255,.18); --tinta: 255,255,255;
-  --ok: #6CC48A; --sobre-ok: #0A0A0A; --danger: #F0807A; --warn: #FCD34D; --info: #93C5FD;
-  --violeta: #C4B5FD; --naranja: #FB923C; --lima: #A3E635; --wa: #25D366; --peligro-fondo: #A33A35;
-  --sombra-alta: 0 12px 32px rgba(0,0,0,.5); --velo: rgba(0,0,0,.72);
-  --menu-bg: #0A0A0A; --menu-borde: rgba(255,255,255,.09); --menu-linea: rgba(255,255,255,.09);
-  --menu-txt: #F3F1EC; --menu-txt-2: #CBC8C0; --menu-hover: #131313; --menu-activo: #1B1B1B; --menu-icono: #C4973A;
 }
 
 html { scroll-behavior: smooth; }
@@ -464,18 +423,6 @@ select option { background: var(--bg-2); color: var(--cream); }
 .spinner { width: 20px; height: 20px; border: 2px solid var(--bg-5); border-top-color: var(--gold); border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
-
-/* Selector de diseño (solo en el sitio de prueba, mientras eliges) */
-.selector-tema { position: fixed; right: 16px; bottom: 92px; z-index: 600; background: var(--bg-2); color: var(--cream); border: 1px solid var(--border-l); border-radius: var(--r-lg); box-shadow: var(--sombra-alta); font-size: 14px; max-width: calc(100vw - 32px); }
-.selector-tema summary { list-style: none; cursor: pointer; padding: 10px 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-.selector-tema summary::-webkit-details-marker { display: none; }
-.selector-tema summary small { font-weight: 400; color: var(--cream-3); }
-.selector-tema div { display: grid; gap: 2px; padding: 0 6px 6px; }
-.selector-tema button { display: flex; align-items: center; gap: 8px; background: none; border: 0; border-radius: 6px; padding: 8px 10px; text-align: left; cursor: pointer; color: var(--cream-2); }
-.selector-tema button:hover { background: var(--bg-3); color: var(--cream); }
-.selector-tema button[aria-pressed="true"] { background: var(--bg-4); color: var(--cream); font-weight: 600; }
-.selector-tema i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(127,127,127,.35); flex-shrink: 0; }
-.selector-tema i + i { margin-left: -12px; }
 
 /* ══════════════════════════════════════════
    CELULAR
