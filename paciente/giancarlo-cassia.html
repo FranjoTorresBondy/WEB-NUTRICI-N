@@ -256,7 +256,7 @@ const PATIENT = {
   slug:     'giancarlo-cassia',
   sexo:     'm',
   nombre:   'Giancarlo\nCassia',
-  fecha:    '17.08.2026',
+  fecha:    '14.12.2026',
   tipoPlan: 'Hipocalórico · Hiperprotéico',
   macros:   { kcal: 2200, p: 140, c: 268, g: 66 },
   hidratacion: [
@@ -264,17 +264,14 @@ const PATIENT = {
     { label:'💧 Descanso',      valor:'2.5' },
   ],
   antro: {
-    fecha:'08.10.2026', peso:70.5, talla:182.0, imc:21.3,
-    tri:12.0, bi:3.0, sub:15.0, cresta:21.0, supra:8.0, abd:16.0, pierna:15.0, pant:4.0,
-    s6:70.0, s8:94.0,
-    brazRelaj:30.2, brazFlex:33.2, abdom:75.0, cadera:98.0, muslo:52.0, pantPer:35.5,
+    fecha:'11.12.2026', peso:70.2, talla:182.0, imc:21.2,
+    tri:12.0, bi:2.0, sub:15.0, cresta:20.0, supra:5.0, abd:14.0, pierna:15.0, pant:3.0,
+    s6:64.0, s8:86.0,
+    brazRelaj:31.0, brazFlex:34.0, abdom:71.0, cadera:97.0, muslo:52.0, pantPer:35.7,
     diam: { humero:6.3, biEstiloideo:5.8, femur:9.8 },
-    // Lee recalculado con la ecuación masculina y edad 32 (la hoja lo imprimió
-    // con la femenina y con la fecha de nacimiento mal puesta). Entre 25 y 40
-    // años el resultado solo se mueve 0.8 kg.
-    pctGrasa:13.6, fatKg:9.6, pctMusc:44.1, muscKg:31.1, pctOseo:18.0, oseoKg:12.7,
-    imo:2.45, icc:0.77,
-    somato:{ endo:3.4, meso:3.6, ecto:3.7 },
+    pctGrasa:13.5, fatKg:9.5, pctMusc:35.6, muscKg:25.0, pctOseo:18.1,
+    icc:0.73,
+    somato:{ endo:3.1, meso:3.8, ecto:3.7 },
   },
   antroHistorial: [
     { fecha:'22.07.2026', peso:72.0, tri:17.0, bi:3.5, sub:17.0, cresta:28.0, supra:11.0, abd:22.0, pierna:21.0, pant:7.0,
@@ -284,6 +281,10 @@ const PATIENT = {
       tri:13.0, bi:3.0, sub:15.0, cresta:25.0, supra:11.0, abd:18.0, pierna:16.0, pant:5.0,
       brazRelaj:31.0, brazFlex:33.0, abdom:77.0, cadera:98.0, muslo:51.9, pantPer:35.5, s6:78.0, s8:106.0,
       pctGrasa:14.5, fatKg:10.4, pctMusc:43.4, muscKg:31.2, pctOseo:17.7, oseoKg:12.7, imo:2.46, icc:0.79 },
+    { fecha:'08.10.2026', peso:70.5, talla:182.0, imc:21.3,
+      tri:12.0, bi:3.0, sub:15.0, cresta:21.0, supra:8.0, abd:16.0, pierna:15.0, pant:4.0,
+      brazRelaj:30.2, brazFlex:33.2, abdom:75.0, cadera:98.0, muslo:52.0, pantPer:35.5, s6:70.0, s8:94.0,
+      pctGrasa:13.6, fatKg:9.6, pctMusc:44.1, muscKg:31.1, pctOseo:18.0, oseoKg:12.7, imo:2.45, icc:0.77 },
   ],
   objetivos: [
     'Recomposición corporal: aumentar masa muscular.',

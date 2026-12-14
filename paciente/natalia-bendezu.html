@@ -473,7 +473,76 @@ const PATIENT = {
 
   notaSpecs: 'Las cantidades pueden ser variables: siempre intenta que tus orinas sean claras, sobre todo antes de los entrenamientos, donde debes estar bien hidratada. Es normal que la primera orina sea un poco más oscura por todas las horas sin tomar agua; apenas te levantes, comienza a hidratarte.',
 
-  entrenamiento: null,
+  entrenamiento: {
+    fases: [
+      { label:'Base',        semanas:4, color:'#4fc3f7', bg:'#0d47a1' },
+      { label:'Hipertrofia', semanas:4, color:'#C4973A', bg:'#5d4037' },
+      { label:'Intensidad',  semanas:4, color:'#ffb74d', bg:'#bf360c' },
+    ],
+    sesiones: [
+      { id:'s1', icon:'🔵', label:'Día A — Espalda + Core', nota:'Jalones · Remos · Estabilidad', ejercicios:[
+        { nombre:'Jalón al pecho agarre amplio', img:'anim', s1:'Wide-Grip_Lat_Pulldown/0.jpg', s2:'Wide-Grip_Lat_Pulldown/1.jpg', reps:'10–12', descanso:'1:30',
+          prog:[[3,3],[3,2],[3,2],[2,4],[4,2],[4,1],[4,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Remo con mancuernas en banco inclinado 45°', img:'static', s1:'../img/ejercicios/remo-mancuerna-banco-inclinado.jpg', s2:'../img/ejercicios/remo-mancuerna-banco-inclinado.jpg', reps:'10–12', descanso:'1:30', nota:'Apoyas el pecho en el banco inclinado y remas con ambas manos a la vez',
+          prog:[[3,3],[3,2],[3,2],[2,4],[4,2],[4,1],[4,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+
+        { nombre:'Pull-over en polea', img:'anim', s1:'Straight-Arm_Pulldown/0.jpg', s2:'Straight-Arm_Pulldown/1.jpg', reps:'12–15', descanso:'1:00',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Deltoides posterior desde polea alta', img:'static', s1:'../img/ejercicios/deltoide-posterior-polea-alta.jpg', s2:'../img/ejercicios/deltoide-posterior-polea-alta.jpg', reps:'15–20', descanso:'1:00',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Rueda de abs', img:'anim', s1:'Ab_Roller/0.jpg', s2:'Ab_Roller/1.jpg', reps:'8–12', descanso:'0:45', nota:'Rango parcial al inicio; extender más cada semana',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[3,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Pallof press en polea', img:'static', s1:'../img/ejercicios/pallof-press.webp', s2:'../img/ejercicios/pallof-press.webp', reps:'12 c/lado', descanso:'1:00', nota:'Anti-rotación: resistir que la polea gire el tronco',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[3,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Crunch en polea alta', img:'anim', s1:'Cable_Crunch/0.jpg', s2:'Cable_Crunch/1.jpg', reps:'15', descanso:'1:00',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+      ]},
+      { id:'s2', icon:'🟢', label:'Día B — Piernas + Glúteos', nota:'Sentadilla · Hip Thrust · Cadena posterior', ejercicios:[
+        { nombre:'Tibiales con mancuernas', img:'static', s1:'../img/ejercicios/tibiales-mancuerna.jpg', s2:'../img/ejercicios/tibiales-mancuerna.jpg', reps:'15–20', descanso:'0:45',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[3,1],[3,0],[3,0],[2,4]] },
+        { nombre:'Sentadilla isométrica (wall sit)', img:'static', s1:'../img/ejercicios/sentadilla-isometrica.jpg', s2:'../img/ejercicios/sentadilla-isometrica.jpg', reps:'40 s', descanso:'0:45', nota:'Espalda apoyada en la pared, rodillas a 90°',
+          prog:[[2,3],[2,3],[2,3],[2,4],[2,2],[2,2],[2,1],[2,4],[2,1],[2,0],[2,0],[2,4]] },
+        { nombre:'Sentadilla en multipower (talón elevado)', img:'static', s1:'../img/ejercicios/squat-multipower-talon-elevado.jpg', s2:'../img/ejercicios/squat-multipower-talon-elevado.jpg', reps:'10–12', descanso:'2:00',
+          prog:[[3,3],[3,2],[3,2],[2,4],[4,2],[4,1],[4,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Hip thrust con barra', img:'anim', s1:'Barbell_Hip_Thrust/0.jpg', s2:'Barbell_Hip_Thrust/1.jpg', reps:'12–15', descanso:'1:30',
+          prog:[[3,3],[3,2],[3,2],[2,4],[4,2],[4,1],[4,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Peso muerto rumano con mancuernas', img:'anim', s1:'Stiff-Legged_Dumbbell_Deadlift/0.jpg', s2:'Stiff-Legged_Dumbbell_Deadlift/1.jpg', reps:'10–12', descanso:'1:30',
+          prog:[[3,3],[3,2],[3,2],[2,4],[4,2],[4,1],[4,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Pantorrilla en multipower', img:'static', s1:'../img/ejercicios/pantorrilla-multipower.jpg', s2:'../img/ejercicios/pantorrilla-multipower.jpg', reps:'15–20', descanso:'1:00',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+      ]},
+      { id:'s3', icon:'🔵', label:'Día C — Espalda + Core funcional', nota:'Dominadas · Remo bajo · Anti-rotación', ejercicios:[
+        { nombre:'Dominadas asistidas', img:'static', s1:'../img/ejercicios/dominadas-asistidas.jpg', s2:'../img/ejercicios/dominadas-asistidas.jpg', reps:'6–10', descanso:'2:00', nota:'Reducir asistencia semana a semana',
+          prog:[[3,3],[3,3],[3,2],[2,4],[4,2],[4,2],[4,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Remo en polea baja con barra', img:'anim', s1:'Seated_Cable_Rows/0.jpg', s2:'Seated_Cable_Rows/1.jpg', reps:'10–12', descanso:'1:30',
+          prog:[[3,3],[3,2],[3,2],[2,4],[4,2],[4,1],[4,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+{ nombre:'Pallof press en polea', img:'static', s1:'../img/ejercicios/pallof-press.webp', s2:'../img/ejercicios/pallof-press.webp', reps:'12 c/lado', descanso:'1:00', nota:'Anti-rotación: resistir que la polea gire el tronco',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[3,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Elevación de piernas en barra', img:'static', s1:'../img/ejercicios/elevacion-piernas.jpg', s2:'../img/ejercicios/elevacion-piernas.jpg', reps:'10–12', descanso:'1:00',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Hiperextensión de espalda baja', img:'static', s1:'../img/ejercicios/hiperextension.webp', s2:'../img/ejercicios/hiperextension.webp', reps:'15', descanso:'1:00',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+      ]},
+      { id:'s4', icon:'🟡', label:'Día D — Pecho + Hombros + Brazos + Core', nota:'Press · Deltoides · Bíceps · Tríceps', ejercicios:[
+        { nombre:'Press con mancuernas banco plano', img:'anim', s1:'Dumbbell_Bench_Press/0.jpg', s2:'Dumbbell_Bench_Press/1.jpg', reps:'10–12', descanso:'1:30',
+          prog:[[3,3],[3,2],[3,2],[2,4],[4,2],[4,1],[4,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Press militar con mancuernas (sentado)', img:'anim', s1:'Dumbbell_Shoulder_Press/0.jpg', s2:'Dumbbell_Shoulder_Press/1.jpg', reps:'10–12', descanso:'1:30',
+          prog:[[3,3],[3,2],[3,2],[2,4],[4,2],[4,1],[4,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Elevaciones laterales con mancuernas', img:'anim', s1:'Side_Lateral_Raise/0.jpg', s2:'Side_Lateral_Raise/1.jpg', reps:'15–20', descanso:'1:00',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Pec deck / Mariposa en máquina', img:'static', s1:'../img/ejercicios/pec-dec.jpg', s2:'../img/ejercicios/pec-dec.jpg', reps:'12–15', descanso:'1:00',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Curl de bíceps con mancuernas', img:'anim', s1:'Seated_Dumbbell_Curl/0.jpg', s2:'Seated_Dumbbell_Curl/1.jpg', reps:'12', descanso:'1:00',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Extensión de tríceps en polea con cuerda', img:'anim', s1:'Triceps_Pushdown_-_Rope_Attachment/0.jpg', s2:'Triceps_Pushdown_-_Rope_Attachment/1.jpg', reps:'12–15', descanso:'1:00',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Rueda abdominal (ab wheel)', img:'anim', s1:'Ab_Roller/0.jpg', s2:'Ab_Roller/1.jpg', reps:'8–12', descanso:'1:00', nota:'Rango parcial al inicio; extender más cada semana',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+        { nombre:'Russian twist con disco', img:'anim', s1:'Russian_Twist/0.jpg', s2:'Russian_Twist/1.jpg', reps:'15 c/lado', descanso:'1:00',
+          prog:[[3,3],[3,2],[3,2],[2,4],[3,2],[3,2],[3,1],[2,4],[4,1],[4,0],[4,0],[2,4]] },
+      ]},
+    ],
+  },
 };
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -657,7 +726,7 @@ function renderTrain() {
   WEEKS = buildWeeks();
   $('tab-train').innerHTML = `<div class="wrap">
     <section style="padding-top:24px">
-      <div class="sec-h"><span class="ix">01</span><h2>Mesociclo 1 · 6 Semanas</h2><div class="rule"></div></div>
+      <div class="sec-h"><span class="ix">01</span><h2>Plan · 12 Semanas</h2><div class="rule"></div></div>
       <p class="train-intro">Progresión basada en Israetel et al. (MEV/MRV). Volumen incrementa semana a semana en músculos de alta tolerancia: deltoides, bíceps, tríceps, espalda (isolaciones), pantorrilla y core. Compuestos pesados progresan via RIR. <b>Anota el peso de cada serie</b> — se guarda automáticamente.</p>
       <div class="weeksel" id="weeksel"></div>
     </section>

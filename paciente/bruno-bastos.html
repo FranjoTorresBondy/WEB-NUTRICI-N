@@ -98,6 +98,7 @@ section{padding:30px 0}
 @media(max-width:760px){.specs{grid-template-columns:1fr}}
 .spec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
 .spec h4{font-family:'Libre Franklin',sans-serif;font-size:15px;font-weight:600;color:var(--navy);margin-bottom:10px}
+.spec .sub-title{font-family:'IBM Plex Mono';font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin:12px 0 6px;font-weight:600}
 .spec ul{list-style:none}
 .spec li{font-size:12.5px;color:var(--muted);margin:7px 0;padding-left:16px;position:relative}
 .spec li::before{content:"•";position:absolute;left:0;color:var(--faint)}
@@ -184,7 +185,7 @@ const PATIENT = {
   slug:     'bruno-bastos',
   sexo:     'm',
   nombre:   'Bruno\nBastos',
-  fecha:    '11.12.2026',
+  fecha:    '14.12.2026',
   tipoPlan: 'Hipocalórico · Hiperprotéico',
 
   hidratacion: [
@@ -193,7 +194,7 @@ const PATIENT = {
   ],
 
   antro: {
-    fecha:    '11.12.2026',
+    fecha:    '14.12.2026',
     peso:     82.9,
     talla:    175.0,
     imc:      27.1,
@@ -204,8 +205,8 @@ const PATIENT = {
     abdom:     81.5, cadera:105.0, muslo:56.0, pantPer:38.8,
     diam: { humero:6.4, biEstiloideo:5.1, femur:9.5 },
     icc:      0.78, somato: { endo:1.4, meso:6.6, ecto:1.0 },
-    pctGrasa: 10.2, fatKg: 8.5,
-    pctMusc:  47.4, muscKg: 39.3,
+    pctGrasa: 10.5, fatKg: 8.7,
+    pctMusc:  40.1, muscKg: 33.2,
     pctOseo:  12.9, oseoKg: 10.7,
   },
   antroHistorial: [
@@ -239,6 +240,11 @@ const PATIENT = {
       s6:49.0, s8:61.5,
       brazRelaj:38.0, brazFlex:41.6, abdom:83.0, cadera:101.0, muslo:56.5, pantPer:39.0,
       pctGrasa:14.9, fatKg:12.6, pctMusc:47.3, muscKg:40.0, pctOseo:12.7, oseoKg:10.7, icc:0.82 },
+    { fecha:'11.12.2026', peso:82.9, talla:175.0, imc:27.1,
+      tri:4.0, bi:2.0, sub:7.0, cresta:10.0, supra:5.0, abd:13.0, pierna:7.0, pant:9.0,
+      s6:45.0, s8:57.0,
+      brazRelaj:37.5, brazFlex:41.4, abdom:81.5, cadera:105.0, muslo:56.0, pantPer:38.8,
+      pctGrasa:10.5, fatKg:8.7, pctMusc:40.1, muscKg:33.2, pctOseo:12.9, oseoKg:10.7, icc:0.78 },
   ],
 
   objetivos: [
@@ -263,7 +269,7 @@ const PATIENT = {
           { label:'Escoge 01 · Fruta', max:1, ops:[
             '2 porciones de fruta* (ver especificaciones) — puedes hacer jugo con estas porciones',
           ]},
-          { label:'Escoge 03 · Carbohidrato', max:3, ops:[
+          { label:'Escoge 01 · Carbohidrato', max:1, ops:[
             '20 g de avena',
             '20 g de cereales Dyfferent',
             '1 rebanada de pan de molde (30 g)',
@@ -281,7 +287,7 @@ const PATIENT = {
         ], nota:'*Puedes agregar cebolla y tomate con tu atún.\n*Puedes reemplazar el desayuno por un pan con chicharrón: no consumir las porciones de grasa del almuerzo ni de la cena, que el almuerzo-cena sean cárnicos magros (pechuga de pollo o pavo) y solo consumir 03 porciones de carbohidratos en almuerzo y cena.' },
 
         { id:'alm', nombre:'🥗 Almuerzo', kcal:null, grupos:[
-          { label:'Escoge 04 · Carbohidrato (pesos cocidos)', max:4, ops:[
+          { label:'Escoge 05 · Carbohidrato (pesos cocidos)', max:5, ops:[
             '90 g de papa',
             '90 g de camote',
             '60 g de arroz',
@@ -309,7 +315,7 @@ const PATIENT = {
         ], nota:'*Si escoges carne molida de bistec, consumir la mitad de la porción de grasas.\n*Si vas a comer fuera revisar cuadro de especificaciones.\n🍢 ANTICUCHOS como reemplazo del almuerzo completo: 4 palitos (≈250 g de corazón, peso crudo) + 395 g de papa sancochada, unas 2½ papas medianas. Son 605 kcal · 50 P / 79 C / 10 G, lo mismo que tu almuerzo armado.\n→ Pide que no le echen aceite extra al pincel: el ají panca va bien, la salsa cremosa de la casa no.\n→ La ensalada o el choclo que viene al costado cuenta como tu porción de verduras. Si te comes el choclo entero, ese día no lleves la papa completa: 1 choclo reemplaza 1 papa mediana.' },
 
         { id:'cen', nombre:'🌙 Cena', kcal:null, grupos:[
-          { label:'Escoge 04 · Carbohidrato (pesos cocidos)', max:4, ops:[
+          { label:'Escoge 05 · Carbohidrato (pesos cocidos)', max:5, ops:[
             '90 g de papa',
             '90 g de camote',
             '60 g de arroz',
@@ -408,6 +414,30 @@ const PATIENT = {
   ],
 
   specs: [
+    { titulo:'✈️ Lineamientos para el viaje', items:[
+      '##Desayuno',
+      '1 shake de proteína o 1 yogurt alto en proteína (20 g de proteína aprox.) + 2 porciones de fruta.',
+      '##Almuerzo / Cena',
+      'Elige una proteína magra: pollo a la plancha, pescado, mariscos, pavo o cortes magros de res.',
+      'Acompaña tu plato con carbohidratos no fritos: arroz, papa al horno, camote, quinua o pan.',
+      'Incluye siempre una porción de verduras o ensalada.',
+      'Prefiere métodos de cocción a la plancha, al horno, a la parrilla o al vapor.',
+      'Evita preparaciones fritas y salsas a base de aceites.',
+      'Pide los aderezos y salsas aparte para controlar la cantidad.',
+      'Elige bebidas sin azúcar: agua, agua con gas, té o café sin azúcar, o bebidas light/zero.',
+      'Si comes fuera, una opción es Chipotle: arma un bowl o wrap según tus porciones del plan, con pollo o carne, sin salsas y con cuidado con las salsas a base de aceite.',
+      '##Si comes parrilla',
+      'Elige carnes magras de res: colita de cuadril, lomo fino, asado de tira magro o bistec sin grasa visible.',
+      'Acompaña con ensalada fresca o verduras a la parrilla.',
+      'Prefiere papa sancochada o choclo como fuente de carbohidratos.',
+      'Evita cremas y salsas como mayonesa, golf o tártara.',
+      'Consume el chimichurri con moderación, especialmente si lleva aceite.',
+      '##Snacks',
+      'La fruta que quieras + 1 scoop de proteína en polvo con leche descremada, leche vegetal o agua.',
+      'Puedes reemplazar el scoop de proteína por barritas de proteína.',
+      'También puedes comer yogures altos en proteína y bajos en calorías, acompañados de 40 g de cereales.',
+      'Puedes comer como snack 1 medialuna o factura.',
+    ]},
     { titulo:'🥤 Bebidas', items:[
       'Agua, infusiones (manzanilla, anís, té, muña, hierba luisa, flor de Jamaica)',
       'Refrescos no azucarados: emoliente, agua de piña, agua de manzana',
@@ -656,7 +686,7 @@ function renderEval() {
 
 function renderSpecs() {
   const specsHtml = PATIENT.specs.map(s => {
-    const items = s.items.map(it => `<li>${it}</li>`).join('');
+    const items = s.items.map(it => it.startsWith('##') ? `<div class="sub-title">${it.slice(2)}</div>` : `<li>${it}</li>`).join('');
     return `<div class="spec"><h4>${s.titulo}</h4><ul>${items}</ul></div>`;
   }).join('');
 

@@ -185,7 +185,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
 const PATIENT = {
   slug:      'mauricio-vergani',
   nombre:    'Mauricio\nVergani',
-  fecha:     '21.07.2026',
+  fecha:     '14.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   macros:    { kcal: 2055, p: 152, c: 271, g: 46 },
   hidratacion: [
@@ -193,11 +193,20 @@ const PATIENT = {
     { label:'💧 Descanso',      valor:'3.2' },
   ],
   antro: {
-    fecha:'21.07.2026', peso:69.0, talla:174.3, imc:22.7,
-    tri:7.0, bi:1.0, sub:7.0, cresta:12.0, supra:5.0, abd:12.0, pierna:8.0, pant:5.0,
-    brazRelaj:33.0, brazFlex:35.5, abdom:79.0, cadera:94.0, muslo:50.0, pantPer:35.0,
+    fecha:'14.12.2026', peso:66.5, talla:174.5, imc:21.8,
+    tri:3.0, bi:1.0, sub:5.0, cresta:6.0, supra:5.0, abd:7.0, pierna:6.0, pant:3.0,
+    s6:29.0, s8:36.0,
+    brazRelaj:34.0, brazFlex:35.8, abdom:79.0, cadera:94.5, muslo:49.0, pantPer:35.0,
     diam: { humero:6.2, biEstiloideo:5.0, femur:10.0 },
+    icc:0.84,
+    somato:{ endo:1.0, meso:5.2, ecto:2.9 },
+    pctGrasa:12.2, fatKg:8.1, pctMusc:41.6, pctOseo:16.4,
   },
+  antroHistorial: [
+    { fecha:'21.07.2026', peso:69.0, talla:174.3, imc:22.7,
+      tri:7.0, bi:1.0, sub:7.0, cresta:12.0, supra:5.0, abd:12.0, pierna:8.0, pant:5.0,
+      brazRelaj:33.0, brazFlex:35.5, abdom:79.0, cadera:94.0, muslo:50.0, pantPer:35.0 },
+  ],
 
   objetivos: [
     'Disminución de sumatoria de 8 pliegues',
@@ -210,6 +219,12 @@ const PATIENT = {
     { id:'des', nombre:'☀️ Desayuno', kcal:340, p:31, c:48, g:3, grupos:[
       { label:'Escoge 01 · Fruta', max:1, ops:[
         '2 porciones de fruta (ver especificaciones)',
+        '100 ml de jugo de naranja natural',
+      ]},
+      { label:'Escoge 01 · Carbohidrato', max:1, ops:[
+        '1 cda de miel de abeja (20 g)',
+        '20 g de cereal azucarado',
+        '1 cda de mermelada (20 g)',
       ]},
       { label:'Escoge 01 · Proteína', max:1, ops:[
         '1 scoop de proteína aislada + 200 ml de leche slim o de soya',
@@ -226,6 +241,9 @@ const PATIENT = {
         '90 g de papa o camote (cocido)',
         '100 g de menestras (cocidas)',
         '60 g de plátano (½ und)',
+        '1 cda de miel de abeja (20 g)',
+        '20 g de cereal azucarado',
+        '1 cda de mermelada (20 g)',
       ]},
       { label:'Escoge · Proteína (250 g, peso crudo)', max:1, ops:[
         'Pechuga de pollo',
@@ -249,6 +267,9 @@ const PATIENT = {
     ], nota:'Puedes usar 2 cdas de ketchup en línea o cualquiera de las salsas de las especificaciones.' },
 
     { id:'snk', nombre:'🍎 Snack', kcal:315, p:19, c:42, g:9, grupos:[
+      { label:'Escoge 01 · Fruta', max:1, ops:[
+        '1 porción de fruta (ver especificaciones)',
+      ]},
       { label:'Escoge 02 · Carbohidrato', max:2, ops:[
         '20 g de avena (peso crudo)',
         '1 rebanada de pan de molde integral',
@@ -266,7 +287,7 @@ const PATIENT = {
     ], nota:null },
 
     { id:'cen', nombre:'🌙 Cena', kcal:632, p:37, c:88, g:15, grupos:[
-      { label:'Escoge 03 · Carbohidrato', max:3, ops:[
+      { label:'Escoge 04 · Carbohidrato', max:4, ops:[
         '60 g de arroz (cocido)',
         '90 g de papa o camote (cocido)',
         '1 tortilla rapidita pequeña o ½ grande',

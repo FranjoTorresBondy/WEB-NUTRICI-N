@@ -181,7 +181,7 @@ const PATIENT = {
   slug:      'ruben-rios',
   nombre:    'Ruben\nRios',
   sexo:      'm',
-  fecha:     '17.08.2026',
+  fecha:     '14.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   macros:    { kcal: 1900, p: 150, c: 201, g: 57 },
   hidratacion: [
@@ -210,32 +210,36 @@ const PATIENT = {
       tri:3.0, bi:1.5, sub:9.0, cresta:16.0, supra:7.0, abd:16.0, pierna:6.5, pant:3.0,
       brazRelaj:36.5, brazFlex:38.8, abdom:86.0, cadera:101.0, muslo:55.2, pantPer:37.2,
       s6:44.5, s8:62.0 },
+    { fecha:'21.09.2026', peso:80.6, talla:171.8, imc:27.3,
+      tri:2.0, bi:2.0, sub:10.0, cresta:15.0, supra:8.0, abd:16.0, pierna:6.0, pant:3.0,
+      brazRelaj:37.5, brazFlex:38.8, abdom:88.0, cadera:102.0, muslo:55.2, pantPer:37.3,
+      s6:45.0, s8:62.0,
+      pctGrasa:15.6, fatKg:12.6, pctMusc:41.4, muscKg:33.4, pctOseo:13.4, oseoKg:10.8, icc:0.86 },
   ],
   antro: {
-    fecha:    '21.09.2026',
-    peso:     80.6,
+    fecha:    '12.12.2026',
+    peso:     79.0,
     talla:    171.8,
-    imc:      27.3,
-    tri:      2.0,
-    bi:       2.0,
+    imc:      26.8,
+    tri:      3.0,
+    bi:       3.0,
     sub:      10.0,
-    cresta:   15.0,
-    supra:    8.0,
-    abd:      16.0,
-    pierna:   6.0,
-    pant:     3.0,
-    brazRelaj: 37.5,
-    brazFlex:  38.8,
-    abdom:     88.0,
-    cadera:    102.0,
-    muslo:     55.2,
-    pantPer:   37.3,
-    s6:        45.0,
-    s8:        62.0,
-    diam: { humero:6.4, biEstiloideo:5.2, femur:9.8 },
-    pctGrasa:15.6, fatKg:12.6, pctMusc:41.4, muscKg:33.4, pctOseo:13.4, oseoKg:10.8,
-    imo:3.09, icc:0.86,
-    somato:{ endo:1.9, meso:6.6, ecto:0.8 },
+    cresta:   20.0,
+    supra:    10.0,
+    abd:      18.0,
+    pierna:   7.0,
+    pant:     5.0,
+    brazRelaj: 36.5,
+    brazFlex:  39.6,
+    abdom:     91.0,
+    cadera:    100.5,
+    muslo:     55.0,
+    pantPer:   38.0,
+    s6:        53.0,
+    s8:        76.0,
+    pctGrasa:11.8, fatKg:9.3, pctMusc:40.7, muscKg:32.2,
+    icc:0.91,
+    somato:{ endo:2.3, meso:null, ecto:0.9 },
   },
 
   objetivos: [
@@ -291,7 +295,7 @@ const PATIENT = {
         { label:'Escoge 01 · Verduras', max:1, ops:[
           '150 g de verduras a tu preferencia',
         ]},
-        { label:'Escoge 02 · Grasa', max:2, ops:[
+        { label:'Escoge 01 · Grasa', max:1, ops:[
           '1 cdta de aceite de olivo',
           '4 aceitunas',
           '1 porción de frutos secos',
@@ -300,9 +304,6 @@ const PATIENT = {
       ], nota:'*Puedes agregar 1 cda de ketchup sin azúcar Alacena a tus comidas.' },
 
     { id:'snk', nombre:'🍎 Snack Media Tarde', kcal:355, p:37, c:40, g:6, grupos:[
-        { label:'Escoge 01 · Fruta', max:1, ops:[
-          '1 porción de fruta',
-        ]},
         { label:'Escoge 01 · Carbohidrato', max:1, ops:[
           '1 tortilla rapidita integral',
           '1 rebanada de pan de molde integral (30 g)',
@@ -345,7 +346,7 @@ const PATIENT = {
           '1 huevo + 2 claras',
           '1 milanesa Avinka (freidora sin aceite)',
         ]},
-        { label:'Escoge 02 · Grasa', max:2, ops:[
+        { label:'Escoge 01 · Grasa', max:1, ops:[
           '1 cdta de aceite de olivo',
           '4 aceitunas',
           '1 porción de frutos secos',
@@ -417,6 +418,18 @@ const PATIENT = {
       'El hormigueo en cara y manos es la beta-alanina. Es normal y pasa solo.',
       '## Nota',
       'Las tres cosas van por separado y no compiten entre sí. Si algún día entrenas temprano, el orden queda: pre-entreno → desayuno con el multivitamínico → magnesio en la noche.',
+    ]},
+
+    { titulo:'🥩 Si comes parrilla', items:[
+      'Elige carnes magras de res: colita de cuadril, lomo fino, asado de tira magro o bistec sin grasa visible.',
+      'En pollo, prefiere pechuga o cortes sin piel.',
+      'Acompaña con ensalada fresca o verduras a la parrilla.',
+      'Prefiere papa sancochada o choclo como fuente de carbohidratos.',
+      'Evita agregar aceites en exceso durante la preparación.',
+      'Evita cremas y salsas: mayonesa, golf o tártara.',
+      'Consume el chimichurri con moderación, especialmente si lleva aceite.',
+      'Evita o limita el consumo de alcohol.',
+      'Acompaña con agua o bebidas zero / sin azúcar.',
     ]},
 
     { titulo:'Especificaciones generales', items:[
