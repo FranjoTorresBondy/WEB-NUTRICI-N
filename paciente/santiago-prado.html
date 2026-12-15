@@ -361,12 +361,13 @@ const PATIENT = {
     {
       id:'fisico',
       icon:'🏋️',
-      label:'Intra Fuerza',
-      sub:'177 kcal',
+      label:'Pre-Entreno',
+      sub:'208 kcal',
       comidas: [
-        { id:'pre-f', nombre:'🏋️ Intra Fuerza · 8:30 am', kcal:177, p:3, c:39, g:1, grupos:[
-          { label:'Opción 1', max:1, ops:['2 rebanadas de pan blanco + 2 cdas de mermelada o miel de abeja'] },
-          { label:'Opción 2', max:1, ops:['2 panqueques con 2 cdas de miel de maple'] },
+        { id:'pre-f', nombre:'🏋️ Pre-Entreno · 8:30 am', kcal:208, p:4, c:48, g:0, grupos:[
+          { label:'Pre-Entreno', max:1, ops:[
+            'Extracto: 2 betarragas + zumo de 2 naranjas + 1 cda de miel de abeja + canela + ¼ cdta de sal',
+          ]},
         ]},
       ],
     },
@@ -374,12 +375,11 @@ const PATIENT = {
       id:'tenis',
       icon:'🎾',
       label:'Intra Fuerza → Tenis',
-      sub:'208 kcal',
+      sub:'177 kcal',
       comidas: [
-        { id:'pre-t', nombre:'🎾 Intra Fuerza → Tenis · 10:30 am', kcal:208, p:4, c:48, g:0, grupos:[
-          { label:'Break 5 min', max:1, ops:[
-            'Extracto: 2 betarragas + zumo de 2 naranjas + 1 cda de miel de abeja + canela + ¼ cdta de sal',
-          ]},
+        { id:'pre-t', nombre:'🎾 Intra Fuerza → Tenis · 10:30 am', kcal:177, p:3, c:39, g:1, grupos:[
+          { label:'Opción 1', max:1, ops:['2 rebanadas de pan blanco + 2 cdas de mermelada o miel de abeja'] },
+          { label:'Opción 2', max:1, ops:['2 panqueques con 2 cdas de miel de maple'] },
         ]},
       ],
     },
