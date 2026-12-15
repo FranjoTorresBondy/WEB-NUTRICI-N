@@ -66,7 +66,7 @@
         <label style="font-family:'IBM Plex Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:5px">Nota (opcional)</label>
         <input id="peso-nota" type="text" placeholder="ej. en ayunas, con ropa..." style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;color:var(--ink);font-size:14px;font-family:'Inter';outline:none">
       </div>
-      <button type="submit" id="peso-submit-btn" style="background:var(--gold,#C4973A);color:#000;border:none;border-radius:10px;padding:10px 22px;font-family:'IBM Plex Mono';font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap">Guardar</button>
+      <button type="submit" id="peso-submit-btn" style="background:var(--gold,#C4973A);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-family:'IBM Plex Mono';font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap">Guardar</button>
     </form>
     <div id="peso-msg" style="margin-top:10px;font-size:12px;display:none"></div>
   </div>
@@ -96,7 +96,7 @@
     let gridLines='',gridLabels='';
     for(let i=0;i<=4;i++){
       const v=minP+(maxP-minP)*(i/4), y=yS(v);
-      gridLines+=`<line x1="${PL}" x2="${W-PR}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.06)" stroke-width="1"/>`;
+      gridLines+=`<line x1="${PL}" x2="${W-PR}" y1="${y}" y2="${y}" stroke="rgba(17,20,24,.08)" stroke-width="1"/>`;
       gridLabels+=`<text x="${PL-4}" y="${y+4}" text-anchor="end" fill="#666" font-size="9" font-family="IBM Plex Mono">${v.toFixed(1)}</text>`;
     }
     const pts=pesos.map((v,i)=>`${xS(i)},${yS(v)}`).join(' ');
@@ -122,7 +122,7 @@
       </div>
       <svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">
         ${gridLines}${gridLabels}
-        <polygon points="${fillPts}" fill="rgba(196,151,58,.08)"/>
+        <polygon points="${fillPts}" fill="rgba(30,58,138,.08)"/>
         <polyline points="${pts}" fill="none" stroke="var(--gold,#C4973A)" stroke-width="2" stroke-linejoin="round"/>
         ${trend}${dots}${xLabels}
       </svg>
@@ -202,7 +202,7 @@
   function showMsg(txt,ok){
     const el=document.getElementById('peso-msg');
     if(!el) return;
-    el.textContent=txt; el.style.color=ok?'#a5d6a7':'#ef9a9a'; el.style.display='block';
+    el.textContent=txt; el.style.color=ok?'#15803D':'#C62828'; el.style.display='block';
     setTimeout(()=>{el.style.display='none';},2500);
   }
 
