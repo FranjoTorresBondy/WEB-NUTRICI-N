@@ -516,40 +516,36 @@ function calcMacros() {
   return m;
 }
 
+function buildPreBlock(pe) {
+  var on = toggleState[pe.id];
+  var mealsInner = pe.comidas.map(function(meal, mi) {
+    var mac = '<div class="eb-meal-mac"><b>' + meal.kcal + '</b> kcal · ' + meal.p + 'P / ' + meal.c + 'C / ' + meal.g + 'G</div>';
+    var picks = meal.grupos.map(function(g, gi) {
+      var mealKey = pe.id + '-' + meal.id;
+      var opts = g.ops.map(function(op, oi) {
+        var key = mealKey + '-' + gi + '-' + oi;
+        var sel = (mealState[key]||0) > 0;
+        return '<div class="eb-opt' + (sel?' selected':'') + '" onclick="toggleEbOpt(this,\'' + key + '\')">' +
+          '<div class="cb">' + (sel?'✓':'') + '</div>' +
+          '<span>' + op + '</span></div>';
+      }).join('');
+      return '<div class="eb-pick-label">' + g.label + '</div>' + opts;
+    }).join('');
+    var sep = mi > 0 ? '<div class="eb-sep"></div>' : '';
+    return sep + '<div class="eb-meal"><div class="eb-meal-name">' + meal.nombre + '</div>' + mac + picks + '</div>';
+  }).join('');
+  return '<div class="entreno-block' + (on?' active':'') + '" id="eb-' + pe.id + '">' +
+    '<div class="eb-header" onclick="toggleEntreno(\'' + pe.id + '\')">' +
+    '<span class="eb-icon">' + pe.icon + '</span>' +
+    '<div class="eb-text"><div class="eb-name">' + pe.label + '</div><div class="eb-sub">' + pe.sub + (on?' · Activo':'') + '</div></div>' +
+    '<div class="eb-check">' + (on?'✓':'') + '</div>' +
+    '</div>' +
+    '<div class="eb-body">' + mealsInner + '</div>' +
+    '</div>';
+}
+
 function renderNutr() {
   var m = calcMacros();
-
-  // Bloques de pre-entrenamiento (siempre visibles, toggle activa/desactiva inclusión en macros)
-  var bloquesPre = '<div class="entreno-blocks">' +
-    PATIENT.preEntrenos.map(function(pe) {
-      var on = toggleState[pe.id];
-      // Contenido de cada comida dentro del bloque
-      var mealsInner = pe.comidas.map(function(meal, mi) {
-        var mac = '<div class="eb-meal-mac"><b>' + meal.kcal + '</b> kcal · ' + meal.p + 'P / ' + meal.c + 'C / ' + meal.g + 'G</div>';
-        var picks = meal.grupos.map(function(g, gi) {
-          var mealKey = pe.id + '-' + meal.id;
-          var opts = g.ops.map(function(op, oi) {
-            var key = mealKey + '-' + gi + '-' + oi;
-            var sel = (mealState[key]||0) > 0;
-            return '<div class="eb-opt' + (sel?' selected':'') + '" onclick="toggleEbOpt(this,\'' + key + '\')">' +
-              '<div class="cb">' + (sel?'✓':'') + '</div>' +
-              '<span>' + op + '</span></div>';
-          }).join('');
-          return '<div class="eb-pick-label">' + g.label + '</div>' + opts;
-        }).join('');
-        var sep = mi > 0 ? '<div class="eb-sep"></div>' : '';
-        return sep + '<div class="eb-meal"><div class="eb-meal-name">' + meal.nombre + '</div>' + mac + picks + '</div>';
-      }).join('');
-
-      return '<div class="entreno-block' + (on?' active':'') + '" id="eb-' + pe.id + '">' +
-        '<div class="eb-header" onclick="toggleEntreno(\'' + pe.id + '\')">' +
-        '<span class="eb-icon">' + pe.icon + '</span>' +
-        '<div class="eb-text"><div class="eb-name">' + pe.label + '</div><div class="eb-sub">' + pe.sub + (on?' · Activo':'') + '</div></div>' +
-        '<div class="eb-check">' + (on?'✓':'') + '</div>' +
-        '</div>' +
-        '<div class="eb-body">' + mealsInner + '</div>' +
-        '</div>';
-    }).join('') + '</div>';
 
   var macrosHtml = '<div class="macros">' +
     '<span class="kcal">' + m.kcal + '<small> kcal</small></span>' +
@@ -559,7 +555,28 @@ function renderNutr() {
     '<span class="sep"></span>' +
     '<span class="tag">' + PATIENT.tipoPlan + '</span></div>';
 
-  var baseHtml = PATIENT.planBase.comidas.map(function(meal){ return buildMeal(meal, 'base', false); }).join('');
+  // Mapa de base comidas y pre-entrenos por id
+  var mealMap = {};
+  PATIENT.planBase.comidas.forEach(function(c){ mealMap[c.id] = c; });
+  var peMap = {};
+  PATIENT.preEntrenos.forEach(function(pe){ peMap[pe.id] = pe; });
+
+  // Timeline cronológico: type 'meal' o 'pre'
+  var timeline = [
+    { type:'meal', id:'des'    },
+    { type:'pre',  id:'fisico' },
+    { type:'pre',  id:'tenis'  },
+    { type:'meal', id:'post'   },
+    { type:'meal', id:'alm'    },
+    { type:'meal', id:'snk'    },
+    { type:'pre',  id:'doble'  },
+    { type:'meal', id:'cen'    },
+  ];
+
+  var timelineHtml = timeline.map(function(item) {
+    if (item.type === 'meal') return buildMeal(mealMap[item.id], 'base', false);
+    return buildPreBlock(peMap[item.id]);
+  }).join('');
 
   var suplHtml = '<section style="padding-top:0"><div class="sec-h"><span class="ix">02</span><h2>Suplementación</h2><div class="rule"></div></div>' +
     '<div class="supl-grid">' + PATIENT.suplementacion.map(function(s) {
@@ -575,12 +592,10 @@ function renderNutr() {
     '<div class="note" style="margin-top:16px">Siempre intenta que tus orinas sean claras, especialmente antes de los entrenamientos. La primera orina puede ser más oscura — a penas te levantes empieza a hidratarte.</div></section>';
 
   $('tab-plan').innerHTML = '<div class="wrap"><section>' +
-    '<div class="sec-h"><span class="ix">01</span><h2>Pre-entrenamientos</h2><div class="rule"></div></div>' +
-    '<div class="note" style="margin-bottom:16px"><b>💡 Marca los entrenamientos del día</b> — se suman al total de macros. Si haces tenis y pesas el mismo día, activa los dos.</div>' +
-    bloquesPre +
-    '<div class="sec-h" style="margin-top:24px"><span class="ix">02</span><h2>Plan base diario</h2><div class="rule"></div></div>' +
+    '<div class="sec-h"><span class="ix">01</span><h2>Plan diario</h2><div class="rule"></div></div>' +
+    '<div class="note" style="margin-bottom:16px"><b>💡 Activa los bloques de entrenamiento del día</b> — se suman al total de macros.</div>' +
     macrosHtml +
-    '<div class="meals">' + baseHtml + '</div></section>' +
+    '<div class="meals">' + timelineHtml + '</div></section>' +
     suplHtml + hydroHtml + '</div>';
 }
 
