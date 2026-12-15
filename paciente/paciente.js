@@ -1,7 +1,20 @@
 // ══════════════════════════════════════════
+//  DISEÑO: encabezado, menú inferior y avance por comida (paciente-ui.js).
+//  Se carga desde aquí para no tener que tocar cada página de paciente.
+// ══════════════════════════════════════════
+(function () {
+  if (document.getElementById('hxUiJs')) return;
+  var yo = document.currentScript && document.currentScript.src;
+  var s = document.createElement('script');
+  s.id = 'hxUiJs';
+  s.src = (yo ? yo.replace(/paciente\.js(\?.*)?$/, '') : '') + 'paciente-ui.js?v=1';
+  document.head.appendChild(s);
+})();
+
+// ══════════════════════════════════════════
 //  SUPABASE CONFIG
 // ══════════════════════════════════════════
-const SUPABASE_URL     = 'https://hmnjtbruliluctslkndq.supabase.co';
+const SUPABASE_URL    = 'https://hmnjtbruliluctslkndq.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhtbmp0YnJ1bGlsdWN0c2xrbmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE0NjAxNjksImV4cCI6MjA5NzAzNjE2OX0.IYmCcvjdlbH1L0QoSoGIpwudRehSQINR1hNoWG02Cc4';
 
 let _supabase;

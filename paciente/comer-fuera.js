@@ -189,8 +189,11 @@
       var tag = k.querySelector('.gcount');
       if (finite) {
         if (!tag) { tag = document.createElement('span'); tag.className = 'gcount'; k.appendChild(tag); }
-        tag.textContent = ' ' + gi.count + '/' + gi.max;
-        tag.className = 'gcount' + (full ? ' full' : '');
+        // Solo se escribe si cambió: cada escritura despierta al observador
+        // del plan, y escribir siempre lo dejaba corriendo sin parar.
+        var gTxt = ' ' + gi.count + '/' + gi.max, gCls = 'gcount' + (full ? ' full' : '');
+        if (tag.textContent !== gTxt) tag.textContent = gTxt;
+        if (tag.className !== gCls) tag.className = gCls;
       } else if (tag) { tag.remove(); }
       for (var j = 0; j < gi.opts.length; j++) {
         var btns = gi.opts[j].querySelectorAll('.opt-btn');
@@ -322,17 +325,24 @@
       panel.appendChild(bar);
     }
     var macroRow = (m.p != null)
-      ? '<div class="pmac">P <b style="color:var(--green)">' + t.p + '</b>/' + m.p + 'g &nbsp;·&nbsp; ' +
-        'C <b style="color:var(--cyan)">' + t.c + '</b>/' + m.c + 'g &nbsp;·&nbsp; ' +
-        'G <b style="color:var(--amber)">' + t.g + '</b>/' + m.g + 'g</div>'
+      ? '<div class="pmac">P <b style="color:var(--m-p,var(--green))">' + t.p + '</b>/' + m.p + 'g &nbsp;·&nbsp; ' +
+        'C <b style="color:var(--m-c,var(--cyan))">' + t.c + '</b>/' + m.c + 'g &nbsp;·&nbsp; ' +
+        'G <b style="color:var(--m-g,var(--amber))">' + t.g + '</b>/' + m.g + 'g</div>'
       : '';
-    bar.innerHTML =
+    var html =
       '<div class="fcin"><div class="fcleft">' +
         '<div class="fck">' + t.kcal + ' <small>/ ' + m.kcal + ' kcal</small></div>' +
         macroRow +
         '<div class="fcst ' + (done ? 'ok' : 'low') + '">' + stTxt + '</div>' +
       '</div><div class="fcdiff"><div class="fcn">' + rest + '</div><div class="fcl">restantes</div></div></div>';
+    if (bar._html !== html) { bar._html = html; bar.innerHTML = html; }
+    // Aviso para el encabezado del paciente (paciente-ui.js), que muestra el mismo avance.
+    try { document.dispatchEvent(new CustomEvent('cf:progreso')); } catch (e) {}
   }
+
+  // El encabezado del paciente (paciente-ui.js) lee de aquí el avance del día.
+  window.cfResumenDia = function () { return { m: MACROS(), t: progressTotals() }; };
+  window.cfMealFraction = mealFraction;
 
   /* ── 3) PESTAÑA COMER FUERA ───────────────────────────────────────────── */
   var st = { mealIds: [], cat: 'Todas', soloEntran: true, qty: {} };
