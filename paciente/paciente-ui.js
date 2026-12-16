@@ -1,9 +1,10 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   DISEÑO DE LA PÁGINA DEL PACIENTE
-   · Encabezado azul con la marca, saludo y el avance del día (anillo + macros).
-   · Menú inferior con íconos en el celular (Plan, Entreno, Progreso, Guía, Más).
-   · Avance por comida ("1 de 3 listos") y grupos en palabras simples
-     ("Escoge 03 · Carbohidrato" → "Elige 3 porciones de carbohidrato").
+   DISEÑO DE LA PÁGINA DEL PACIENTE — "Etiqueta nutricional"
+   · Encabezado: marca, nombre grande y, al lado, "Tu día" hecho como la
+     tabla de información nutricional de un empaque (calorías y macros).
+   · Comidas: título grande con sus kcal, macros y "1 de 4 grupos";
+     grupos como "CARBOHIDRATO · elige 3".
+   · Menú inferior de texto en el celular (Plan, Entreno, Progreso, Guía, Más).
    Trabaja sobre lo que ya arma cada página, así sirve para todas las
    plantillas. Lo carga paciente.js; los estilos están en paciente.css.
    El avance del día lo calcula comer-fuera.js (window.cfResumenDia).
@@ -15,6 +16,7 @@
 
   var $ = function (i) { return document.getElementById(i); };
   var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
   function pac() { return (typeof PATIENT !== 'undefined') ? PATIENT : (window.PATIENT || null); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -24,26 +26,11 @@
   // Escribe solo si cambió: cada escritura despierta a los observadores del plan.
   function poner(el, html) { if (el && el._hx !== html) { el._hx = html; el.innerHTML = html; } }
 
-  function icono(trazos) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + trazos + '</svg>'; }
-  var ICONOS = {
-    plan:  icono('<path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M8 7.5c0-1.4 1-1.8 1-3.2M12 7.5c0-1.4 1-1.8 1-3.2M16 7.5c0-1.4 1-1.8 1-3.2"/>'),
-    train: icono('<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>'),
-    prog:  icono('<path d="M4 19.5h16"/><path d="M5 15l4.2-4.2 3.2 3.2L19 7.5"/><path d="M15 7.5h4v4"/>'),
-    guia:  icono('<path d="M5 4.5h9.5a4 4 0 0 1 4 4v11H9a4 4 0 0 1-4-4z"/><path d="M9 9.5h6M9 13.5h4"/>'),
-    mas:   icono('<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>')
-  };
+  // Emoji al inicio del nombre de la comida ("☀️ Desayuno" → "Desayuno").
+  var EMOJI_INICIAL = null;
+  try { EMOJI_INICIAL = new RegExp('^(?:\\p{Extended_Pictographic}|\\uFE0F|\\u200D|\\s)+', 'u'); } catch (e) {}
 
   /* ── 1) ENCABEZADO ─────────────────────────────────────────────────────── */
-  function fechaCorta(f) {
-    var m = String(f || '').match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})/);
-    return (m && +m[2] >= 1 && +m[2] <= 12) ? (+m[1]) + ' ' + MESES[+m[2] - 1] : '';
-  }
-  function primerNombre(P) {
-    if (!P || !P.nombre) return '';
-    var n = String(P.nombre).replace(/<[^>]*>/g, ' ').trim().split(/\s+/)[0] || '';
-    return n ? n.charAt(0).toUpperCase() + n.slice(1).toLowerCase() : '';
-  }
-
   function armarHero() {
     var hero = document.querySelector('header.hero');
     if (!hero) return;
@@ -53,25 +40,32 @@
       var top = document.createElement('div');
       top.id = 'hxTop'; top.className = 'hx-top';
       hero.insertBefore(top, hero.firstChild);
-      var hola = document.createElement('div');
-      hola.id = 'hxHola'; hola.className = 'hx-hola'; hola.setAttribute('aria-hidden', 'true');
+      var kick = document.createElement('div');
+      kick.id = 'hxKick'; kick.className = 'hx-kick';
       var h1 = $('heroNombre');
-      if (h1 && h1.parentNode === hero) hero.insertBefore(hola, h1); else top.insertAdjacentElement('afterend', hola);
-      var hoy = document.createElement('div');
+      if (h1 && h1.parentNode === hero) hero.insertBefore(kick, h1); else top.insertAdjacentElement('afterend', kick);
+      var hoy = document.createElement('section');
       hoy.id = 'hxHoy'; hoy.className = 'hx-hoy'; hoy.hidden = true;
+      hoy.setAttribute('aria-label', 'Resumen de tu día');
       hero.appendChild(hoy);
       vigilarHoy(hoy);
     }
-    var f = fechaCorta(P && P.fecha);
-    poner($('hxTop'), '<span class="hx-marca">Franjo Nutrición</span>' +
-      (f ? '<span class="hx-fecha">Plan del ' + f + '</span>' : ''));
-    var nom = primerNombre(P);
-    poner($('hxHola'), nom ? 'Hola, ' + esc(nom) : '');
+    poner($('hxTop'), '<span>Franjo Torres Bondy</span><span>Nutrición deportiva</span>');
+    var f = P && P.fecha ? String(P.fecha) : '';
+    poner($('hxKick'), f ? 'Plan nutricional · vigente desde el ' + esc(f) : '');
     hero.classList.toggle('hx-con-fecha', !!f);
-    hero.classList.toggle('hx-con-nombre', !!nom);
   }
 
-  var RADIO = 27, VUELTA = 2 * Math.PI * RADIO;
+  function fechaRegistro() {
+    var inp = document.querySelector('#mt-fecha input[type="date"]');
+    var d = (inp && inp.value) ? new Date(inp.value + 'T12:00:00') : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    return {
+      txt: DIAS[d.getDay()] + ' ' + d.getDate() + ' ' + MESES[d.getMonth()],
+      esHoy: d.toDateString() === new Date().toDateString()
+    };
+  }
+
   function pintarHoy() {
     var box = $('hxHoy');
     if (!box) return;
@@ -82,33 +76,29 @@
       document.body.classList.remove('hx-hoy-on');
       return;
     }
-    var m = r.m, t = r.t;
-    var frac = Math.max(0, Math.min(1, t.kcal / m.kcal));
+    var m = r.m, t = r.t, dia = fechaRegistro();
     var faltan = Math.max(0, m.kcal - t.kcal);
-    var titulo = t.kcal <= 0 ? 'Hoy · marca lo que comes'
-      : faltan > 0 ? 'Hoy te faltan <b>' + faltan + ' kcal</b>'
-      : '<b>Completaste tu día</b>';
-    function barra(cls, nombre, v, meta) {
+    var pie = t.kcal <= 0 ? 'Marca lo que comes y aquí se va sumando.'
+      : faltan > 0 ? 'Te faltan <b>' + faltan + ' kcal</b> por marcar' + (dia.esHoy ? ' hoy.' : '.')
+      : '<b>Completaste tu día.</b>';
+    function fila(nombre, v, meta) {
       var w = meta ? Math.min(100, Math.round(v / meta * 100)) : 0;
-      return '<div class="hx-bar ' + cls + '"><div class="hx-bar-txt"><span>' + nombre + '</span>' +
-        '<span><b>' + v + '</b> / ' + meta + ' g</span></div>' +
-        '<div class="hx-bar-tr"><i style="width:' + w + '%"></i></div></div>';
+      return '<div class="hx-l-row"><div class="hx-l-rt"><b>' + nombre + '</b>' +
+        '<span><strong>' + v + '</strong> / ' + meta + ' g</span></div>' +
+        '<div class="hx-l-bar"><i style="width:' + w + '%"></i></div></div>';
     }
     poner(box,
-      '<div class="hx-anillo" role="img" aria-label="Llevas ' + t.kcal + ' de ' + m.kcal + ' kcal hoy">' +
-        '<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="hx-an-fondo" cx="32" cy="32" r="' + RADIO + '"/>' +
-        '<circle class="hx-an-valor" cx="32" cy="32" r="' + RADIO + '" stroke-dasharray="' +
-          (VUELTA * frac).toFixed(1) + ' ' + VUELTA.toFixed(1) + '"/></svg>' +
-        '<div class="hx-an-txt"><b>' + t.kcal + '</b><span>de ' + m.kcal + ' kcal</span></div>' +
-      '</div>' +
-      '<div class="hx-hoy-der"><div class="hx-hoy-tit">' + titulo + '</div>' +
-        (m.p != null ? barra('p', 'Proteína', t.p, m.p) + barra('c', 'Carbohidratos', t.c, m.c) + barra('g', 'Grasas', t.g, m.g) : '') +
-      '</div>');
+      '<div class="hx-l-t"><h2>' + (dia.esHoy ? 'Tu día' : 'Ese día') + '</h2><span>' + dia.txt + '</span></div>' +
+      '<div class="hx-r8"></div>' +
+      '<div class="hx-l-kcal"><span>Calorías</span><b>' + t.kcal + '</b><em>/ ' + m.kcal + '</em></div>' +
+      '<div class="hx-r3"></div>' +
+      (m.p != null ? fila('Proteína', t.p, m.p) + fila('Carbohidratos', t.c, m.c) + fila('Grasas', t.g, m.g) : '') +
+      '<div class="hx-l-pie">' + pie + '</div>');
     box.hidden = false;
     document.body.classList.add('hx-hoy-on');
   }
 
-  // Mientras el resumen del encabezado está a la vista, la barra fija de abajo sobra.
+  // Mientras "Tu día" está a la vista, la barra fija de abajo sobra.
   function vigilarHoy(box) {
     if (!('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (ents) {
@@ -117,20 +107,18 @@
     }, { threshold: 0.35 }).observe(box);
   }
 
-  /* ── 2) COMIDAS: grupos en palabras simples y avance por comida ────────── */
-  var CATEGORIAS = /^(carbohidrato|grasa|prote[ií]na|fruta|verdura|frutos secos|l[áa]cteo|dulce)/i;
-  function textoGrupo(txt) {
-    var m = String(txt).match(/^\s*Escoge\s*(\d+)?\s*(?:[·\-–]\s*(.*?))?\s*$/i);
+  /* ── 2) COMIDAS ────────────────────────────────────────────────────────── */
+  // "Escoge 03 · Carbohidrato (peso cocido)" → CARBOHIDRATO · elige 3 · peso cocido
+  function partesGrupo(txt) {
+    var m = String(txt).match(/^\s*Escoge\s*(\d+)?\s*(?:[·\-–]\s*)?(.*?)\s*$/i);
     if (!m) return null;
-    var n = m[1] ? parseInt(m[1], 10) : null, resto = (m[2] || '').trim();
-    if (!resto) return n != null ? 'Elige ' + n : null;
-    if (n == null) return resto;
-    if (CATEGORIAS.test(resto)) return 'Elige ' + n + (n === 1 ? ' porción de ' : ' porciones de ') + resto.toLowerCase();
-    if (/^opci[oó]n\b/i.test(resto)) {
-      var r = resto.toLowerCase();
-      return 'Elige ' + n + ' ' + (n === 1 ? r : r.replace(/^opci[oó]n/, 'opciones'));
-    }
-    return 'Elige ' + n + ' · ' + resto;
+    var n = m[1] ? parseInt(m[1], 10) : null, resto = (m[2] || '').trim(), nota = '';
+    var p = resto.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+    if (p) { resto = p[1].trim(); nota = p[2].trim(); }
+    var det = n != null ? 'elige ' + n : '';
+    if (nota) det += (det ? ' · ' : '') + nota;
+    if (!resto) return { cat: n != null ? 'Elige ' + n : '', det: nota };
+    return { cat: resto, det: det };
   }
   function decorarGrupos() {
     var ks = document.querySelectorAll('.pick .k');
@@ -139,11 +127,20 @@
       if (k._hxGrupo) continue;
       k._hxGrupo = true;
       for (var c = k.firstChild; c; c = c.nextSibling) {
-        if (c.nodeType === 3 && c.nodeValue.trim()) {
-          var nuevo = textoGrupo(c.nodeValue);
-          if (nuevo) c.nodeValue = nuevo + ' ';
-          break;
+        if (c.nodeType !== 3 || !c.nodeValue.trim()) continue;
+        var g = partesGrupo(c.nodeValue);
+        if (g && g.cat) {
+          var gn = document.createElement('span');
+          gn.className = 'hx-gn'; gn.textContent = g.cat;
+          k.insertBefore(gn, c);
+          if (g.det) {
+            var gd = document.createElement('span');
+            gd.className = 'hx-gd'; gd.textContent = g.det;
+            k.insertBefore(gd, c);
+          }
+          k.removeChild(c);
         }
+        break;
       }
     }
   }
@@ -151,28 +148,47 @@
   function decorarComidas() {
     var comidas = document.querySelectorAll('#tab-plan .meal[data-mealid]');
     for (var i = 0; i < comidas.length; i++) {
-      var ml = comidas[i];
+      var ml = comidas[i], top = ml.querySelector('.top');
+      if (!top) continue;
+
+      // Nombre sin emoji
+      var nm = top.querySelector('.nm');
+      if (nm && EMOJI_INICIAL && !nm._hxNom) {
+        nm._hxNom = true;
+        for (var c = nm.firstChild; c; c = c.nextSibling) {
+          if (c.nodeType === 3 && c.nodeValue.trim()) { c.nodeValue = c.nodeValue.replace(EMOJI_INICIAL, ''); break; }
+        }
+      }
+
+      // kcal junto al título; macros en la línea de abajo
+      var mac = top.querySelector('.mac');
+      var txt = mac ? mac.textContent.replace(/\s+/g, ' ') : '';
+      var kc = txt.match(/(\d[\d.,]*)\s*kcal/i);
+      var mm = txt.match(/(\d+)\s*P\b\D*?(\d+)\s*C\b\D*?(\d+)\s*G\b/);
+      if (kc) {
+        var mk = top.querySelector('.hx-mk');
+        if (!mk) {
+          mk = document.createElement('span'); mk.className = 'hx-mk';
+          if (nm) nm.insertAdjacentElement('afterend', mk); else top.insertBefore(mk, top.firstChild);
+        }
+        poner(mk, esc(kc[1]) + ' <small>kcal</small>');
+        if (!ml.classList.contains('hx-m')) ml.classList.add('hx-m');
+      }
+
       var cuentas = ml.querySelectorAll('.pick .gcount');
-      if (!cuentas.length) continue;
       var tot = cuentas.length, ok = 0;
       for (var j = 0; j < cuentas.length; j++) if (cuentas[j].classList.contains('full')) ok++;
       var hecha = ml.dataset.mealDone === '1';
-      var frac = hecha ? 1 : ok / tot;
-      if (!hecha && typeof window.cfMealFraction === 'function') {
-        try { var fr = window.cfMealFraction(ml); if (fr != null) frac = fr; } catch (e) {}
-      }
-      var lista = hecha || ok === tot;
+      var lista = hecha || (tot > 0 && ok === tot);
+      var avance = !tot && !hecha ? '' : (lista ? 'Lista ✓' : ok + ' de ' + tot + ' grupos');
+      var macros = mm ? 'P ' + mm[1] + ' · C ' + mm[2] + ' · G ' + mm[3] : '';
+      if (!macros && !avance) continue;
+
       var el = ml.querySelector('.hx-mprog');
-      if (!el) {
-        var top = ml.querySelector('.top');
-        if (!top) continue;
-        el = document.createElement('div');
-        top.insertAdjacentElement('afterend', el);
-      }
+      if (!el) { el = document.createElement('div'); top.insertAdjacentElement('afterend', el); }
       var cls = 'hx-mprog' + (lista ? ' lista' : '');
       if (el.className !== cls) el.className = cls;
-      poner(el, '<div class="hx-mp-tr"><i style="width:' + Math.round(frac * 100) + '%"></i></div>' +
-        '<span>' + (lista ? 'Lista ✓' : ok + ' de ' + tot + ' listos') + '</span>');
+      poner(el, '<span>' + macros + '</span><span>' + avance + '</span>');
     }
   }
 
@@ -189,9 +205,9 @@
     return c.textContent.replace(/\s+/g, ' ').trim();
   }
   var LUGARES = [
-    { icono: 'train', nombre: 'Entreno',  ids: /^(train|entrenamiento|entren)$/ },
-    { icono: 'prog',  nombre: 'Progreso', ids: /^(evol-antro|seguimiento)$/ },
-    { icono: 'guia',  nombre: 'Guía',     ids: /^specs$/ }
+    { nombre: 'Entreno',  ids: /^(train|entrenamiento|entren)$/ },
+    { nombre: 'Progreso', ids: /^(evol-antro|seguimiento)$/ },
+    { nombre: 'Guía',     ids: /^specs$/ }
   ];
   var items = [], resto = [];
 
@@ -202,13 +218,13 @@
     if (tabs.length < 2) return;
     // El primer lugar es la primera pestaña (casi siempre el plan); luego
     // entreno, progreso y guía si existen. Lo demás va en "Más".
-    var usados = [true], principal = [{ icono: 'plan', btn: tabs[0],
+    var usados = [true], principal = [{ btn: tabs[0],
       nombre: idDeTab(tabs[0]) === 'plan' ? 'Plan' : textoTab(tabs[0]) }];
     LUGARES.forEach(function (l) {
       for (var i = 1; i < tabs.length; i++) {
         if (!usados[i] && l.ids.test(idDeTab(tabs[i]))) {
           usados[i] = true;
-          principal.push({ icono: l.icono, nombre: l.nombre, btn: tabs[i] });
+          principal.push({ nombre: l.nombre, btn: tabs[i] });
           return;
         }
       }
@@ -229,16 +245,16 @@
       nav._firma = firma;
       nav.innerHTML = '';
       items = [];
-      principal.forEach(function (p) { agregar(nav, p.nombre, ICONOS[p.icono], [p.btn], function () { irA(p.btn); }); });
-      if (resto.length || pdf) agregar(nav, 'Más', ICONOS.mas, null, abrirMas);
+      principal.forEach(function (p) { agregar(nav, p.nombre, [p.btn], function () { irA(p.btn); }); });
+      if (resto.length || pdf) agregar(nav, 'Más', null, abrirMas);
     }
     marcarActivo();
   }
 
-  function agregar(nav, nombre, svg, btns, accion) {
+  function agregar(nav, nombre, btns, accion) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'hx-nav-it';
-    b.innerHTML = '<span class="hx-nav-ic">' + svg + '</span><span class="hx-nav-tx">' + esc(nombre) + '</span>';
+    b.textContent = nombre;
     b.addEventListener('click', accion);
     nav.appendChild(b);
     items.push({ el: b, btns: btns });
@@ -273,7 +289,7 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarMas(); });
       document.body.appendChild(s);
     }
-    var html = '<div class="hx-mas-hoja" role="dialog" aria-label="Más secciones"><div class="hx-mas-asa"></div>';
+    var html = '<div class="hx-mas-hoja" role="dialog" aria-label="Más secciones">';
     resto.forEach(function (b, i) {
       html += '<button type="button" class="hx-mas-it' + (b.classList.contains('active') ? ' on' : '') +
         '" data-i="' + i + '">' + esc(textoTab(b)) + '</button>';
@@ -308,6 +324,10 @@
     todo();
     document.addEventListener('cf:progreso', function () {
       try { decorarComidas(); pintarHoy(); } catch (e) {}
+    });
+    // Cambio del día que se registra: la fecha de "Tu día" cambia con él.
+    document.addEventListener('change', function (e) {
+      if (e.target && e.target.type === 'date') pronto();
     });
     // Las pestañas de Comer fuera, Recetario y el botón de PDF llegan después.
     [300, 900, 2000].forEach(function (t) { setTimeout(todo, t); });
