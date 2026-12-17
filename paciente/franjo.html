@@ -1387,18 +1387,17 @@ function renderEvolChart() {
 
 // ── Comer Fuera ────────────────────────────────────────────────────────────
 const CATALOG_FUERA = (typeof GUIA_CATALOG !== 'undefined') ? GUIA_CATALOG : [];
-const fState = { mealId:null, cat:'Todas', soloEntran:true, qty:{} };
+const fState = { mealIds:[], cat:'Todas', soloEntran:true, qty:{} };
 const F_TOL = 50;
 function fueraMeals(){ return PATIENT.comidas.filter(m => m.kcal != null); }
-function fMealById(id){ return PATIENT.comidas.find(m => m.id === id); }
 function fCategorias(){ return ['Todas', ...new Set(CATALOG_FUERA.map(o => o.cat))]; }
 
 function renderFuera(){
   const panel = $('tab-fuera'); if(!panel) return;
   const meals = fueraMeals();
-  if(!fState.mealId && meals.length) fState.mealId = meals[0].id;
-  const meal = fMealById(fState.mealId) || {};
-  const budget = meal.kcal || 500;
+  if(!fState.mealIds.length && meals.length) fState.mealIds = [meals[0].id];
+  const selMeals = meals.filter(m => fState.mealIds.includes(m.id));
+  const budget = selMeals.reduce((a,m) => a + (m.kcal||0), 0) || 500;
 
   // ── selección actual (mapa índice→cantidad) ──
   const qty = fState.qty;
@@ -1409,7 +1408,7 @@ function renderFuera(){
   const diff = budget - S;
 
   const mealsHtml = meals.map(m =>
-    `<button class="fmeal ${m.id===fState.mealId?'active':''}" data-mid="${m.id}">
+    `<button class="fmeal ${fState.mealIds.includes(m.id)?'active':''}" data-mid="${m.id}">
        <span class="fmn">${m.nombre}</span><span class="fmk">~${m.kcal} kcal</span>
      </button>`).join('');
 
@@ -1471,7 +1470,7 @@ function renderFuera(){
     <div class="sec-h"><span class="ix">01</span><h2>Comer fuera sin salirte del plan</h2><div class="rule"></div></div>
     <div class="fuera-intro">Elige <b>en qué comida</b> vas a comer fuera y usa <b>− / +</b> para sumar porciones (puedes <b>repetir la misma</b>). Abajo ves cuántas kcal llevas vs. las que tienes para esa comida. Combina para llegar al objetivo (±50 kcal). Badge <b style="color:var(--navy)">COMPLETA ✓</b> = te deja justo. Datos de tu guía (${CATALOG_FUERA.length} opciones).</div>
     <div class="fmeals">${mealsHtml}</div>
-    <div class="fbudget">Presupuesto de <b>${meal.nombre||''}</b>: <b>~${budget} kcal</b></div>
+    <div class="fbudget">Presupuesto de <b>${selMeals.map(m=>m.nombre).join(' + ')||''}</b>: <b>~${budget} kcal</b></div>
     <div class="fchips">${chipsHtml}</div>
     <div class="ffilter ${fState.soloEntran?'on':''}" id="fFilterToggle"><div class="fmini"><i></i></div><span>Solo las que entran en lo que te queda</span></div>
     <div class="flist">${listHtml}</div>
@@ -1479,7 +1478,17 @@ function renderFuera(){
   </section></div>
   ${cartHtml}`;
 
-  panel.querySelectorAll('.fmeal').forEach(b => b.onclick = () => { fState.mealId = b.dataset.mid; fState.qty = {}; renderFuera(); });
+  panel.querySelectorAll('.fmeal').forEach(b => b.onclick = () => {
+    const mid = b.dataset.mid;
+    const idx = fState.mealIds.indexOf(mid);
+    if(idx >= 0) {
+      if(fState.mealIds.length > 1) fState.mealIds.splice(idx, 1);
+    } else {
+      fState.mealIds.push(mid);
+    }
+    fState.qty = {};
+    renderFuera();
+  });
   panel.querySelectorAll('.fchip').forEach(b => b.onclick = () => { fState.cat = b.dataset.cat; renderFuera(); });
   panel.querySelectorAll('.fqbtn').forEach(b => b.onclick = () => {
     const i = b.dataset.i, cur = fState.qty[i] || 0;
