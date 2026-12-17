@@ -152,8 +152,8 @@ const PATIENT = {
   nombre: 'Raquel\nLazarte',
   fecha: '17.12.2026',
   tipoPlan: 'Hipocalórico · Hiperprotéico',
-  // Total sin pre entreno (día de descanso). Día de entreno: + pre entreno (~273 kcal) = 2238 kcal.
-  macros: { kcal: 1965, p: 142, c: 248, g: 45 },
+  // Total sin pre entreno (día de descanso). Día de entreno: + pre entreno (~273 kcal) = 2012 kcal.
+  macros: { kcal: 1739, p: 138, c: 218, g: 35 },
   hidratacion: [
     { label:'Entrenamiento', valor:'3.5' },
     { label:'Descanso',      valor:'2.0' },
@@ -226,7 +226,7 @@ const PATIENT = {
       ]},
     ], nota:'Puedes reemplazar esta comida por una barrita de Fitrex.<br>🥤 <b>¿Quieres un batido?</b> Revisa la pestaña <b>Especificaciones → Batido · Snack</b> para ver la receta con las porciones exactas.' },
 
-    { id:'alm', nombre:'Almuerzo', kcal:490, p:41, c:50, g:14, grupos:[
+    { id:'alm', nombre:'Almuerzo', kcal:445, p:41, c:50, g:9, grupos:[
       { label:'Escoge 03 · Carbohidrato (peso cocido)', max:3, ops:[
         '60 g de arroz blanco',
         '60 g de quinua',
@@ -249,7 +249,7 @@ const PATIENT = {
       { label:'Verduras (150-170 g)', max:1, ops:[
         '150 a 170 g de verduras de tu preferencia',
       ]},
-      { label:'Escoge 02 · Grasa', max:2, ops:[
+      { label:'Escoge 01 · Grasa', max:1, ops:[
         '40 g de palta',
         '5 g de aceite de oliva',
         '5 g de aceite de ajonjolí',
@@ -258,8 +258,8 @@ const PATIENT = {
       ]},
     ], nota:'1 vez a la semana puedes ceviche con camote y choclo. Incluir menestras 2 veces por semana y acompañar con 1 efervescente de Vit C. Si vas a cocinar en la airfryer, pesar el alimento en crudo.' },
 
-    { id:'snkmt', nombre:'Snack MT', kcal:273, p:21, c:36, g:5, grupos:[
-      { label:'Escoge 02 · Carbohidrato', max:2, ops:[
+    { id:'snkmt', nombre:'Snack MT', kcal:205, p:19, c:21, g:5, grupos:[
+      { label:'Escoge 01 · Carbohidrato', max:1, ops:[
         '20 g de avena',
         '1 rebanada de pan (30 g)',
         '1 rapidita',
@@ -286,8 +286,8 @@ const PATIENT = {
       ]},
     ], nota:'Puedes reemplazar esta comida por arroz con leche o mugcake proteico (SIN proteína en polvo).<br>🥤 <b>¿Quieres un batido?</b> Revisa la pestaña <b>Especificaciones → Batido · Snack</b> para ver la receta con las porciones exactas.' },
 
-    { id:'cen', nombre:'Cena', kcal:441, p:33, c:48, g:13, grupos:[
-      { label:'Escoge 03 · Carbohidrato (peso cocido)', max:3, ops:[
+    { id:'cen', nombre:'Cena', kcal:328, p:31, c:33, g:8, grupos:[
+      { label:'Escoge 02 · Carbohidrato (peso cocido)', max:2, ops:[
         '60 g de arroz blanco',
         '90 g de papa, betarraga o camote',
         '½ taza de menestras (100 g)',
@@ -309,7 +309,7 @@ const PATIENT = {
         '100 g de verduras de tu preferencia',
         'Berries (150 g)',
       ]},
-      { label:'Escoge 02 · Grasa', max:2, ops:[
+      { label:'Escoge 01 · Grasa', max:1, ops:[
         '40 g de palta',
         '5 g de aceite de oliva',
         '5 g de aceite de ajonjolí',
@@ -327,7 +327,7 @@ const PATIENT = {
       { label:'Fruta + miel', max:1, ops:[
         '1 porción de fruta (ver especificaciones) + 1 cda de miel de abeja',
       ]},
-    ], nota:'<b>Solo días de entrenamiento (+273 kcal al día de descanso → 2238 kcal).</b><br><b>Intra entreno:</b> Opción 1: 1 Gatorade 500 ml + 500 ml agua. Opción 2: 1 litro de agua + 2 naranjas + 1 cda miel de abeja + ¼ cdta de sal.<br><b>Post entreno:</b> 6 g de creatina + ½ scoop de proteína.' },
+    ], nota:'<b>Solo días de entrenamiento (+273 kcal al día de descanso → 2012 kcal).</b><br><b>Intra entreno:</b> Opción 1: 1 Gatorade 500 ml + 500 ml agua. Opción 2: 1 litro de agua + 2 naranjas + 1 cda miel de abeja + ¼ cdta de sal.<br><b>Post entreno:</b> 6 g de creatina + ½ scoop de proteína.' },
   ],
 
   specs: [
