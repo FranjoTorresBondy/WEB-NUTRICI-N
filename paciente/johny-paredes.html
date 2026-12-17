@@ -258,7 +258,7 @@ const PATIENT = {
   fecha:     '17.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   // Recalculado por porciones (el plan 3 del 01.06.26 decía 1780 kcal).
-  macros:    { kcal: 1515, p: 130, c: 179, g: 31 },
+  macros:    { kcal: 1575, p: 130, c: 194, g: 31 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'4.0' },
     { label:'💧 Descanso',      valor:'3.0' },
@@ -306,7 +306,7 @@ const PATIENT = {
       ]},
     ]},
 
-    { id:'alm', nombre:'🥗 Almuerzo', kcal:716, p:54, c:80, g:20, grupos:[
+    { id:'alm', nombre:'🥗 Almuerzo', kcal:731, p:54, c:95, g:15, grupos:[
       { label:'Escoge 04 · Carbohidrato', max:4, ops:[
         '⅓ taza de arroz blanco o integral (60 g, cocido)',
         '⅓ taza de quinua (60 g)',
@@ -324,7 +324,7 @@ const PATIENT = {
         'Filete de pierna',
         '90 g de cecina',
       ]},
-      { label:'Escoge 03 · Grasa', max:3, ops:[
+      { label:'Escoge 02 · Grasa', max:2, ops:[
         '1 cdta de aceite de oliva',
         '1 cdta de aceite de ajonjolí',
         '40 g de palta',
@@ -334,13 +334,13 @@ const PATIENT = {
       { label:'Escoge 01 · Verduras', max:1, ops:[
         '150 g de verduras de tu elección',
       ]},
-      { label:'Escoge 01 · Fruta', max:1, ops:[
+      { label:'Escoge 02 · Fruta', max:2, ops:[
         '1 porción de fruta (ver especificaciones)',
         '1 plátano mediano (130 g aprox.; puedes hacerlo en la freidora de aire)',
       ]},
     ], nota:'Si eliges lomo de res, bistec, cecina o filete de pierna, elimina 1 porción de grasa.' },
 
-    { id:'cen', nombre:'🌙 Cena', kcal:558, p:53, c:64, g:10, grupos:[
+    { id:'cen', nombre:'🌙 Cena', kcal:603, p:53, c:64, g:15, grupos:[
       { label:'Escoge 04 · Carbohidrato', max:4, ops:[
         '⅓ taza de arroz blanco o integral (60 g, cocido)',
         '⅓ taza de quinua (60 g)',
@@ -358,7 +358,7 @@ const PATIENT = {
         'Filete de pierna',
         '75 g de cecina',
       ]},
-      { label:'Escoge 01 · Grasa', max:1, ops:[
+      { label:'Escoge 02 · Grasa', max:2, ops:[
         '1 cdta de aceite de oliva',
         '1 cdta de aceite de ajonjolí',
         '40 g de palta',
@@ -369,7 +369,7 @@ const PATIENT = {
         '100 g de verduras de tu elección',
         '100 g de berries',
       ]},
-    ], nota:'Si eliges lomo de res, bistec, cecina o filete de pierna, elimina la porción de grasa.' },
+    ], nota:'Si eliges lomo de res, bistec, cecina o filete de pierna, elimina 1 porción de grasa.' },
 
     { id:'pre', nombre:'⚡ Pre Entreno · Fuerza', kcal:177, p:1, c:46, g:0, grupos:[
       { label:'40–30 min antes', max:1, ops:[
