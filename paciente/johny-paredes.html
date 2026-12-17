@@ -258,7 +258,7 @@ const PATIENT = {
   fecha:     '17.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   // Recalculado por porciones (el plan 3 del 01.06.26 decía 1780 kcal).
-  macros:    { kcal: 1587, p: 139, c: 179, g: 35 },
+  macros:    { kcal: 1515, p: 130, c: 179, g: 31 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'4.0' },
     { label:'💧 Descanso',      valor:'3.0' },
@@ -296,20 +296,17 @@ const PATIENT = {
   ],
 
   comidas: [
-    { id:'des', nombre:'☀️ Desayuno', kcal:383, p:36, c:35, g:11, grupos:[
+    { id:'des', nombre:'☀️ Desayuno', kcal:241, p:23, c:35, g:1, grupos:[
       { label:'Escoge 01 · Fruta', max:1, ops:[
         '2 porciones de fruta (ver especificaciones)',
       ]},
       { label:'Escoge 01 · Proteína', max:1, ops:[
-        '1 scoop de proteína aislada',
-      ]},
-      { label:'Escoge 01 · Proteína + grasa', max:1, ops:[
-        '2 huevos',
-        '100 g de skyr o Quark + 2 porciones de frutos secos (ver especificaciones)',
+        '1 scoop de proteína',
+        '200 g de Quark',
       ]},
     ]},
 
-    { id:'alm', nombre:'🥗 Almuerzo', kcal:671, p:54, c:80, g:15, grupos:[
+    { id:'alm', nombre:'🥗 Almuerzo', kcal:716, p:54, c:80, g:20, grupos:[
       { label:'Escoge 04 · Carbohidrato', max:4, ops:[
         '⅓ taza de arroz blanco o integral (60 g, cocido)',
         '⅓ taza de quinua (60 g)',
@@ -327,7 +324,7 @@ const PATIENT = {
         'Filete de pierna',
         '90 g de cecina',
       ]},
-      { label:'Escoge 02 · Grasa', max:2, ops:[
+      { label:'Escoge 03 · Grasa', max:3, ops:[
         '1 cdta de aceite de oliva',
         '1 cdta de aceite de ajonjolí',
         '40 g de palta',
@@ -343,7 +340,7 @@ const PATIENT = {
       ]},
     ], nota:'Si eliges lomo de res, bistec, cecina o filete de pierna, elimina 1 porción de grasa.' },
 
-    { id:'cen', nombre:'🌙 Cena', kcal:533, p:49, c:64, g:9, grupos:[
+    { id:'cen', nombre:'🌙 Cena', kcal:558, p:53, c:64, g:10, grupos:[
       { label:'Escoge 04 · Carbohidrato', max:4, ops:[
         '⅓ taza de arroz blanco o integral (60 g, cocido)',
         '⅓ taza de quinua (60 g)',
@@ -351,7 +348,7 @@ const PATIENT = {
         '90 g de papa o camote (cocido)',
         '½ taza de menestras (65 g, cocidas)',
       ]},
-      { label:'Escoge 01 · Proteína (180 g, peso crudo)', max:1, ops:[
+      { label:'Escoge 01 · Proteína (200 g, peso crudo)', max:1, ops:[
         'Pechuga de pollo',
         'Pechuga de pavo',
         'Pescado',
