@@ -148,10 +148,12 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
 <script>
 const PATIENT = {
   slug: 'raquel-lazarte',
+  sexo: 'f',
   nombre: 'Raquel\nLazarte',
-  fecha: '10.08.2026',
+  fecha: '17.12.2026',
   tipoPlan: 'Hipocalórico · Hiperprotéico',
-  macros: { kcal: 2036, p: 0, c: 0, g: 0 },
+  // Total sin pre entreno (día de descanso). Día de entreno: + pre entreno (~273 kcal) = 2238 kcal.
+  macros: { kcal: 1965, p: 142, c: 248, g: 45 },
   hidratacion: [
     { label:'Entrenamiento', valor:'3.5' },
     { label:'Descanso',      valor:'2.0' },
@@ -169,7 +171,7 @@ const PATIENT = {
     'Mejorar con la hidratación.',
   ],
   comidas: [
-    { id:'des', nombre:'Desayuno', kcal:555, p:0, c:0, g:0, grupos:[
+    { id:'des', nombre:'Desayuno', kcal:473, p:26, c:63, g:13, grupos:[
       { label:'Escoge 03 · Carbohidrato', max:3, ops:[
         '20 g de avena',
         '1 rebanada de pan (30 g)',
@@ -195,7 +197,7 @@ const PATIENT = {
       ]},
     ], nota:'<b>Panqueques / waffles / muffins:</b> 60 g avena + 1 plátano + 1 huevo + 50 g quark + 20 g cushuro, esencia de vainilla, canela y sal. Freír con aceite en spray PAM. Acompañar con 2 porciones más de proteína y grasa.<br><b>Overnight oats:</b> 60 g avena + 120 ml leche de almendras + 1 huevo + 150 g quark + 1 cda chía + ½ scoop proteína + 100 g mix de berries.<br>Puedes usar miel de maple sin calorías.<br>🥤 <b>¿Quieres un batido?</b> Revisa la pestaña <b>Especificaciones → Batido · Desayuno</b> para ver la receta con las porciones exactas.' },
 
-    { id:'snkmm', nombre:'Snack MM', kcal:281, p:0, c:0, g:0, grupos:[
+    { id:'snkmm', nombre:'Snack MM', kcal:288, p:21, c:51, g:0, grupos:[
       { label:'Escoge 01 · Fruta', max:1, ops:[
         '1 porción de fruta (ver especificaciones)',
       ]},
@@ -214,7 +216,7 @@ const PATIENT = {
       ]},
     ], nota:'Puedes reemplazar esta comida por una barrita de Fitrex.<br>🥤 <b>¿Quieres un batido?</b> Revisa la pestaña <b>Especificaciones → Batido · Snack</b> para ver la receta con las porciones exactas.' },
 
-    { id:'alm', nombre:'Almuerzo', kcal:515, p:0, c:0, g:0, grupos:[
+    { id:'alm', nombre:'Almuerzo', kcal:490, p:41, c:50, g:14, grupos:[
       { label:'Escoge 03 · Carbohidrato (peso cocido)', max:3, ops:[
         '60 g de arroz blanco',
         '60 g de quinua',
@@ -246,7 +248,7 @@ const PATIENT = {
       ]},
     ], nota:'1 vez a la semana puedes ceviche con camote y choclo. Incluir menestras 2 veces por semana y acompañar con 1 efervescente de Vit C. Si vas a cocinar en la airfryer, pesar el alimento en crudo.' },
 
-    { id:'snkmt', nombre:'Snack MT', kcal:285, p:0, c:0, g:0, grupos:[
+    { id:'snkmt', nombre:'Snack MT', kcal:273, p:21, c:36, g:5, grupos:[
       { label:'Escoge 02 · Carbohidrato', max:2, ops:[
         '20 g de avena',
         '1 rebanada de pan (30 g)',
@@ -274,7 +276,7 @@ const PATIENT = {
       ]},
     ], nota:'Puedes reemplazar esta comida por arroz con leche o mugcake proteico (SIN proteína en polvo).<br>🥤 <b>¿Quieres un batido?</b> Revisa la pestaña <b>Especificaciones → Batido · Snack</b> para ver la receta con las porciones exactas.' },
 
-    { id:'cen', nombre:'Cena', kcal:400, p:0, c:0, g:0, grupos:[
+    { id:'cen', nombre:'Cena', kcal:441, p:33, c:48, g:13, grupos:[
       { label:'Escoge 03 · Carbohidrato (peso cocido)', max:3, ops:[
         '60 g de arroz blanco',
         '90 g de papa, betarraga o camote',
@@ -306,7 +308,7 @@ const PATIENT = {
       ]},
     ], nota:'Puedes reemplazar la cena por arroz con leche o mugcake proteico. Puedes hacer pizzetas con rapiditas cero, 80 g queso mozzarella light y verduras.' },
 
-    { id:'pre', nombre:'Pre Entreno', kcal:430, p:0, c:0, g:0, grupos:[
+    { id:'pre', nombre:'Pre Entreno', kcal:273, p:4, c:62, g:1, grupos:[
       { label:'Escoge 01 · Carbohidrato (40-30 min antes)', max:1, ops:[
         '2 rebanadas de pan',
         '40 g de cereal',
@@ -315,7 +317,7 @@ const PATIENT = {
       { label:'Fruta + miel', max:1, ops:[
         '1 porción de fruta (ver especificaciones) + 1 cda de miel de abeja',
       ]},
-    ], nota:'<b>Solo días de entrenamiento (+430 kcal al día de descanso).</b><br><b>Intra entreno:</b> Opción 1: 1 Gatorade 500 ml + 500 ml agua. Opción 2: 1 litro de agua + 2 naranjas + 1 cda miel de abeja + ¼ cdta de sal.<br><b>Post entreno:</b> 6 g de creatina + ½ scoop de proteína.' },
+    ], nota:'<b>Solo días de entrenamiento (+273 kcal al día de descanso → 2238 kcal).</b><br><b>Intra entreno:</b> Opción 1: 1 Gatorade 500 ml + 500 ml agua. Opción 2: 1 litro de agua + 2 naranjas + 1 cda miel de abeja + ¼ cdta de sal.<br><b>Post entreno:</b> 6 g de creatina + ½ scoop de proteína.' },
   ],
 
   specs: [
@@ -351,7 +353,7 @@ function renderNutr(){var m=PATIENT.macros;var mtagsHtml=(m.p||m.c||m.g)?'<span 
 function buildMeal(meal){var groups=meal.grupos.map(function(g,gi){var opts=g.ops.map(function(op,oi){var key=meal.id+'-'+gi+'-'+oi;var cnt=mealState[key]||0;var sel=cnt>0;var ctrl=g.max>1?'<div class="opt-ctrl"><button class="opt-btn" onclick="event.stopPropagation();adjOpt(this,-1)"'+(cnt<1?' disabled':'')+'>-</button><span class="opt-cnt">'+(cnt||0)+'</span><button class="opt-btn" onclick="event.stopPropagation();adjOpt(this,1)">+</button></div>':'';return '<div class="opt'+(sel?' selected':'')+'" data-key="'+key+'" data-max="'+g.max+'" onclick="toggleOpt(this)"><div class="cb">'+(sel?'✓':'')+'</div><span class="opt-text">'+op+'</span>'+ctrl+'</div>';}).join('');return '<div class="pick"><div class="k">'+g.label+'</div><div class="options">'+opts+'</div></div>';}).join('');var macStr=(meal.kcal!=null&&meal.kcal!==0)?('<b>'+meal.kcal+'</b> kcal'):'';var nota=meal.nota?'<div style="font-size:11.5px;color:var(--faint);font-style:italic;margin-bottom:10px;padding:8px 10px;background:var(--bg2);border-radius:8px;">'+meal.nota+'</div>':'';return '<div class="meal" data-mealid="'+meal.id+'"><div class="top"><span class="nm">'+meal.nombre+'</span>'+(macStr?'<span class="mac">'+macStr+'</span>':'')+'</div><div class="body">'+nota+groups+'</div></div>';}
 function toggleOpt(el){if(!el.dataset.key)return;var key=el.dataset.key;mealState[key]=(mealState[key]||0)>0?0:1;saveMealState(mealState);renderNutr();}
 function adjOpt(btn,delta){var opt=btn.closest('.opt');var key=opt.dataset.key;mealState[key]=Math.max(0,(mealState[key]||0)+delta);saveMealState(mealState);renderNutr();}
-function renderEval(){var a=PATIENT.antro;var fmt=function(v){return v!=null?v:'—';};var s6=a.s6!=null?a.s6:((a.tri!=null&&a.sub!=null&&a.supra!=null&&a.abd!=null&&a.pierna!=null&&a.pant!=null)?+(a.tri+a.sub+a.supra+a.abd+a.pierna+a.pant).toFixed(1):null);var s8=a.s8!=null?a.s8:((s6!=null&&a.bi!=null&&a.cresta!=null)?+(s6+a.bi+a.cresta).toFixed(1):null);var s4=(a.tri!=null&&a.sub!=null&&a.supra!=null&&a.abd!=null)?a.tri+a.sub+a.supra+a.abd:null;var pctG=s4!=null?+(5.783+0.153*s4).toFixed(1):null;var mgKg=pctG!=null?+(a.peso*pctG/100).toFixed(1):null;var mMag=mgKg!=null?+(a.peso-mgKg).toFixed(1):null;var diamHtml=a.diam?'<div class="evgroup" style="margin-top:16px"><div class="gh">Diámetros (cm)</div><div class="row"><span>Húmero</span><span>'+a.diam.humero+'</span></div><div class="row"><span>Biestiloideo</span><span>'+a.diam.biEstiloideo+'</span></div><div class="row"><span>Fémur</span><span>'+a.diam.femur+'</span></div></div>':'';$('tab-eval').innerHTML='<div class="wrap"><section><div class="sec-h"><span class="ix">01</span><h2>Evaluación Nutricional</h2><div class="rule"></div></div><div class="evalwrap"><div class="evgroup"><div class="gh">Antropometría básica</div><div class="row"><span>Fecha</span><span>'+a.fecha+'</span></div><div class="row"><span>Peso</span><span>'+fmt(a.peso)+' kg</span></div><div class="row"><span>Talla</span><span>'+fmt(a.talla)+' cm</span></div><div class="row"><span>IMC</span><span>'+fmt(a.imc)+' kg/m²</span></div></div><div class="evgroup"><div class="gh">Pliegues (mm) · ISAK</div><div class="row"><span>Tricipital</span><span>'+fmt(a.tri)+'</span></div><div class="row"><span>Bicipital</span><span>'+fmt(a.bi)+'</span></div><div class="row"><span>Subescapular</span><span>'+fmt(a.sub)+'</span></div><div class="row"><span>Cresta iliaca</span><span>'+fmt(a.cresta)+'</span></div><div class="row"><span>Supra espinal</span><span>'+fmt(a.supra)+'</span></div><div class="row"><span>Abdominal</span><span>'+fmt(a.abd)+'</span></div><div class="row"><span>Pierna media</span><span>'+fmt(a.pierna)+'</span></div><div class="row"><span>Pantorrilla</span><span>'+fmt(a.pant)+'</span></div><div class="row bold"><span>Sigma 6</span><span>'+(s6!=null?s6+' mm':'—')+'</span></div><div class="row bold"><span>Sigma 8</span><span>'+(s8!=null?s8+' mm':'—')+'</span></div></div><div class="evgroup"><div class="gh">Perímetros (cm)</div><div class="row"><span>Brazo relajado</span><span>'+fmt(a.brazRelaj)+'</span></div><div class="row"><span>Brazo flexionado</span><span>'+fmt(a.brazFlex)+'</span></div><div class="row"><span>Abdominal</span><span>'+fmt(a.abdom)+'</span></div><div class="row"><span>Cadera</span><span>'+fmt(a.cadera)+'</span></div><div class="row"><span>Muslo medio</span><span>'+fmt(a.muslo)+'</span></div><div class="row"><span>Pantorrilla</span><span>'+fmt(a.pantPer)+'</span></div></div><div class="evgroup"><div class="gh">Composición Corporal · Faulkner</div><div class="row"><span>% Grasa</span><span>'+(pctG!=null?pctG+' %':'—')+'</span></div><div class="row"><span>Masa grasa</span><span>'+(mgKg!=null?mgKg+' kg':'—')+'</span></div><div class="row bold"><span>Masa magra</span><span>'+(mMag!=null?mMag+' kg':'—')+'</span></div></div></div>'+diamHtml+'<div class="sec-h" style="margin-top:32px"><span class="ix">02</span><h2>Objetivos</h2><div class="rule"></div></div><div class="card" style="max-width:640px"><ul class="obj">'+PATIENT.objetivos.map(function(o){return '<li>'+o+'</li>';}).join('')+'</ul></div></section></div>';}
+function renderEval(){var a=PATIENT.antro;var fmt=function(v){return v!=null?v:'—';};var s6=a.s6!=null?a.s6:((a.tri!=null&&a.sub!=null&&a.supra!=null&&a.abd!=null&&a.pierna!=null&&a.pant!=null)?+(a.tri+a.sub+a.supra+a.abd+a.pierna+a.pant).toFixed(1):null);var s8=a.s8!=null?a.s8:((s6!=null&&a.bi!=null&&a.cresta!=null)?+(s6+a.bi+a.cresta).toFixed(1):null);var s4=(a.tri!=null&&a.sub!=null&&a.supra!=null&&a.abd!=null)?a.tri+a.sub+a.supra+a.abd:null;var pctG=s4!=null?+(PATIENT.sexo==='f'?(7.9+0.213*s4):(5.783+0.153*s4)).toFixed(1):null;var mgKg=pctG!=null?+(a.peso*pctG/100).toFixed(1):null;var mMag=mgKg!=null?+(a.peso-mgKg).toFixed(1):null;var diamHtml=a.diam?'<div class="evgroup" style="margin-top:16px"><div class="gh">Diámetros (cm)</div><div class="row"><span>Húmero</span><span>'+a.diam.humero+'</span></div><div class="row"><span>Biestiloideo</span><span>'+a.diam.biEstiloideo+'</span></div><div class="row"><span>Fémur</span><span>'+a.diam.femur+'</span></div></div>':'';$('tab-eval').innerHTML='<div class="wrap"><section><div class="sec-h"><span class="ix">01</span><h2>Evaluación Nutricional</h2><div class="rule"></div></div><div class="evalwrap"><div class="evgroup"><div class="gh">Antropometría básica</div><div class="row"><span>Fecha</span><span>'+a.fecha+'</span></div><div class="row"><span>Peso</span><span>'+fmt(a.peso)+' kg</span></div><div class="row"><span>Talla</span><span>'+fmt(a.talla)+' cm</span></div><div class="row"><span>IMC</span><span>'+fmt(a.imc)+' kg/m²</span></div></div><div class="evgroup"><div class="gh">Pliegues (mm) · ISAK</div><div class="row"><span>Tricipital</span><span>'+fmt(a.tri)+'</span></div><div class="row"><span>Bicipital</span><span>'+fmt(a.bi)+'</span></div><div class="row"><span>Subescapular</span><span>'+fmt(a.sub)+'</span></div><div class="row"><span>Cresta iliaca</span><span>'+fmt(a.cresta)+'</span></div><div class="row"><span>Supra espinal</span><span>'+fmt(a.supra)+'</span></div><div class="row"><span>Abdominal</span><span>'+fmt(a.abd)+'</span></div><div class="row"><span>Pierna media</span><span>'+fmt(a.pierna)+'</span></div><div class="row"><span>Pantorrilla</span><span>'+fmt(a.pant)+'</span></div><div class="row bold"><span>Sigma 6</span><span>'+(s6!=null?s6+' mm':'—')+'</span></div><div class="row bold"><span>Sigma 8</span><span>'+(s8!=null?s8+' mm':'—')+'</span></div></div><div class="evgroup"><div class="gh">Perímetros (cm)</div><div class="row"><span>Brazo relajado</span><span>'+fmt(a.brazRelaj)+'</span></div><div class="row"><span>Brazo flexionado</span><span>'+fmt(a.brazFlex)+'</span></div><div class="row"><span>Abdominal</span><span>'+fmt(a.abdom)+'</span></div><div class="row"><span>Cadera</span><span>'+fmt(a.cadera)+'</span></div><div class="row"><span>Muslo medio</span><span>'+fmt(a.muslo)+'</span></div><div class="row"><span>Pantorrilla</span><span>'+fmt(a.pantPer)+'</span></div></div><div class="evgroup"><div class="gh">Composición Corporal · Faulkner</div><div class="row"><span>% Grasa</span><span>'+(pctG!=null?pctG+' %':'—')+'</span></div><div class="row"><span>Masa grasa</span><span>'+(mgKg!=null?mgKg+' kg':'—')+'</span></div><div class="row bold"><span>Masa magra</span><span>'+(mMag!=null?mMag+' kg':'—')+'</span></div></div></div>'+diamHtml+'<div class="sec-h" style="margin-top:32px"><span class="ix">02</span><h2>Objetivos</h2><div class="rule"></div></div><div class="card" style="max-width:640px"><ul class="obj">'+PATIENT.objetivos.map(function(o){return '<li>'+o+'</li>';}).join('')+'</ul></div></section></div>';}
 function renderSpecs(){var specsHtml=PATIENT.specs.map(function(s){return '<div class="spec"><h4>'+s.label+'</h4><p>'+s.desc+'</p></div>';}).join('');var suplHtml='';if(PATIENT.suplementacion&&PATIENT.suplementacion.length){suplHtml='<section style="padding-top:0"><div class="sec-h"><span class="ix">02</span><h2>Suplementación</h2><div class="rule"></div></div><div class="tbl-scroll"><table class="suplem-table"><thead><tr><th>Suplemento</th><th>Dosis</th><th>Frecuencia</th><th>Marca</th></tr></thead><tbody>'+PATIENT.suplementacion.map(function(s){return '<tr><td>'+s.nombre+'</td><td>'+s.dosis+'</td><td>'+(s.frecuencia||'—')+'</td><td>'+(s.marca||'—')+'</td></tr>';}).join('')+'</tbody></table></div></section>';}var guia='<div style="margin-top:32px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;"><div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:6px;">Recurso adicional</div><div style="font-family:\'Libre Franklin\',sans-serif;font-size:16px;font-weight:600;color:var(--ink);">Guia para comer fuera sin salirte del plan</div><div style="font-size:12px;color:var(--muted);margin-top:4px;">10 categorias · 150+ opciones · 25+ restaurantes en Lima</div></div><a href="../guia-restaurante.html" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#000;font-family:\'IBM Plex Mono\',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:10px 20px;border-radius:10px;text-decoration:none;flex-shrink:0;">Ver guia →</a></div>';$('tab-specs').innerHTML='<div class="wrap"><section><div class="sec-h"><span class="ix">01</span><h2>Especificaciones</h2><div class="rule"></div></div><div class="specs">'+specsHtml+'</div>'+guia+'</section>'+suplHtml+'</div>';}
 var ANTRO_KEY=PATIENT.slug+'-antro-v1';
 function getAntroBase(){var a=PATIENT.antro;var s6=a.s6!=null?a.s6:((a.tri!=null&&a.sub!=null&&a.supra!=null&&a.abd!=null&&a.pierna!=null&&a.pant!=null)?+(a.tri+a.sub+a.supra+a.abd+a.pierna+a.pant).toFixed(1):null);var s8=a.s8!=null?a.s8:((s6!=null&&a.bi!=null&&a.cresta!=null)?+(s6+a.bi+a.cresta).toFixed(1):null);return [{fecha:a.fecha,peso:a.peso,tri:a.tri,bi:a.bi,sub:a.sub,cresta:a.cresta,supra:a.supra,abd:a.abd,pierna:a.pierna,pant:a.pant,brazRelaj:a.brazRelaj,brazFlex:a.brazFlex,abdom:a.abdom,cadera:a.cadera,muslo:a.muslo,pantPer:a.pantPer,s6:s6,s8:s8}];}
