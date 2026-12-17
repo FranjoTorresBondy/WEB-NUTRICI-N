@@ -240,7 +240,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
 const PATIENT = {
   slug:     'rocio-burgos',
   nombre:   'Rocío\nBurgos',
-  fecha:    '29.10.2026',
+  fecha:    '17.12.2026',
   sexo:     'f',
   tipoPlan: 'Hipocalórico · Hiperproteico',
   macros:   { kcal: 1540, p: 124, c: 176, g: 42 },
@@ -249,14 +249,14 @@ const PATIENT = {
     { label:'💧 Descanso',      valor:'3.1' },
   ],
   antro: {
-    fecha:'10.11.2026', peso:58.2, talla:159.5, imc:22.9,
-    tri:18, bi:4, sub:18, cresta:12, supra:10, abd:12, pierna:22, pant:12,
-    s6:92.0, s8:108.0,
-    brazRelaj:28.0, brazFlex:29.5, abdom:74.0, cadera:98.0, muslo:65.0, pantPer:34.0,
+    fecha:'17.12.2026', peso:58.5, talla:159.5, imc:23.0,
+    tri:17, bi:8, sub:18, cresta:15, supra:12, abd:15, pierna:21, pant:16,
+    s6:99.0, s8:122.0,
+    brazRelaj:30.0, brazFlex:29.5, abdom:73.0, cadera:98.0, muslo:51.0, pantPer:33.0,
     diam: { humero:6.0, biEstiloideo:5.0, femur:9.2 },
-    // Faulkner (mujer) y Lee con su edad (57 años según su historia clínica).
-    pctGrasa:20.3, fatKg:11.8, pctMusc:38.1, muscKg:22.2, pctOseo:15.6, oseoKg:9.1, imo:2.44, icc:0.76,
-    somato:'4.9 · 4.8 · 1.6',
+    // Faulkner (mujer) y Lee con su edad (57 años según su historia clínica). Hoja sin fecha: se registra con la de carga.
+    pctGrasa:21.1, fatKg:12.3, pctMusc:35.1, muscKg:20.6, pctOseo:15.5, oseoKg:9.1, imo:2.27, icc:0.74,
+    somato:'5.0 · 4.6 · 1.5',
   },
   antroHistorial: [
     // Lee recalculado con 57 años en todas las mediciones (antes se había usado ~28).
@@ -274,6 +274,11 @@ const PATIENT = {
       s6:95.0, s8:112.0,
       brazRelaj:30.0, brazFlex:30.5, abdom:73.0, cadera:98.0, muslo:49.0, pantPer:34.0,
       pctGrasa:20.7, fatKg:12.1, pctMusc:35.4, muscKg:20.7, pctOseo:15.4, oseoKg:9.0, imo:2.30, icc:0.74 },
+    { fecha:'10.11.2026', peso:58.2, talla:159.5, imc:22.9,
+      tri:18, bi:4, sub:18, cresta:12, supra:10, abd:12, pierna:22, pant:12,
+      s6:92.0, s8:108.0,
+      brazRelaj:28.0, brazFlex:29.5, abdom:74.0, cadera:98.0, muslo:65.0, pantPer:34.0,
+      pctGrasa:20.3, fatKg:11.8, pctMusc:38.1, muscKg:22.2, pctOseo:15.6, oseoKg:9.1, imo:2.44, icc:0.76 },
   ],
 
   suplementacion: [
