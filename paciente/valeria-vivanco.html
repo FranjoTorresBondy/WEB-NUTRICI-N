@@ -258,7 +258,7 @@ const PATIENT = {
   fecha:     '17.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   // Recalculado por porciones (el plan 2 del 01.06.26 decía 1720 kcal).
-  macros:    { kcal: 1420, p: 100, c: 183, g: 32 },
+  macros:    { kcal: 1481, p: 100, c: 196, g: 33 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'3.0' },
     { label:'💧 Descanso',      valor:'2.0' },
@@ -358,11 +358,28 @@ const PATIENT = {
       ]},
     ], nota:'Puedes añadir gelatina light.' },
 
-    { id:'mt', nombre:'🥤 Media Tarde', kcal:169, p:12, c:19, g:5, grupos:[
-      { label:'Escoge 01 · Opción', max:1, ops:[
-        'Opción 1 · 100 g de yogurt skyr o Quark del sabor que prefieras + 1 porción de fruta + 1 porción de frutos secos, 10 g de chocolate 70 % cacao o 5 g de mantequilla',
-        'Opción 2 · ½ scoop de proteína en polvo + 1 porción de fruta + 1 porción de frutos secos, 10 g de chocolate 70 % cacao o 5 g de mantequilla',
-        'Opción 3 · 30 g de queso mozzarella light Cuisine & Co, 120 g de queso cottage o 90 g de queso fresco light + 1 rapidita cero, 7 galletas de arroz Costeño, 1 rebanada de pan de masa madre Vital o 1 helado Alaska de hielo + 1 porción de fruta',
+    { id:'mt', nombre:'🥤 Media Tarde', kcal:230, p:12, c:32, g:6, grupos:[
+      { label:'Escoge 01 · Carbohidrato', max:1, ops:[
+        '1 rapidita',
+        '3 unidades de Salmas',
+        '7 galletas de arroz',
+        '1 pan pita (30 g)',
+        '20 g de pop corn',
+        '1 helado Alaska de hielo',
+      ]},
+      { label:'Escoge 01 · Fruta', max:1, ops:[
+        '1 porción de fruta (ver especificaciones)',
+      ]},
+      { label:'Escoge 01 · Grasa', max:1, ops:[
+        '1 porción de frutos secos o semillas (ver especificaciones)',
+        '10 g de chocolate 70 % cacao',
+        '8 aceitunas',
+        '5 g de mantequilla',
+      ]},
+      { label:'Escoge 01 · Proteína', max:1, ops:[
+        '100 g de yogurt Quark',
+        '30 g de queso mozzarella light',
+        '½ scoop de proteína',
       ]},
     ]},
 
