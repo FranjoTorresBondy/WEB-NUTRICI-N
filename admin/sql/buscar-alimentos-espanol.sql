@@ -105,6 +105,11 @@ begin
     where revisar = false and prioridad < 2 and nombre ilike '%' || q || '%'
     order by prioridad, fuente limit 20;
 
+  -- con 1 o 2 letras la base USA es muy lenta (no hay índice): se busca desde 3 letras
+  if length(trim(q)) < 3 then
+    return;
+  end if;
+
   -- 2) Base USA: cada palabra en español se busca en inglés
   palabras := regexp_split_to_array(translate(lower(trim(q)), 'áéíóúü', 'aeiouu'), '[\s-]+');
   foreach p in array palabras loop
@@ -144,7 +149,7 @@ begin
     return query execute format($f$
       select d.* from (
         select distinct on (lower(s.nombre), s.kcal) s.* from (
-          select * from alimentos_db a where a.prioridad = 2 and %s limit 1000
+          select * from alimentos_db a where a.prioridad = 2 and %s limit 500
         ) s
         order by lower(s.nombre), s.kcal
       ) d
