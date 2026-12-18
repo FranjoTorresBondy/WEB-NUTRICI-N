@@ -125,6 +125,11 @@
       '.pmac{font-family:"IBM Plex Mono",monospace;font-size:11.5px;margin-top:5px;color:var(--muted)}',
       '.gcount{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;color:var(--faint);margin-left:4px}',
       '.gcount.full{color:var(--navy)}',
+      '.fsearch-wrap{margin-bottom:12px}',
+      '.fsearch{width:100%;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-family:Inter,sans-serif;font-size:14px;color:var(--ink);outline:none;transition:.2s}',
+      '.fsearch:focus{border-color:var(--navy)}',
+      '.fsearch::placeholder{color:var(--faint)}',
+      '.fchips-hide{display:none}',
       '.opt.cf-block{opacity:.45}',
       '#tab-plan .cf-spacer,#tab-fuera .cf-spacer{height:104px}',
       '.meal-done-btn{width:34px;height:34px;border-radius:50%;background:transparent;border:1.5px solid var(--line);color:var(--faint);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;flex-shrink:0;padding:0;margin-left:10px}',
@@ -345,7 +350,7 @@
   window.cfMealFraction = mealFraction;
 
   /* ── 3) PESTAÑA COMER FUERA ───────────────────────────────────────────── */
-  var st = { mealIds: [], cat: 'Todas', soloEntran: true, qty: {} };
+  var st = { mealIds: [], cat: 'Todas', soloEntran: true, qty: {}, query: '' };
   function fMeals() { return COMIDAS().filter(function (m) { return m.kcal != null; }); }
   function fCats() {
     var seen = {}, out = ['Todas'];
@@ -418,10 +423,15 @@
       return '<button class="fchip' + (st.cat === c ? ' active' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
     }).join('');
 
+    var q = st.query.toLowerCase().trim();
     var opts = [];
     for (var x = 0; x < CAT.length; x++) {
       var o = CAT[x];
-      if (st.cat !== 'Todas' && o.cat !== st.cat) continue;
+      if (q) {
+        if (!((o.dish + ' ' + o.rest + ' ' + (o.qty || '')).toLowerCase().indexOf(q) >= 0)) continue;
+      } else {
+        if (st.cat !== 'Todas' && o.cat !== st.cat) continue;
+      }
       if (st.soloEntran && !(st.qty[x] > 0) && (S + o.kcal > budget + TOL)) continue;
       opts.push({ o: o, i: x });
     }
@@ -463,7 +473,8 @@
       diasHtml +
       '<div class="fmeals">' + mealsHtml + '</div>' +
       '<div class="fbudget">Presupuesto de <b>' + esc(mealLabel) + '</b>: <b>~' + budget + ' kcal</b>' + (selMeals.length > 1 ? ' <span style="color:var(--faint)">(' + selMeals.length + ' comidas juntas)</span>' : '') + '</div>' +
-      '<div class="fchips">' + chipsHtml + '</div>' +
+      '<div class="fsearch-wrap"><input class="fsearch" id="cfSearch" type="search" placeholder="🔍 Buscar plato, restaurante..." value="' + esc(st.query) + '"></div>' +
+      '<div class="fchips' + (q ? ' fchips-hide' : '') + '">' + chipsHtml + '</div>' +
       '<div class="ffilter' + (st.soloEntran ? ' on' : '') + '" id="cfFilter"><div class="fmini"><i></i></div><span>Solo las que entran en lo que te queda</span></div>' +
       '<div class="flist">' + listHtml + '</div><div class="cf-spacer"></div>' +
       '</section></div>' +
@@ -510,6 +521,7 @@
       };
     });
     var f = $id('cfFilter'); if (f) f.onclick = function () { st.soloEntran = !st.soloEntran; renderFuera(); };
+    var fs = $id('cfSearch'); if (fs) fs.oninput = function () { st.query = fs.value; renderFuera(); fs.focus(); };
     var c = $id('cfClear');  if (c) c.onclick = function () { st.qty = {}; renderFuera(); };
     var sv = $id('cfSave');  if (sv) sv.onclick = guardarRegistro;
   }
