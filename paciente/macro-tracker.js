@@ -6,6 +6,7 @@
   let fechaCargada = null;
   let fechaSel = hoy();
   let infoDia = '';
+  let planGuardadoDia = {};  // mealId -> {kcal,p,c,g} del plan ya guardado ese día
   let timers = {};
 
   const esc = t => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -18,6 +19,8 @@
   function suma(lista) {
     return lista.reduce((t, it) => { const m = macrosDe(it); t.kcal += m.kcal; t.p += m.p; t.c += m.c; t.g += m.g; return t; }, { kcal: 0, p: 0, c: 0, g: 0 });
   }
+  // Avisa a la barra del día (comer-fuera.js) que algo cambió.
+  const avisar = () => { try { document.dispatchEvent(new CustomEvent('mt:cambio')); } catch (e) {} };
   const fmt = t => `${Math.round(t.kcal)} kcal · P ${Math.round(t.p)} · C ${Math.round(t.c)} · G ${Math.round(t.g)}`;
 
   function gramosUnidad(it) {
@@ -117,8 +120,9 @@
     const todos = Object.values(items).flat();
     if (dia) {
       dia.hidden = !todos.length;
-      dia.innerHTML = `<b>Total que marcaste ${fechaSel === hoy() ? 'hoy' : 'ese día'}</b><span>${fmt(suma(todos))}</span>`;
+      dia.innerHTML = `<b>Alimentos que buscaste ${fechaSel === hoy() ? 'hoy' : 'ese día'}</b><span>${fmt(suma(todos))}</span>`;
     }
+    avisar();
   }
 
   async function cargarHoy() {
@@ -134,12 +138,14 @@
     const n = Object.values(res).reduce((t, a) => t + (a?.length || 0), 0);
     infoDia = data ? `Ya registraste este día${n ? ` (${n} ${n === 1 ? 'opción' : 'opciones'})` : ''}. Lo que guardes se suma.` : '';
     pintarFecha();
+    planGuardadoDia = data?.datos?.macros?.plan || {};
     const guardados = data?.datos?.macros?.comidas || {};
     Object.entries(guardados).forEach(([mid, lista]) => {
       if (Array.isArray(lista)) items[mid] = lista.concat(items[mid] || []);
     });
     fechaCargada = fecha;
     document.querySelectorAll('.mt-box').forEach(b => pintar(b.dataset.mid));
+    avisar();
   }
 
   function inyectarTotal() {
@@ -165,6 +171,7 @@
     fechaSel = nueva;
     fechaCargada = null;
     infoDia = '';
+    planGuardadoDia = {};
     Object.keys(items).forEach(k => delete items[k]);
     document.querySelectorAll('.mt-box').forEach(b => pintar(b.dataset.mid));
     pintarFecha();
@@ -221,7 +228,29 @@
       const comidas = {};
       Object.entries(items).forEach(([mid, l]) => { if (l.length) comidas[mid] = l; });
       const t = suma(Object.values(comidas).flat());
-      return { comidas, kcal: Math.round(t.kcal), p: +t.p.toFixed(1), c: +t.c.toFixed(1), g: +t.g.toFixed(1) };
+      // Plan: lo ya guardado ese día + lo marcado ahora, comida por comida (se suma).
+      const plan = {};
+      const sumarA = (mid, v) => {
+        if (!v) return;
+        const a = plan[mid] || { kcal: 0, p: 0, c: 0, g: 0 };
+        plan[mid] = { kcal: Math.round(a.kcal + num(v.kcal)), p: +(a.p + num(v.p)).toFixed(1), c: +(a.c + num(v.c)).toFixed(1), g: +(a.g + num(v.g)).toFixed(1) };
+      };
+      Object.entries(planGuardadoDia).forEach(([m, v]) => sumarA(m, v));
+      const marcado = typeof window.cfPlanMarcado === 'function' ? window.cfPlanMarcado() : {};
+      Object.entries(marcado || {}).forEach(([m, v]) => sumarA(m, v));
+      const tp = Object.values(plan).reduce((s, v) => ({ kcal: s.kcal + v.kcal, p: s.p + v.p, c: s.c + v.c, g: s.g + v.g }), { kcal: 0, p: 0, c: 0, g: 0 });
+      return { comidas, kcal: Math.round(t.kcal), p: +t.p.toFixed(1), c: +t.c.toFixed(1), g: +t.g.toFixed(1), plan,
+        dia: { kcal: Math.round(t.kcal + tp.kcal), p: +(t.p + tp.p).toFixed(1), c: +(t.c + tp.c).toFixed(1), g: +(t.g + tp.g).toFixed(1) } };
+    },
+    // Para la barra del día (comer-fuera.js)
+    totalBuscados() { return suma(Object.values(items).flat()); },
+    planGuardado() { return planGuardadoDia; },
+    // paciente.js lo llama cuando "Guardar mi día" salió bien
+    guardado(macros) {
+      if (macros && macros.plan) planGuardadoDia = macros.plan;
+      infoDia = 'Ya registraste este día. Lo que guardes se suma.';
+      pintarFecha();
+      avisar();
     },
   };
 

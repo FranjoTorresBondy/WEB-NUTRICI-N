@@ -881,7 +881,7 @@ async function loadRegistrosPac(){
   document.getElementById('dias-list').innerHTML=regData.map((r,i)=>{
     const d=r.datos||{};const res=d.resumen||{};const total=Object.values(res).reduce((s,a)=>s+(a?.length||0),0);
     const tieneNota=d.notas&&Object.keys(d.notas).length>0;
-    const kc=d.macros&&Object.keys(d.macros.comidas||{}).length?` · ${Math.round(+d.macros.kcal||0)} kcal`:'';
+    const kc=d.macros?.dia?.kcal>0?` · ${Math.round(+d.macros.dia.kcal)} kcal`:d.macros&&Object.keys(d.macros.comidas||{}).length?` · ${Math.round(+d.macros.kcal||0)} kcal`:'';
     return `<div class="dia-row" onclick="verDia(${i})">
       <div class="dia-fecha">${fFecha(r.fecha)}</div>
       <div class="dia-resumen">${total>0?total+' opciones registradas':'Sin selecciones'}${kc}</div>
@@ -895,17 +895,21 @@ function escR(t){return String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;')
 function macrosLinea(m){return `${Math.round(+m.kcal||0)} kcal · P ${Math.round(+m.p||0)} · C ${Math.round(+m.c||0)} · G ${Math.round(+m.g||0)}`;}
 function renderDia(slug,r){
   const d=r.datos||{};const res=d.resumen||{};const notas=d.notas||{};const fotos=d.fotos||{};const mac=d.macros?.comidas||{};
-  const mids=new Set([...Object.keys(res),...Object.keys(notas),...Object.keys(fotos),...Object.keys(mac)]);
+  const plan=d.macros?.plan||{};
+  const mids=new Set([...Object.keys(res),...Object.keys(notas),...Object.keys(fotos),...Object.keys(mac),...Object.keys(plan)]);
   document.getElementById('mdia-title').textContent=fNombre(slug);
   document.getElementById('mdia-sub').textContent=fFecha(r.fecha);
   let html='';
-  if(d.macros&&Object.keys(mac).length)html+=`<div class="nota-block" style="margin-bottom:12px"><b>Total marcado:</b> ${macrosLinea(d.macros)}</div>`;
+  // Registros nuevos traen el total del día (plan marcado + alimentos buscados)
+  if(d.macros?.dia?.kcal>0)html+=`<div class="nota-block" style="margin-bottom:12px"><b>Total del día:</b> ${macrosLinea(d.macros.dia)}</div>`;
+  else if(d.macros&&Object.keys(mac).length)html+=`<div class="nota-block" style="margin-bottom:12px"><b>Total marcado:</b> ${macrosLinea(d.macros)}</div>`;
   if(!mids.size){html='<div style="color:var(--faint);font-size:13px;font-style:italic">Sin datos registrados</div>';}
   else mids.forEach(mid=>{
     const label=COMIDA_LABELS[mid]||mid;const textos=res[mid]||[];const nota=notas[mid];
     const foto=[].concat(fotos[mid]||[]);const ali=Array.isArray(mac[mid])?mac[mid]:[];
     html+=`<div class="meal-block"><div class="meal-block-head">${escR(label)}${textos.length?` <span class="chip ok">✓ ${textos.length}</span>`:''}</div><div class="meal-block-body">`;
     if(textos.length)html+=`<ul class="sel-list">${textos.map(t=>`<li>${escR(t)}</li>`).join('')}</ul>`;
+    if(plan[mid])html+=`<div style="font-size:13px;color:var(--muted);margin-bottom:6px">Del plan: ${macrosLinea(plan[mid])}</div>`;
     if(ali.length){
       const t={kcal:0,p:0,c:0,g:0};
       html+=`<ul class="sel-list">${ali.map(it=>{const k=(+it.gramos||0)/100;t.kcal+=(+it.kcal_100||0)*k;t.p+=(+it.prot_100||0)*k;t.c+=(+it.carbs_100||0)*k;t.g+=(+it.fat_100||0)*k;
@@ -1406,7 +1410,7 @@ async function cargarDiarios(){
   document.getElementById('diarios-body').innerHTML=diariosData.map((r,i)=>{
     const d=r.datos||{};const res=d.resumen||{};const total=Object.values(res).reduce((s,a)=>s+(a?.length||0),0);
     const tieneNota=d.notas&&Object.keys(d.notas).length>0;
-    const kc=d.macros&&Object.keys(d.macros.comidas||{}).length?` · ${Math.round(+d.macros.kcal||0)} kcal`:'';
+    const kc=d.macros?.dia?.kcal>0?` · ${Math.round(+d.macros.dia.kcal)} kcal`:d.macros&&Object.keys(d.macros.comidas||{}).length?` · ${Math.round(+d.macros.kcal||0)} kcal`:'';
     return `<div style="display:grid;grid-template-columns:120px 1fr 1fr 70px 100px;padding:10px 18px;border-bottom:1px solid var(--line);align-items:center;cursor:pointer;transition:background .12s" onmouseover="this.style.background='var(--gold-pale)'" onmouseout="this.style.background=''" onclick="abrirModalDia(diariosData[${i}])">
       <div style="font-family:var(--font);font-size:13px;color:var(--muted)">${fFecha(r.fecha)}</div>
       <div style="font-weight:600;font-size:13px">${fNombre(r.paciente)}</div>

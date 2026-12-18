@@ -187,6 +187,8 @@ async function guardarDia() {
         const txt = opt.querySelector('.opt-text');
         if (txt) textos.push(txt.textContent.trim().replace(/\s+/g, ' '));
       });
+      // Marcada completa con el botón ✓ (comer-fuera.js), sin opciones sueltas
+      if (!textos.length && mealEl.dataset.mealDone === '1') textos.push('✓ Comida completa');
       if (textos.length) resumen[mid] = textos;
     });
     if (Object.keys(resumen).length) datos.resumen = resumen;
@@ -239,6 +241,10 @@ async function guardarDia() {
         const previas = [].concat((ant.fotos || {})[mid] || []);
         datos.fotos[mid] = previas.concat(datos.fotos[mid].filter(u => !previas.includes(u)));
       });
+      // Opciones: se suman a las ya guardadas en esa comida (igual que sus kcal en macros.plan)
+      Object.keys(datos.resumen || {}).forEach(mid => {
+        datos.resumen[mid] = [].concat((ant.resumen || {})[mid] || [], datos.resumen[mid]);
+      });
       ['resumen', 'notas', 'fotos'].forEach(k => {
         const unido = { ...(ant[k] || {}), ...(datos[k] || {}) };
         if (Object.keys(unido).length) datos[k] = unido;
@@ -251,6 +257,9 @@ async function guardarDia() {
 
     if (error) throw error;
     showToast(fecha === ((typeof window._fechaRegistro === 'function') ? new Date().toLocaleDateString('en-CA') : _todayStr()) ? '✅ Registro del día guardado' : `✅ Registro del ${fecha.split('-').reverse().join('/')} guardado`, 'success');
+
+    // Lo guardado sigue contando en la barra del día aunque se limpien las opciones
+    if (window.macroTracker && typeof window.macroTracker.guardado === 'function') window.macroTracker.guardado(datos.macros);
 
     // Limpiar selecciones: borrar de localStorage y resetear mealState en memoria
     const mealKeyStr = typeof MEAL_KEY === 'function' ? MEAL_KEY() : `${slug}-meals-v1`;
@@ -278,6 +287,7 @@ async function guardarDia() {
 
     // Re-renderizar el plan con estado limpio
     if (typeof renderNutr === 'function') renderNutr();
+    if (typeof window.cfLimpiarDia === 'function') window.cfLimpiarDia();
   } catch (e) {
     console.error(e);
     showToast(e?.message === 'macros-sin-cargar' ? 'Aún cargando tu día. Espera unos segundos e intenta de nuevo.' : 'Error al guardar. Intenta de nuevo.', 'error');

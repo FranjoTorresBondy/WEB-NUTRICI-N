@@ -79,9 +79,11 @@
       return;
     }
     var m = r.m, t = r.t, dia = fechaRegistro();
-    var faltan = Math.max(0, m.kcal - t.kcal);
+    // Mismo margen que la barra de abajo (comer-fuera.js): ±50 kcal es "completo".
+    var faltan = Math.max(0, m.kcal - t.kcal), sobra = Math.max(0, t.kcal - m.kcal);
     var pie = t.kcal <= 0 ? 'Marca lo que comes y aquí se va sumando.'
-      : faltan > 0 ? 'Te faltan <b>' + faltan + ' kcal</b> por marcar' + (dia.esHoy ? ' hoy.' : '.')
+      : sobra > 50 ? 'Te pasaste <b>' + sobra + ' kcal</b>' + (dia.esHoy ? ' hoy.' : '.')
+      : faltan > 50 ? 'Te faltan <b>' + faltan + ' kcal</b> por marcar' + (dia.esHoy ? ' hoy.' : '.')
       : '<b>Completaste tu día.</b>';
     function fila(nombre, v, meta) {
       var w = meta ? Math.min(100, Math.round(v / meta * 100)) : 0;

@@ -210,54 +210,35 @@
   }
 
   /* ── 2) BARRA DE PROGRESO DEL DÍA ─────────────────────────────────────── */
-  // Peso calórico aproximado de una porción según el tipo de grupo. No se usa
-  // como valor absoluto: solo fija la proporción entre grupos, y luego todo se
-  // escala a las kcal declaradas de la comida. Sin esto, marcar la proteína
-  // (150 g de pollo) pesaba lo mismo que marcar las verduras.
-  var PESO_PORCION = [
-    { re: /carbohidrato|carbo\b/i,  w: 78  },
-    { re: /prote[ií]na/i,           w: 165 },
-    { re: /frutos secos|semillas/i, w: 45  },
-    { re: /grasa/i,                 w: 50  },
-    { re: /fruta|berries/i,         w: 60  },
-    { re: /verdura|ensalada/i,      w: 35  },
-    { re: /l[áa]cteo|yogurt|leche/i, w: 90 },
+  // Cada porción marcada suma según su grupo, con las equivalencias del plan
+  // (carbohidrato 15 g C + 2 g P · fruta 15 g C · grasa 5 g G · verduras
+  // 5 g C + 2 g P · proteína ≈ 22 g P). Después cada macro se ajusta para que
+  // la comida completa marcada dé exactamente las kcal y macros del plan.
+  // Así marcar la proteína suma sobre todo proteína, y el carbohidrato sobre
+  // todo carbohidratos. Si una etiqueta nombra varios grupos, se suman.
+  var PERFIL = [
+    { re: /frutos secos|semillas/i,  p: 2,   c: 2,  g: 5   },
+    { re: /l[áa]cteo|yogurt|leche/i, p: 7,   c: 10, g: 3   },
+    { re: /carbohidrato|carbo\b/i,   p: 2,   c: 15, g: 0.5 },
+    { re: /prote[ií]na/i,            p: 22,  c: 1,  g: 5   },
+    { re: /grasa/i,                  p: 0.5, c: 1,  g: 5   },
+    { re: /verdura|ensalada/i,       p: 2,   c: 5,  g: 0.2 },
+    { re: /fruta|berries|dulce/i,    p: 0.5, c: 15, g: 0.2 },
   ];
-  function pesoPorcion(label) {
-    for (var i = 0; i < PESO_PORCION.length; i++) if (PESO_PORCION[i].re.test(label)) return PESO_PORCION[i].w;
-    return 80;
-  }
-  function etiquetaGrupo(pick) {
-    var k = pick.querySelector('.k');
-    return k ? k.textContent : '';
-  }
-
-  // Peso aproximado en kcal de una porción de cada grupo. Sirve para repartir
-  // las kcal de la comida entre sus grupos: una porción de proteína pesa mucho
-  // más que una de verduras, así que marcarlas no puede valer lo mismo.
-  // El orden importa: las etiquetas más específicas van primero.
-  var PESO_PORCION = [
-    { re: /frutos secos|semillas/i,  w: 45 },
-    { re: /l[áa]cteo|yogurt|leche/i, w: 90 },
-    { re: /carbohidrato|carbo\b/i,   w: 80 },
-    { re: /prote[ií]na/i,            w: 165 },
-    { re: /grasa/i,                  w: 50 },
-    { re: /verdura|ensalada/i,       w: 35 },
-    { re: /fruta|berries|dulce/i,    w: 60 },
-  ];
-  function pesoPorcion(label) {
-    for (var i = 0; i < PESO_PORCION.length; i++) {
-      if (PESO_PORCION[i].re.test(label)) return PESO_PORCION[i].w;
+  var PERFIL_OTRO = { p: 6, c: 10, g: 3 };   // grupo sin tipo (p. ej. "Opción")
+  function perfilDe(label) {
+    var out = { p: 0, c: 0, g: 0 }, hay = false;
+    for (var i = 0; i < PERFIL.length; i++) {
+      if (!PERFIL[i].re.test(label)) continue;
+      out.p += PERFIL[i].p; out.c += PERFIL[i].c; out.g += PERFIL[i].g; hay = true;
     }
-    return 60;
+    return hay ? out : PERFIL_OTRO;
   }
 
-  // Qué fracción de la comida lleva marcada. Devuelve null cuando la comida no
-  // tiene grupos elegibles (p. ej. un pre entreno de un solo item con max:0),
-  // y en ese caso se decide solo con el botón de comida consumida.
-  function mealFraction(mealEl) {
-    var picks = mealEl.querySelectorAll('.pick');
-    var totW = 0, gotW = 0;
+  // Grupos de una comida tal como están en pantalla: tipo, porciones máximas
+  // y porciones marcadas. Lee el DOM, así sirve para todas las variantes.
+  function gruposDe(mealEl) {
+    var picks = mealEl.querySelectorAll('.pick'), out = [];
     for (var i = 0; i < picks.length; i++) {
       var kEl = picks[i].querySelector('.k');
       if (!kEl) continue;
@@ -282,36 +263,86 @@
         }
       }
       if (!max) continue;
-      var w = pesoPorcion(kEl.textContent.replace(/\d+\s*\/\s*\d+/, ''));
-      totW += max * w;
-      gotW += Math.min(cnt, max) * w;
+      out.push({ perfil: perfilDe(kEl.textContent.replace(/\d+\s*\/\s*\d+/, '')), max: max, cnt: Math.min(cnt, max) });
     }
-    if (totW === 0) return null;
-    return gotW / totW;
+    return out;
   }
 
+  // kcal y macros de lo marcado en una comida. El botón de "comida
+  // consumida" cuenta la comida completa.
+  function comidaMarcada(mealEl, data) {
+    var t = { kcal: 0, p: 0, c: 0, g: 0 };
+    if (!data || data.kcal == null) return t;
+    if (mealEl.dataset.mealDone === '1') return { kcal: data.kcal, p: data.p || 0, c: data.c || 0, g: data.g || 0 };
+    var gs = gruposDe(mealEl);
+    if (!gs.length) return t;
+    var R = { p: 0, c: 0, g: 0 }, M = { p: 0, c: 0, g: 0 };
+    for (var i = 0; i < gs.length; i++) {
+      R.p += gs[i].max * gs[i].perfil.p; M.p += gs[i].cnt * gs[i].perfil.p;
+      R.c += gs[i].max * gs[i].perfil.c; M.c += gs[i].cnt * gs[i].perfil.c;
+      R.g += gs[i].max * gs[i].perfil.g; M.g += gs[i].cnt * gs[i].perfil.g;
+    }
+    var kPlan = 4 * (data.p || 0) + 4 * (data.c || 0) + 9 * (data.g || 0);
+    if (data.p == null || data.c == null || data.g == null || !kPlan) {
+      // Solo hay kcal: se reparten según el peso calórico de cada grupo.
+      var kR = 4 * R.p + 4 * R.c + 9 * R.g, kM = 4 * M.p + 4 * M.c + 9 * M.g;
+      t.kcal = kR ? data.kcal * kM / kR : 0;
+      return t;
+    }
+    t.p = R.p ? data.p * M.p / R.p : 0;
+    t.c = R.c ? data.c * M.c / R.c : 0;
+    t.g = R.g ? data.g * M.g / R.g : 0;
+    t.kcal = (4 * t.p + 4 * t.c + 9 * t.g) * data.kcal / kPlan;
+    return t;
+  }
+
+  // Lo marcado ahora en el plan (aún sin guardar), comida por comida.
+  function marcasActuales() {
+    var porComida = {}, total = { kcal: 0, p: 0, c: 0, g: 0 };
+    function sumar(id, t) {
+      if (!(t.kcal > 0)) return;
+      porComida[id] = { kcal: Math.round(t.kcal), p: +t.p.toFixed(1), c: +t.c.toFixed(1), g: +t.g.toFixed(1) };
+      total.kcal += t.kcal; total.p += t.p; total.c += t.c; total.g += t.g;
+    }
+    var meals = document.querySelectorAll('#tab-plan .meal[data-mealid]');
+    var cs = COMIDAS();
+    for (var i = 0; i < meals.length; i++) {
+      var mid = meals[i].getAttribute('data-mealid'), data = null;
+      for (var d = 0; d < cs.length; d++) if (cs[d].id === mid) data = cs[d];
+      sumar(mid, comidaMarcada(meals[i], data));
+    }
+    var pre = { kcal: 0, p: 0, c: 0, g: 0 };
+    preTotals(pre);
+    sumar('pre-entreno', pre);
+    return { porComida: porComida, total: total };
+  }
+
+  // Avance del día = lo marcado ahora + lo del plan ya guardado ese día +
+  // los alimentos buscados (macro-tracker.js, que guarda y carga el día).
   function progressTotals() {
     var out = { kcal: 0, p: 0, c: 0, g: 0 };
-    var meals = document.querySelectorAll('#tab-plan .meal[data-mealid]');
-    for (var i = 0; i < meals.length; i++) {
-      var mid = meals[i].getAttribute('data-mealid');
-      var data = null;
-      var _cs = COMIDAS();
-      for (var d = 0; d < _cs.length; d++) if (_cs[d].id === mid) data = _cs[d];
-      if (!data || data.kcal == null) continue;
-      // El botón de "comida consumida" cuenta la comida completa; si no, se
-      // suma la parte proporcional de lo que lleve marcado.
-      var f = meals[i].dataset.mealDone === '1' ? 1 : (mealFraction(meals[i]) || 0);
-      if (f <= 0) continue;
-      out.kcal += data.kcal * f;
-      out.p += (data.p || 0) * f;
-      out.c += (data.c || 0) * f;
-      out.g += (data.g || 0) * f;
+    function sumar(t) {
+      if (!t) return;
+      out.kcal += +t.kcal || 0; out.p += +t.p || 0; out.c += +t.c || 0; out.g += +t.g || 0;
     }
-    preTotals(out);
+    sumar(marcasActuales().total);
+    var mt = window.macroTracker;
+    if (mt && typeof mt.totalBuscados === 'function') sumar(mt.totalBuscados());
+    if (mt && typeof mt.planGuardado === 'function') {
+      var pg = mt.planGuardado() || {};
+      for (var k in pg) sumar(pg[k]);
+    }
     out.kcal = Math.round(out.kcal); out.p = Math.round(out.p);
     out.c = Math.round(out.c); out.g = Math.round(out.g);
     return out;
+  }
+
+  // Fracción marcada de una comida (para quien la necesite fuera de aquí).
+  function mealFraction(mealEl) {
+    var mid = mealEl.getAttribute('data-mealid'), cs = COMIDAS(), data = null;
+    for (var d = 0; d < cs.length; d++) if (cs[d].id === mid) data = cs[d];
+    if (!data || !data.kcal || !gruposDe(mealEl).length) return null;
+    return comidaMarcada(mealEl, data).kcal / data.kcal;
   }
 
   function renderProgress() {
@@ -320,8 +351,12 @@
       var sp = document.createElement('div'); sp.className = 'cf-spacer'; panel.appendChild(sp);
     }
     var m = MACROS(), t = progressTotals();
-    var rest = Math.max(0, m.kcal - t.kcal), done = rest === 0 && t.kcal > 0;
+    var diff = m.kcal - t.kcal;
+    var rest = Math.max(0, diff), over = Math.max(0, -diff);
+    var done = t.kcal > 0 && Math.abs(diff) <= TOL;
+    var stCls = done ? 'ok' : over > 0 ? 'over' : 'low';
     var stTxt = done ? '¡Completaste tu día! 🎯'
+      : over > 0 ? 'Te pasaste ' + over + ' kcal.'
       : t.kcal > 0 ? 'Te faltan ' + rest + ' kcal por marcar.'
       : 'Marca tus opciones y ve sumando.';
     var bar = $id('cfProgress');
@@ -338,8 +373,9 @@
       '<div class="fcin"><div class="fcleft">' +
         '<div class="fck">' + t.kcal + ' <small>/ ' + m.kcal + ' kcal</small></div>' +
         macroRow +
-        '<div class="fcst ' + (done ? 'ok' : 'low') + '">' + stTxt + '</div>' +
-      '</div><div class="fcdiff"><div class="fcn">' + rest + '</div><div class="fcl">restantes</div></div></div>';
+        '<div class="fcst ' + stCls + '">' + stTxt + '</div>' +
+      '</div><div class="fcdiff"><div class="fcn">' + (over > 0 ? over : rest) + '</div><div class="fcl">' +
+        (over > 0 ? 'de más' : 'restantes') + '</div></div></div>';
     if (bar._html !== html) { bar._html = html; bar.innerHTML = html; }
     // Aviso para el encabezado del paciente (paciente-ui.js), que muestra el mismo avance.
     try { document.dispatchEvent(new CustomEvent('cf:progreso')); } catch (e) {}
@@ -348,6 +384,8 @@
   // El encabezado del paciente (paciente-ui.js) lee de aquí el avance del día.
   window.cfResumenDia = function () { return { m: MACROS(), t: progressTotals() }; };
   window.cfMealFraction = mealFraction;
+  // Para "Guardar mi día" (paciente.js): lo marcado en el plan, por comida.
+  window.cfPlanMarcado = function () { return marcasActuales().porComida; };
 
   /* ── 3) PESTAÑA COMER FUERA ───────────────────────────────────────────── */
   var st = { mealIds: [], cat: 'Todas', soloEntran: true, qty: {}, query: '' };
@@ -615,6 +653,15 @@
 
   /* ── Arranque ─────────────────────────────────────────────────────────── */
   function redecorate() { try { decorateGroups(); injectMealDones(); renderProgress(); } catch (e) {} }
+
+  // Tras "Guardar mi día" (paciente.js): lo guardado ya cuenta desde el
+  // registro del día, así que se desmarcan las comidas marcadas completas.
+  window.cfLimpiarDia = function () {
+    try { localStorage.removeItem(mealDoneKey()); } catch (e) {}
+    redecorate();
+  };
+  // El buscador de alimentos avisa cuando cambia algo.
+  document.addEventListener('mt:cambio', function () { try { renderProgress(); } catch (e) {} });
 
   function boot() {
     injectCSS();
