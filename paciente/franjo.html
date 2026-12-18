@@ -865,30 +865,13 @@ function renderNutr() {
   const hydroHtml = `<div class="sec-h" style="margin-top:32px"><span class="ix">02</span><h2>Hidratación</h2><div class="rule"></div></div>
     <div class="hydro">${PATIENT.hidratacion.map(h=>`<div class="hcard"><div class="l">${h.label}</div><div class="b">${h.valor} L</div></div>`).join('')}</div>`;
 
-  // ── barra de progreso del día (fija abajo) ──
-  const t = planTotals();
-  const rest = Math.max(0, m.kcal - t.kcal);
-  const done = rest === 0;
-  const stCls = done ? 'ok' : 'low';
-  const stTxt = done ? '¡Completaste tu día! 🎯'
-    : t.kcal > 0 ? `Te faltan ${rest} kcal por marcar.`
-    : 'Marca tus opciones y ve sumando.';
-  const barHtml = `<div class="fcart"><div class="fcin">
-    <div class="fcleft">
-      <div class="fck">${t.kcal} <small>/ ${m.kcal} kcal</small></div>
-      <div class="pmac">P <b style="color:var(--green)">${t.p}</b>/${m.p}g &nbsp;·&nbsp; C <b style="color:var(--cyan)">${t.c}</b>/${m.c}g &nbsp;·&nbsp; G <b style="color:var(--amber)">${t.g}</b>/${m.g}g</div>
-      <div class="fcst ${stCls}">${stTxt}</div>
-    </div>
-    <div class="fcdiff"><div class="fcn">${rest}</div><div class="fcl">restantes</div></div>
-  </div></div>`;
-
+  // La barra "lo que llevas hoy" la pone comer-fuera.js, igual que en todas las páginas.
   $('tab-plan').innerHTML = `<div class="wrap"><section>
-    <div class="sec-h"><span class="ix">01</span><h2>Plan alimentario diario</h2><div class="rule"></div></div>
+    <div class="sec-h"><span class="ix">01</span><h2>Plan alimentario</h2><div class="rule"></div></div>
     ${macrosHtml}
     <div class="meals">${mealsHtml}</div>
     ${hydroHtml}
-    <div style="height:104px"></div>
-  </section></div>${barHtml}`;
+  </section></div>`;
 
   restoreMealUI();
 }
@@ -1534,6 +1517,7 @@ init();
 <script src="paciente.js"></script>
 <script src="macro-tracker.js"></script>
 <script>(function(){function _inj(){document.querySelectorAll('.meal[data-mealid]').forEach(function(el){if(typeof injectMealLog==='function')injectMealLog(el);});if(typeof injectGuardarBtn==='function')document.querySelectorAll('.meals').forEach(injectGuardarBtn);}  _inj();setTimeout(_inj,300);setTimeout(_inj,800);})();</script>
+<script src="comer-fuera.js"></script>
 <script src="recetario-data.js"></script>
 <script src="recetario-plan.js"></script>
 <script src="plan-pdf.js"></script>
