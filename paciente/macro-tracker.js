@@ -81,14 +81,14 @@
     const lista = items[mid] || [];
     cont.innerHTML = lista.map((it, i) => `
       <div class="mt-item">
-        <span class="mt-name">${esc(it.nombre)}</span>
+        <span class="mt-name">${esc(it.nombre)}${it.tipo === 'fuera' ? ' <small class="mt-tag">comer fuera</small>' : ''}</span>
         <input type="number" min="0" step="any" value="${it.cantidad ?? it.gramos}" aria-label="Cantidad" data-i="${i}">
-        <select aria-label="Unidad" data-i="${i}">
+        ${it.tipo === 'fuera' ? `<span class="mt-uni">${num(it.cantidad) === 1 ? 'porción' : 'porciones'}</span>` : `<select aria-label="Unidad" data-i="${i}">
           <option value="g">${it.base || 'g'}</option>
           <option value="porcion" ${it.unidad === 'porcion' ? 'selected' : ''}>100 ${it.base || 'g'}</option>
           ${it.porcion_g ? `<option value="etiqueta" ${it.unidad === 'etiqueta' ? 'selected' : ''}>porción etiqueta (${it.porcion_g} ${it.base || 'g'})</option>` : ''}
           ${it.paquete_g ? `<option value="paquete" ${it.unidad === 'paquete' ? 'selected' : ''}>paquete (${it.paquete_g} g)</option>` : ''}
-        </select>
+        </select>`}
         <span class="mt-kcal" id="mt-k-${mid}-${i}">${Math.round(macrosDe(it).kcal)} kcal</span>
         <button type="button" class="mt-del" aria-label="Quitar" data-i="${i}">×</button>
       </div>`).join('');
@@ -245,6 +245,43 @@
     // Para la barra del día (comer-fuera.js)
     totalBuscados() { return suma(Object.values(items).flat()); },
     planGuardado() { return planGuardadoDia; },
+    // Comer Fuera (comer-fuera.js): suma los platos a esa comida y los deja
+    // guardados en el registro del día, sin tocar lo demás del registro.
+    async agregarFuera(mid, platos) {
+      const nuevos = (platos || []).filter(pl => pl && num(pl.qty) > 0).map(pl => ({
+        tipo: 'fuera', nombre: pl.dish + (pl.rest ? ' · ' + pl.rest : ''), unidad: 'porcion', base: 'g',
+        cantidad: num(pl.qty), gramos: num(pl.qty) * 100,
+        kcal_100: num(pl.kcal), prot_100: num(pl.p), carbs_100: num(pl.c), fat_100: num(pl.g) }));
+      if (!mid || !nuevos.length) return false;
+      await supabaseReady;
+      const slug = (typeof PATIENT !== 'undefined') ? PATIENT.slug : null;
+      if (!slug) return false;
+      const fecha = fechaSel;
+      const { data: previo, error } = await _supabase.rpc('leer_registro', { p_slug: slug, p_fecha: fecha });
+      if (error) throw error;
+      const datos = previo || {};
+      const mac = datos.macros || {};
+      const comidas = { ...(mac.comidas || {}) };
+      comidas[mid] = [].concat(comidas[mid] || [], nuevos);
+      const t = suma(Object.values(comidas).flat());
+      const plan = mac.plan || {};
+      const tp = Object.values(plan).reduce((s, v) => ({ kcal: s.kcal + num(v.kcal), p: s.p + num(v.p), c: s.c + num(v.c), g: s.g + num(v.g) }), { kcal: 0, p: 0, c: 0, g: 0 });
+      datos.macros = { ...mac, comidas, kcal: Math.round(t.kcal), p: +t.p.toFixed(1), c: +t.c.toFixed(1), g: +t.g.toFixed(1), plan,
+        dia: { kcal: Math.round(t.kcal + tp.kcal), p: +(t.p + tp.p).toFixed(1), c: +(t.c + tp.c).toFixed(1), g: +(t.g + tp.g).toFixed(1) } };
+      const { error: e2 } = await _supabase.rpc('guardar_registro', { p_slug: slug, p_fecha: fecha, p_datos: datos });
+      if (e2) throw e2;
+      if (fecha !== fechaSel) return true;          // cambió de día mientras guardaba
+      if (fechaCargada === fecha) {
+        items[mid] = (items[mid] || []).concat(nuevos);
+        if (!infoDia) infoDia = 'Ya registraste este día. Lo que guardes se suma.';
+        pintarFecha();
+        pintar(mid);
+        totales(mid);
+      } else {
+        cargarHoy();                                 // al cargar el día ya vienen incluidos
+      }
+      return true;
+    },
     // paciente.js lo llama cuando "Guardar mi día" salió bien
     guardado(macros) {
       if (macros && macros.plan) planGuardadoDia = macros.plan;
@@ -271,6 +308,8 @@
   .mt-item input{width:64px;padding:5px;border-radius:6px;border:1px solid var(--line,#333);background:transparent;color:inherit;text-align:center}
   .mt-item select{padding:5px;border-radius:6px;border:1px solid var(--line,#333);background:var(--panel,#151515);color:inherit;font-size:12px}
   .mt-kcal{min-width:58px;text-align:right;color:var(--amber,#C4973A);font-weight:600;font-size:12px}
+  .mt-uni{font-size:12px;color:var(--muted,#888)}
+  .mt-tag{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#888)}
   .mt-del{background:none;border:0;color:var(--muted,#888);font-size:18px;cursor:pointer;padding:0 4px}
   .mt-dia{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px;margin-bottom:10px;border:1px solid var(--amber,#C4973A);border-radius:10px;font-size:13px}
   .mt-fecha{border:1px solid var(--line,#333);border-radius:12px;padding:12px 14px;margin:0 0 14px}

@@ -913,7 +913,8 @@ function renderDia(slug,r){
     if(ali.length){
       const t={kcal:0,p:0,c:0,g:0};
       html+=`<ul class="sel-list">${ali.map(it=>{const k=(+it.gramos||0)/100;t.kcal+=(+it.kcal_100||0)*k;t.p+=(+it.prot_100||0)*k;t.c+=(+it.carbs_100||0)*k;t.g+=(+it.fat_100||0)*k;
-        return `<li>${escR(it.nombre)} — ${+it.gramos||0} g · ${Math.round((+it.kcal_100||0)*k)} kcal</li>`;}).join('')}</ul>
+        const cant=it.tipo==='fuera'?`${+it.cantidad||0} ${(+it.cantidad||0)===1?'porción':'porciones'} (comer fuera)`:`${+it.gramos||0} g`;
+        return `<li>${escR(it.nombre)} — ${cant} · ${Math.round((+it.kcal_100||0)*k)} kcal</li>`;}).join('')}</ul>
         <div style="font-size:13px;color:var(--muted);margin-bottom:6px">${macrosLinea(t)}</div>`;
     }
     if(nota)html+=`<div class="nota-block">${escR(nota)}</div>`;

@@ -571,7 +571,7 @@
     var kcalTotal = 0, protTotal = 0;
     for (var k in st.qty) {
       if (!st.qty[k] || !CAT[k]) continue;
-      items.push({ dish: CAT[k].dish, rest: CAT[k].rest, qty: st.qty[k], kcal: CAT[k].kcal, p: CAT[k].p });
+      items.push({ dish: CAT[k].dish, rest: CAT[k].rest, qty: st.qty[k], kcal: CAT[k].kcal, p: CAT[k].p, c: CAT[k].c, g: CAT[k].g });
       kcalTotal += CAT[k].kcal * st.qty[k];
       protTotal += CAT[k].p * st.qty[k];
     }
@@ -583,33 +583,51 @@
     btn.disabled = true;
     btn.textContent = 'Guardando…';
 
-    fetch(SB_URL + '/rest/v1/registros_fuera', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': SB_ANON,
-        'Authorization': 'Bearer ' + SB_ANON,
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify({
-        paciente: SLUG,
-        comidas: comidas,
-        items: items,
-        kcal_total: Math.round(kcalTotal),
-        proteina_total: Math.round(protTotal)
-      })
-    }).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      btn.textContent = '¡Guardado ✓';
+    // Historial de Comer Fuera para el admin (registros_fuera)
+    function historial() {
+      return fetch(SB_URL + '/rest/v1/registros_fuera', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SB_ANON,
+          'Authorization': 'Bearer ' + SB_ANON,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          paciente: SLUG,
+          comidas: comidas,
+          items: items,
+          kcal_total: Math.round(kcalTotal),
+          proteina_total: Math.round(protTotal)
+        })
+      }).then(function (r) { if (!r.ok) throw new Error(r.status); });
+    }
+    function listo(txt) {
+      btn.textContent = txt;
       btn.classList.add('saved');
       setTimeout(function () {
         st.qty = {};
         renderFuera();
       }, 1800);
-    }).catch(function () {
+    }
+    function fallo() {
       btn.disabled = false;
       btn.textContent = 'Error — reintentar';
-    });
+    }
+
+    // Primero se suma al registro del día (macro-tracker.js), en la primera
+    // comida elegida; así cuenta en la barra del día y en "Tu día". Si eso
+    // salió, el historial va aparte y no se reintenta (no duplicar el día).
+    var mt = window.macroTracker;
+    if (mt && typeof mt.agregarFuera === 'function' && st.mealIds.length) {
+      mt.agregarFuera(st.mealIds[0], items).then(function (ok) {
+        if (!ok) throw new Error('sin-dia');
+        historial().catch(function () {});
+        listo('¡Sumado a tu día ✓');
+      }).catch(fallo);
+    } else {
+      historial().then(function () { listo('¡Guardado ✓'); }).catch(fallo);
+    }
   }
 
   /* ── Toggle "comida marcada" ──────────────────────────────────────────── */
