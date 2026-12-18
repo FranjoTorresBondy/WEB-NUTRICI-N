@@ -226,71 +226,6 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
   h1{font-size:clamp(32px,10vw,56px)}
   .tab{padding:12px 10px;font-size:11px}
 }
-/* ── COMER FUERA ── */
-.fsearch-wrap{margin-bottom:12px}
-.fsearch{width:100%;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-family:'Inter';font-size:14px;color:var(--ink);outline:none;transition:.2s}
-.fsearch:focus{border-color:var(--navy)}
-.fsearch::placeholder{color:var(--faint)}
-.fchips-hide{display:none}
-.fuera-intro{font-size:13px;color:var(--muted);background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;margin:6px 0 18px;line-height:1.6}
-.fuera-intro b{color:var(--ink)}
-.fmeals{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-.fmeal{appearance:none;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 15px;color:var(--muted);font-family:'Inter';text-align:left;transition:.2s;box-shadow:var(--shadow)}
-.fmeal:hover{border-color:var(--muted);color:var(--ink)}
-.fmeal.active{border-color:var(--navy);background:var(--panel2)}
-.fmeal .fmn{font-family:'Libre Franklin',sans-serif;font-weight:600;font-size:15px;display:block;line-height:1.1}
-.fmeal .fmk{font-family:'IBM Plex Mono';font-size:11px;margin-top:5px;display:block;color:var(--faint)}
-.fmeal.active .fmn{color:var(--navy)}
-.fmeal.active .fmk{color:var(--navy)}
-.fbudget{font-size:13px;color:var(--muted);margin:2px 0 16px}
-.fbudget b{color:var(--navy)}
-.fchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
-.fchips::-webkit-scrollbar{display:none}
-.fchip{appearance:none;cursor:pointer;white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12px;color:var(--muted);transition:.15s;flex-shrink:0}
-.fchip:hover{border-color:var(--muted);color:var(--ink)}
-.fchip.active{background:var(--navy);border-color:var(--navy);color:#000;font-weight:600}
-.ffilter{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--muted);cursor:pointer;user-select:none;margin-bottom:10px}
-.ffilter .fmini{width:38px;height:22px;border-radius:99px;background:var(--bg);border:1px solid var(--line);position:relative;transition:.2s;flex-shrink:0}
-.ffilter .fmini i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--faint);transition:.2s}
-.ffilter.on .fmini{background:rgba(165,214,167,.18);border-color:var(--green)}
-.ffilter.on .fmini i{transform:translateX(16px);background:var(--green)}
-.flist{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
-.fcat{font-family:'IBM Plex Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:12px 16px 6px;background:var(--panel2)}
-.fopt{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);transition:background .15s}
-.fopt.sel{background:rgba(196,151,58,.09)}
-.fstep{display:flex;align-items:center;gap:5px;flex-shrink:0}
-.fqbtn{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;padding:0;transition:.15s}
-.fqbtn:hover:not(:disabled){border-color:var(--navy);color:var(--navy)}
-.fqbtn:disabled{opacity:.3;cursor:default}
-.fqn{font-family:'IBM Plex Mono';font-size:15px;font-weight:700;min-width:16px;text-align:center;color:var(--faint)}
-.fqn.on{color:var(--navy)}
-.flist .fcat + .fopt,.flist .fopt:first-child{border-top:none}
-.fopt:hover{background:var(--bg2)}
-.fopt .fbody{flex:1;min-width:0}
-.fopt .fdish{font-weight:600;font-size:14px;color:var(--ink);line-height:1.25}
-.fopt .fplace{font-size:11px;color:var(--faint);margin-top:1px;text-transform:uppercase;letter-spacing:.05em}
-.fopt .fmac{text-align:right;flex-shrink:0;font-family:'IBM Plex Mono';font-size:11.5px;color:var(--muted);line-height:1.5}
-.fopt .fmac .k{color:var(--ink);font-weight:600}
-.fopt .fmac .p{color:var(--green)}
-.fbadge{font-family:'IBM Plex Mono';font-size:9.5px;font-weight:700;letter-spacing:.06em;margin-top:4px;display:block}
-.fbadge.in{color:var(--green)}
-.fbadge.out{color:#e0a537}
-.fbadge.done{color:#7bd88f}
-.fbadge.sel{color:var(--navy)}
-.fempty{padding:26px 16px;text-align:center;color:var(--faint);font-size:12.5px;font-style:italic}
-.fcart{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.55);padding:13px 20px calc(13px + env(safe-area-inset-bottom))}
-.fcart .fcin{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px}
-.fcart .fcleft{flex:1;min-width:0}
-.fcart .fck{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:23px;color:#fff;line-height:1}
-.fcart .fck small{font-family:'Inter';font-size:12px;color:var(--muted);font-weight:500}
-.fcart .fcst{font-size:12px;margin-top:5px}
-.fcart .fcst.ok{color:var(--green)}
-.fcart .fcst.low{color:var(--faint)}
-.fcart .fcst.over{color:var(--coral)}
-.fclear{background:none;border:none;color:var(--coral);font-size:11.5px;cursor:pointer;font-family:'Inter';padding:0;text-decoration:underline}
-.fcart .fcdiff{text-align:right;flex-shrink:0}
-.fcart .fcdiff .fcn{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:27px;line-height:1;color:var(--navy)}
-.fcart .fcdiff .fcl{font-family:'IBM Plex Mono';font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:3px}
 .pmac{font-family:'IBM Plex Mono';font-size:11.5px;margin-top:5px;color:var(--muted)}
 .pmac b{font-weight:700}
 .gcount{font-family:'IBM Plex Mono';font-size:10px;font-weight:600;color:var(--faint);margin-left:4px}
@@ -802,7 +737,6 @@ function renderTabs() {
   if (PATIENT.entrenamiento) tabs.push({id:'train', label:'Entrenamiento'});
   tabs.push({id:'evol-antro', label:'Evolución Física'});
   if (PATIENT.entrenamiento) tabs.push({id:'evol-train', label:'Evolución Entreno'});
-  tabs.push({id:'fuera', label:'Comer Fuera'});
 
   $('tabNav').innerHTML = tabs.map((t,i) => {
     const extra = t.id==='evol-antro' ? ";initAntro()" : t.id==='evol-train' ? ";initEvolTrain()" : "";
@@ -1373,127 +1307,6 @@ function renderEvolChart() {
     scales:{x:{grid:{color:'rgba(255,255,255,0.06)'},ticks:{color:'#666'}},y:{grid:{color:'rgba(255,255,255,0.06)'},ticks:{color:'#666'},title:{display:true,text:'kg',color:'#555'}}}}});
 }
 
-// ── Comer Fuera ────────────────────────────────────────────────────────────
-const CATALOG_FUERA = (typeof GUIA_CATALOG !== 'undefined') ? GUIA_CATALOG : [];
-const fState = { mealIds:[], cat:'Todas', soloEntran:true, qty:{}, query:'' };
-const F_TOL = 50;
-function fueraMeals(){ return PATIENT.comidas.filter(m => m.kcal != null); }
-function fCategorias(){ return ['Todas', ...new Set(CATALOG_FUERA.map(o => o.cat))]; }
-
-function renderFuera(){
-  const panel = $('tab-fuera'); if(!panel) return;
-  const meals = fueraMeals();
-  if(!fState.mealIds.length && meals.length) fState.mealIds = [meals[0].id];
-  const selMeals = meals.filter(m => fState.mealIds.includes(m.id));
-  const budget = selMeals.reduce((a,m) => a + (m.kcal||0), 0) || 500;
-
-  // ── selección actual (mapa índice→cantidad) ──
-  const qty = fState.qty;
-  const chosen = Object.keys(qty).filter(i => qty[i] > 0);
-  const S = chosen.reduce((a,i) => a + (CATALOG_FUERA[i] ? CATALOG_FUERA[i].kcal * qty[i] : 0), 0);
-  const P = chosen.reduce((a,i) => a + (CATALOG_FUERA[i] ? CATALOG_FUERA[i].p    * qty[i] : 0), 0);
-  const nPort = chosen.reduce((a,i) => a + qty[i], 0);
-  const diff = budget - S;
-
-  const mealsHtml = meals.map(m =>
-    `<button class="fmeal ${fState.mealIds.includes(m.id)?'active':''}" data-mid="${m.id}">
-       <span class="fmn">${m.nombre}</span><span class="fmk">~${m.kcal} kcal</span>
-     </button>`).join('');
-
-  const chipsHtml = fCategorias().map(c =>
-    `<button class="fchip ${fState.cat===c?'active':''}" data-cat="${c}">${c}</button>`).join('');
-
-  const q = fState.query.toLowerCase().trim();
-  let opts = CATALOG_FUERA.map((o,i)=>({...o,_i:i}));
-  if(q) opts = opts.filter(o => (o.dish+' '+o.rest+' '+(o.qty||'')).toLowerCase().includes(q));
-  if(!q && fState.cat !== 'Todas') opts = opts.filter(o => o.cat === fState.cat);
-  if(fState.soloEntran)      opts = opts.filter(o => (qty[o._i]>0) || (S + o.kcal <= budget + F_TOL));
-  opts.sort((a,b) => a.kcal - b.kcal);
-
-  let listHtml;
-  if(!CATALOG_FUERA.length){
-    listHtml = `<div class="fempty">No se pudo cargar el catálogo (guia-data.js).</div>`;
-  } else if(!opts.length){
-    listHtml = `<div class="fempty">Nada más entra en lo que te queda. Quita una porción o desactiva “solo las que entran”.</div>`;
-  } else {
-    let last = null;
-    listHtml = opts.map(o => {
-      const n = qty[o._i] || 0;
-      const tAdd = S + o.kcal;             // total si agregas una porción más
-      let bcls, btxt;
-      if(Math.abs(budget-tAdd)<=F_TOL){ bcls='done'; btxt='COMPLETA ✓'; }
-      else if(tAdd<=budget+F_TOL){ bcls='in'; btxt='ENTRA'; }
-      else { bcls='out'; btxt='SE PASA'; }
-      const lbl = (fState.cat==='Todas' && o.cat!==last) ? `<div class="fcat">${o.cat}</div>` : '';
-      last = o.cat;
-      return `${lbl}<div class="fopt ${n>0?'sel':''}">
-        <div class="fstep">
-          <button class="fqbtn" data-i="${o._i}" data-act="dec" ${n<1?'disabled':''}>−</button>
-          <span class="fqn ${n>0?'on':''}">${n}</span>
-          <button class="fqbtn" data-i="${o._i}" data-act="inc">+</button>
-        </div>
-        <div class="fbody"><div class="fdish">${o.dish}</div><div class="fplace">${o.rest}${o.qty?' · '+o.qty:''}</div></div>
-        <div class="fmac"><span class="k">${o.kcal} kcal</span> · <span class="p">${o.p}g P</span>
-          <span class="fbadge ${bcls}">${btxt}</span></div>
-      </div>`;
-    }).join('');
-  }
-
-  // ── barra resumen (carrito) ──
-  let stCls='low', stTxt='Elige lo que vas a comer y ve sumando.';
-  if(S>0){
-    if(Math.abs(diff)<=F_TOL){ stCls='ok'; stTxt='En objetivo (±50 kcal). ¡Listo!'; }
-    else if(diff>F_TOL){ stCls='low'; stTxt=`Te faltan ${diff} kcal — complementa con algo de la lista.`; }
-    else { stCls='over'; stTxt=`Te pasaste ${-diff} kcal del presupuesto.`; }
-  }
-  const diffLabel = diff>0 ? 'te faltan' : diff<0 ? 'te pasas' : 'exacto';
-  const clearBtn = nPort ? ` · <button class="fclear" id="fClear">limpiar (${nPort})</button>` : '';
-  const cartHtml = `<div class="fcart"><div class="fcin">
-    <div class="fcleft">
-      <div class="fck">${S} <small>/ ${budget} kcal · ${P}g P</small></div>
-      <div class="fcst ${stCls}">${stTxt}${clearBtn}</div>
-    </div>
-    <div class="fcdiff"><div class="fcn">${Math.abs(diff)}</div><div class="fcl">${diffLabel} kcal</div></div>
-  </div></div>`;
-
-  panel.innerHTML = `<div class="wrap"><section>
-    <div class="sec-h"><span class="ix">01</span><h2>Comer fuera sin salirte del plan</h2><div class="rule"></div></div>
-    <div class="fuera-intro">Elige <b>en qué comida</b> vas a comer fuera y usa <b>− / +</b> para sumar porciones (puedes <b>repetir la misma</b>). Abajo ves cuántas kcal llevas vs. las que tienes para esa comida. Combina para llegar al objetivo (±50 kcal). Badge <b style="color:var(--navy)">COMPLETA ✓</b> = te deja justo. Datos de tu guía (${CATALOG_FUERA.length} opciones).</div>
-    <div class="fmeals">${mealsHtml}</div>
-    <div class="fbudget">Presupuesto de <b>${selMeals.map(m=>m.nombre).join(' + ')||''}</b>: <b>~${budget} kcal</b></div>
-    <div class="fsearch-wrap"><input class="fsearch" id="fSearch" type="search" placeholder="🔍 Buscar plato, restaurante..." value="${fState.query.replace(/"/g,'&quot;')}"></div>
-    <div class="${q?'fchips fchips-hide':'fchips'}">${chipsHtml}</div>
-    <div class="ffilter ${fState.soloEntran?'on':''}" id="fFilterToggle"><div class="fmini"><i></i></div><span>Solo las que entran en lo que te queda</span></div>
-    <div class="flist">${listHtml}</div>
-    <div style="height:104px"></div>
-  </section></div>
-  ${cartHtml}`;
-
-  panel.querySelectorAll('.fmeal').forEach(b => b.onclick = () => {
-    const mid = b.dataset.mid;
-    const idx = fState.mealIds.indexOf(mid);
-    if(idx >= 0) {
-      if(fState.mealIds.length > 1) fState.mealIds.splice(idx, 1);
-    } else {
-      fState.mealIds.push(mid);
-    }
-    fState.qty = {};
-    renderFuera();
-  });
-  panel.querySelectorAll('.fchip').forEach(b => b.onclick = () => { fState.cat = b.dataset.cat; renderFuera(); });
-  const fs = panel.querySelector('#fSearch');
-  if(fs){ fs.oninput = () => { fState.query = fs.value; renderFuera(); fs.focus(); }; }
-  panel.querySelectorAll('.fqbtn').forEach(b => b.onclick = () => {
-    const i = b.dataset.i, cur = fState.qty[i] || 0;
-    fState.qty[i] = b.dataset.act === 'inc' ? cur + 1 : Math.max(0, cur - 1);
-    renderFuera();
-  });
-  const ft = panel.querySelector('#fFilterToggle');
-  if(ft) ft.onclick = () => { fState.soloEntran = !fState.soloEntran; renderFuera(); };
-  const cb = panel.querySelector('#fClear');
-  if(cb) cb.onclick = () => { fState.qty = {}; renderFuera(); };
-}
-
 function init() {
   renderHero();
   renderTabs();
@@ -1501,7 +1314,6 @@ function init() {
   renderEval();
   renderSpecs();
   renderTrain();
-  renderFuera();
 }
 
 // ── Utils ──────────────────────────────────────────────────────────────────
