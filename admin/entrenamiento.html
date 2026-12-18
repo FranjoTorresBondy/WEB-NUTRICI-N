@@ -238,11 +238,15 @@
             </div></div>
             <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(var(--tinta),0.08)">
               <div class="fld">
-                <label>🔗 Vincular a Paciente del Portal</label>
+                <label>🔗 Paciente (para publicar en su página)</label>
                 <select id="p_paciente_select" onchange="onPacienteSelect(this.value)">
-                  <option value="">— Sin vincular (solo guardar local) —</option>
+                  <option value="">— Sin vincular (solo guardar aquí) —</option>
                 </select>
-                <small style="color:var(--cream-3);font-size:.8125rem;margin-top:4px;display:block">Al vincular, podrás publicar el plan al portal del paciente.</small>
+              </div>
+              <div class="fld" style="margin-top:12px">
+                <label>Enlace de su página</label>
+                <div style="display:flex;align-items:center;gap:6px"><span style="color:var(--cream-3);font-size:.875rem;white-space:nowrap">/paciente/</span><input type="text" id="p_slug" placeholder="ej. aaron-pardo" autocomplete="off" /></div>
+                <small style="color:var(--cream-3);font-size:.8125rem;margin-top:4px;display:block">Con el enlace puesto podrás publicar la rutina en la pestaña Entrenamiento de su página.</small>
               </div>
             </div>
           </div>
@@ -574,7 +578,7 @@ function generatePlan(){
     const sessions=baseWeek.map(s=>({...s,exercises:s.exercises.map(ex=>({...ex,prescription:presc(ex,w,total,obj)})),isDeload:w===total-1}))
     return{weekNum:w+1,sessions,isDeload:w===total-1,volume:calcVol(sessions)}
   })
-  currentPlan={id:Date.now(),nombre,deporte:document.getElementById('p_deporte').value,nivel:document.getElementById('p_nivel').value,objetivo:obj,semanas:total,dias,duracion,splitKey:sk,splitLabel:sc.label,equip,injuries,notas:document.getElementById('p_notas').value,weeks,createdAt:new Date().toLocaleDateString('es-PE')}
+  currentPlan={id:Date.now(),nombre,deporte:document.getElementById('p_deporte').value,nivel:document.getElementById('p_nivel').value,objetivo:obj,semanas:total,dias,duracion,splitKey:sk,splitLabel:sc.label,equip,injuries,slug:(document.getElementById('p_slug').value||'').trim().toLowerCase(),notas:document.getElementById('p_notas').value,weeks,createdAt:new Date().toLocaleDateString('es-PE')}
   savePlan(currentPlan);renderPlan();renderRegistro()
   document.querySelectorAll('.tab-btn')[1].click()
 }
@@ -589,7 +593,7 @@ function renderPlan(){
     <div class="plan-header-bar">
       <div><div class="page-title">${cfg.icon} ${cfg.label} — <span>${currentPlan.nombre}</span></div>
       <div class="page-subtitle">${currentPlan.splitLabel} · ${currentPlan.dias} días/sem · ${currentPlan.semanas} semanas · ${currentPlan.createdAt}</div></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-export" onclick="exportPlanText()">📄 Exportar</button><button class="btn-export" onclick="window.print()">🖨️ Imprimir</button><button class="btn-export" id="btnPublicar" onclick="publishToSupabase()" style="display:none;border-color:rgba(var(--acento-rgb),0.5);color:var(--gold)">🚀 Publicar al Portal</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-export" onclick="exportPlanText()">📄 Exportar</button><button class="btn-export" onclick="window.print()">🖨️ Imprimir</button><button class="btn-export" id="btnPublicar" onclick="publishToSupabase()" style="border-color:rgba(var(--acento-rgb),0.5);color:var(--gold)">🚀 Publicar en su página</button><button class="btn-export" id="btnQuitar" onclick="quitarDePagina()">Quitar de su página</button></div>
     </div>
     ${currentPlan.injuries.length?`<div class="alert-warn">⚠️ Restricciones: <strong>${currentPlan.injuries.join(', ')}</strong>. Ejercicios contraindicados excluidos.</div>`:''}
     <div class="metrics-row">
@@ -804,7 +808,7 @@ function exportPlanText(){
 
 
 // ══════════════════════════════════════════
-// SUPABASE — Publicar plan al portal
+// SUPABASE — Publicar la rutina en la página del paciente (entrenos_web)
 // ══════════════════════════════════════════
 const SUPABASE_URL = 'https://hmnjtbruliluctslkndq.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhtbmp0YnJ1bGlsdWN0c2xrbmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE0NjAxNjksImV4cCI6MjA5NzAzNjE2OX0.IYmCcvjdlbH1L0QoSoGIpwudRehSQINR1hNoWG02Cc4';
@@ -816,68 +820,106 @@ const sbReady = new Promise(resolve=>{
 
 (async()=>{
   await sbReady;
-  const {data}=await _sb.from('pacientes').select('id,nombre,email,deporte').order('nombre');
+  const {data}=await _sb.from('clientes').select('id,nombre,slug').order('nombre');
   if(!data)return;
   pacientesList=data;
   const sel=document.getElementById('p_paciente_select');
   data.forEach(p=>{
     const o=document.createElement('option');
     o.value=p.id;
-    o.textContent=p.nombre+(p.deporte?' ('+p.deporte+')':'');
+    o.textContent=p.nombre+(p.slug?'':' (sin enlace)');
     sel.appendChild(o);
   });
 })();
 
 function onPacienteSelect(id){
-  const p=pacientesList.find(x=>x.id===id);
-  if(p){
-    selectedPacienteId=p.id;
-    selectedPacienteEmail=p.email||'';
-    const n=document.getElementById('p_nombre');
-    if(n&&!n.value)n.value=p.nombre;
-    const d=document.getElementById('p_deporte');
-    if(d&&p.deporte)d.value=p.deporte;
-  } else {
-    selectedPacienteId='';
-    selectedPacienteEmail='';
-  }
+  const p=pacientesList.find(x=>String(x.id)===String(id));
+  selectedPacienteId=p?p.id:'';
+  if(!p)return;
+  const n=document.getElementById('p_nombre');
+  if(n&&!n.value)n.value=p.nombre;
+  const s=document.getElementById('p_slug');
+  if(s)s.value=p.slug||'';
 }
 
-function showPublicarBtn(){
-  const btn=document.getElementById('btnPublicar');
-  if(btn&&selectedPacienteId)btn.style.display='';
+function avisar(msg){
+  if(typeof showToast==='function'&&document.getElementById('toastContainer'))showToast(msg);
+  else alert(msg);
+}
+
+// Enlace del paciente: el del plan (guardado al generarlo) o el que está escrito en el paso 1
+function slugActual(){
+  const escrito=(document.getElementById('p_slug')?.value||'').trim().toLowerCase();
+  return (escrito||currentPlan?.slug||'').replace(/^\/?paciente\//,'').replace(/\.html$/,'');
+}
+
+function hoyDDMMAAAA(){
+  const d=new Date();
+  return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();
 }
 
 async function publishToSupabase(){
-  if(!currentPlan){alert('Primero genera un plan.');return;}
-  if(!selectedPacienteId){alert('Selecciona un paciente en el Paso 1.');return;}
+  if(!currentPlan){avisar('Primero genera un plan.');return;}
+  const slug=slugActual();
+  if(!/^[a-z0-9-]+$/.test(slug)){avisar('Escribe el enlace de su página en el Paso 1 (ej. aaron-pardo).');return;}
+  if(!confirm('Esto reemplaza el entrenamiento que hoy ve /paciente/'+slug+' en su página. ¿Publicar?'))return;
   await sbReady;
-  const contenido=currentPlan.weeks.map(function(w){
-    return {
-      titulo: w.isDeload?'Semana Deload':'Semana '+w.weekNum,
-      intensidad: w.isDeload?'Deload':'Normal',
-      sesiones: w.sessions.map(function(s,i){
-        return {
-          dia: 'Día '+(i+1),
-          nombre: s.label,
-          ejercicios: s.exercises.map(function(e){
-            return e.name+' — '+e.prescription.sets+'×'+e.prescription.repsStr+' '+e.prescription.rpeStr;
-          })
-        };
-      })
-    };
-  });
-  await _sb.from('entrenamientos').update({activo:false}).eq('paciente_id',selectedPacienteId);
-  const {error}=await _sb.from('entrenamientos').insert({
-    paciente_id: selectedPacienteId,
-    paciente_email: selectedPacienteEmail,
-    nombre: currentPlan.nombre||'Plan de Entrenamiento',
-    semanas: currentPlan.semanas,
-    activo: true,
-    contenido: contenido
-  });
-  if(error){alert('Error al publicar: '+error.message);return;}
-  alert('✅ Plan publicado al portal del paciente.');
+  const cfg=OBJ_CONFIG[currentPlan.objetivo]||{};
+  const datos={
+    v:1,
+    objetivo:cfg.label||currentPlan.objetivo,
+    split:currentPlan.splitLabel,
+    dias:currentPlan.dias,
+    duracion:currentPlan.duracion,
+    fecha:hoyDDMMAAAA(),
+    descanso:{principal:cfg.restMain||'',accesorio:cfg.restAcc||''},
+    semanas:currentPlan.weeks.map(w=>({
+      n:w.weekNum,
+      deload:!!w.isDeload,
+      sesiones:w.sessions.map(s=>({
+        nombre:s.label,
+        ejercicios:s.exercises.map(e=>({
+          nombre:e.name,
+          musculo:e.muscle,
+          principal:e.role==='main',
+          series:e.prescription.sets,
+          reps:e.prescription.repsStr,
+          rpe:e.prescription.rpeStr
+        }))
+      }))
+    }))
+  };
+  const {error}=await _sb.from('entrenos_web').upsert(
+    {slug,datos,publicado:true,updated_at:new Date().toISOString()},
+    {onConflict:'slug'}
+  );
+  if(error){avisar('No se pudo publicar: '+error.message);return;}
+  if(currentPlan.slug!==slug){currentPlan.slug=slug;savePlan(currentPlan);}
+  mostrarEnlace(slug,'✅ Publicado. Ya aparece en la pestaña Entrenamiento de su página:');
+}
+
+async function quitarDePagina(){
+  const slug=slugActual();
+  if(!/^[a-z0-9-]+$/.test(slug)){avisar('Escribe el enlace de su página en el Paso 1.');return;}
+  if(!confirm('¿Quitar la rutina publicada de /paciente/'+slug+'? Su página vuelve a mostrar el entrenamiento que tenía antes.'))return;
+  await sbReady;
+  const {data,error}=await _sb.from('entrenos_web').update({publicado:false,updated_at:new Date().toISOString()}).eq('slug',slug).select('slug');
+  if(error){avisar('No se pudo quitar: '+error.message);return;}
+  if(!data||!data.length){avisar('Esa página no tenía una rutina publicada desde aquí.');return;}
+  mostrarEnlace(slug,'Listo, se quitó de su página:');
+}
+
+function mostrarEnlace(slug,texto){
+  const url='https://web-nutrici-n.vercel.app/paciente/'+slug;
+  let box=document.getElementById('pubResult');
+  if(!box){
+    box=document.createElement('div');
+    box.id='pubResult';
+    box.className='alert-warn';
+    const bar=document.querySelector('.plan-header-bar');
+    if(bar)bar.insertAdjacentElement('afterend',box);else document.getElementById('planContent')?.prepend(box);
+  }
+  box.innerHTML=texto+' <a href="'+url+'" target="_blank" rel="noopener" style="color:inherit;font-weight:700">'+url+'</a>';
 }
 </script>
 </body>

@@ -76,9 +76,9 @@ function _todayStr() {
 
 // Contador de kcal y macros por comida: se carga en todas las páginas de paciente
 (function () {
-  // (también las fotos de progreso)
+  // (también las fotos de progreso y la rutina publicada desde el admin)
   const cargar = () => {
-    ['macro-tracker', 'progreso-fotos'].forEach(n => {
+    ['macro-tracker', 'progreso-fotos', 'entreno-web'].forEach(n => {
       if (document.querySelector(`script[src*="${n}"]`)) return;
       const s = document.createElement('script');
       s.src = n + '.js';
