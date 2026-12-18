@@ -227,6 +227,11 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
   .tab{padding:12px 10px;font-size:11px}
 }
 /* ── COMER FUERA ── */
+.fsearch-wrap{margin-bottom:12px}
+.fsearch{width:100%;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-family:'Inter';font-size:14px;color:var(--ink);outline:none;transition:.2s}
+.fsearch:focus{border-color:var(--navy)}
+.fsearch::placeholder{color:var(--faint)}
+.fchips-hide{display:none}
 .fuera-intro{font-size:13px;color:var(--muted);background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;margin:6px 0 18px;line-height:1.6}
 .fuera-intro b{color:var(--ink)}
 .fmeals{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
@@ -1387,18 +1392,17 @@ function renderEvolChart() {
 
 // ── Comer Fuera ────────────────────────────────────────────────────────────
 const CATALOG_FUERA = (typeof GUIA_CATALOG !== 'undefined') ? GUIA_CATALOG : [];
-const fState = { mealId:null, cat:'Todas', soloEntran:true, qty:{} };
+const fState = { mealIds:[], cat:'Todas', soloEntran:true, qty:{}, query:'' };
 const F_TOL = 50;
 function fueraMeals(){ return PATIENT.comidas.filter(m => m.kcal != null); }
-function fMealById(id){ return PATIENT.comidas.find(m => m.id === id); }
 function fCategorias(){ return ['Todas', ...new Set(CATALOG_FUERA.map(o => o.cat))]; }
 
 function renderFuera(){
   const panel = $('tab-fuera'); if(!panel) return;
   const meals = fueraMeals();
-  if(!fState.mealId && meals.length) fState.mealId = meals[0].id;
-  const meal = fMealById(fState.mealId) || {};
-  const budget = meal.kcal || 500;
+  if(!fState.mealIds.length && meals.length) fState.mealIds = [meals[0].id];
+  const selMeals = meals.filter(m => fState.mealIds.includes(m.id));
+  const budget = selMeals.reduce((a,m) => a + (m.kcal||0), 0) || 500;
 
   // ── selección actual (mapa índice→cantidad) ──
   const qty = fState.qty;
@@ -1409,15 +1413,17 @@ function renderFuera(){
   const diff = budget - S;
 
   const mealsHtml = meals.map(m =>
-    `<button class="fmeal ${m.id===fState.mealId?'active':''}" data-mid="${m.id}">
+    `<button class="fmeal ${fState.mealIds.includes(m.id)?'active':''}" data-mid="${m.id}">
        <span class="fmn">${m.nombre}</span><span class="fmk">~${m.kcal} kcal</span>
      </button>`).join('');
 
   const chipsHtml = fCategorias().map(c =>
     `<button class="fchip ${fState.cat===c?'active':''}" data-cat="${c}">${c}</button>`).join('');
 
+  const q = fState.query.toLowerCase().trim();
   let opts = CATALOG_FUERA.map((o,i)=>({...o,_i:i}));
-  if(fState.cat !== 'Todas') opts = opts.filter(o => o.cat === fState.cat);
+  if(q) opts = opts.filter(o => (o.dish+' '+o.rest+' '+(o.qty||'')).toLowerCase().includes(q));
+  if(!q && fState.cat !== 'Todas') opts = opts.filter(o => o.cat === fState.cat);
   if(fState.soloEntran)      opts = opts.filter(o => (qty[o._i]>0) || (S + o.kcal <= budget + F_TOL));
   opts.sort((a,b) => a.kcal - b.kcal);
 
@@ -1471,16 +1477,29 @@ function renderFuera(){
     <div class="sec-h"><span class="ix">01</span><h2>Comer fuera sin salirte del plan</h2><div class="rule"></div></div>
     <div class="fuera-intro">Elige <b>en qué comida</b> vas a comer fuera y usa <b>− / +</b> para sumar porciones (puedes <b>repetir la misma</b>). Abajo ves cuántas kcal llevas vs. las que tienes para esa comida. Combina para llegar al objetivo (±50 kcal). Badge <b style="color:var(--navy)">COMPLETA ✓</b> = te deja justo. Datos de tu guía (${CATALOG_FUERA.length} opciones).</div>
     <div class="fmeals">${mealsHtml}</div>
-    <div class="fbudget">Presupuesto de <b>${meal.nombre||''}</b>: <b>~${budget} kcal</b></div>
-    <div class="fchips">${chipsHtml}</div>
+    <div class="fbudget">Presupuesto de <b>${selMeals.map(m=>m.nombre).join(' + ')||''}</b>: <b>~${budget} kcal</b></div>
+    <div class="fsearch-wrap"><input class="fsearch" id="fSearch" type="search" placeholder="🔍 Buscar plato, restaurante..." value="${fState.query.replace(/"/g,'&quot;')}"></div>
+    <div class="${q?'fchips fchips-hide':'fchips'}">${chipsHtml}</div>
     <div class="ffilter ${fState.soloEntran?'on':''}" id="fFilterToggle"><div class="fmini"><i></i></div><span>Solo las que entran en lo que te queda</span></div>
     <div class="flist">${listHtml}</div>
     <div style="height:104px"></div>
   </section></div>
   ${cartHtml}`;
 
-  panel.querySelectorAll('.fmeal').forEach(b => b.onclick = () => { fState.mealId = b.dataset.mid; fState.qty = {}; renderFuera(); });
+  panel.querySelectorAll('.fmeal').forEach(b => b.onclick = () => {
+    const mid = b.dataset.mid;
+    const idx = fState.mealIds.indexOf(mid);
+    if(idx >= 0) {
+      if(fState.mealIds.length > 1) fState.mealIds.splice(idx, 1);
+    } else {
+      fState.mealIds.push(mid);
+    }
+    fState.qty = {};
+    renderFuera();
+  });
   panel.querySelectorAll('.fchip').forEach(b => b.onclick = () => { fState.cat = b.dataset.cat; renderFuera(); });
+  const fs = panel.querySelector('#fSearch');
+  if(fs){ fs.oninput = () => { fState.query = fs.value; renderFuera(); fs.focus(); }; }
   panel.querySelectorAll('.fqbtn').forEach(b => b.onclick = () => {
     const i = b.dataset.i, cur = fState.qty[i] || 0;
     fState.qty[i] = b.dataset.act === 'inc' ? cur + 1 : Math.max(0, cur - 1);

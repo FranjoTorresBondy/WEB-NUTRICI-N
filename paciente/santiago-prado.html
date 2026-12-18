@@ -212,7 +212,7 @@ const PATIENT = {
   nombre:   'Santiago\nPrado',
   sexo:     'm',
   nacimiento:'22.02.2012',
-  fecha:    '03.12.2026',
+  fecha:    '15.12.2026',
   tipoPlan: 'Hipercalórico · Hiperprotéico',
   hidratacion: [
     { label:'💧 Días de entrenamiento', valor:'2.6' },
@@ -241,10 +241,10 @@ const PATIENT = {
 
   // Plan base (todos los días)
   planBase: {
-    macros: { kcal:2595, p:147, c:369, g:59 },
+    macros: { kcal:2733, p:172, c:374, g:61 },
     comidas: [
-      { id:'des', nombre:'☀️ Desayuno', kcal:406, p:24, c:55, g:10, grupos:[
-        { label:'Escoge 02 · Carbohidrato', max:2, ops:[
+      { id:'des', nombre:'☀️ Desayuno · 6:30 am', kcal:695, p:46, c:85, g:19, grupos:[
+        { label:'Escoge 04 · Carbohidrato', max:4, ops:[
           '1 tortilla rapidita integral',
           '1 rebanada de pan de molde integral (30 g)',
           '20 g de avena (peso crudo)',
@@ -256,7 +256,7 @@ const PATIENT = {
         { label:'Escoge 01 · Fruta', max:1, ops:[
           '2 porciones de fruta (ver especificaciones)',
         ]},
-        { label:'Escoge 01 · Proteína', max:1, ops:[
+        { label:'Escoge 02 · Proteína', max:2, ops:[
           '50 g de pollo + 40 g de palta',
           '½ lata de atún en agua + 40 g de palta',
           '30 g de queso edam descremado + 1 huevo',
@@ -265,31 +265,15 @@ const PATIENT = {
           '30 g de queso edam descremado + 1 tajada de jamón de pechuga de pavo',
         ]},
       ], nota:'* Puedes reemplazar la palta por 1 cdta de aceite de oliva o 8 aceitunas.' },
-      { id:'rec1', nombre:'📚 Primer Recreo', kcal:289, p:22, c:30, g:9, grupos:[
-        { label:'Escoge 02 · Carbohidrato', max:2, ops:[
-          '1 tortilla rapidita integral',
-          '1 rebanada de pan de molde integral (30 g)',
-          '20 g de avena (peso crudo)',
-          '20 g de cereales Dyfferent, NutriCo o corn flakes',
-          '20 g de granola',
-          '30 g de pan de masa madre o baguette flauta',
-          '25 g de pan de yema',
+      { id:'post', nombre:'💪 Post-Entreno · 12:00 pm', kcal:308, p:27, c:32, g:8, grupos:[
+        { label:'Proteína', max:1, ops:[
+          '1 scoop de proteína',
         ]},
-        { label:'Escoge 01 · Proteína', max:1, ops:[
-          '50 g de pollo + 40 g de palta',
-          '½ lata de atún en agua + 40 g de palta',
-          '30 g de queso edam descremado + 1 huevo',
-          '2 huevos',
-          '110 g de yogurt Quark + 1 porción de frutos secos (ver especificaciones)',
-          '30 g de queso edam descremado + 1 tajada de jamón de pechuga de pavo',
-        ]},
-      ]},
-      { id:'rec2', nombre:'🍎 Segundo Recreo', kcal:170, p:2, c:27, g:6, grupos:[
-        { label:'Escoge 01', max:1, ops:[
+        { label:'Fruta + Frutos Secos', max:1, ops:[
           '2 porciones de fruta (ver especificaciones) + 1 porción de frutos secos (ver especificaciones)',
         ]},
-      ], nota:'* Los fines de semana eliminamos este snack.' },
-      { id:'alm', nombre:'🥗 Almuerzo', kcal:684, p:42, c:93, g:16, grupos:[
+      ]},
+      { id:'alm', nombre:'🥗 Almuerzo · 1:30 pm', kcal:684, p:42, c:93, g:16, grupos:[
         { label:'Escoge 05 · Carbohidrato (peso cocido)', max:5, ops:[
           '60 g de arroz',
           '90 g de papa, camote o betarraga',
@@ -316,7 +300,7 @@ const PATIENT = {
           '8 aceitunas',
         ]},
       ]},
-      { id:'snk', nombre:'🥤 Snack', kcal:182, p:15, c:26, g:2, grupos:[
+      { id:'snk', nombre:'🥤 Snack · 3:30 pm', kcal:182, p:15, c:26, g:2, grupos:[
         { label:'Escoge 01 · Fruta', max:1, ops:['1 porción de fruta (ver especificaciones)'] },
         { label:'Escoge 01 · Proteína', max:1, ops:[
           '110 g de yogurt Quark',
@@ -332,7 +316,7 @@ const PATIENT = {
           '20 g de granola',
         ]},
       ]},
-      { id:'cen', nombre:'🌙 Cena', kcal:864, p:42, c:138, g:16, grupos:[
+      { id:'cen', nombre:'🌙 Cena · 8:30 pm', kcal:864, p:42, c:138, g:16, grupos:[
         { label:'Escoge 05 · Carbohidrato', max:5, ops:[
           '90 g de papa o camote',
           '60 g de arroz',
@@ -375,40 +359,38 @@ const PATIENT = {
   // Pre-entrenos aditivos (se suman al plan base si ese día entrena)
   preEntrenos: [
     {
-      id:'tenis',
-      icon:'🎾',
-      label:'Tenis',
-      sub:'~208 kcal',
+      id:'fisico',
+      icon:'🏋️',
+      label:'Pre-Entreno',
+      sub:'208 kcal',
       comidas: [
-        { id:'pre-t', nombre:'🎾 Pre-Tenis (antes de la sesión)', kcal:208, p:4, c:48, g:0, grupos:[
-          { label:'Pre-Tenis', max:1, ops:[
-            'Extracto: 2 betarragas + zumo de 2 naranjas + 1 cda de miel de abeja + canela + ¼ cdta de sal',
-          ]},
+        { id:'pre-f', nombre:'🏋️ Pre-Entreno · 8:30 am', kcal:208, p:4, c:48, g:0, grupos:[
+          { label:'Opción 1', max:1, ops:['Extracto: 2 betarragas + zumo de 2 naranjas + 1 cda de miel de abeja + canela + ¼ cdta de sal'] },
+          { label:'Opción 2', max:1, ops:['Zumo de 4 naranjas + 1 cda de miel de abeja + canela + ¼ cdta de sal'] },
+          { label:'Opción 3', max:1, ops:['1 Gatorade de 500 ml + 1 plátano'] },
         ]},
       ],
     },
     {
-      id:'fisico',
-      icon:'🏋️',
-      label:'Preparación física',
-      sub:'~315 kcal',
+      id:'tenis',
+      icon:'🎾',
+      label:'Intra Fuerza → Tenis',
+      sub:'177 kcal',
       comidas: [
-        { id:'pre-f', nombre:'🏋️ Pre / Intra Preparación Física', kcal:177, p:3, c:39, g:1, grupos:[
-          { label:'Pre o intra entreno', max:1, ops:['1 plátano pequeño + 1 rebanada de pan blanco + 1 cda de miel de abeja o mermelada'] },
-        ]},
-        { id:'post-f', nombre:'💪 Post Entrenamiento', kcal:138, p:25, c:5, g:2, grupos:[
-          { label:'Post entreno', max:1, ops:['1 scoop de proteína'] },
+        { id:'pre-t', nombre:'🎾 Intra Fuerza → Tenis · 10:30 am', kcal:177, p:3, c:39, g:1, grupos:[
+          { label:'Opción 1', max:1, ops:['2 rebanadas de pan blanco + 2 cdas de mermelada o miel de abeja'] },
+          { label:'Opción 2', max:1, ops:['2 panqueques con 2 cdas de miel de maple'] },
         ]},
       ],
     },
     {
       id:'doble',
       icon:'🔁',
-      label:'Entrenamiento doble o seguido',
-      sub:'~350 kcal',
+      label:'Intra Corrida → Tenis',
+      sub:'350 kcal',
       comidas: [
-        { id:'intra-d', nombre:'🔁 Intra · Entrenamientos dobles o seguidos', kcal:350, p:5, c:80, g:2, grupos:[
-          { label:'Escoge 01 · Entre sesiones / durante', max:1, ops:[
+        { id:'intra-d', nombre:'🔁 Intra Corrida → Tenis · 6:00 pm', kcal:350, p:5, c:80, g:2, grupos:[
+          { label:'Escoge 01 · Break entre sesiones', max:1, ops:[
             '1 plátano grande + 2 rebanadas de pan de molde + 2 cdas de mermelada',
             '2 cereal bar + 1 plátano grande + 1 cda de miel',
             '40 g de cereal + 2 porciones de fruta + 1 cda de miel',
@@ -535,40 +517,36 @@ function calcMacros() {
   return m;
 }
 
+function buildPreBlock(pe) {
+  var on = toggleState[pe.id];
+  var mealsInner = pe.comidas.map(function(meal, mi) {
+    var mac = '<div class="eb-meal-mac"><b>' + meal.kcal + '</b> kcal · ' + meal.p + 'P / ' + meal.c + 'C / ' + meal.g + 'G</div>';
+    var picks = meal.grupos.map(function(g, gi) {
+      var mealKey = pe.id + '-' + meal.id;
+      var opts = g.ops.map(function(op, oi) {
+        var key = mealKey + '-' + gi + '-' + oi;
+        var sel = (mealState[key]||0) > 0;
+        return '<div class="eb-opt' + (sel?' selected':'') + '" onclick="toggleEbOpt(this,\'' + key + '\')">' +
+          '<div class="cb">' + (sel?'✓':'') + '</div>' +
+          '<span>' + op + '</span></div>';
+      }).join('');
+      return '<div class="eb-pick-label">' + g.label + '</div>' + opts;
+    }).join('');
+    var sep = mi > 0 ? '<div class="eb-sep"></div>' : '';
+    return sep + '<div class="eb-meal"><div class="eb-meal-name">' + meal.nombre + '</div>' + mac + picks + '</div>';
+  }).join('');
+  return '<div class="entreno-block' + (on?' active':'') + '" id="eb-' + pe.id + '">' +
+    '<div class="eb-header" onclick="toggleEntreno(\'' + pe.id + '\')">' +
+    '<span class="eb-icon">' + pe.icon + '</span>' +
+    '<div class="eb-text"><div class="eb-name">' + pe.label + '</div><div class="eb-sub">' + pe.sub + (on?' · Activo':'') + '</div></div>' +
+    '<div class="eb-check">' + (on?'✓':'') + '</div>' +
+    '</div>' +
+    '<div class="eb-body">' + mealsInner + '</div>' +
+    '</div>';
+}
+
 function renderNutr() {
   var m = calcMacros();
-
-  // Bloques de pre-entrenamiento (siempre visibles, toggle activa/desactiva inclusión en macros)
-  var bloquesPre = '<div class="entreno-blocks">' +
-    PATIENT.preEntrenos.map(function(pe) {
-      var on = toggleState[pe.id];
-      // Contenido de cada comida dentro del bloque
-      var mealsInner = pe.comidas.map(function(meal, mi) {
-        var mac = '<div class="eb-meal-mac"><b>' + meal.kcal + '</b> kcal · ' + meal.p + 'P / ' + meal.c + 'C / ' + meal.g + 'G</div>';
-        var picks = meal.grupos.map(function(g, gi) {
-          var mealKey = pe.id + '-' + meal.id;
-          var opts = g.ops.map(function(op, oi) {
-            var key = mealKey + '-' + gi + '-' + oi;
-            var sel = (mealState[key]||0) > 0;
-            return '<div class="eb-opt' + (sel?' selected':'') + '" onclick="toggleEbOpt(this,\'' + key + '\')">' +
-              '<div class="cb">' + (sel?'✓':'') + '</div>' +
-              '<span>' + op + '</span></div>';
-          }).join('');
-          return '<div class="eb-pick-label">' + g.label + '</div>' + opts;
-        }).join('');
-        var sep = mi > 0 ? '<div class="eb-sep"></div>' : '';
-        return sep + '<div class="eb-meal"><div class="eb-meal-name">' + meal.nombre + '</div>' + mac + picks + '</div>';
-      }).join('');
-
-      return '<div class="entreno-block' + (on?' active':'') + '" id="eb-' + pe.id + '">' +
-        '<div class="eb-header" onclick="toggleEntreno(\'' + pe.id + '\')">' +
-        '<span class="eb-icon">' + pe.icon + '</span>' +
-        '<div class="eb-text"><div class="eb-name">' + pe.label + '</div><div class="eb-sub">' + pe.sub + (on?' · Activo':'') + '</div></div>' +
-        '<div class="eb-check">' + (on?'✓':'') + '</div>' +
-        '</div>' +
-        '<div class="eb-body">' + mealsInner + '</div>' +
-        '</div>';
-    }).join('') + '</div>';
 
   var macrosHtml = '<div class="macros">' +
     '<span class="kcal">' + m.kcal + '<small> kcal</small></span>' +
@@ -578,7 +556,28 @@ function renderNutr() {
     '<span class="sep"></span>' +
     '<span class="tag">' + PATIENT.tipoPlan + '</span></div>';
 
-  var baseHtml = PATIENT.planBase.comidas.map(function(meal){ return buildMeal(meal, 'base', false); }).join('');
+  // Mapa de base comidas y pre-entrenos por id
+  var mealMap = {};
+  PATIENT.planBase.comidas.forEach(function(c){ mealMap[c.id] = c; });
+  var peMap = {};
+  PATIENT.preEntrenos.forEach(function(pe){ peMap[pe.id] = pe; });
+
+  // Timeline cronológico: type 'meal' o 'pre'
+  var timeline = [
+    { type:'meal', id:'des'    },
+    { type:'pre',  id:'fisico' },
+    { type:'pre',  id:'tenis'  },
+    { type:'meal', id:'post'   },
+    { type:'meal', id:'alm'    },
+    { type:'meal', id:'snk'    },
+    { type:'pre',  id:'doble'  },
+    { type:'meal', id:'cen'    },
+  ];
+
+  var timelineHtml = timeline.map(function(item) {
+    if (item.type === 'meal') return buildMeal(mealMap[item.id], 'base', false);
+    return buildPreBlock(peMap[item.id]);
+  }).join('');
 
   var suplHtml = '<section style="padding-top:0"><div class="sec-h"><span class="ix">02</span><h2>Suplementación</h2><div class="rule"></div></div>' +
     '<div class="supl-grid">' + PATIENT.suplementacion.map(function(s) {
@@ -594,12 +593,10 @@ function renderNutr() {
     '<div class="note" style="margin-top:16px">Siempre intenta que tus orinas sean claras, especialmente antes de los entrenamientos. La primera orina puede ser más oscura — a penas te levantes empieza a hidratarte.</div></section>';
 
   $('tab-plan').innerHTML = '<div class="wrap"><section>' +
-    '<div class="sec-h"><span class="ix">01</span><h2>Pre-entrenamientos</h2><div class="rule"></div></div>' +
-    '<div class="note" style="margin-bottom:16px"><b>💡 Marca los entrenamientos del día</b> — se suman al total de macros. Si haces tenis y pesas el mismo día, activa los dos.</div>' +
-    bloquesPre +
-    '<div class="sec-h" style="margin-top:24px"><span class="ix">02</span><h2>Plan base diario</h2><div class="rule"></div></div>' +
+    '<div class="sec-h"><span class="ix">01</span><h2>Plan diario</h2><div class="rule"></div></div>' +
+    '<div class="note" style="margin-bottom:16px"><b>💡 Activa los bloques de entrenamiento del día</b> — se suman al total de macros.</div>' +
     macrosHtml +
-    '<div class="meals">' + baseHtml + '</div></section>' +
+    '<div class="meals">' + timelineHtml + '</div></section>' +
     suplHtml + hydroHtml + '</div>';
 }
 

@@ -176,9 +176,11 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
 //  DATOS DEL PACIENTE
 // ════════════════════════════════════════════════════════════════════════════
 var DES = { id:'des', nombre:'☀️ Desayuno', kcal:126, p:25, c:2, g:2, grupos:[
-  { label:'Desayuno', max:0, ops:[
-    '500 ml de café (puedes usar Stevia)',
+  { label:'Proteína', max:1, ops:[
     '1 scoop de proteína en polvo (ISOXP)',
+  ]},
+  { label:'Café', max:1, ops:[
+    '500 ml de café (puedes usar Stevia)',
   ]},
 ]};
 
@@ -215,7 +217,7 @@ var ALM = { id:'alm', nombre:'🥗 Almuerzo', kcal:871, p:73, c:75, g:31, grupos
     '🐟 Ceviche o tiradito con camote y choclo',
     '🍣 Nigiris o sashimi con salsa de soya (sin salsas dulces ni acevichadas)',
   ]},
-], nota:'*Almuerzo ligero a propósito: los platos muy cargados de carbohidrato y grasa son los que dan sueño en la tarde.<br>*Escoge los intercambios <b>o</b> una de las opciones de fuera, no ambas.<br>🩺 <b>Carnes rojas máximo 1 vez por semana</b> por la hemocromatosis. Prioriza pollo, pavita y pescado.<br>📝 Anota si la distensión abdominal aparece los días de wrap: nos sirve para identificar qué la dispara.<br>🐟 <b>Peixe à delícia:</b> puedes comer 1 plato como todo tu almuerzo. Ese día eliminamos el snack de media tarde y en la cena sigues las porciones del plan tal cual.<br>🍚 <b>Arroz árabe:</b> puedes reemplazar todas tus porciones de carbohidrato y grasa por 250 g de arroz árabe. Puedes acompañarlo con 1 Coca-Cola Zero.<br>🍗 <b>Pollo a la brasa:</b> puedes reemplazar tu porción de proteína por 210 g de pollo a la brasa sin piel. Si lo comes con piel, elimina las 2 porciones de grasa del almuerzo.' };
+], nota:'🌶️ <b>Tallarín picante de Chinchue:</b> si lo comes en el almuerzo, quita 1 porción de grasa y 1 porción de carbohidrato de la media tarde (snack).<br>🍝 <b>Pasta y Basta:</b> puedes reemplazar tu almuerzo por la pasta con pollo, de preferencia con salsa boloñesa.<br>*Almuerzo ligero a propósito: los platos muy cargados de carbohidrato y grasa son los que dan sueño en la tarde.<br>*Escoge los intercambios <b>o</b> una de las opciones de fuera, no ambas.<br>🩺 <b>Carnes rojas máximo 1 vez por semana</b> por la hemocromatosis. Prioriza pollo, pavita y pescado.<br>📝 Anota si la distensión abdominal aparece los días de wrap: nos sirve para identificar qué la dispara.<br>🐟 <b>Peixe à delícia:</b> puedes comer 1 plato como todo tu almuerzo. Ese día eliminamos el snack de media tarde y en la cena sigues las porciones del plan tal cual.<br>🍚 <b>Arroz árabe:</b> puedes reemplazar todas tus porciones de carbohidrato y grasa por 250 g de arroz árabe. Puedes acompañarlo con 1 Coca-Cola Zero.<br>🍗 <b>Pollo a la brasa:</b> puedes reemplazar tu porción de proteína por 210 g de pollo a la brasa sin piel. Si lo comes con piel, elimina las 2 porciones de grasa del almuerzo.' };
 
 var SNK = { id:'snk', nombre:'🍎 Snack', kcal:514, p:36, c:70, g:10, grupos:[
   { label:'Escoge 01 · Proteína', max:1, ops:[
@@ -295,21 +297,21 @@ const PATIENT = {
   slug:     'rodrigo-rivadeneira',
   nombre:   'Rodrigo\nRivadeneira',
   sexo:     'm',
-  fecha:    '03.12.2026',
+  fecha:    '17.12.2026',
   tipoPlan: 'Hipocalórico · Hiperprotéico',
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'3.5' },
     { label:'💧 Descanso',      valor:'3.0' },
   ],
   antro: {
-    fecha:'02.12.2026', peso:87.6, talla:170.0, imc:30.3,
-    tri:8.0, bi:5.0, sub:21.0, cresta:15.0, supra:10.0, abd:25.0, pierna:14.0, pant:10.0,
-    s6:88.0, s8:108.0,
-    brazRelaj:34.5, brazFlex:36.0, abdom:91.0, cadera:106.0, muslo:59.0, pantPer:38.0,
+    fecha:'16.12.2026', peso:89.0, talla:170.0, imc:30.8,
+    tri:7.0, bi:4.0, sub:21.0, cresta:23.0, supra:17.0, abd:30.0, pierna:12.0, pant:7.0,
+    s6:94.0, s8:121.0,
+    brazRelaj:34.5, brazFlex:36.0, abdom:91.5, cadera:105.0, muslo:59.5, pantPer:38.5,
     diam:{ humero:6.5, biEstiloideo:5.2, femur:9.8 },
     // Faulkner (hombre) y Rocha. Sin masa muscular (Lee): falta la fecha de nacimiento.
-    pctGrasa:15.6, fatKg:13.6, pctOseo:12.2, oseoKg:10.7, icc:0.86,
-    somato:{ endo:4.0, meso:6.3, ecto:0.1 },
+    pctGrasa:17.3, fatKg:15.4, pctOseo:12.0, oseoKg:10.7, icc:0.87,
+    somato:{ endo:4.6, meso:6.4, ecto:0.1 },
   },
   antroHistorial: [
     { fecha:'09.09.2026', peso:88.5, tri:13.0, bi:8.0, sub:22.0, cresta:30.0, supra:18.0, abd:37.0, pierna:17.0, pant:16.0,
@@ -322,6 +324,9 @@ const PATIENT = {
     { fecha:'02.12.2026', peso:87.6, tri:8.0, bi:5.0, sub:21.0, cresta:15.0, supra:10.0, abd:25.0, pierna:14.0, pant:10.0,
       s6:88.0, s8:108.0, brazRelaj:34.5, brazFlex:36.0, abdom:91.0, cadera:106.0, muslo:59.0, pantPer:38.0,
       pctGrasa:15.6, fatKg:13.6 },
+    { fecha:'16.12.2026', peso:89.0, tri:7.0, bi:4.0, sub:21.0, cresta:23.0, supra:17.0, abd:30.0, pierna:12.0, pant:7.0,
+      s6:94.0, s8:121.0, brazRelaj:34.5, brazFlex:36.0, abdom:91.5, cadera:105.0, muslo:59.5, pantPer:38.5,
+      pctGrasa:17.3, fatKg:15.4 },
   ],
   objetivos: [
     'Disminución de grasa corporal',
@@ -403,6 +408,30 @@ const PATIENT = {
       'Nigiris o sashimi con salsa de soya (sin salsas dulces ni acevichadas).',
       'Pollo a la brasa: pechuga sin piel + ensalada + papa sancochada o al horno.',
       'Empanada: entra como 2 porciones de carbohidrato + 1 de grasa.',
+    ]},
+    { titulo:'🔥 Lineamientos para día de parrilla', items:[
+      '##Cómo encaja en tu plan',
+      'La parrilla reemplaza la comida que te toque (almuerzo o cena) con sus mismas porciones de proteína (peso crudo) y carbohidrato. El resto del día sigue igual.',
+      '##Proteína',
+      'Prioriza pollo (pechuga o cortes sin piel), pescado, langostinos o pulpo a la parrilla.',
+      'Si eliges carne de res, cuenta como tu <b>única vez de carne roja de la semana</b> (hemocromatosis): colita de cuadril, lomo fino, asado de tira magro o bistec sin grasa visible.',
+      'Evita chorizo, morcilla, chinchulines, mollejas y anticucho de corazón (vísceras y embutidos).',
+      '##Cortes de res · 200 g en crudo (aprox.)',
+      '<b>Lomo fino:</b> 290 kcal · 43 P · 0 C · 12 G — el más magro.',
+      '<b>Colita de cuadril:</b> 310 kcal · 42 P · 0 C · 15 G.',
+      '<b>Entraña:</b> 355 kcal · 39 P · 0 C · 22 G.',
+      '<b>Bife:</b> 395 kcal · 40 P · 0 C · 26 G.',
+      '<b>Picaña:</b> 460 kcal · 38 P · 0 C · 34 G — retira la capa de grasa y baja a ~300 kcal.',
+      'Prefiere lomo fino o colita de cuadril. Retira la grasa visible antes de comer.',
+      '##Acompañamientos',
+      'Acompaña siempre con <b>ensalada</b> fresca o verduras a la parrilla (zapallo italiano, pimiento, cebolla, champiñones).',
+      'Carbohidrato: papa sancochada, camote o choclo.',
+      '<b>No comas papas fritas</b> ni pan con mantequilla.',
+      '##Salsas y bebidas',
+      '<b>Evita cremas y salsas:</b> mayonesa, golf, tártara, huancaína, ocopa.',
+      '<b>Chimichurri y salsa criolla:</b> con moderación (1 cda), el chimichurri lleva bastante aceite.',
+      'Evita o limita el alcohol. Acompaña con agua, bebidas zero o sin azúcar.',
+      'Deja los cítricos (limonada, naranja) para otro momento del día: aumentan la absorción de hierro.',
     ]},
     { titulo:'🥣 Salsas bajas en calorías', items:[
       '##Tzatziki',

@@ -256,7 +256,7 @@ const PATIENT = {
   sexo:      'f',
   nacimiento:'30.06.1995',
   nombre:    'Carla\ndel Alamo',
-  fecha:     '03.12.2026',
+  fecha:     '17.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   macros:    { kcal: 1410, p: 91, c: 172, g: 40 },
   hidratacion: [
@@ -266,16 +266,14 @@ const PATIENT = {
   semanas: 1,
 
   antro: {
-    fecha:'03.12.2026', peso:58.8, talla:157.3, imc:23.8,
-    tri:19.0, bi:6.5, sub:9.0, cresta:13.0, supra:9.0, abd:13.0, pierna:25.0, pant:12.0,
-    s6:87.0, s8:106.5,
-    brazRelaj:27.2, brazFlex:27.8, abdom:70.0, cadera:102.5, muslo:51.8, pantPer:36.5,
-    // 03.12: no se midieron diámetros; se usan los del 04.11 para Rocha y mesomorfia.
-    diam: { humero:6.2, biEstiloideo:5.0, femur:9.0 },
-    // Faulkner (mujer) y Lee con su edad real (31.4 años, nac. 30.06.1995).
-    pctGrasa:18.6, fatKg:10.9, pctMusc:36.9, muscKg:21.7, pctOseo:14.9, oseoKg:8.7,
-    imo:2.49, icc:0.68,
-    somato:{ endo:4.1, meso:5.2, ecto:1.1 },
+    // 17.12: no se pesó → sin peso, IMC ni kg de grasa/magra. Sin diámetros.
+    fecha:'17.12.2026', peso:null, talla:157.3, imc:null,
+    tri:22.0, bi:9.0, sub:8.0, cresta:15.0, supra:9.0, abd:12.0, pierna:23.0, pant:14.0,
+    s6:88.0, s8:112.0,
+    brazRelaj:27.2, brazFlex:27.5, abdom:70.5, cadera:103.0, muslo:52.0, pantPer:35.5,
+    // Faulkner (mujer) y Lee con su edad real (31.5 años, nac. 30.06.1995).
+    pctGrasa:18.8, fatKg:null, muscKg:20.6,
+    icc:0.68,
   },
   antroHistorial: [
     { fecha:'04.11.2026', peso:59.1, talla:157.3, imc:23.9,
@@ -288,9 +286,14 @@ const PATIENT = {
       brazRelaj:27.2, brazFlex:27.8, abdom:70.0, cadera:102.5, muslo:51.8, pantPer:36.5,
       s6:87.0, s8:106.5, pctGrasa:18.6, fatKg:10.9, pctMusc:36.9, muscKg:21.7,
       pctOseo:14.9, oseoKg:8.7, imo:2.49, icc:0.68 },
+    { fecha:'17.12.2026', peso:null, talla:157.3, imc:null,
+      tri:22.0, bi:9.0, sub:8.0, cresta:15.0, supra:9.0, abd:12.0, pierna:23.0, pant:14.0,
+      brazRelaj:27.2, brazFlex:27.5, abdom:70.5, cadera:103.0, muslo:52.0, pantPer:35.5,
+      s6:88.0, s8:112.0, pctGrasa:18.8, fatKg:null, muscKg:20.6, icc:0.68 },
   ],
 
   objetivos: [
+    '<b style="color:#ff6b5b">⚠️ MAYOR ADHERENCIA AL PLAN</b>',
     'Disminución de sumatoria de 8 pliegues',
     'Aumentar la cantidad de pasos al día (más de 8.000)',
   ],
@@ -844,7 +847,7 @@ function renderEval() {
   const s6 = +(a.tri+a.sub+a.supra+a.abd+a.pierna+a.pant).toFixed(1);
   const s8 = +(s6+a.bi+a.cresta).toFixed(1);
   const pctG = a.pctGrasa ?? null;
-  const mgKg = a.fatKg ?? (pctG!=null ? +(a.peso*pctG/100).toFixed(1) : null);
+  const mgKg = a.fatKg ?? (pctG!=null && a.peso!=null ? +(a.peso*pctG/100).toFixed(1) : null);
   const mMag = mgKg!=null ? +(a.peso-mgKg).toFixed(1) : null;
   const musKg = a.muscKg ?? (a.pctMusc!=null ? +(a.peso*a.pctMusc/100).toFixed(1) : null);
   const oseKg = a.oseoKg ?? (a.pctOseo!=null ? +(a.peso*a.pctOseo/100).toFixed(1) : null);
@@ -855,9 +858,9 @@ function renderEval() {
     <div class="evalwrap">
       <div class="evgroup"><div class="gh">Antropometría básica</div>
         <div class="row"><span>Fecha</span><span>${a.fecha}</span></div>
-        <div class="row"><span>Peso</span><span>${a.peso} kg</span></div>
+        <div class="row"><span>Peso</span><span>${a.peso!=null?a.peso+' kg':'— (no se pesó)'}</span></div>
         <div class="row"><span>Talla</span><span>${a.talla} cm</span></div>
-        <div class="row"><span>IMC</span><span>${a.imc} kg/m²</span></div>
+        <div class="row"><span>IMC</span><span>${a.imc!=null?a.imc+' kg/m²':'—'}</span></div>
       </div>
       <div class="evgroup"><div class="gh">Pliegues (mm) · ISAK</div>
         <div class="row"><span>Tricipital</span><span>${a.tri}</span></div>
@@ -892,11 +895,11 @@ function renderEval() {
       </div>`:''}
       <div class="evgroup"><div class="gh">Composición Corporal</div>
         <div class="row"><span>% Grasa (Faulkner)</span><span>${pctG} %</span></div>
-        <div class="row bold"><span>Masa grasa</span><span>${mgKg} kg</span></div>
+        ${mgKg!=null?`<div class="row bold"><span>Masa grasa</span><span>${mgKg} kg</span></div>`:''}
         ${musKg!=null?`<div class="row bold"><span>Masa muscular</span><span>${musKg} kg</span></div>`:''}
         ${oseKg!=null?`<div class="row"><span>Masa ósea</span><span>${oseKg} kg</span></div>`:''}
         ${imo!=null?`<div class="row bold"><span>IMO (músculo/hueso)</span><span>${imo}</span></div>`:''}
-        <div class="row bold"><span>Masa magra</span><span>${mMag} kg</span></div>
+        ${mMag!=null?`<div class="row bold"><span>Masa magra</span><span>${mMag} kg</span></div>`:''}
       </div>
     </div>
     <div class="sec-h" style="margin-top:32px"><span class="ix">02</span><h2>Objetivos</h2><div class="rule"></div></div>
@@ -957,8 +960,9 @@ function renderAntro() {
 function drawAntroCharts() {
   const data=getAntroData(); const lbl=data.map(d=>d.fecha);
   const first=data[0],last=data[data.length-1];
+  const pes=data.filter(d=>d.peso!=null), pF=pes[0]||first, pL=pes[pes.length-1]||last;
   const kpis=[
-    {v:last.peso,u:'kg',l:'Peso actual',d:+(last.peso-first.peso).toFixed(1),good:'down'},
+    {v:pL.peso,u:'kg',l:last.peso!=null?'Peso actual':`Peso (${pL.fecha})`,d:+(pL.peso-pF.peso).toFixed(1),good:'down'},
     {v:last.s8,u:'mm',l:'Σ8 pliegues',d:+(last.s8-first.s8).toFixed(1),good:'down'},
     {v:last.brazFlex,u:'cm',l:'Brazo flex.',d:+(last.brazFlex-first.brazFlex).toFixed(1),good:'up'},
     {v:last.muslo,u:'cm',l:'Muslo medio',d:+(last.muslo-first.muslo).toFixed(1),good:'up'},
@@ -969,7 +973,7 @@ function drawAntroCharts() {
     const arr=k.d>0?'▲':(k.d<0?'▼':'—');
     return `<div class="kpi"><div class="kv">${k.v}<span style="font-size:14px;opacity:.5"> ${k.u}</span></div><div class="kl">${k.l}</div>${data.length>1?`<div class="kd ${cls}">${arr} ${sign}${k.d} ${k.u}</div>`:''}</div>`;
   }).join('');
-  mkChart('cPeso',lbl,[{label:'Peso kg',data:data.map(d=>d.peso),borderColor:CC.gold,pointBackgroundColor:CC.gold}]);
+  mkChart('cPeso',lbl,[{label:'Peso kg',data:data.map(d=>d.peso),spanGaps:true,borderColor:CC.gold,pointBackgroundColor:CC.gold}]);
   mkChart('cSigma',lbl,[{label:'Σ6',data:data.map(d=>d.s6),borderColor:CC.coral,pointBackgroundColor:CC.coral},{label:'Σ8',data:data.map(d=>d.s8),borderColor:CC.purple,pointBackgroundColor:CC.purple}]);
   mkChart('cMusc',lbl,[{label:'Brazo flex',data:data.map(d=>d.brazFlex),borderColor:CC.green,pointBackgroundColor:CC.green},{label:'Muslo',data:data.map(d=>d.muslo),borderColor:CC.cyan,pointBackgroundColor:CC.cyan},{label:'Pantorrilla',data:data.map(d=>d.pantPer),borderColor:CC.gold,pointBackgroundColor:CC.gold}]);
   mkChart('cCint',lbl,[{label:'Cintura',data:data.map(d=>d.abdom),borderColor:CC.coral,pointBackgroundColor:CC.coral},{label:'Cadera',data:data.map(d=>d.cadera),borderColor:CC.gold,pointBackgroundColor:CC.gold}]);

@@ -254,7 +254,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
 const PATIENT = {
   slug:      'stephan-braedt',
   nombre:    'Stephan\nBraedt',
-  fecha:     '14.09.2026',
+  fecha:     '17.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   macros:    { kcal: 1818, p: 136, c: 206, g: 50 },
   hidratacion: [
@@ -264,14 +264,14 @@ const PATIENT = {
   ],
   semanas: 1,
   antro: {
-    fecha:'13.11.2026', peso:100.5, talla:184.5, imc:29.5,
-    tri:11.0, bi:6.0, sub:18.0, cresta:28.0, supra:14.0, abd:29.0, pierna:20.0, pant:7.0,
-    s6:99.0, s8:133.0,
-    brazRelaj:36.8, brazFlex:41.3, abdom:97.0, cadera:101.0, muslo:61.8, pantPer:41.5,
+    fecha:'15.12.2026', peso:97.8, talla:184.5, imc:28.7,
+    tri:11.0, bi:3.0, sub:17.0, cresta:25.0, supra:12.0, abd:22.0, pierna:13.0, pant:5.5,
+    s6:80.5, s8:108.5,
+    brazRelaj:37.0, brazFlex:39.5, abdom:93.0, cadera:102.0, muslo:60.0, pantPer:41.0,
     diam:{ humero:7.2, biEstiloideo:5.8, femur:10.8 },
-    // Faulkner y Lee con ecuaciones de hombre y su edad real (30.7 años, nac. 22.02.1996).
-    pctGrasa:16.8, fatKg:16.9, pctMusc:41.4, muscKg:41.6, pctOseo:13.8, oseoKg:13.9,
-    icc:0.96, somato:'4.1 · 7.1 · 0.7',
+    // Faulkner y Lee con ecuaciones de hombre y su edad real (30.8 años, nac. 22.02.1996).
+    pctGrasa:15.3, fatKg:14.9, pctMusc:42.7, muscKg:41.8, pctOseo:14.2, oseoKg:13.9,
+    icc:0.91, somato:'3.8 · 6.7 · 0.9',
   },
   antroHistorial: [
     // Medidas de la hoja ISAK (hojas 1 a 7). La hoja 6 no tiene fecha: se asume 11.08 (monitoreo).
@@ -284,10 +284,11 @@ const PATIENT = {
     { fecha:'11.08.2026', peso:99.9, tri:12.0, bi:4.0, sub:16.0, cresta:35.0, supra:15.0, abd:31.0, pierna:22.0, pant:8.0, s6:104.0, s8:143.0, brazRelaj:37.3, brazFlex:40.5, abdom:98.0, cadera:112.0, muslo:61.0, pantPer:41.0 },
     { fecha:'14.09.2026', peso:100.1, tri:13.0, bi:6.0, sub:18.0, cresta:32.0, supra:15.0, abd:25.0, pierna:20.0, pant:8.0, s6:99.0, s8:137.0, brazRelaj:38.0, brazFlex:40.5, abdom:97.5, cadera:112.0, muslo:61.0, pantPer:41.0, pctGrasa:16.7, fatKg:16.7, muscKg:41.3 },
     { fecha:'15.10.2026', peso:99.5, tri:10.0, bi:4.0, sub:15.0, cresta:31.0, supra:11.0, abd:22.0, pierna:14.0, pant:5.0, s6:77.0, s8:112.0, brazRelaj:38.0, brazFlex:40.7, abdom:94.0, cadera:110.0, muslo:62.0, pantPer:41.0, pctGrasa:14.7, fatKg:14.6, muscKg:43.4 },
+    { fecha:'13.11.2026', peso:100.5, tri:11.0, bi:6.0, sub:18.0, cresta:28.0, supra:14.0, abd:29.0, pierna:20.0, pant:7.0, s6:99.0, s8:133.0, brazRelaj:36.8, brazFlex:41.3, abdom:97.0, cadera:101.0, muslo:61.8, pantPer:41.5, pctGrasa:16.8, fatKg:16.9, muscKg:41.6 },
   ],
 
   objetivos: [
-    'Disminución de sumatoria de 8 pliegues a 115 mm para siguiente sesión',
+    'Disminución de sumatoria de 8 pliegues a 100 mm para siguiente sesión (cumplió 115 mm: llegó a 108.5)',
     '10 000 pasos diarios como mínimo',
     'Pesarse todos los días en ayunas y registrarlo en la pestaña "Mi Peso"',
     'Alcohol: lo mínimo posible, siempre acompañado de bebida zero',
