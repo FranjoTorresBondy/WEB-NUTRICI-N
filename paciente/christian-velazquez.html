@@ -217,15 +217,15 @@ const PATIENT = {
 
   planes: [
     {
-      id:'entreno', label:'Día de entrenamiento', sub:'~1580 kcal',
-      macros:{ kcal:1580, p:110, c:192, g:44 },
+      id:'entreno', label:'Día de entrenamiento', sub:'~1632 kcal',
+      macros:{ kcal:1632, p:111, c:205, g:44 },
       comidas: [
         { id:'pre', nombre:'🏃 Pre-Entreno', kcal:80, p:0, c:20, g:0, grupos:[
           { label:'Escoge 01', max:1, ops:[
             '1 porción de fruta (ver especificaciones) + 1 cdta de miel',
           ]},
         ], nota:'* 1 cda de vinagre de manzana + 1 vaso de agua (500 ml) antes de entrenar.' },
-        { id:'des', nombre:'☀️ Desayuno', kcal:471, p:31, c:52, g:19, grupos:[
+        { id:'des', nombre:'☀️ Desayuno', kcal:523, p:32, c:65, g:19, grupos:[
           { label:'Escoge 01 · Fruta + Yogurt', max:1, ops:[
             '1 granadilla + 100 g de yogurt griego + 1 cda de linaza molida / 1 cda de chía (puedes añadirle sábila)',
           ]},
@@ -245,7 +245,7 @@ const PATIENT = {
             '20 g de cereal Dyfferent',
             '20 g de granola',
           ]},
-        ], nota:'🌿 <b>Antes del desayuno (por 2 semanas):</b> 50 ml de suero de tocosh al día + jugo de papaya.<br>🌺 Puedes tomar <b>agua de Jamaica con Stevia</b> junto a tus comidas o durante el día.<br>* 1 vaso de agua (500 ml) + jugo verde + sábila al despertar.<br>* Si usas la sartén, únicamente con poquito aceite en spray tipo PAM.<br>* Puedes usar las verduras de tu preferencia si quieres hacer omellette o sándwiches (tomate, albahaca, arúgula, espinaca).' },
+        ], nota:'🌿 <b>Antes del desayuno (por 2 semanas):</b> 50 ml de suero de tocosh al día + jugo de papaya (120 g de papaya, ya sumado en las kcal del desayuno).<br>🌺 Puedes tomar <b>agua de Jamaica con Stevia</b> junto a tus comidas o durante el día.<br>* 1 vaso de agua (500 ml) + jugo verde + sábila al despertar.<br>* Si usas la sartén, únicamente con poquito aceite en spray tipo PAM.<br>* Puedes usar las verduras de tu preferencia si quieres hacer omellette o sándwiches (tomate, albahaca, arúgula, espinaca).' },
         { id:'snk', nombre:'🍎 Snack', kcal:110, p:3, c:15, g:5, grupos:[
           { label:'Escoge 01 · Fruta', max:1, ops:[
             '1 porción de fruta (ver especificaciones)',
@@ -327,10 +327,10 @@ const PATIENT = {
       ],
     },
     {
-      id:'descanso', label:'Descanso', sub:'1500 kcal',
-      macros:{ kcal:1500, p:110, c:172, g:44 },
+      id:'descanso', label:'Descanso', sub:'1552 kcal',
+      macros:{ kcal:1552, p:111, c:185, g:44 },
       comidas: [
-        { id:'des-d', nombre:'☀️ Desayuno', kcal:471, p:31, c:52, g:19, grupos:[
+        { id:'des-d', nombre:'☀️ Desayuno', kcal:523, p:32, c:65, g:19, grupos:[
           { label:'Escoge 01 · Fruta + Yogurt', max:1, ops:[
             '1 granadilla + 100 g de yogurt griego + 1 cda de linaza molida / 1 cda de chía (puedes añadirle sábila)',
           ]},
@@ -350,7 +350,7 @@ const PATIENT = {
             '20 g de cereal Dyfferent',
             '20 g de granola',
           ]},
-        ], nota:'🌿 <b>Antes del desayuno (por 2 semanas):</b> 50 ml de suero de tocosh al día + jugo de papaya.<br>🌺 Puedes tomar <b>agua de Jamaica con Stevia</b> junto a tus comidas o durante el día.<br>* 1 vaso de agua (500 ml) + jugo verde + sábila al despertar.' },
+        ], nota:'🌿 <b>Antes del desayuno (por 2 semanas):</b> 50 ml de suero de tocosh al día + jugo de papaya (120 g de papaya, ya sumado en las kcal del desayuno).<br>🌺 Puedes tomar <b>agua de Jamaica con Stevia</b> junto a tus comidas o durante el día.<br>* 1 vaso de agua (500 ml) + jugo verde + sábila al despertar.' },
         { id:'snk-d', nombre:'🍎 Snack', kcal:110, p:3, c:15, g:5, grupos:[
           { label:'Escoge 01 · Fruta', max:1, ops:[
             '1 porción de fruta (ver especificaciones)',
@@ -523,7 +523,7 @@ var currentPlanIdx = 0;
 function renderHero() {
   $('heroEyebrow').innerHTML = 'Plan Nutricional &nbsp;·&nbsp; ' + PATIENT.fecha;
   $('heroNombre').innerHTML = PATIENT.nombre.replace('\n','<br>');
-  $('heroSub').innerHTML = '<span><b>1500</b> kcal descanso &nbsp;·&nbsp; ' + PATIENT.tipoPlan + '</span>';
+  $('heroSub').innerHTML = '<span><b>1552</b> kcal descanso &nbsp;·&nbsp; ' + PATIENT.tipoPlan + '</span>';
 }
 
 function renderTabs() {
