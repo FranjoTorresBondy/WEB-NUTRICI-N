@@ -185,20 +185,30 @@ const PATIENT = {
   slug:     'christian-velazquez',
   nombre:   'Christian\nVelazquez',
   sexo:     'm',
-  fecha:    '09.10.2026',
+  fecha:    '21.12.2026',
   tipoPlan: 'Hipocalórico · Hiperprotéico · Plan 7',
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'4.0' },
     { label:'💧 Descanso',      valor:'2.6' },
   ],
   antro: {
-    fecha:'09.10.2026', peso:83.5, talla:167.5, imc:29.5,
-    tri:7.0, bi:5.0, sub:17.0, cresta:26.0, supra:8.0, abd:28.0, pierna:8.5, pant:3.0,
-    s6:71.0, s8:102.0,
-    brazRelaj:36.5, brazFlex:37.5, abdom:96.0, cadera:104.0, muslo:54.0, pantPer:37.5,
+    fecha:'18.12.2026', peso:77.0, talla:167.5, imc:27.4,
+    tri:3.5, bi:1.5, sub:11.0, cresta:20.0, supra:5.0, abd:12.0, pierna:6.0, pant:3.0,
+    s6:40.5, s8:62.0,
+    brazRelaj:36.0, brazFlex:38.0, abdom:88.0, cadera:99.0, muslo:54.0, pantPer:37.0,
     diam:{ humero:6.9, biEstiloideo:5.6, femur:9.7 },
+    // Faulkner (hombre, Σ4 = 31.5) y Rocha. Sin Lee: falta la fecha de nacimiento.
+    pctGrasa:10.6, fatKg:8.2, pctOseo:14.2, oseoKg:10.9, icc:0.89,
+    somato:{ endo:1.9, meso:7.3, ecto:0.6 },
   },
-  antroHistorial: [],
+  antroHistorial: [
+    { fecha:'09.10.2026', peso:83.5, tri:7.0, bi:5.0, sub:17.0, cresta:26.0, supra:8.0, abd:28.0, pierna:8.5, pant:3.0,
+      s6:71.0, s8:102.0, brazRelaj:36.5, brazFlex:37.5, abdom:96.0, cadera:104.0, muslo:54.0, pantPer:37.5,
+      pctGrasa:15.0, fatKg:12.5 },
+    { fecha:'18.12.2026', peso:77.0, tri:3.5, bi:1.5, sub:11.0, cresta:20.0, supra:5.0, abd:12.0, pierna:6.0, pant:3.0,
+      s6:40.5, s8:62.0, brazRelaj:36.0, brazFlex:38.0, abdom:88.0, cadera:99.0, muslo:54.0, pantPer:37.0,
+      pctGrasa:10.6, fatKg:8.2 },
+  ],
   objetivos: [
     'Disminución de sumatoria de 8 pliegues a 130 mm',
     '2 días de cardio de baja intensidad: caminata con elevación',
@@ -235,7 +245,7 @@ const PATIENT = {
             '20 g de cereal Dyfferent',
             '20 g de granola',
           ]},
-        ], nota:'* 1 vaso de agua (500 ml) + jugo verde + sábila al despertar.<br>* Si usas la sartén, únicamente con poquito aceite en spray tipo PAM.<br>* Puedes usar las verduras de tu preferencia si quieres hacer omellette o sándwiches (tomate, albahaca, arúgula, espinaca).' },
+        ], nota:'🌿 <b>Antes del desayuno (por 2 semanas):</b> 50 ml de suero de tocosh al día + jugo de papaya.<br>🌺 Puedes tomar <b>agua de Jamaica con Stevia</b> junto a tus comidas o durante el día.<br>* 1 vaso de agua (500 ml) + jugo verde + sábila al despertar.<br>* Si usas la sartén, únicamente con poquito aceite en spray tipo PAM.<br>* Puedes usar las verduras de tu preferencia si quieres hacer omellette o sándwiches (tomate, albahaca, arúgula, espinaca).' },
         { id:'snk', nombre:'🍎 Snack', kcal:110, p:3, c:15, g:5, grupos:[
           { label:'Escoge 01 · Fruta', max:1, ops:[
             '1 porción de fruta (ver especificaciones)',
@@ -340,7 +350,7 @@ const PATIENT = {
             '20 g de cereal Dyfferent',
             '20 g de granola',
           ]},
-        ], nota:'* 1 vaso de agua (500 ml) + jugo verde + sábila al despertar.' },
+        ], nota:'🌿 <b>Antes del desayuno (por 2 semanas):</b> 50 ml de suero de tocosh al día + jugo de papaya.<br>🌺 Puedes tomar <b>agua de Jamaica con Stevia</b> junto a tus comidas o durante el día.<br>* 1 vaso de agua (500 ml) + jugo verde + sábila al despertar.' },
         { id:'snk-d', nombre:'🍎 Snack', kcal:110, p:3, c:15, g:5, grupos:[
           { label:'Escoge 01 · Fruta', max:1, ops:[
             '1 porción de fruta (ver especificaciones)',
