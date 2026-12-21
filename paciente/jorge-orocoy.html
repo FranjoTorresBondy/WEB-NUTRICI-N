@@ -198,7 +198,7 @@ const PATIENT = {
   nombre:    'Jorge Antonio\nOrocoy',
   fecha:     '21.12.2026',
   tipoPlan:  'Hipercalórico · Hiperprotéico',
-  macros:    { kcal: 2119, p: 149, c: 267, g: 47, vitC: 286 },
+  macros:    { kcal: 2113, p: 149, c: 264, g: 47, vitC: 286 },
   hidratacion: { entreno: '3.5', descanso: '2.5' },
   semanas:   1,
 
@@ -230,11 +230,11 @@ const PATIENT = {
   ],
 
   comidas: [
-    { id:'des', nombre:'🍳 Desayuno', kcal:445, p:25, c:53, g:14, grupos:[
+    { id:'des', nombre:'🍳 Desayuno', kcal:474, p:26, c:53, g:16, grupos:[
         { label:'Fruta', max:1, ops:['150 g de papaya'] },
         { label:'Carbohidrato', max:1, ops:['120 g de arroz blanco cocido (blando)'] },
         { label:'Proteína', max:1, ops:['2 huevos enteros + 2 claras de huevo'] },
-        { label:'Semillas', max:1, ops:['5 g de semillas de calabaza'] },
+        { label:'Semillas', max:1, ops:['10 g de semillas de calabaza'] },
     ], nota:'* Agregar 50 ml de suero de tocosh. Hora: 9:00 am.' },
 
     { id:'snk1', nombre:'🍗 Snack 1', kcal:277, p:26, c:36, g:2, grupos:[
@@ -261,11 +261,11 @@ const PATIENT = {
         { label:'Escoge 01 · Carbohidrato', max:1, ops:['1 rebanada de pan de molde','90 g de papa sancochada','90 g de camote sancochado'] },
     ]},
 
-    { id:'cen', nombre:'🍽️ Cena', kcal:535, p:31, c:72, g:13, grupos:[
+    { id:'cen', nombre:'🍽️ Cena', kcal:500, p:30, c:69, g:11, grupos:[
         { label:'Carbohidrato', max:1, ops:['180 g de arroz blanco cocido (blando) + 90 g de papa'] },
         { label:'Escoge 01 · Proteína (100 g peso crudo)', max:1, ops:['Pechuga de pollo','Pechuga de pavo','Pescado'] },
         { label:'Verduras', max:1, ops:['125 g verduras cocidas (zanahoria, zapallito italiano, zapallo macre o loche)'] },
-        { label:'Semillas', max:1, ops:['2 cdas de semillas de chía o linaza molidas'] },
+        { label:'Semillas', max:1, ops:['1 cda de semillas de chía o linaza molidas'] },
     ], nota:'* Cocinar arroz con bastante agua para que quede suave. Puedes probar las verduras como crema (al tiempo, no caliente). Hora: 9:00 pm.' },
 
     { id:'snkn', nombre:'🌙 Snack Nocturno', kcal:77, p:2, c:15, g:1, grupos:[
@@ -280,7 +280,7 @@ const PATIENT = {
   specs: [
     { titulo:'🥤 Líquidos', items:['Agua de linaza','Infusiones: manzanilla (tibia, no caliente)','Evitar líquidos demasiado fríos o calientes'] },
     { titulo:'🍳 Preparación', items:['Todo cocido, sancochado o al vapor','Mantenerse lo más estricto posible con las porciones','Caminar 5 minutos después de las comidas grandes'] },
-    { titulo:'💊 Suplementos', items:['<b>Creatina:</b> 6 g diarios — tomar TODOS LOS DÍAS, entrenes o no (incluido en Snack 2)','<b>Omega 3 Nordic Naturals 1000 mg:</b> diario, con el almuerzo'] },
+    { titulo:'💊 Suplementos', items:['<b>Creatina:</b> 6 g diarios — tomar TODOS LOS DÍAS, entrenes o no (incluido en Snack 2)','<b>Omega 3 Nordic Naturals 1000 mg:</b> diario, con el almuerzo','<b>L-treonato de magnesio (Nutricost):</b> 150 mg, 30 min antes de dormir'] },
     { titulo:'⚠️ Importante', items:['Tomar la quetiapina luego de la ingesta de alimento','EVITAR: cafeína, pomelo y alcohol','Para opción de berries: arándanos, moras, frambuesas'] },
     { titulo:'🚶 Actividad física', items:['Objetivo: 8 000 pasos diarios como mínimo','Agregar a la rutina: 3 series de deltoide posterior + 2 series de elevaciones laterales','Monitorear cargas en el gym y mandar registro semanalmente'] },
     { titulo:'🍽️ Fuera de casa', items:['Días fuera sin opción de cocinar: conseguir papilla de fruta tipo Gerber','Si comes en restaurante, intentar alimentos similares al plan o escribir por WhatsApp para cuadrarlo dentro de tus calorías'] },
@@ -288,7 +288,7 @@ const PATIENT = {
 
   vinagretas: [],
 
-  notaSpecs: 'Plan hipercalórico = 2 119 kcal / día. En días de entrenamiento agregar Pre Entreno (+210 kcal, 60–90 min antes). EVITAR: cafeína, pomelo y alcohol. Todo cocido, sancochado o al vapor.',
+  notaSpecs: 'Plan hipercalórico = 2 113 kcal / día. En días de entrenamiento agregar Pre Entreno (+210 kcal, 60–90 min antes). EVITAR: cafeína, pomelo y alcohol. Todo cocido, sancochado o al vapor.',
 
   entrenamiento: null,
 };
