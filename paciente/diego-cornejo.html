@@ -253,21 +253,21 @@ const PATIENT = {
   nombre:   'Diego Cornejo',
   fecha:    '21.12.2026',
   tipoPlan: 'Hipocalórico · Hiperprotéico',
-  macros:   { kcal: 2415, p: 159, c: 324, g: 56 },
+  macros:   { kcal: 2483, p: 161, c: 339, g: 56 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'2.8' },
     { label:'💧 Descanso',      valor:'2.5' },
   ],
   semanas: 1,
   antro: {
-    fecha:'20.11.2026', peso:64.0, talla:183.0, imc:19.1,
-    tri:4.0, bi:1.0, sub:5.0, cresta:12.0, supra:4.0, abd:12.0, pierna:8.0, pant:4.0,
-    s6:37.0, s8:50.0,
-    brazRelaj:31.6, brazFlex:34.3, abdom:68.0, cadera:89.0, muslo:48.5, pantPer:33.0,
+    fecha:'18.12.2026', peso:63.5, talla:183.0, imc:19.0,
+    tri:4.0, bi:1.0, sub:5.0, cresta:8.0, supra:4.0, abd:10.0, pierna:7.0, pant:3.5,
+    s6:33.5, s8:42.5,
+    brazRelaj:31.5, brazFlex:34.2, abdom:68.0, cadera:92.0, muslo:48.5, pantPer:33.0,
     diam:{ humero:6.1, biEstiloideo:5.5, femur:9.5 },
-    // Faulkner (hombre), Lee con la misma edad de su medición previa (~30.4 años) y Rocha.
-    pctGrasa:9.6, fatKg:6.1, pctMusc:51.3, muscKg:32.8, pctOseo:18.9, oseoKg:12.1, imo:2.71, icc:0.76,
-    somato:{ endo:0.9, meso:3.1, ecto:4.9 },
+    // Faulkner (hombre), Lee con la misma edad de referencia (~30.5 años) y Rocha.
+    pctGrasa:9.3, fatKg:5.9, pctMusc:51.7, muscKg:32.9, pctOseo:19.0, oseoKg:12.1, imo:2.72, icc:0.74,
+    somato:{ endo:0.9, meso:3.1, ecto:5.0 },
   },
 
   antroHistorial: [
@@ -278,6 +278,7 @@ const PATIENT = {
     { fecha:'02.10.2026', peso:65.6, tri:4.5, bi:1.5, sub:5.0, cresta:13.0, supra:5.0, abd:15.0, pierna:11.0, pant:5.0, s6:45.5, s8:60.0, brazRelaj:31.5, brazFlex:34.0, abdom:70.0, cadera:95.0, muslo:48.5, pantPer:33.5, icc:0.74 },
     { fecha:'16.10.2026', peso:67.5, tri:5.0, bi:2.0, sub:6.0,  cresta:14.0, supra:6.0,  abd:17.0, pierna:14.0, pant:5.0,  s6:53.0, s8:69.0, brazRelaj:32.5, brazFlex:35.5, abdom:72.0, cadera:95.0, muslo:49.0, pantPer:33.5, pctGrasa:11.0, fatKg:7.4, muscKg:33.2 },
     { fecha:'20.11.2026', peso:64.0, tri:4.0, bi:1.0, sub:5.0,  cresta:12.0, supra:4.0, abd:12.0, pierna:8.0, pant:4.0, s6:37.0, s8:50.0, brazRelaj:31.6, brazFlex:34.3, abdom:68.0, cadera:89.0, muslo:48.5, pantPer:33.0, pctGrasa:9.6, fatKg:6.1, muscKg:32.8 },
+    { fecha:'18.12.2026', peso:63.5, tri:4.0, bi:1.0, sub:5.0,  cresta:8.0, supra:4.0, abd:10.0, pierna:7.0, pant:3.5, s6:33.5, s8:42.5, brazRelaj:31.5, brazFlex:34.2, abdom:68.0, cadera:92.0, muslo:48.5, pantPer:33.0, pctGrasa:9.3, fatKg:5.9, muscKg:32.9 },
   ],
 
   objetivos: [
@@ -332,8 +333,8 @@ const PATIENT = {
       ]},
     ]},
 
-    { id:'snk', nombre:'🥤 Snack MT', kcal:393, p:36, c:55, g:6, grupos:[
-      { label:'Escoge 01 · Carbohidrato', max:1, ops:[
+    { id:'snk', nombre:'🥤 Snack MT', kcal:461, p:38, c:70, g:6, grupos:[
+      { label:'Escoge 02 · Carbohidrato', max:2, ops:[
         '1 tortilla rapidita integral',
         '1 rebanada de pan de molde integral (30 g)',
         '20 g de avena (peso crudo)',
