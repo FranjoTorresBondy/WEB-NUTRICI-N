@@ -484,18 +484,18 @@ const PATIENT = {
           prog:[[3,3],[3,3],[3,2],[3,2],[3,1],[3,3]] },
         { nombre:'Hip thrust unipodal',
           reps:'10–15 c/lado', descanso:'90 seg',
-          img:'anim', s1:'Single_Leg_Glute_Bridge/0.jpg', s2:'Single_Leg_Glute_Bridge/1.jpg',
+          img:'local', s1:'img/ejercicios/hipthrust-unipodal.webp', s2:'',
           nota:'Espalda alta apoyada en sofá o banca, una pierna en el suelo. Pausa 1 seg arriba.',
           prog:[[3,3],[3,3],[3,2],[3,2],[3,1],[3,3]] },
         { nombre:'Sentadilla búlgara',
           reps:'8–12 c/lado', descanso:'90 seg',
-          img:'anim', s1:'Split_Squats/0.jpg', s2:'Split_Squats/1.jpg',
+          img:'local', s1:'img/ejercicios/bulgara-mochila.webp', s2:'',
           nota:'Pie trasero apoyado en una banca. Bajar controlado, torso levemente inclinado.',
           prog:[[3,3],[3,3],[3,2],[3,2],[3,1],[3,3]] },
-        { nombre:'Buenos días (good morning)',
-          reps:'12–15', descanso:'90 seg',
-          img:'anim', s1:'Good_Morning/0.jpg', s2:'Good_Morning/1.jpg',
-          nota:'Bisagra de cadera, espalda recta. Manos en la nuca o extendidas.',
+        { nombre:'RDL unipodal',
+          reps:'8–12 c/lado', descanso:'90 seg',
+          img:'local', s1:'img/ejercicios/rdl-unipodal.png', s2:'',
+          nota:'Mochila o botella con peso en la mano. Cadera hacia atrás, espalda recta, pierna libre extendida atrás. Mano libre apoyada si pierdes el equilibrio.',
           prog:[[2,3],[2,3],[2,2],[2,2],[2,1],[2,3]] },
         { nombre:'Dead bug',
           reps:'8 c/lado', descanso:'60 seg',
@@ -951,6 +951,9 @@ function setWeek(n, btn) {
 function saveSession(){document.querySelectorAll('#sessions input[data-key]').forEach(function(inp){if(inp.value!=='')localStorage.setItem(inp.dataset.key,inp.value);});var btn=document.getElementById('saveSessionBtn');if(btn){btn.textContent='✓ Guardado';btn.style.background='#26a69a';setTimeout(function(){btn.textContent='Guardar sesión';btn.style.background='';},2000);}}
 
 function buildThumb(ex) {
+  if (ex.img === 'local') {
+    return `<div class="thumb" style="position:relative"><img src="${ex.s1}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" loading="lazy"></div>`;
+  }
   if (ex.img === 'anim') {
     return `<div class="thumb" style="position:relative">
       <img src="${BASE_IMG}${ex.s1}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s" onmouseover="this.style.opacity=0;this.nextElementSibling.style.opacity=1" onmouseout="this.style.opacity=1;this.nextElementSibling.style.opacity=0" loading="lazy">
