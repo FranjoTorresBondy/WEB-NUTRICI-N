@@ -6,6 +6,8 @@
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
+  // Ruta de este archivo, para cargar la tabla de intercambios a su lado.
+  var CF_SRC = (document.currentScript && document.currentScript.src) || '';
 
   var P = (typeof PATIENT !== 'undefined') ? PATIENT : (window.PATIENT || null);
   if (!P) return;
@@ -210,89 +212,191 @@
   }
 
   /* ── 2) BARRA DE PROGRESO DEL DÍA ─────────────────────────────────────── */
-  // Cada porción marcada suma según su grupo, con las equivalencias del plan
-  // (carbohidrato 15 g C + 2 g P · fruta 15 g C · grasa 5 g G · verduras
-  // 5 g C + 2 g P · proteína ≈ 22 g P). Después cada macro se ajusta para que
-  // la comida completa marcada dé exactamente las kcal y macros del plan.
-  // Así marcar la proteína suma sobre todo proteína, y el carbohidrato sobre
-  // todo carbohidratos. Si una etiqueta nombra varios grupos, se suman.
-  var PERFIL = [
-    { re: /frutos secos|semillas/i,  p: 2,   c: 2,  g: 5   },
-    { re: /l[áa]cteo|yogurt|leche/i, p: 7,   c: 10, g: 3   },
-    { re: /carbohidrato|carbo\b/i,   p: 2,   c: 15, g: 0.5 },
-    { re: /prote[ií]na/i,            p: 22,  c: 1,  g: 5   },
-    { re: /grasa/i,                  p: 0.5, c: 1,  g: 5   },
-    { re: /verdura|ensalada/i,       p: 2,   c: 5,  g: 0.2 },
-    { re: /fruta|berries|dulce/i,    p: 0.5, c: 15, g: 0.2 },
-  ];
-  var PERFIL_OTRO = { p: 6, c: 10, g: 3 };   // grupo sin tipo (p. ej. "Opción")
-  function perfilDe(label) {
-    var out = { p: 0, c: 0, g: 0 }, hay = false;
-    for (var i = 0; i < PERFIL.length; i++) {
-      if (!PERFIL[i].re.test(label)) continue;
-      out.p += PERFIL[i].p; out.c += PERFIL[i].c; out.g += PERFIL[i].g; hay = true;
-    }
-    return hay ? out : PERFIL_OTRO;
+  // Cada porción marcada suma lo que dice la tabla de intercambios de Franjo
+  // (intercambios.js): carbohidrato, fruta, grasa, verduras, proteína según la
+  // comida y lácteos según su tipo. Los grupos que no son un intercambio
+  // (p. ej. "Opción", "Pre entreno") se reparten lo que le falta a la comida
+  // del plan. El botón de comida completa cuenta la comida tal como el plan.
+  var X = function () { return window.INTERCAMBIOS || null; };
+
+  function tipoComida(nombre) {
+    var n = String(nombre || '').toLowerCase();
+    if (/desayuno/.test(n)) return 'des';
+    if (/snack|merienda|media ma|lonchera|recreo|colaci/.test(n)) return 'snk';
+    return 'otra';
   }
 
-  // Grupos de una comida tal como están en pantalla: tipo, porciones máximas
-  // y porciones marcadas. Lee el DOM, así sirve para todas las variantes.
+  // Texto original de una opción (sin el "x2" que le pone paciente-ui.js).
+  function textoOpcion(opt) {
+    var el = opt.querySelector('.opt-text') || opt;
+    return el._orig ? el._orig.join('') : (el.textContent || '');
+  }
+  function numero(s) {
+    if (/½/.test(s)) return 0.5;
+    if (/¼/.test(s)) return 0.25;
+    if (/¾/.test(s)) return 0.75;
+    return parseFloat(String(s).replace(',', '.')) || 0;
+  }
+  // "2 porciones de fruta" vale 2 porciones; "300 g de verduras", 2.
+  function porciones(txt, tipo) {
+    var m = txt.match(/(\d+(?:[.,]\d+)?|½|¼|¾)\s*porci[oó]n/i);
+    if (m) return numero(m[1]);
+    if (tipo === 'verduras') {
+      var g = txt.match(/(\d+)\s*g\b/i);
+      if (g) return (+g[1]) / 150;
+    }
+    return 1;
+  }
+  function gramosCrudos(txt) {
+    if (/cocid/i.test(txt)) return 0;
+    var m = txt.match(/(\d+(?:[.,]\d+)?)\s*g\b/i);
+    return m ? numero(m[1]) : 0;
+  }
+  function lacteoDe(txt) {
+    var t = txt.toLowerCase();
+    if (/griego|skyr|quark|prote|vakim/.test(t)) return 'lacteoProteico';
+    if (/enter[oa]/.test(t) && !/descrem|light|0 ?%/.test(t)) return 'lacteoNormal';
+    return 'lacteoLight';
+  }
+
+  // Tipos de intercambio que nombra la etiqueta del grupo. "A + B" suma los
+  // dos; "A / B" o "A o B" es uno u otro (se toma el promedio).
+  var TIPOS = [
+    { t: 'proteina',     re: /prote[ií]na/i },
+    { t: 'lacteo',       re: /l[áa]cteo|yogurt|leche/i },
+    { t: 'grasa',        re: /frutos secos|semilla|linaza|ch[ií]a/i },
+    { t: 'grasa',        re: /grasa/i },
+    { t: 'carbohidrato', re: /carbohidrato|carbo\b/i },
+    { t: 'verduras',     re: /verdura|ensalada/i },
+    { t: 'fruta',        re: /fruta|berries|ar[áa]ndano|fresa/i },
+  ];
+  function tiposDe(label, comida) {
+    var l = label.replace(/\([^)]*\)/g, ' '), vistos = {}, out = [];
+    for (var i = 0; i < TIPOS.length; i++) {
+      if (TIPOS[i].re.test(l) && !vistos[TIPOS[i].t]) { vistos[TIPOS[i].t] = 1; out.push(TIPOS[i].t); }
+    }
+    // En el desayuno la proteína ya trae su grasa (huevo o reemplazos)
+    if (comida === 'des' && vistos.proteina && vistos.grasa) out = out.filter(function (t) { return t !== 'grasa'; });
+    return { tipos: out, alterna: /\s\/\s|\/|\so\s/i.test(l) };
+  }
+
+  // Aporte de UNA vez la opción `txt` para un tipo de intercambio.
+  function aporteTipo(tipo, txt, label, comida) {
+    var T = X(); if (!T) return null;
+    var base = null, n = porciones(txt, tipo);
+    if (tipo === 'proteina') {
+      var gl = comida !== 'des' ? gramosCrudos(label) : 0;
+      if (gl) { base = T.proteina100g; n = gl / 100; }
+      else if (comida === 'des') base = T.proteinaDesayuno;
+      else if (comida === 'snk') base = T.proteinaSnack;
+      else {
+        var go = gramosCrudos(txt);
+        if (go) { base = T.proteina100g; n = go / 100; }
+        else base = T.proteina;
+      }
+    } else if (tipo === 'lacteo') base = T[lacteoDe(label + ' ' + txt)];
+    else base = T[tipo];
+    if (!base) return null;
+    return { p: base.p * n, c: base.c * n, g: base.g * n };
+  }
+  function aporteOpcion(tp, txt, label, comida) {
+    var s = { p: 0, c: 0, g: 0 }, k = 0;
+    for (var i = 0; i < tp.tipos.length; i++) {
+      var a = aporteTipo(tp.tipos[i], txt, label, comida);
+      if (!a) return null;
+      s.p += a.p; s.c += a.c; s.g += a.g; k++;
+    }
+    if (tp.alterna && k > 1) { s.p /= k; s.c /= k; s.g /= k; }
+    return s;
+  }
+
+  // Grupos de una comida tal como están en pantalla: etiqueta, porciones
+  // máximas y qué opciones lleva marcadas (cuántas veces cada una).
   function gruposDe(mealEl) {
     var picks = mealEl.querySelectorAll('.pick'), out = [];
     for (var i = 0; i < picks.length; i++) {
       var kEl = picks[i].querySelector('.k');
       if (!kEl) continue;
+      var opts = picks[i].querySelectorAll('.opt');
       var max = 0, cnt = 0;
       var gc = kEl.querySelector('.gcount');
       if (gc) {
         var m = gc.textContent.match(/(\d+)\s*\/\s*(\d+)/);
-        if (m) { cnt = +m[1]; max = +m[2]; }
+        if (m) max = +m[2];
       }
       if (!max) {
-        var opts = picks[i].querySelectorAll('.opt');
         for (var o = 0; o < opts.length; o++) {
           var dm = +(opts[o].getAttribute('data-max') || 0);
           if (dm > max) max = dm;
         }
-        var conCont = picks[i].querySelectorAll('.opt[data-count]');
-        if (conCont.length) {
-          cnt = 0;
-          for (var d2 = 0; d2 < conCont.length; d2++) cnt += +(conCont[d2].getAttribute('data-count') || 0);
-        } else {
-          cnt = picks[i].querySelectorAll('.opt.selected').length;
-        }
       }
       if (!max) continue;
-      out.push({ perfil: perfilDe(kEl.textContent.replace(/\d+\s*\/\s*\d+/, '')), max: max, cnt: Math.min(cnt, max) });
+      var marcadas = [];
+      for (var j = 0; j < opts.length; j++) {
+        var c = opts[j].querySelector('.opt-cnt'), v;
+        if (c) v = parseInt(c.textContent, 10) || 0;
+        else if (opts[j].hasAttribute('data-count')) v = +(opts[j].getAttribute('data-count') || 0);
+        else v = opts[j].classList.contains('selected') ? 1 : 0;
+        if (v > 0) { marcadas.push({ txt: textoOpcion(opts[j]), n: v }); cnt += v; }
+      }
+      out.push({
+        label: kEl.textContent.replace(/\d+\s*\/\s*\d+/, '').trim(),
+        max: max, cnt: Math.min(cnt, max), marcadas: marcadas,
+        primera: opts.length ? textoOpcion(opts[0]) : ''
+      });
     }
     return out;
   }
 
-  // kcal y macros de lo marcado en una comida. El botón de "comida
-  // consumida" cuenta la comida completa.
+  // kcal y macros de lo marcado en una comida.
   function comidaMarcada(mealEl, data) {
     var t = { kcal: 0, p: 0, c: 0, g: 0 };
     if (!data || data.kcal == null) return t;
     if (mealEl.dataset.mealDone === '1') return { kcal: data.kcal, p: data.p || 0, c: data.c || 0, g: data.g || 0 };
     var gs = gruposDe(mealEl);
     if (!gs.length) return t;
-    var R = { p: 0, c: 0, g: 0 }, M = { p: 0, c: 0, g: 0 };
+    var comida = tipoComida(data.nombre);
+    var conMacros = data.p != null && data.c != null && data.g != null;
+    // Lo que el plan le da a los grupos que sí son intercambio (completos),
+    // para saber cuánto queda para los que no lo son.
+    var plan = { p: 0, c: 0, g: 0 }, marc = { p: 0, c: 0, g: 0 }, otros = [], maxOtros = 0;
     for (var i = 0; i < gs.length; i++) {
-      R.p += gs[i].max * gs[i].perfil.p; M.p += gs[i].cnt * gs[i].perfil.p;
-      R.c += gs[i].max * gs[i].perfil.c; M.c += gs[i].cnt * gs[i].perfil.c;
-      R.g += gs[i].max * gs[i].perfil.g; M.g += gs[i].cnt * gs[i].perfil.g;
+      var tp = tiposDe(gs[i].label, comida);
+      var unaVez = tp.tipos.length ? aporteOpcion(tp, gs[i].primera, gs[i].label, comida) : null;
+      if (!unaVez) { otros.push(gs[i]); maxOtros += gs[i].max; continue; }
+      plan.p += unaVez.p * gs[i].max; plan.c += unaVez.c * gs[i].max; plan.g += unaVez.g * gs[i].max;
+      for (var j = 0; j < gs[i].marcadas.length; j++) {
+        var mk = gs[i].marcadas[j], a = aporteOpcion(tp, mk.txt, gs[i].label, comida) || unaVez;
+        marc.p += a.p * mk.n; marc.c += a.c * mk.n; marc.g += a.g * mk.n;
+      }
     }
-    var kPlan = 4 * (data.p || 0) + 4 * (data.c || 0) + 9 * (data.g || 0);
-    if (data.p == null || data.c == null || data.g == null || !kPlan) {
-      // Solo hay kcal: se reparten según el peso calórico de cada grupo.
-      var kR = 4 * R.p + 4 * R.c + 9 * R.g, kM = 4 * M.p + 4 * M.c + 9 * M.g;
-      t.kcal = kR ? data.kcal * kM / kR : 0;
-      return t;
+    t.p = marc.p; t.c = marc.c; t.g = marc.g;
+    t.kcal = 4 * t.p + 4 * t.c + 9 * t.g;
+    var full = { p: plan.p, c: plan.c, g: plan.g };   // la comida entera, contada con la tabla
+    if (otros.length && maxOtros) {
+      var nOtros = 0;
+      for (var k = 0; k < otros.length; k++) nOtros += otros[k].cnt;
+      var f = nOtros / maxOtros;
+      if (conMacros) {
+        var rp = Math.max(0, data.p - plan.p), rc = Math.max(0, data.c - plan.c), rg = Math.max(0, data.g - plan.g);
+        full.p += rp; full.c += rc; full.g += rg;
+        if (f > 0) {
+          t.p += rp * f; t.c += rc * f; t.g += rg * f;
+          t.kcal += (4 * rp + 4 * rc + 9 * rg) * f;
+        }
+      } else if (f > 0) {
+        t.kcal += Math.max(0, data.kcal - (4 * plan.p + 4 * plan.c + 9 * plan.g)) * f;
+      }
     }
-    t.p = R.p ? data.p * M.p / R.p : 0;
-    t.c = R.c ? data.c * M.c / R.c : 0;
-    t.g = R.g ? data.g * M.g / R.g : 0;
-    t.kcal = (4 * t.p + 4 * t.c + 9 * t.g) * data.kcal / kPlan;
+    // Modo "ajustado" (intercambios.js): cada porción suma con la tabla, pero
+    // la comida completa da exacto lo que dice el plan.
+    if (window.INTERCAMBIOS_MODO === 'ajustado' && conMacros) {
+      var kPlan = 4 * data.p + 4 * data.c + 9 * data.g;
+      t.p = full.p > 0 ? t.p * data.p / full.p : 0;
+      t.c = full.c > 0 ? t.c * data.c / full.c : 0;
+      t.g = full.g > 0 ? t.g * data.g / full.g : 0;
+      t.kcal = kPlan ? (4 * t.p + 4 * t.c + 9 * t.g) * data.kcal / kPlan : t.kcal;
+    }
     return t;
   }
 
@@ -681,7 +785,16 @@
   // El buscador de alimentos avisa cuando cambia algo.
   document.addEventListener('mt:cambio', function () { try { renderProgress(); } catch (e) {} });
 
+  function cargarIntercambios() {
+    if (window.INTERCAMBIOS || document.querySelector('script[src*="intercambios.js"]')) return;
+    var s = document.createElement('script');
+    s.src = CF_SRC ? CF_SRC.replace(/comer-fuera\.js[^\/]*$/, 'intercambios.js') : 'intercambios.js';
+    s.onload = redecorate;
+    document.head.appendChild(s);
+  }
+
   function boot() {
+    cargarIntercambios();
     injectCSS();
     addTab();
     capClicks();
