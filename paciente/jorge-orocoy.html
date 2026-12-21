@@ -194,27 +194,32 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
 // ════════════════════════════════════════════════════════════════════════════
 const PATIENT = {
   slug:      'jorge-orocoy',
+  sexo:      'm',
   nombre:    'Jorge Antonio\nOrocoy',
-  fecha:     '01.10.2026',
+  fecha:     '21.12.2026',
   tipoPlan:  'Hipercalórico · Hiperprotéico',
-  macros:    { kcal: 2250, p: 151, c: 277, g: 48, vitC: 286 },
+  macros:    { kcal: 2170, p: 150, c: 278, g: 47, vitC: 286 },
   hidratacion: { entreno: '3.5', descanso: '2.5' },
   semanas:   1,
 
   antro: {
-    fecha: '13.11.2026',
-    peso: 69.8, talla: 165.3, imc: 25.5,
-    tri: 8.0, bi: 1.5, sub: 14.0, cresta: 16.0, supra: 7.0, abd: 18.0, pierna: 9.0, pant: 6.0,
-    s6: 62.0, s8: 79.5,
-    brazRelaj: 31.8, brazFlex: 33.6, abdom: 83.0, cadera: 100.0, muslo: 51.5, pantPer: 34.5,
-    hombros: 114.0, pecho: 99.0,
+    fecha: '18.12.2026',
+    peso: 70.5, talla: 165.3, imc: 25.8,
+    tri: 8.0, bi: 1.5, sub: 15.0, cresta: 18.0, supra: 9.0, abd: 18.0, pierna: 9.5, pant: 6.5,
+    s6: 66.0, s8: 85.5,
+    brazRelaj: 32.0, brazFlex: 34.0, abdom: 84.0, cadera: 101.0, muslo: 52.5, pantPer: 34.8,
     diam: { humero: 6.3, biEstiloideo: 5.3, femur: 9.5 },
+    // Faulkner (hombre, Σ4 = 50) y Rocha. Sin Lee: falta la fecha de nacimiento.
+    pctGrasa: 13.4, fatKg: 9.4, pctOseo: 14.4, oseoKg: 10.2, icc: 0.83,
+    somato: { endo: 3.4, meso: 5.7, ecto: 0.9 },
   },
   antroHistorial: [
     { fecha:'05.08.2026', peso:67.0, tri:8.0, bi:3.0, sub:10.0, cresta:14.0, supra:9.0, abd:18.0, pierna:9.0, pant:6.0,
       s6:62.0, s8:78.5, brazRelaj:31.5, brazFlex:32.5, abdom:82.5, cadera:99.0, muslo:50.0, pantPer:34.0 },
     { fecha:'01.10.2026', peso:68.6, tri:8.0, bi:2.0, sub:14.0, cresta:15.0, supra:7.0, abd:19.0, pierna:9.0, pant:6.0,
       s6:63.0, s8:80.0, brazRelaj:31.5, brazFlex:33.0, abdom:82.0, cadera:100.0, muslo:50.5, pantPer:34.0 },
+    { fecha:'13.11.2026', peso:69.8, tri:8.0, bi:1.5, sub:14.0, cresta:16.0, supra:7.0, abd:18.0, pierna:9.0, pant:6.0,
+      s6:62.0, s8:79.5, brazRelaj:31.8, brazFlex:33.6, abdom:83.0, cadera:100.0, muslo:51.5, pantPer:34.5 },
   ],
 
   objetivos: [
@@ -225,12 +230,12 @@ const PATIENT = {
   ],
 
   comidas: [
-    { id:'des', nombre:'🍳 Desayuno', kcal:445, p:25, c:53, g:14, grupos:[
+    { id:'des', nombre:'🍳 Desayuno', kcal:531, p:27, c:67, g:16, grupos:[
         { label:'Fruta', max:1, ops:['150 g de papaya'] },
         { label:'Carbohidrato', max:1, ops:['120 g de arroz blanco cocido (blando)'] },
         { label:'Proteína', max:1, ops:['2 huevos enteros + 2 claras de huevo'] },
-        { label:'Semillas', max:1, ops:['5 g de semillas de calabaza'] },
-    ], nota:'* Agregar 50 ml de suero de tocosh. Hora: 9:00 am.' },
+        { label:'Semillas', max:1, ops:['10 g de semillas de calabaza'] },
+    ], nota:'* Agregar 50 ml de suero de tocosh. Hora: 9:00 am.<br>🫐 <b>Mermelada o compota de arándanos con Stevia:</b> puedes agregarla a tu desayuno. Si es mermelada, 2 cdas; si es compota, 100 g de arándanos (peso crudo). Ya está sumada en las kcal del desayuno.' },
 
     { id:'snk1', nombre:'🍗 Snack 1', kcal:277, p:26, c:36, g:2, grupos:[
         { label:'Proteína (100 g peso crudo)', max:1, ops:['100 g de pechuga de pollo'] },
@@ -245,22 +250,26 @@ const PATIENT = {
         { label:'Grasa', max:1, ops:['12 almendras'] },
     ], nota:'* Cocinar arroz con bastante agua para que quede suave. Puedes probar las verduras como crema (al tiempo, no caliente). Puedes tomar infusiones al tiempo o agua de linaza. Hora: 3:00 pm.' },
 
-    { id:'snkmt', nombre:'⚡ Snack MT', kcal:200, p:24, c:16, g:5, grupos:[
+    { id:'snkmt', nombre:'🥭 Snack 2', kcal:95, p:1, c:16, g:3, grupos:[
         { label:'Fruta', max:1, ops:['150 g de papaya'] },
         { label:'Bebida', max:1, ops:['200 ml de leche de almendras'] },
-        { label:'Proteína (100 g peso crudo)', max:1, ops:['100 g de pechuga de pollo'] },
         { label:'Suplemento', max:1, ops:['6 g de creatina'] },
     ], nota:'* Hora: 6:00 pm.' },
 
-    { id:'cen', nombre:'🍽️ Cena', kcal:535, p:31, c:72, g:13, grupos:[
+    { id:'snk3', nombre:'🍗 Snack 3', kcal:174, p:24, c:15, g:2, grupos:[
+        { label:'Proteína (100 g peso crudo)', max:1, ops:['100 g de pechuga de pollo'] },
+        { label:'Escoge 01 · Carbohidrato', max:1, ops:['1 rebanada de pan de molde','90 g de papa sancochada','90 g de camote sancochado'] },
+    ]},
+
+    { id:'cen', nombre:'🍽️ Cena', kcal:500, p:30, c:69, g:11, grupos:[
         { label:'Carbohidrato', max:1, ops:['180 g de arroz blanco cocido (blando) + 90 g de papa'] },
         { label:'Escoge 01 · Proteína (100 g peso crudo)', max:1, ops:['Pechuga de pollo','Pechuga de pavo','Pescado'] },
         { label:'Verduras', max:1, ops:['125 g verduras cocidas (zanahoria, zapallito italiano, zapallo macre o loche)'] },
-        { label:'Semillas', max:1, ops:['2 cdas de semillas de chía o linaza molidas'] },
+        { label:'Semillas', max:1, ops:['1 cda de semillas de chía o linaza molidas'] },
     ], nota:'* Cocinar arroz con bastante agua para que quede suave. Puedes probar las verduras como crema (al tiempo, no caliente). Hora: 9:00 pm.' },
 
-    { id:'snkn', nombre:'🌙 Snack Nocturno', kcal:350, p:6, c:77, g:2, grupos:[
-        { label:'Carbohidrato', max:1, ops:['2 rebanadas de pan de molde integral + 180 g de camote'] },
+    { id:'snkn', nombre:'🌙 Snack Nocturno', kcal:77, p:2, c:15, g:1, grupos:[
+        { label:'Carbohidrato', max:1, ops:['1 rebanada de pan de molde integral'] },
     ], nota:'* Hora: 11:00 pm.' },
 
     { id:'pre', nombre:'🏋️ Pre Entreno', kcal:210, p:4, c:46, g:2, grupos:[
@@ -271,7 +280,7 @@ const PATIENT = {
   specs: [
     { titulo:'🥤 Líquidos', items:['Agua de linaza','Infusiones: manzanilla (tibia, no caliente)','Evitar líquidos demasiado fríos o calientes'] },
     { titulo:'🍳 Preparación', items:['Todo cocido, sancochado o al vapor','Mantenerse lo más estricto posible con las porciones','Caminar 5 minutos después de las comidas grandes'] },
-    { titulo:'💊 Suplementos', items:['<b>Creatina:</b> 6 g diarios — tomar TODOS LOS DÍAS, entrenes o no (incluido en Snack MT)','<b>Omega 3 Nordic Naturals 1000 mg:</b> diario, con el almuerzo'] },
+    { titulo:'💊 Suplementos', items:['<b>Creatina:</b> 6 g diarios — tomar TODOS LOS DÍAS, entrenes o no (incluido en Snack 2)','<b>Omega 3 Nordic Naturals 1000 mg:</b> diario, con el almuerzo'] },
     { titulo:'⚠️ Importante', items:['Tomar la quetiapina luego de la ingesta de alimento','EVITAR: cafeína, pomelo y alcohol','Para opción de berries: arándanos, moras, frambuesas'] },
     { titulo:'🚶 Actividad física', items:['Objetivo: 8 000 pasos diarios como mínimo','Agregar a la rutina: 3 series de deltoide posterior + 2 series de elevaciones laterales','Monitorear cargas en el gym y mandar registro semanalmente'] },
     { titulo:'🍽️ Fuera de casa', items:['Días fuera sin opción de cocinar: conseguir papilla de fruta tipo Gerber','Si comes en restaurante, intentar alimentos similares al plan o escribir por WhatsApp para cuadrarlo dentro de tus calorías'] },
@@ -279,7 +288,7 @@ const PATIENT = {
 
   vinagretas: [],
 
-  notaSpecs: 'Plan hipercalórico = 2 250 kcal / día. En días de entrenamiento agregar Pre Entreno (+210 kcal, 60–90 min antes). EVITAR: cafeína, pomelo y alcohol. Todo cocido, sancochado o al vapor.',
+  notaSpecs: 'Plan hipercalórico = 2 170 kcal / día. En días de entrenamiento agregar Pre Entreno (+210 kcal, 60–90 min antes). EVITAR: cafeína, pomelo y alcohol. Todo cocido, sancochado o al vapor.',
 
   entrenamiento: null,
 };

@@ -255,7 +255,7 @@ const PATIENT = {
   slug:      'renzo-cano',
   sexo:      'm',
   nombre:    'Renzo\nCano',
-  fecha:     '11.11.2026',
+  fecha:     '21.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   macros:    { kcal: 2060, p: 134, c: 270, g: 51 },
   hidratacion: [
@@ -265,15 +265,14 @@ const PATIENT = {
   semanas: 1,
 
   antro: {
-    fecha:'11.11.2026', peso:66.0, talla:170.0, imc:22.8,
-    tri:8.0, bi:3.0, sub:15.0, cresta:25.0, supra:8.0, abd:20.0, pierna:9.0, pant:6.5,
-    s6:66.0, s8:94.0,
-    brazRelaj:33.0, brazFlex:35.0, abdom:70.0, cadera:93.0, muslo:52.0, pantPer:34.3,
+    fecha:'18.12.2026', peso:64.1, talla:170.0, imc:22.2,
+    tri:8.0, bi:1.0, sub:14.0, cresta:18.0, supra:8.0, abd:16.0, pierna:6.0, pant:5.0,
+    s6:57.0, s8:76.0,
+    brazRelaj:33.0, brazFlex:35.4, abdom:79.0, cadera:92.0, muslo:52.5, pantPer:34.5,
     diam: { humero:6.5, biEstiloideo:5.3, femur:9.0 },
-    // Faulkner (hombre) y Rocha. Sin masa muscular (Lee): falta la fecha de nacimiento.
-    pctGrasa:13.6, fatKg:9.0, pctOseo:15.4, oseoKg:10.2,
-    icc:0.75,
-    somato:{ endo:3.2, meso:5.1, ecto:2.2 },
+    pctGrasa:12.8, fatKg:8.2, pctOseo:15.9,
+    icc:0.86,
+    somato:{ endo:3.1, meso:5.2, ecto:2.5 },
   },
   antroHistorial: [
     { fecha:'11.11.2026', peso:66.0, talla:170.0, imc:22.8,
@@ -323,7 +322,7 @@ const PATIENT = {
         '100 g de yogurt Quark o skyr',
         '½ scoop de proteína',
       ]},
-    ], nota:'Puedes reemplazar este snack por 1 paquete de galletas NutriCo + 1 Gloria Pro Day.<br>Puede ser snack de media mañana o de media tarde.' },
+    ], nota:'Puedes reemplazar este snack por 1 paquete de galletas NutriCo + 1 Gloria Pro Day · o por 1 Yakimu Pro bebible + 1 galleta de vainilla.<br>Puede ser snack de media mañana o de media tarde.' },
 
     { id:'alm', nombre:'🥗 Almuerzo', kcal:735, p:49, c:93, g:17, grupos:[
       { label:'Escoge 05 · Carbohidrato', max:5, ops:[
@@ -409,6 +408,13 @@ const PATIENT = {
   ],
 
   specs: [
+    { titulo:'🥩 Si comes parrilla', items:[
+      'De preferencia elegir cortes magros como: lomo fino, lomo de cerdo, colita de cuadril, punta de ganso, pecho de pollo, pechuga de pavo o pescado a la parrilla.',
+      'Evitar cortes grasos: asado de tira, chuleta, panceta, entraña (con moderación).',
+      'Porcionar 150–200 g de proteína cruda.',
+      'Acompañar con ensalada verde + papa sancochada o choclo en lugar de papas fritas.',
+      'Evitar salsas grasas (chimichurri con mucho aceite, mantequilla). Preferir limón, sal y hierbas.',
+    ]},
     { titulo:'🥤 Bebidas', items:[
       'Agua, infusiones (manzanilla, anís, té, muña, hierba luisa, flor de Jamaica).',
       'Refrescos no azucarados: emoliente, agua de piña, agua de manzana.',
