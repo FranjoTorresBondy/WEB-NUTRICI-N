@@ -256,7 +256,7 @@ const PATIENT = {
   sexo:      'm',
   nacimiento:'17.05.2006',
   nombre:    'Sebastián\nCasanova',
-  fecha:     '07.12.2026',
+  fecha:     '21.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   // Recalculado por porciones (el plan 6 del 17.06.26 decía 2055 kcal · 163P / 229C / 55G).
   macros:    { kcal: 2242, p: 155, c: 293, g: 50 },
@@ -267,13 +267,14 @@ const PATIENT = {
   semanas: 1,
 
   antro: {
-    fecha:'04.12.2026', peso:91.1, talla:186.0, imc:26.3,
-    tri:6.0, bi:2.0, sub:9.0, cresta:17.0, supra:9.0, abd:18.0, pierna:7.0, pant:7.0,
-    s6:56.0, s8:75.0,
-    brazRelaj:37.2, brazFlex:40.5, abdom:87.0, cadera:102.5, muslo:53.0, pantPer:37.0,
-    // Faulkner (hombre) y Lee con su edad real (20.6 años, nac. 17.05.2006). Sin diámetros: sin Rocha ni somatotipo.
-    pctGrasa:12.2, fatKg:11.1, pctMusc:44.6, muscKg:40.6,
-    icc:0.85,
+    fecha:'21.12.2026', peso:91.0, talla:186.0, imc:26.3,
+    tri:4.0, bi:1.0, sub:9.0, cresta:10.0, supra:6.0, abd:13.0, pierna:7.0, pant:4.0,
+    s6:43.0, s8:54.0,
+    // Muslo: 2 tomas muy distintas (53.5 y 57.0) → se usa el promedio 55.3; pantorrilla promedio de 37.0 y 38.0.
+    brazRelaj:38.0, brazFlex:40.9, abdom:84.0, cadera:102.5, muslo:55.3, pantPer:37.5,
+    // Faulkner (hombre, Σ4 = 32) y Lee con su edad real (20.6 años). Sin diámetros: sin Rocha ni somatotipo.
+    pctGrasa:10.7, fatKg:9.7, pctMusc:47.6, muscKg:43.3,
+    icc:0.82,
   },
   antroHistorial: [
     { fecha:'17.06.2026', peso:92.0, talla:186.0, imc:26.6,
@@ -284,6 +285,10 @@ const PATIENT = {
       tri:6.0, bi:2.0, sub:9.0, cresta:17.0, supra:9.0, abd:18.0, pierna:7.0, pant:7.0,
       brazRelaj:37.2, brazFlex:40.5, abdom:87.0, cadera:102.5, muslo:53.0, pantPer:37.0,
       s6:56.0, s8:75.0, pctGrasa:12.2, fatKg:11.1, pctMusc:44.6, muscKg:40.6, icc:0.85 },
+    { fecha:'21.12.2026', peso:91.0, talla:186.0, imc:26.3,
+      tri:4.0, bi:1.0, sub:9.0, cresta:10.0, supra:6.0, abd:13.0, pierna:7.0, pant:4.0,
+      brazRelaj:38.0, brazFlex:40.9, abdom:84.0, cadera:102.5, muslo:55.3, pantPer:37.5,
+      s6:43.0, s8:54.0, pctGrasa:10.7, fatKg:9.7, pctMusc:47.6, muscKg:43.3, icc:0.82 },
   ],
 
   objetivos: [
