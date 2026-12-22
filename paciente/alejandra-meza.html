@@ -495,7 +495,7 @@ const PATIENT = {
         { nombre:'Sentadilla trasera',                  reps:'8–10',  series:3, prog:[[3,3],[3,3],[3,2],[3,2],[3,1],[2,3]], descanso:'2–3 min', img:'anim', s1:'Barbell_Squat/0.jpg', s2:'Barbell_Squat/1.jpg' },
         { nombre:'Step-ups con mancuernas',             reps:'8–10 c/lado', series:2, prog:[[2,3],[2,3],[2,2],[2,2],[2,1],[2,3]], descanso:'90 seg', img:'anim', s1:'Dumbbell_Step_Ups/0.jpg', s2:'Dumbbell_Step_Ups/1.jpg' },
         { nombre:'Goblet squat con talones elevados',   reps:'10–12', series:2, prog:[[2,3],[2,3],[2,2],[2,2],[2,1],[2,3]], descanso:'90 seg', img:'anim', s1:'Goblet_Squat/0.jpg', s2:'Goblet_Squat/1.jpg' },
-        { nombre:'Cable hip abduction',                 reps:'12–15 c/lado', series:2, prog:[[2,3],[2,3],[2,2],[2,2],[2,1],[2,3]], descanso:'60 seg', img:'anim', s1:'Thigh_Abductor/0.jpg', s2:'Thigh_Abductor/1.jpg' },
+        { nombre:'Copenhagen plank dinámico',                 reps:'12–15 c/lado', series:2, prog:[[2,3],[2,3],[2,2],[2,2],[2,1],[2,3]], descanso:'60 seg', img:'local', fit:'contain', s1:'img/ejercicios/copenhagen-plank.webp', s2:'' },
         { nombre:'Sliding hamstring curl con disco sobre pelvis',              reps:'10–15', series:2, prog:[[2,3],[2,3],[2,2],[2,2],[2,1],[2,3]], descanso:'90 seg', img:'static', s1:'https://img.youtube.com/vi/dl2KKmNX6_Y/hqdefault.jpg', s2:'' },
       ]},
       { id:'upper2', icon:'🏋️', label:'Upper 2 · Tirón + Hombro + Core', nota:'Pull-ups al inicio', ejercicios:[
@@ -893,7 +893,7 @@ function saveSession(){document.querySelectorAll('#sessions input[data-key]').fo
 
 function buildThumb(ex) {
   if (ex.img === 'local') {
-    return `<div class="thumb" style="position:relative"><img src="${ex.s1}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" loading="lazy"></div>`;
+    return `<div class="thumb" style="position:relative"><img src="${ex.s1}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${ex.fit||"cover"}" loading="lazy"></div>`;
   }
   if (ex.img === 'anim') {
     return `<div class="thumb" style="position:relative">
