@@ -6,7 +6,8 @@
      (calorías y macros marcados) en una tarjeta.
    · Comidas: tarjetas con su título, kcal, macros y "1 de 4 grupos";
      grupos como "Carbohidrato · elige 3".
-   · Menú inferior flotante en el celular (Plan, Entreno, Progreso, Guía, Más).
+   · Menú inferior flotante en el celular: una barra que se corre con el dedo
+     con todas las secciones (Plan, Entreno, Evolución, Guía, las demás y PDF).
    · Porciones que se suman al subir el contador (al final del archivo).
    Trabaja sobre lo que ya arma cada página, así sirve para todas las
    plantillas. Lo carga paciente.js; las pocas páginas antiguas sin
@@ -31,7 +32,14 @@
     entreno: '<path d="M6.500 6.500v11M3.500 9.500v5M17.500 6.500v11M20.500 9.500v5M6.500 12h11"/>',
     progreso: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
     guia: '<path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500zM5 19.500A1.500 1.500 0 0 0 6.500 21H19M9 7.500h6"/>',
-    mas: '<circle cx="5.500" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="18.500" cy="12" r="1.300"/>',
+    eval: '<rect x="5.500" y="4" width="13" height="17" rx="2.500"/><path d="M9.500 3h5v3h-5zM9 11h6M9 15h4"/>',
+    barras: '<path d="M5 20v-7M10 20V8M15 20v-5M20 20V4"/>',
+    peso: '<rect x="4" y="4" width="16" height="16" rx="4.500"/><path d="M8.500 10a3.500 3.500 0 0 1 7 0M12 10l1.600-2"/>',
+    fuera: '<path d="M12 21s-6-5.200-6-10.500a6 6 0 0 1 12 0C18 15.800 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.200"/>',
+    recetario: '<path d="M4 12h16a8 8 0 0 1-16 0zM9.500 8c0-1.500 1-2 1-3.500M13.500 8c0-1.500 1-2 1-3.500"/>',
+    foto: '<path d="M4 8.500A2.500 2.500 0 0 1 6.500 6h1.800l1.400-2h4.600l1.400 2h1.800A2.500 2.500 0 0 1 20 8.500v8a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 16.500z"/><circle cx="12" cy="12.500" r="3.200"/>',
+    pdf: '<path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/>',
+    punto: '<circle cx="12" cy="12" r="3.500"/>',
     trofeo: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1.500A3 3 0 0 0 8 10.500M16 6h3v1.500a3 3 0 0 1-3 3M12 13v4M8.500 20.500h7M10 17h4v3.500h-4z"/>',
     calendario: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.500 3v4M15.500 3v4M9 15l2 2 4-4"/>'
   };
@@ -363,70 +371,106 @@
     return c.textContent.replace(/\s+/g, ' ').trim();
   }
   var LUGARES = [
-    { nombre: 'Entreno',  ids: /^(train|entrenamiento|entren)$/, ico: 'entreno' },
-    { nombre: 'Progreso', ids: /^(evol-antro|seguimiento)$/,     ico: 'progreso' },
-    { nombre: 'Guía',     ids: /^specs$/,                         ico: 'guia' }
+    { nombre: 'Entreno',   ids: /^(train|entrenamiento|entren)$/, ico: 'entreno' },
+    { nombre: 'Evolución', ids: /^evol-antro$/,                   ico: 'progreso' },
+    { nombre: 'Guía',      ids: /^specs$/,                         ico: 'guia' }
   ];
-  var items = [], resto = [];
+  // Ícono de cada pestaña que no está entre las principales
+  function icoDe(btn) {
+    var id = idDeTab(btn);
+    if (id === 'eval') return 'eval';
+    if (id === 'evol-train') return 'barras';
+    if (id === 'fuera') return 'fuera';
+    if (id === 'recetario') return 'recetario';
+    if (id === 'seguimiento') return 'calendario';
+    if (id === 'specs') return 'guia';
+    if (/^(train|entrenamiento|entren)$/.test(id)) return 'entreno';
+    if (/^evol/.test(id)) return 'progreso';
+    if (btn.id === 'tab-btn-peso') return 'peso';
+    if (btn.id === 'tab-btn-progreso') return 'foto';
+    return 'punto';
+  }
+  var items = [], ultimoOn = null;
 
+  // Barra que se desliza: primero el plan, entreno, evolución y guía; luego
+  // las demás pestañas en su orden y al final el PDF. Se corre con el dedo.
   function armarNav() {
     var tn = $('tabNav');
     if (!tn) return;
     var tabs = Array.prototype.slice.call(tn.querySelectorAll('.tab'));
     if (tabs.length < 2) return;
-    // El primer lugar es la primera pestaña (casi siempre el plan); luego
-    // entreno, progreso y guía si existen. Lo demás va en "Más".
-    var usados = [true], principal = [{ btn: tabs[0],
+    var usados = [true], lista = [{ btn: tabs[0], ico: 'plan',
       nombre: idDeTab(tabs[0]) === 'plan' ? 'Plan' : textoTab(tabs[0]) }];
     LUGARES.forEach(function (l) {
       for (var i = 1; i < tabs.length; i++) {
         if (!usados[i] && l.ids.test(idDeTab(tabs[i]))) {
           usados[i] = true;
-          principal.push({ nombre: l.nombre, btn: tabs[i], ico: l.ico });
+          lista.push({ nombre: l.nombre, btn: tabs[i], ico: l.ico });
           return;
         }
       }
     });
-    resto = tabs.filter(function (b, i) { return !usados[i]; });
+    tabs.forEach(function (b, i) {
+      if (!usados[i]) lista.push({ nombre: textoTab(b), btn: b, ico: icoDe(b) });
+    });
     var pdf = $('cfPdfBtn');
-    var firma = principal.map(function (p) { return p.nombre; }).join('|') + '#' +
-      resto.map(textoTab).join('|') + '#' + (pdf ? 1 : 0);
+    var firma = lista.map(function (p) { return p.nombre; }).join('|') + '#' + (pdf ? 1 : 0);
 
     var nav = $('hxNav');
     if (!nav) {
       nav = document.createElement('nav');
       nav.id = 'hxNav'; nav.className = 'hx-nav'; nav.setAttribute('aria-label', 'Secciones');
+      nav.innerHTML = '<div class="hx-nav-pista"></div>';
       document.body.appendChild(nav);
       document.body.classList.add('hx-nav-on');
+      nav.firstChild.addEventListener('scroll', function () { bordes(nav); }, { passive: true });
+      window.addEventListener('resize', function () { bordes(nav); });
     }
     if (nav._firma !== firma) {
       nav._firma = firma;
-      nav.innerHTML = '';
-      items = [];
-      principal.forEach(function (p) { agregar(nav, p.nombre, [p.btn], function () { irA(p.btn); }, p.ico || 'plan'); });
-      if (resto.length || pdf) agregar(nav, 'Más', null, abrirMas, 'mas');
+      var pista = nav.firstChild;
+      pista.innerHTML = '';
+      items = []; ultimoOn = null;
+      lista.forEach(function (p) { agregar(pista, p.nombre, p.btn, function () { irA(p.btn); }, p.ico); });
+      if (pdf) agregar(pista, 'PDF', null, function () { var x = $('cfPdfBtn'); if (x) x.click(); }, 'pdf');
     }
     marcarActivo();
+    bordes(nav);
   }
 
-  // Ícono siempre; el nombre se ve en la pastilla blanca del lugar activo.
-  function agregar(nav, nombre, btns, accion, ico) {
+  function agregar(pista, nombre, btn, accion, ico) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'hx-nav-it';
-    b.setAttribute('aria-label', nombre);
-    b.innerHTML = svg(ICO[ico] || ICO.plan) + '<span>' + esc(nombre) + '</span>';
+    b.innerHTML = svg(ICO[ico] || ICO.punto) + '<span>' + esc(nombre) + '</span>';
     b.addEventListener('click', accion);
-    nav.appendChild(b);
-    items.push({ el: b, btns: btns });
+    pista.appendChild(b);
+    items.push({ el: b, btn: btn });
+  }
+
+  // Sombra suave en el borde que todavía tiene opciones escondidas
+  function bordes(nav) {
+    var p = nav.firstChild, max = p.scrollWidth - p.clientWidth;
+    nav.classList.toggle('hay-izq', p.scrollLeft > 4);
+    nav.classList.toggle('hay-der', p.scrollLeft < max - 4);
   }
 
   function marcarActivo() {
+    var activo = null;
     items.forEach(function (it) {
-      var lista = it.btns || resto;
-      var on = lista.some(function (b) { return b.classList.contains('active'); });
+      var on = !!(it.btn && it.btn.classList.contains('active'));
       it.el.classList.toggle('on', on);
-      if (on) it.el.setAttribute('aria-current', 'page'); else it.el.removeAttribute('aria-current');
+      if (on) { it.el.setAttribute('aria-current', 'page'); activo = it.el; }
+      else it.el.removeAttribute('aria-current');
     });
+    // Si cambia la sección, la barra se corre para que se vea la elegida.
+    if (activo && activo !== ultimoOn) {
+      var p = activo.parentNode, primera = !ultimoOn;
+      ultimoOn = activo;
+      if (p.clientWidth && p.scrollWidth > p.clientWidth) {
+        var x = activo.offsetLeft - (p.clientWidth - activo.offsetWidth) / 2;
+        if (primera || !p.scrollTo) p.scrollLeft = x; else p.scrollTo({ left: x, behavior: 'smooth' });
+      }
+    }
   }
 
   function irA(btn) {
@@ -437,35 +481,6 @@
       if (window.pageYOffset > y) window.scrollTo(0, y);
     }
     marcarActivo();
-  }
-
-  function cerrarMas() { var s = $('hxMas'); if (s) s.classList.remove('on'); }
-  function abrirMas() {
-    var s = $('hxMas');
-    if (!s) {
-      s = document.createElement('div');
-      s.id = 'hxMas'; s.className = 'hx-mas';
-      s.addEventListener('click', function (e) { if (e.target === s) cerrarMas(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarMas(); });
-      document.body.appendChild(s);
-    }
-    var html = '<div class="hx-mas-hoja" role="dialog" aria-label="Más secciones">';
-    resto.forEach(function (b, i) {
-      html += '<button type="button" class="hx-mas-it' + (b.classList.contains('active') ? ' on' : '') +
-        '" data-i="' + i + '">' + esc(textoTab(b)) + '</button>';
-    });
-    if ($('cfPdfBtn')) html += '<button type="button" class="hx-mas-it hx-mas-pdf" data-pdf="1">Descargar mi plan en PDF</button>';
-    s.innerHTML = html + '</div>';
-    Array.prototype.forEach.call(s.querySelectorAll('.hx-mas-it'), function (b) {
-      b.addEventListener('click', function () {
-        cerrarMas();
-        if (b.getAttribute('data-pdf')) { var p = $('cfPdfBtn'); if (p) p.click(); return; }
-        var t = resto[+b.getAttribute('data-i')];
-        if (t) irA(t);
-      });
-    });
-    // Un cuadro después para que se vea la animación de entrada.
-    requestAnimationFrame(function () { s.classList.add('on'); });
   }
 
   /* ── Arranque ──────────────────────────────────────────────────────────── */

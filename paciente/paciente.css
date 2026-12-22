@@ -1624,31 +1624,31 @@ footer { border-top: 0; }
 
 /* ── Menú inferior flotante y hoja "Más" (solo celular) ─── */
 .hx-ico { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-.hx-ico circle { fill: currentColor; stroke: none; }
 .hx-nav { display: none; }
-.hx-mas { position: fixed; inset: 0; z-index: 70; background: rgba(22,22,22,.38); display: flex; align-items: flex-end; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
-.hx-mas.on { opacity: 1; pointer-events: auto; }
-.hx-mas-hoja { width: 100%; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 10px 14px calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateY(24px); transition: transform .22s ease; }
-.hx-mas-hoja::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 99px; background: #E4E0D8; margin: 2px auto 10px; }
-.hx-mas.on .hx-mas-hoja { transform: none; }
-.hx-mas-it { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 16px; padding: 15px 16px; font-size: 16px; font-weight: 700; color: var(--tinta); cursor: pointer; }
-.hx-mas-it:hover { background: var(--panel2); }
-.hx-mas-it.on { background: var(--tinta); color: #FFFFFF; }
-.hx-mas-pdf { margin-top: 8px; text-align: center; border: 1px solid var(--linea-btn); border-radius: 999px; font-size: 15px; }
 
 @media (max-width: 760px) {
   body.hx-nav-on nav.tabbar { display: none; }
   body.hx-nav-on { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  /* Barra oscura que se corre con el dedo: todas las secciones a la vista */
   .hx-nav {
-    display: flex; gap: 2px; position: fixed; z-index: 45;
-    left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    max-width: calc(100vw - 24px); padding: 6px; border-radius: 999px;
-    background: var(--tinta); box-shadow: 0 14px 34px rgba(22,22,22,.30);
+    display: block; position: fixed; z-index: 45;
+    left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    max-width: 560px; margin: 0 auto; padding: 6px; border-radius: 999px;
+    background: var(--tinta); box-shadow: 0 14px 34px rgba(22,22,22,.30); overflow: hidden;
   }
-  .hx-nav-it { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; min-width: 52px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: #BDB8B0; cursor: pointer; transition: background .2s, color .2s; }
-  .hx-nav-it span { display: none; font-size: 15px; font-weight: 700; white-space: nowrap; }
-  .hx-nav-it.on { background: #FFFFFF; color: var(--tinta); padding: 0 18px 0 15px; }
-  .hx-nav-it.on span { display: inline; }
+  .hx-nav-pista {
+    display: flex; gap: 2px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    border-radius: 999px;
+  }
+  .hx-nav-pista::-webkit-scrollbar { display: none; }
+  .hx-nav.hay-der .hx-nav-pista { -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent); mask-image: linear-gradient(90deg, #000 78%, transparent); }
+  .hx-nav.hay-izq .hx-nav-pista { -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+  .hx-nav.hay-izq.hay-der .hx-nav-pista { -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+  .hx-nav-it { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 7px; height: 50px; padding: 0 16px 0 14px; border: 0; border-radius: 999px; background: transparent; color: #BDB8B0; cursor: pointer; scroll-snap-align: start; transition: background .2s, color .2s; }
+  .hx-nav-it .hx-ico { width: 21px; height: 21px; }
+  .hx-nav-it span { font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+  .hx-nav-it.on { background: #FFFFFF; color: var(--tinta); }
   body.hx-nav-on .fcart { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); left: 10px; right: 10px; padding: 10px 16px; }
   body.hx-nav-on .fcart .fcst { display: none; }
   body.hx-nav-on .saveind { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
