@@ -508,6 +508,9 @@ const PATIENT = {
         { nombre:'Fondos en paralelas',      reps:'8–12',  series:2, prog:[[2,3],[2,3],[2,2],[2,2],[2,1],[2,3]], descanso:'90 seg', img:'local', s1:'img/ejercicios/fondos-paralelas.png', s2:'' },
         { nombre:'Elevación de piernas toes to bar (excéntrica controlada)',                            reps:'6–10', series:3, prog:[[3,3],[3,3],[3,2],[3,2],[3,1],[2,3]], descanso:'60 seg', img:'local', s1:'img/ejercicios/toes-to-bar.jpg', s2:'' },
       ]},
+      { id:'core', icon:'🔥', label:'Core + Sprints', nota:'5.º día', ejercicios:[
+        { nombre:'Caminata en inclinación', reps:'15 min', cardio:true, img:'anim', s1:'Walking_Treadmill/0.jpg', s2:'Walking_Treadmill/1.jpg' },
+      ]},
     ],
   },
 
@@ -906,6 +909,7 @@ function rirLabel(rir) {
 function buildSessions(week) {
   return PATIENT.entrenamiento.sesiones.map((sess, si) => {
     const exRows = sess.ejercicios.map((ex, ei) => {
+      if (ex.cardio) return `<div class="exq">${buildThumb(ex)}<div class="ebody"><div class="nm">${ex.nombre}</div><div class="meta"><span class="mpill"><b>${ex.reps}</b></span></div></div></div>`;
       const [series, rir] = ex.prog[week-1];
       const rl = rirLabel(rir);
       const sets = Array.from({length:series},(_,si2) => {
