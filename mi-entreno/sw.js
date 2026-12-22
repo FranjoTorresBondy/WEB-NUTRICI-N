@@ -1,8 +1,9 @@
 /* Mi entreno: guarda la app en el celular para que abra sin señal.
-   Muestra al instante lo guardado y, si hay internet, baja la versión nueva para la próxima vez.
+   Con internet muestra siempre la versión más nueva; si la red falla o tarda, usa la guardada.
    Solo atiende los archivos de su propia carpeta. */
-const CACHE = 'mi-entreno-v1';
+const CACHE = 'mi-entreno-v2';
 const ARCHIVOS = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const ESPERA = 2500;
 const sirve = r => r && r.ok && !r.redirected && r.type === 'basic';
 
 self.addEventListener('install', e => {
@@ -15,11 +16,17 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k.startsWith('mi-entreno-') && k !== CACHE).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  e.waitUntil((async () => {
+    const viejas = (await caches.keys()).filter(k => k.startsWith('mi-entreno-') && k !== CACHE);
+    await Promise.all(viejas.map(k => caches.delete(k)));
+    await self.clients.claim();
+    /* La primera versión abría siempre la copia guardada: si venimos de ella, recarga para mostrar la nueva.
+       No se espera a que cargue: la página nueva la sirve este mismo archivo, que recién atiende cuando termina de activarse. */
+    if (viejas.includes('mi-entreno-v1')) {
+      const abiertas = await self.clients.matchAll({ type: 'window' });
+      abiertas.forEach(c => { try { c.navigate(c.url.split('#')[0]).catch(() => {}); } catch (err) { /* se verá al abrir de nuevo */ } });
+    }
+  })());
 });
 
 self.addEventListener('fetch', e => {
@@ -30,7 +37,11 @@ self.addEventListener('fetch', e => {
     const c = await caches.open(CACHE);
     const guardado = (await c.match(r, { ignoreSearch: true })) || (pagina ? await c.match('./') : undefined);
     const red = fetch(r).then(res => { if (sirve(res)) c.put(pagina ? './' : r, res.clone()); return res; });
-    if (guardado) { red.catch(() => {}); return guardado; }
-    return red;
+    if (!guardado) return red;
+    if (!pagina) { red.catch(() => {}); return guardado; }
+    return Promise.race([
+      red.then(res => (res.ok ? res : guardado)).catch(() => guardado),
+      new Promise(ok => setTimeout(() => ok(guardado), ESPERA))
+    ]);
   })());
 });
