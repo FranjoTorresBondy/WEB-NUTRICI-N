@@ -435,6 +435,14 @@
     @media (max-width: 700px) {
       .header-inner { flex-direction: column; align-items: flex-start; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      html body .evo-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      html body .evo-table th { padding: 10px 6px; letter-spacing: .02em; font-size: 9.5px; }
+      html body .evo-table td { padding: 10px 6px; font-size: 12.5px; }
+      html body .evo-table th:first-child, html body .evo-table td:first-child { padding-left: 12px; }
+      html body .evo-table th:last-child, html body .evo-table td:last-child { padding-right: 12px; }
+      html body .evo-table td.metric-name { width: auto; }
+      .rir-banner { display: block; line-height: 1.6; }
+      .rir-dot { display: inline-block; margin-right: 8px; vertical-align: middle; }
     }
     @media (max-width: 420px) {
       .stats-grid { grid-template-columns: 1fr 1fr; }

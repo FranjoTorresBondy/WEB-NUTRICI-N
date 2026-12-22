@@ -35,13 +35,22 @@
   const aside = document.querySelector('.sidebar');
   aside.id = 'sidebar';
   aside.innerHTML = `
-    <div class="menu-marca">Franjo Torres<small>Nutrición deportiva</small></div>
+    <div class="menu-marca">Franjo Torres Bondy<small>Nutrición deportiva</small></div>
     <nav class="menu-lista" aria-label="Menú principal">
       ${MENU.map(m => typeof m === 'string' ? `<div class="menu-grupo">${m}</div>`
         : `<a href="${base}${m[0]}.html" class="nav-item${m[0].split('/').pop() === activa ?' active" aria-current="page' : ''}">${ico(m[2])}${m[1]}</a>`).join('')}
     </nav>
     <div class="menu-pie">
-      <button type="button" class="nav-item" id="menuSalir">${ico('<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>')}Cerrar sesión</button>
+      <details class="menu-cuenta">
+        <summary class="menu-usuario">
+          <span class="user-avatar" aria-hidden="true">FT</span>
+          <span class="menu-usuario-txt"><strong>Franjo Torres</strong><small>Mi cuenta</small></span>
+          ${ico('<path d="M6 15l6-6 6 6"/>')}
+        </summary>
+        <div class="menu-cuenta-lista">
+          <button type="button" id="menuSalir">${ico('<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>')}Cerrar sesión</button>
+        </div>
+      </details>
     </div>`;
 
   document.getElementById('menuSalir').onclick = () => {

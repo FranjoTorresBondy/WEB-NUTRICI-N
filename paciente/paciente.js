@@ -7,7 +7,7 @@
   var yo = document.currentScript && document.currentScript.src;
   var s = document.createElement('script');
   s.id = 'hxUiJs';
-  s.src = (yo ? yo.replace(/paciente\.js(\?.*)?$/, '') : '') + 'paciente-ui.js?v=3';
+  s.src = (yo ? yo.replace(/paciente\.js(\?.*)?$/, '') : '') + 'paciente-ui.js?v=5';
   document.head.appendChild(s);
 })();
 
