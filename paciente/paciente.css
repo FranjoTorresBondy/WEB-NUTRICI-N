@@ -1666,3 +1666,7 @@ footer { border-top: 0; }
   .hx-d-m b small { display: block; }
 }
 .meal-log-label { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 700; color: var(--tinta-2); }
+/* Botón elegido de cualquier plantilla (plan, día, semana, modo): negro con letra blanca */
+html body .plan-btn.active, html body .day-btn.active, html body .micro-btn.active, html body .vbtn.active,
+html body .ptbtn.active, html body .ptab.active, html body .mode-btn.active { background: var(--tinta); border-color: var(--tinta); color: #FFFFFF; }
+header.hero .subhead > span { border-radius: 16px; }

@@ -492,6 +492,7 @@ select option { background: var(--bg-2); color: var(--cream); }
 @media (max-width: 620px) {
   .topbar-left { flex: 1 1 220px; }
   .topbar-title { font-size: 24px; }
+  .topbar > .topbar-title { flex: 1 1 auto; min-width: auto; }
   .form-row { grid-template-columns: 1fr; }
   .fila { flex-wrap: wrap; padding: 14px 18px; gap: 10px 16px; }
   .avance { flex: 1 1 150px; }
