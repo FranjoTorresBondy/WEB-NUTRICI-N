@@ -510,6 +510,11 @@ const PATIENT = {
       ]},
       { id:'core', icon:'🔥', label:'Core + Sprints', nota:'5.º día', ejercicios:[
         { nombre:'Caminata en inclinación', reps:'15 min', cardio:true, img:'anim', s1:'Walking_Treadmill/0.jpg', s2:'Walking_Treadmill/1.jpg' },
+        { nombre:'Sprints all out', reps:'4 × 30 seg', descanso:'1 min', cardio:true, nota:'Descanso caminando muy lento o parada.', img:'anim', s1:'Running_Treadmill/0.jpg', s2:'Running_Treadmill/1.jpg' },
+        { nombre:'Russian twist con kettlebell', reps:'10', series:3, prog:[[3,3],[3,3],[3,2],[3,2],[3,1],[2,3]], descanso:'60 seg', nota:'Los dos lados cuentan como 1 repetición.', img:'anim', s1:'Russian_Twist/0.jpg', s2:'Russian_Twist/1.jpg' },
+        { nombre:'Side plank dinámico', reps:'10 c/lado', series:3, prog:[[3,3],[3,3],[3,2],[3,2],[3,1],[2,3]], descanso:'60 seg', img:'local', s1:'img/plank-lateral-dinamico.jpg', s2:'' },
+        { nombre:'Crunches desde polea alta', reps:'10 c/lado', series:2, prog:[[2,3],[2,3],[2,2],[2,2],[2,1],[2,3]], descanso:'60 seg', img:'anim', s1:'Cable_Crunch/0.jpg', s2:'Cable_Crunch/1.jpg' },
+        { nombre:'Rotación de tronco desde polea alta (cadera a 90°)', reps:'10 c/lado', series:2, prog:[[2,3],[2,3],[2,2],[2,2],[2,1],[2,3]], descanso:'60 seg', img:'anim', s1:'Standing_Cable_Wood_Chop/0.jpg', s2:'Standing_Cable_Wood_Chop/1.jpg' },
       ]},
     ],
   },
@@ -909,7 +914,7 @@ function rirLabel(rir) {
 function buildSessions(week) {
   return PATIENT.entrenamiento.sesiones.map((sess, si) => {
     const exRows = sess.ejercicios.map((ex, ei) => {
-      if (ex.cardio) return `<div class="exq">${buildThumb(ex)}<div class="ebody"><div class="nm">${ex.nombre}</div><div class="meta"><span class="mpill"><b>${ex.reps}</b></span></div></div></div>`;
+      if (ex.cardio) return `<div class="exq">${buildThumb(ex)}<div class="ebody"><div class="nm">${ex.nombre}${ex.nota ? `<span style="font-size:11px;color:var(--faint);display:block;margin-top:3px">${ex.nota}</span>` : ""}</div><div class="meta"><span class="mpill"><b>${ex.reps}</b></span>${ex.descanso ? `<span class="mpill rest">Descanso <b>${ex.descanso}</b></span>` : ""}</div></div></div>`;
       const [series, rir] = ex.prog[week-1];
       const rl = rirLabel(rir);
       const sets = Array.from({length:series},(_,si2) => {
