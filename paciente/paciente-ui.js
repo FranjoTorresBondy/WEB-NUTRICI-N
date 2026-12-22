@@ -1,15 +1,19 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   DISEÑO DE LA PÁGINA DEL PACIENTE — "Etiqueta nutricional"
-   · Encabezado: marca, nombre grande y, al lado, "Tu día" hecho como la
-     tabla de información nutricional de un empaque (calorías y macros).
-   · Comidas: título grande con sus kcal, macros y "1 de 4 grupos";
-     grupos como "CARBOHIDRATO · elige 3".
-   · Menú inferior de texto en el celular (Plan, Entreno, Progreso, Guía, Más).
+   DISEÑO DE LA PÁGINA DEL PACIENTE — "Cálido"
+   · Encabezado tipo portal: marca e iniciales, la fecha de hoy, "Hola, …"
+     en grande, una banda oscura con lo registrado en la semana, los 7 días
+     de la semana (tocar uno cambia el día que se registra) y "Tu día"
+     (calorías y macros marcados) en una tarjeta.
+   · Comidas: tarjetas con su título, kcal, macros y "1 de 4 grupos";
+     grupos como "Carbohidrato · elige 3".
+   · Menú inferior flotante en el celular (Plan, Entreno, Progreso, Guía, Más).
    · Porciones que se suman al subir el contador (al final del archivo).
    Trabaja sobre lo que ya arma cada página, así sirve para todas las
    plantillas. Lo carga paciente.js; las pocas páginas antiguas sin
    paciente.js lo cargan directo. Los estilos están en paciente.css.
-   El avance del día lo calcula comer-fuera.js (window.cfResumenDia).
+   El avance del día lo calcula comer-fuera.js (window.cfResumenDia) y el
+   día que se registra lo maneja macro-tracker.js (#mt-fecha): aquí solo
+   se lee y se usa su casilla de fecha, sin tocar su lógica.
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -18,7 +22,21 @@
 
   var $ = function (i) { return document.getElementById(i); };
   var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var MESES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+  var LETRA = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+  // Íconos de línea (menú inferior, banda de logro)
+  var ICO = {
+    plan: '<path d="M6 3v6.5a2 2 0 0 0 2 2 2 2 0 0 0 2-2V3M8 11.5V21M17 21V3c-2 1.200-3.500 3.700-3.500 7.500 0 1.700 1.300 2.700 3.500 2.700"/>',
+    entreno: '<path d="M6.500 6.500v11M3.500 9.500v5M17.500 6.500v11M20.500 9.500v5M6.500 12h11"/>',
+    progreso: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+    guia: '<path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500zM5 19.500A1.500 1.500 0 0 0 6.500 21H19M9 7.500h6"/>',
+    mas: '<circle cx="5.500" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="18.500" cy="12" r="1.300"/>',
+    trofeo: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1.500A3 3 0 0 0 8 10.500M16 6h3v1.500a3 3 0 0 1-3 3M12 13v4M8.500 20.500h7M10 17h4v3.500h-4z"/>',
+    calendario: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.500 3v4M15.500 3v4M9 15l2 2 4-4"/>'
+  };
+  function svg(d, cls) { return '<svg class="' + (cls || 'hx-ico') + '" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
+  function iso(d) { return d.toLocaleDateString('en-CA'); }
   function pac() { return (typeof PATIENT !== 'undefined') ? PATIENT : (window.PATIENT || null); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -33,29 +51,165 @@
   try { EMOJI_INICIAL = new RegExp('^(?:\\p{Extended_Pictographic}|\\uFE0F|\\u200D|\\s)+', 'u'); } catch (e) {}
 
   /* ── 1) ENCABEZADO ─────────────────────────────────────────────────────── */
+  // Nombre del paciente: del plan, o del título si la página no lo trae.
+  function nombrePaciente() {
+    var P = pac(), h1 = $('heroNombre');
+    var n = (P && P.nombre) ? String(P.nombre) : (h1 ? h1.textContent : '');
+    n = n.replace(/\s+/g, ' ').trim();
+    // "AARON PARDO" → "Aaron Pardo" (algunas plantillas lo traen en mayúsculas)
+    if (n && n === n.toUpperCase()) n = n.toLowerCase().replace(/(^|\s)(\S)/g, function (m, a, b) { return a + b.toUpperCase(); });
+    return n;
+  }
+  function iniciales(n) {
+    var p = n.split(' ').filter(Boolean);
+    if (!p.length) return '';
+    return (p.length > 1 ? p[0][0] + p[p.length - 1][0] : p[0].slice(0, 2)).toUpperCase();
+  }
+  function crear(tag, id, cls) { var e = document.createElement(tag); e.id = id; e.className = cls; return e; }
+
   function armarHero() {
     var hero = document.querySelector('header.hero');
     if (!hero) return;
-    var P = pac();
+    var P = pac(), h1 = $('heroNombre');
     if (!$('hxTop')) {
       hero.classList.add('hx');
-      var top = document.createElement('div');
-      top.id = 'hxTop'; top.className = 'hx-top';
+      var top = crear('div', 'hxTop', 'hx-top');
       hero.insertBefore(top, hero.firstChild);
-      var kick = document.createElement('div');
-      kick.id = 'hxKick'; kick.className = 'hx-kick';
-      var h1 = $('heroNombre');
-      if (h1 && h1.parentNode === hero) hero.insertBefore(kick, h1); else top.insertAdjacentElement('afterend', kick);
-      var hoy = document.createElement('section');
-      hoy.id = 'hxHoy'; hoy.className = 'hx-hoy'; hoy.hidden = true;
+      var kick = crear('div', 'hxKick', 'hx-kick');
+      var hola = crear('div', 'hxHola', 'hx-hola');
+      hola.setAttribute('aria-hidden', 'true');      // el <h1> real sigue ahí para lectores
+      if (h1 && h1.parentNode === hero) { hero.insertBefore(kick, h1); hero.insertBefore(hola, h1); }
+      else { top.insertAdjacentElement('afterend', kick); kick.insertAdjacentElement('afterend', hola); }
+      var sub = $('heroSub');
+      var vig = crear('div', 'hxVig', 'hx-vig');
+      if (sub && sub.parentNode === hero) sub.insertAdjacentElement('afterend', vig); else hero.appendChild(vig);
+      var logro = crear('section', 'hxLogro', 'hx-logro'); logro.hidden = true;
+      logro.setAttribute('aria-label', 'Tu semana');
+      hero.appendChild(logro);
+      var sem = crear('nav', 'hxSemana', 'hx-semana'); sem.hidden = true;
+      sem.setAttribute('aria-label', 'Días de esta semana');
+      hero.appendChild(sem);
+      var hoy = crear('section', 'hxHoy', 'hx-hoy'); hoy.hidden = true;
       hoy.setAttribute('aria-label', 'Resumen de tu día');
       hero.appendChild(hoy);
       vigilarHoy(hoy);
+      cargarSemana();
     }
-    poner($('hxTop'), '<span>Franjo Torres Bondy</span><span>Nutrición deportiva</span>');
+    var nom = nombrePaciente(), ini = iniciales(nom);
+    poner($('hxTop'), '<div class="hx-marca"><b>Franjo Torres Bondy</b><span>Nutrición deportiva</span></div>' +
+      (ini ? '<div class="hx-avatar" aria-hidden="true">' + esc(ini) + '</div>' : ''));
+    var d = new Date();
+    poner($('hxKick'), DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES_L[d.getMonth()]);
+    var pila = nom.split(' ')[0] || '';
+    poner($('hxHola'), pila ? 'Hola, ' + esc(pila) : '');
+    hero.classList.toggle('hx-con-hola', !!pila);
     var f = P && P.fecha ? String(P.fecha) : '';
-    poner($('hxKick'), f ? 'Plan nutricional · vigente desde el ' + esc(f) : '');
+    poner($('hxVig'), f ? 'Plan nutricional · vigente desde el ' + esc(f) : '');
     hero.classList.toggle('hx-con-fecha', !!f);
+    pintarSemana();
+  }
+
+  /* ── La semana: días registrados, banda de logro y selector de día ───── */
+  // Lunes a domingo de esta semana (fechas aaaa-mm-dd).
+  function diasSemana() {
+    var d = new Date(); d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    var out = [];
+    for (var i = 0; i < 7; i++) { out.push(new Date(d)); d.setDate(d.getDate() + 1); }
+    return out;
+  }
+  var semana = { reg: {}, cargada: false };
+
+  // Solo lectura: pregunta qué días de esta semana ya se guardaron
+  // (la misma consulta que usa macro-tracker.js para cada día).
+  function cargarSemana() {
+    var P = pac();
+    if (!P || !P.slug || typeof supabaseReady === 'undefined') return;
+    var hoy = iso(new Date());
+    var dias = diasSemana().map(iso).filter(function (x) { return x <= hoy; });
+    supabaseReady.then(function () {
+      if (typeof _supabase === 'undefined' || !_supabase) throw new Error('sin conexión');
+      return Promise.all(dias.map(function (f) {
+        return _supabase.rpc('leer_registro', { p_slug: P.slug, p_fecha: f })
+          .then(function (r) { if (!r.error && r.data) semana.reg[f] = true; });
+      }));
+    }).then(function () { semana.cargada = true; pintarSemana(); },
+            function () { semana.cargada = false; });
+  }
+
+  // Lo que macro-tracker.js ya sabe del día elegido ("Ya registraste este día…").
+  function leerDiaElegido() {
+    var info = document.querySelector('#mt-fecha .mt-f-info');
+    var f = typeof window._fechaRegistro === 'function' ? window._fechaRegistro() : null;
+    if (f && info && /^Ya registraste/.test(info.textContent)) semana.reg[f] = true;
+  }
+
+  function fechaElegida() {
+    var f = typeof window._fechaRegistro === 'function' ? window._fechaRegistro() : null;
+    if (!f) { var inp = document.querySelector('#mt-fecha input[type="date"]'); f = inp && inp.value; }
+    return f || iso(new Date());
+  }
+
+  function pintarSemana() {
+    var sem = $('hxSemana'), logro = $('hxLogro');
+    if (!sem) return;
+    leerDiaElegido();
+    var hoy = iso(new Date()), elegida = fechaElegida();
+    var puede = !!document.querySelector('#mt-fecha input[type="date"]');
+    var html = '';
+    diasSemana().forEach(function (d) {
+      var f = iso(d), fut = f > hoy;
+      var cls = 'hx-dia' + (f === hoy ? ' hoy' : '') + (f === elegida ? ' sel' : '') +
+        (fut ? ' fut' : '') + (semana.reg[f] ? ' reg' : '');
+      var lbl = DIAS[d.getDay()] + ' ' + d.getDate() + (semana.reg[f] ? ', registrado' : '');
+      html += '<button type="button" class="' + cls + '" data-f="' + f + '"' +
+        (fut || !puede ? ' disabled' : '') + (f === elegida ? ' aria-current="date"' : '') +
+        ' aria-label="' + lbl + '"><span>' + LETRA[d.getDay()] + '</span><b>' + d.getDate() + '</b><i></i></button>';
+    });
+    if (sem._hx !== html) {
+      poner(sem, html);
+      Array.prototype.forEach.call(sem.querySelectorAll('.hx-dia'), function (b) {
+        b.addEventListener('click', function () { irADia(b.getAttribute('data-f')); });
+      });
+    }
+    sem.hidden = false;
+    if (logro) pintarLogro(logro, hoy);
+  }
+
+  // Cambia el día que se registra usando la casilla de fecha de macro-tracker.js,
+  // igual que si el paciente eligiera la fecha a mano.
+  function irADia(f) {
+    var inp = document.querySelector('#mt-fecha input[type="date"]');
+    if (!inp || !f) return;
+    if (inp.value !== f) {
+      inp.value = f;
+      inp.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    var panel = inp.closest('.panel');
+    if (panel && !panel.classList.contains('active')) {
+      var tabs = $('tabNav') ? $('tabNav').querySelectorAll('.tab') : [];
+      for (var i = 0; i < tabs.length; i++) if ('tab-' + idDeTab(tabs[i]) === panel.id) { irA(tabs[i]); break; }
+    }
+    pintarSemana();
+  }
+
+  function pintarLogro(box, hoy) {
+    if (!semana.cargada) { box.hidden = true; return; }
+    var dias = diasSemana().map(iso), pasados = dias.filter(function (f) { return f <= hoy; });
+    var n = pasados.filter(function (f) { return semana.reg[f]; }).length, k = pasados.length;
+    var tit, txt, ico = n ? ICO.trofeo : ICO.calendario;
+    if (!n) {
+      tit = k === 1 ? 'Tu semana empieza hoy' : 'Esta semana aún no registras';
+      txt = 'Marca lo que comes y guarda tu día.';
+    } else if (n === k) {
+      tit = k === 1 ? '¡Primer día registrado!' : '¡Semana perfecta hasta hoy!';
+      txt = 'Registraste ' + n + ' de 7 días. Sigue así.';
+    } else {
+      tit = 'Vas ' + n + ' de 7 días esta semana';
+      txt = semana.reg[hoy] ? 'Hoy ya registraste. Sigue así.' : 'Registra hoy para sumar otro día.';
+    }
+    poner(box, svg(ico, 'hx-logro-ico') + '<div><b>' + tit + '</b><span>' + txt + '</span></div>');
+    box.hidden = false;
   }
 
   function fechaRegistro() {
@@ -85,19 +239,19 @@
       : sobra > 50 ? 'Te pasaste <b>' + sobra + ' kcal</b>' + (dia.esHoy ? ' hoy.' : '.')
       : faltan > 50 ? 'Te faltan <b>' + faltan + ' kcal</b> por marcar' + (dia.esHoy ? ' hoy.' : '.')
       : '<b>Completaste tu día.</b>';
-    function fila(nombre, v, meta) {
-      var w = meta ? Math.min(100, Math.round(v / meta * 100)) : 0;
-      return '<div class="hx-l-row"><div class="hx-l-rt"><b>' + nombre + '</b>' +
-        '<span><strong>' + v + '</strong> / ' + meta + ' g</span></div>' +
-        '<div class="hx-l-bar"><i style="width:' + w + '%"></i></div></div>';
+    function pct(v, meta) { return meta ? Math.min(100, Math.round(v / meta * 100)) : 0; }
+    function macro(nombre, v, meta) {
+      return '<div class="hx-d-m"><span>' + nombre + '</span><b>' + v + '<small> / ' + meta + ' g</small></b>' +
+        '<div class="hx-d-mbar"><i style="width:' + pct(v, meta) + '%"></i></div></div>';
     }
+    var estado = sobra > 50 ? ' pasado' : (t.kcal > 0 && faltan <= 50) ? ' completo' : '';
     poner(box,
-      '<div class="hx-l-t"><h2>' + (dia.esHoy ? 'Tu día' : 'Ese día') + '</h2><span>' + dia.txt + '</span></div>' +
-      '<div class="hx-r8"></div>' +
-      '<div class="hx-l-kcal"><span>Calorías</span><b>' + t.kcal + '</b><em>/ ' + m.kcal + '</em></div>' +
-      '<div class="hx-r3"></div>' +
-      (m.p != null ? fila('Proteína', t.p, m.p) + fila('Carbohidratos', t.c, m.c) + fila('Grasas', t.g, m.g) : '') +
-      '<div class="hx-l-pie">' + pie + '</div>');
+      '<div class="hx-d-cab"><h2>' + (dia.esHoy ? 'Tu día' : 'Ese día') + '</h2><span>' + dia.txt + '</span></div>' +
+      '<div class="hx-d-kcal"><b>' + t.kcal + '</b><span>/ ' + m.kcal + ' kcal</span>' +
+        '<em>' + (sobra > 0 ? sobra + ' de más' : faltan + ' restantes') + '</em></div>' +
+      '<div class="hx-d-bar' + estado + '"><i style="width:' + pct(t.kcal, m.kcal) + '%"></i></div>' +
+      (m.p != null ? '<div class="hx-d-macros">' + macro('Proteína', t.p, m.p) + macro('Carbohidratos', t.c, m.c) + macro('Grasas', t.g, m.g) + '</div>' : '') +
+      '<div class="hx-d-pie">' + pie + '</div>');
     box.hidden = false;
     document.body.classList.add('hx-hoy-on');
   }
@@ -209,9 +363,9 @@
     return c.textContent.replace(/\s+/g, ' ').trim();
   }
   var LUGARES = [
-    { nombre: 'Entreno',  ids: /^(train|entrenamiento|entren)$/ },
-    { nombre: 'Progreso', ids: /^(evol-antro|seguimiento)$/ },
-    { nombre: 'Guía',     ids: /^specs$/ }
+    { nombre: 'Entreno',  ids: /^(train|entrenamiento|entren)$/, ico: 'entreno' },
+    { nombre: 'Progreso', ids: /^(evol-antro|seguimiento)$/,     ico: 'progreso' },
+    { nombre: 'Guía',     ids: /^specs$/,                         ico: 'guia' }
   ];
   var items = [], resto = [];
 
@@ -228,7 +382,7 @@
       for (var i = 1; i < tabs.length; i++) {
         if (!usados[i] && l.ids.test(idDeTab(tabs[i]))) {
           usados[i] = true;
-          principal.push({ nombre: l.nombre, btn: tabs[i] });
+          principal.push({ nombre: l.nombre, btn: tabs[i], ico: l.ico });
           return;
         }
       }
@@ -249,16 +403,18 @@
       nav._firma = firma;
       nav.innerHTML = '';
       items = [];
-      principal.forEach(function (p) { agregar(nav, p.nombre, [p.btn], function () { irA(p.btn); }); });
-      if (resto.length || pdf) agregar(nav, 'Más', null, abrirMas);
+      principal.forEach(function (p) { agregar(nav, p.nombre, [p.btn], function () { irA(p.btn); }, p.ico || 'plan'); });
+      if (resto.length || pdf) agregar(nav, 'Más', null, abrirMas, 'mas');
     }
     marcarActivo();
   }
 
-  function agregar(nav, nombre, btns, accion) {
+  // Ícono siempre; el nombre se ve en la pastilla blanca del lugar activo.
+  function agregar(nav, nombre, btns, accion, ico) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'hx-nav-it';
-    b.textContent = nombre;
+    b.setAttribute('aria-label', nombre);
+    b.innerHTML = svg(ICO[ico] || ICO.plan) + '<span>' + esc(nombre) + '</span>';
     b.addEventListener('click', accion);
     nav.appendChild(b);
     items.push({ el: b, btns: btns });
@@ -329,6 +485,8 @@
     document.addEventListener('cf:progreso', function () {
       try { decorarComidas(); pintarHoy(); } catch (e) {}
     });
+    // macro-tracker.js avisa cuando carga o guarda un día: se actualiza la semana.
+    document.addEventListener('mt:cambio', pronto);
     // Cambio del día que se registra: la fecha de "Tu día" cambia con él.
     document.addEventListener('change', function (e) {
       if (e.target && e.target.type === 'date') pronto();
