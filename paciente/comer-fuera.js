@@ -212,12 +212,21 @@
   }
 
   /* ── 2) BARRA DE PROGRESO DEL DÍA ─────────────────────────────────────── */
-  // Cada porción marcada suma lo que dice la tabla de intercambios de Franjo
-  // (intercambios.js): carbohidrato, fruta, grasa, verduras, proteína según la
-  // comida y lácteos según su tipo. Los grupos que no son un intercambio
-  // (p. ej. "Opción", "Pre entreno") se reparten lo que le falta a la comida
-  // del plan. El botón de comida completa cuenta la comida tal como el plan.
+  // Cada opción marcada suma su valor REAL: alimentos-plan.js lee "2 huevos",
+  // "50 g de pollo + 40 g de palta"… y suma lo que aporta cada alimento según
+  // la base de alimentos. Si no reconoce la opción, usa la tabla de
+  // intercambios de Franjo (intercambios.js) según el grupo. Lo que no es un
+  // intercambio ni se reconoce (p. ej. "Opción", "Pre entreno") se reparte lo
+  // que le falta a la comida del plan. El botón de comida completa cuenta la
+  // comida tal como el plan.
   var X = function () { return window.INTERCAMBIOS || null; };
+
+  function valorReal(txt, label) {
+    var AP = window.ALIMENTOS_PLAN;
+    if (!AP || !txt) return null;
+    try { return AP.valor(txt, { gramos: AP.gramosEtiqueta(label || '') }); } catch (e) { return null; }
+  }
+  function kcalDe(a) { return a.kcal != null ? a.kcal : 4 * a.p + 4 * a.c + 9 * a.g; }
 
   function tipoComida(nombre) {
     var n = String(nombre || '').toLowerCase();
@@ -330,6 +339,11 @@
           if (dm > max) max = dm;
         }
       }
+      // Páginas con el formato antiguo: el máximo solo está en "elige 1".
+      if (!max) {
+        var me = kEl.textContent.match(/(?:elige|escoge)\s*0*(\d+)/i);
+        max = me ? +me[1] : (opts.length ? 1 : 0);   // sin "elige N": se elige 1
+      }
       if (!max) continue;
       var marcadas = [];
       for (var j = 0; j < opts.length; j++) {
@@ -359,19 +373,31 @@
     var conMacros = data.p != null && data.c != null && data.g != null;
     // Lo que el plan le da a los grupos que sí son intercambio (completos),
     // para saber cuánto queda para los que no lo son.
-    var plan = { p: 0, c: 0, g: 0 }, marc = { p: 0, c: 0, g: 0 }, otros = [], maxOtros = 0;
+    var plan = { p: 0, c: 0, g: 0 }, marc = { kcal: 0, p: 0, c: 0, g: 0 }, otros = [], maxOtros = 0;
+    function sumar(a, n) { marc.kcal += kcalDe(a) * n; marc.p += a.p * n; marc.c += a.c * n; marc.g += a.g * n; }
     for (var i = 0; i < gs.length; i++) {
       var tp = tiposDe(gs[i].label, comida);
-      var unaVez = tp.tipos.length ? aporteOpcion(tp, gs[i].primera, gs[i].label, comida) : null;
-      if (!unaVez) { otros.push(gs[i]); maxOtros += gs[i].max; continue; }
+      var tabla = function (txt) { return tp.tipos.length ? aporteOpcion(tp, txt, gs[i].label, comida) : null; };
+      var unaVez = valorReal(gs[i].primera, gs[i].label) || tabla(gs[i].primera);
+      if (!unaVez) {
+        // Grupo sin valor conocido: suma lo que sí se reconoce y el resto se
+        // reparte lo que le falta a la comida.
+        var otro = { cnt: 0, max: gs[i].max };
+        for (var o = 0; o < gs[i].marcadas.length; o++) {
+          var r = valorReal(gs[i].marcadas[o].txt, gs[i].label);
+          if (r) sumar(r, gs[i].marcadas[o].n); else otro.cnt += gs[i].marcadas[o].n;
+        }
+        otros.push(otro); maxOtros += otro.max;
+        continue;
+      }
       plan.p += unaVez.p * gs[i].max; plan.c += unaVez.c * gs[i].max; plan.g += unaVez.g * gs[i].max;
       for (var j = 0; j < gs[i].marcadas.length; j++) {
-        var mk = gs[i].marcadas[j], a = aporteOpcion(tp, mk.txt, gs[i].label, comida) || unaVez;
-        marc.p += a.p * mk.n; marc.c += a.c * mk.n; marc.g += a.g * mk.n;
+        var mk = gs[i].marcadas[j];
+        sumar(valorReal(mk.txt, gs[i].label) || tabla(mk.txt) || unaVez, mk.n);
       }
     }
     t.p = marc.p; t.c = marc.c; t.g = marc.g;
-    t.kcal = 4 * t.p + 4 * t.c + 9 * t.g;
+    t.kcal = marc.kcal;
     var full = { p: plan.p, c: plan.c, g: plan.g };   // la comida entera, contada con la tabla
     if (otros.length && maxOtros) {
       var nOtros = 0;
@@ -785,12 +811,16 @@
   // El buscador de alimentos avisa cuando cambia algo.
   document.addEventListener('mt:cambio', function () { try { renderProgress(); } catch (e) {} });
 
+  // Tabla por grupo (intercambios.js) y alimentos con sus valores reales
+  // (alimentos-plan.js), junto a este archivo.
   function cargarIntercambios() {
-    if (window.INTERCAMBIOS || document.querySelector('script[src*="intercambios.js"]')) return;
-    var s = document.createElement('script');
-    s.src = CF_SRC ? CF_SRC.replace(/comer-fuera\.js[^\/]*$/, 'intercambios.js') : 'intercambios.js';
-    s.onload = redecorate;
-    document.head.appendChild(s);
+    [['intercambios.js', 'INTERCAMBIOS'], ['alimentos-plan.js', 'ALIMENTOS_PLAN']].forEach(function (f) {
+      if (window[f[1]] || document.querySelector('script[src*="' + f[0] + '"]')) return;
+      var s = document.createElement('script');
+      s.src = CF_SRC ? CF_SRC.replace(/comer-fuera\.js[^\/]*$/, f[0]) : f[0];
+      s.onload = redecorate;
+      document.head.appendChild(s);
+    });
   }
 
   function boot() {
