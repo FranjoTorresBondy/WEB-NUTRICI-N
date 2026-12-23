@@ -82,10 +82,10 @@ const SPECS_BASE = [
     'Refrescos no azucarados: emoliente, agua de piña, agua de manzana.',
     'Puedes agregar edulcorantes acalóricos: Stevia, yacón o fruto del monje.'] },
   { titulo: '🥝 Porciones de fruta', items: [
-    '1 kiwi / ½ taza de mango picado (80 g) / 1 manzana',
+    '1 kiwi grande / ½ taza de mango picado (80 g) / 1 manzana pequeña',
     '1 plátano pequeño (60 g, pelado) / ½ plátano grande (120 g, pelado)',
-    '1 taza de papaya picada (160 g) / 150 g de berries / ¾ taza de piña picada (165 g)',
-    '1 granadilla / 1 mandarina mediana / 1 pera / 1 durazno / 10 uvas',
+    '¾ taza de papaya picada (120 g) / 1 taza de fresas, moras o frambuesas / ¾ taza de arándanos / ½ taza de aguaymanto / ¾ taza de piña picada (125 g)',
+    '2 granadillas / 1 mandarina mediana / 1 pera pequeña / 1 durazno / 15 uvas',
     '##Berries',
     'Arándano / fresa / aguaymanto / moras / frambuesas'] },
   { titulo: '🥜 Porción de frutos secos', items: [

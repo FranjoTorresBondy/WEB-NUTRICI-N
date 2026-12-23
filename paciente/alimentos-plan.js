@@ -124,25 +124,31 @@
     { id: 'cereal', re: /cereal(es)?/, n: 'Cereal', v: [376, 10.7, 77.8, 2.4], f: 'Nestúm tres cereales (tabla peruana)' },
 
     // ── Frutas ──
-    { id: 'platano', re: /platanos?|bananas?|guineos?/, n: 'Plátano (pelado)', v: [89, 1.1, 23, 0.3], f: 'curado', u: { unidad: 100 }, est: '1 plátano mediano = 100 g pelado' },
-    { id: 'manzana', re: /manzanas?/, n: 'Manzana', v: [52, 0.3, 14, 0.2], f: 'curado', u: { unidad: 130 }, est: '1 manzana = 130 g' },
-    { id: 'pera', re: /\bperas?\b/, n: 'Pera', v: [57, 0.36, 15.2, 0.14], f: 'Pears, raw (USDA)', u: { unidad: 150 }, est: '1 pera = 150 g' },
-    { id: 'mandarina', re: /mandarinas?/, n: 'Mandarina', v: [53, 0.81, 13.3, 0.31], f: 'Tangerines, raw (USDA)', u: { unidad: 90 }, est: '1 mandarina = 90 g' },
+    { id: 'platano', re: /platanos?|bananas?|bananos?|guineos?/, n: 'Plátano (pelado)', v: [89, 1.1, 23, 0.3], f: 'curado', u: { unidad: 100, pequena: 60 }, est: '1 plátano mediano = 100 g pelado · pequeño = 60 g' },
+    { id: 'manzana', re: /manzanas?/, n: 'Manzana', v: [52, 0.3, 14, 0.2], f: 'curado', u: { unidad: 130, pequena: 100 }, est: '1 manzana = 130 g · pequeña = 100 g' },
+    { id: 'pera', re: /\bperas?\b/, n: 'Pera', v: [57, 0.36, 15.2, 0.14], f: 'Pears, raw (USDA)', u: { unidad: 150, pequena: 100 }, est: '1 pera = 150 g · pequeña = 100 g' },
+    { id: 'mandarina', re: /mandarinas?/, n: 'Mandarina', v: [53, 0.81, 13.3, 0.31], f: 'Tangerines, raw (USDA)', u: { unidad: 90, grande: 120 }, est: '1 mandarina mediana = 90 g · grande = 120 g' },
+    { id: 'jugo-naranja', re: /jugo\s*de\s*naranja/, n: 'Jugo de naranja', v: [45, 0.7, 10, 0.2], f: 'curado', u: { vaso: 200 } },
     { id: 'naranja', re: /naranjas?/, n: 'Naranja', v: [47, 0.94, 11.8, 0.12], f: 'Oranges, raw (USDA)', u: { unidad: 140 }, est: '1 naranja = 140 g' },
     { id: 'mango', re: /mangos?/, n: 'Mango', v: [60, 0.8, 15, 0.4], f: 'curado', u: { taza: 165, unidad: 200 }, est: '1 mango = 200 g' },
-    { id: 'papaya', re: /papayas?/, n: 'Papaya', v: [43, 0.47, 10.8, 0.26], f: 'Papayas, raw (USDA)', u: { taza: 145 } },
-    { id: 'pina', re: /\bpinas?\b/, n: 'Piña', v: [50, 0.5, 13, 0.1], f: 'curado', u: { taza: 165, rodaja: 80 } },
+    { id: 'papaya', re: /papayas?/, n: 'Papaya', v: [43, 0.47, 10.8, 0.26], f: 'Papayas, raw (USDA)', u: { taza: 160 } },
+    { id: 'pina', re: /\bpinas?\b/, n: 'Piña', v: [50, 0.5, 13, 0.1], f: 'curado', u: { taza: 165, rodaja: 80 }, est: '1 taza de piña picada = 165 g (¾ taza = 125 g)' },
     { id: 'durazno', re: /duraznos?|melocoton/, n: 'Durazno', v: [39, 0.9, 10, 0.3], f: 'curado', u: { unidad: 130 }, est: '1 durazno = 130 g' },
-    { id: 'kiwi', re: /kiwis?\b/, n: 'Kiwi', v: [61, 1.14, 14.7, 0.52], f: 'Kiwifruit, raw (USDA)', u: { unidad: 75 }, est: '1 kiwi = 75 g' },
+    { id: 'kiwi', re: /kiwis?\b/, n: 'Kiwi', v: [61, 1.14, 14.7, 0.52], f: 'Kiwifruit, raw (USDA)', u: { unidad: 75, grande: 91 }, est: '1 kiwi = 75 g · grande = 91 g' },
     { id: 'uva', re: /\buvas?\b/, n: 'Uvas', v: [69, 0.72, 18.1, 0.16], f: 'Grapes, raw (USDA)', u: { unidad: 5 }, est: '1 uva = 5 g' },
+    { id: 'ciruela', re: /ciruelas?/, n: 'Ciruela', v: [46, 0.7, 11.4, 0.28], f: 'Plums, raw (USDA)', u: { unidad: 66 }, est: '1 ciruela = 66 g' },
     { id: 'granadilla', re: /granadillas?/, n: 'Granadilla (pulpa)', v: [51, 2.5, 11.4, 2.7], f: 'tabla peruana', u: { unidad: 60 }, est: '1 granadilla = 60 g de pulpa' },
-    { id: 'sandia', re: /sandias?/, n: 'Sandía', v: [30, 0.6, 7.6, 0.2], f: 'curado', u: { taza: 150 } },
+    { id: 'sandia', re: /sandias?/, n: 'Sandía', v: [30, 0.6, 7.6, 0.2], f: 'curado', u: { taza: 152 }, est: '1 taza de sandía picada = 152 g' },
     { id: 'melon', re: /melon(es)?/, n: 'Melón', v: [34, 0.84, 8.16, 0.19], f: 'Cantaloupe, raw (USDA)', u: { taza: 160 } },
     { id: 'chirimoya', re: /chirimoyas?/, n: 'Chirimoya', v: [72, 1.9, 21.6, 0.3], f: 'tabla peruana' },
+    { id: 'lucuma', re: /lucumas?/, n: 'Lúcuma (pulpa)', v: [100, 2, 26, 0], f: 'Lucuma pulp, Inca\'s Food (USDA)' },
+    { id: 'pitahaya', re: /pitahayas?|pitayas?|dragon\s*fruit/, n: 'Pitahaya (pulpa)', v: [60, 0.7, 13, 0.3], f: 'Dragon fruit (USDA, promedio de marcas)', u: { unidad: 240 }, est: '1 pitahaya mediana = 240 g de pulpa' },
+    { id: 'granada', re: /\bgranadas?\b/, n: 'Granada (pulpa)', v: [66, 0.5, 18.3, 0.1], f: 'tabla peruana' },
+    { id: 'pacae', re: /pacaes?|guabas?/, n: 'Pacae', v: [56, 0.6, 14.8, 0.1], f: 'tabla peruana' },
     { id: 'fresa', re: /fresas?|frutillas?/, n: 'Fresas', v: [32, 0.7, 7.7, 0.3], f: 'curado', u: { taza: 150, punado: 75 } },
-    { id: 'arandano', re: /arandanos?|blueberr/, n: 'Arándanos', v: [57, 0.74, 14.5, 0.33], f: 'Blueberries, raw (USDA)', u: { taza: 150, punado: 75 } },
+    { id: 'arandano', re: /arandanos?|blueberr/, n: 'Arándanos', v: [57, 0.74, 14.5, 0.33], f: 'Blueberries, raw (USDA)', u: { taza: 148, punado: 75 } },
     { id: 'moras', re: /\bmoras?\b|frambuesas?/, n: 'Moras / frambuesas', v: [43, 1.4, 10, 0.5], f: 'Moras (curado)', u: { taza: 150, punado: 75 } },
-    { id: 'aguaymanto', re: /aguaymantos?/, n: 'Aguaymanto', v: [51, 1.9, 17.3, 0], f: 'tabla peruana', u: { taza: 150, punado: 75, unidad: 5 } },
+    { id: 'aguaymanto', re: /aguaymantos?/, n: 'Aguaymanto', v: [51, 1.9, 17.3, 0], f: 'tabla peruana', u: { taza: 140, punado: 75, unidad: 5 } },
     { id: 'berries', re: /berries|berrie|frutos\s*rojos|frutos\s*del\s*bosque/, n: 'Berries (mix)', v: null, f: 'Promedio fresa, arándano, mora y aguaymanto', u: { taza: 150, punado: 75 }, est: '1 puñado = 75 g' },
     { id: 'fruta', re: /\bfrutas?\b/, n: '1 porción de fruta', por: [62, 0.6, 15, 0.3], f: '15 g de carbohidratos (lo que definiste); kcal, proteína y grasa promedio de las frutas reales' },
 
@@ -231,10 +237,11 @@
   function valorParte(p, ctx) {
     // Gramos entre paréntesis: "(30 g)". No "(90 g en cocido)": los valores
     // de carnes son en crudo y ahí manda la etiqueta del grupo.
-    var gParen = 0, m, reP = /\(([^)]*)\)/g;
+    // "(120 g de pulpa)" es lo que se come, aunque diga "½ pitahaya".
+    var gParen = 0, pulpa = false, m, reP = /\(([^)]*)\)/g;
     while ((m = reP.exec(p))) {
       var gm = m[1].match(/(\d+(?:\.\d+)?)\s*(g|gr|ml)\b/);
-      if (gm && !/cocid/.test(m[1])) { gParen = +gm[1]; break; }
+      if (gm && !/cocid/.test(m[1])) { gParen = +gm[1]; pulpa = /pulpa/.test(m[1]); break; }
     }
     // "(peso crudo)" en arroz, quinua o fideos: se cuenta con el valor en crudo.
     var crudo = /\([^)]*crud/.test(p) || /\bcrud[oa]s?\b/.test(p);
@@ -251,7 +258,8 @@
     if (!als.length) return null;
     if (als.length > 1 && !/\s(o|u)\s|\/|,/.test(resto)) return null; // varios alimentos sin cantidades
     if (!qty && unidad) qty = 1;
-    var tam = /pequen/.test(resto) ? 0.7 : /grande/.test(resto) ? 1.3 : 1;
+    // Tamaño: peso propio de la fruta si lo tiene (u.pequena / u.grande); si no, ×0.7 / ×1.3.
+    var tam = /pequen/.test(resto) ? 'pequena' : /grande/.test(resto) ? 'grande' : '';
     // Con "o" / "/" son alternativas: se promedian las que se pueden contar.
     var sumas = [], items = [];
     for (var k = 0; k < als.length; k++) {
@@ -260,7 +268,7 @@
       if (unidad === 'g' || unidad === 'ml') gr = qty;
       else if (unidad === 'kg') gr = qty * 1000;
       // "½ grande (120 g)": el paréntesis es el peso de la unidad entera.
-      else if (gParen) gr = (!unidad && qty && qty < 1) ? gParen * qty : gParen;
+      else if (gParen) gr = (!unidad && qty && qty < 1 && !pulpa) ? gParen * qty : gParen;
       else if (a.por && (unidad === 'porcion' || !unidad)) val = a.por.map(function (x) { return x * (qty || 1); });
       else if (unidad) {
         var u = (a.u && (a.u[unidad] || (unidad === 'mitad' && a.u.unidad))) || GEN[unidad] || (unidad === 'porcion' && ctx.gramos) || 0;
@@ -268,7 +276,7 @@
         gr = u * qty;
       } else if (qty) {
         if (!(a.u && a.u.unidad)) continue;
-        gr = a.u.unidad * qty * tam;
+        gr = qty * (tam && a.u[tam] ? a.u[tam] : a.u.unidad * (tam === 'pequena' ? 0.7 : tam === 'grande' ? 1.3 : 1));
       } else {
         gr = ctx.gramos || (a.u && a.u.porcion) || 0;
         if (!gr) continue;
