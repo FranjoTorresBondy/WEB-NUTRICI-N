@@ -289,11 +289,11 @@ const PATIENT = {
   objetivos: [
     'Mejora en rendimiento deportivo',
   ],
-  // Plan 1 (26.11.26) · Días de colegio. kcal y macros de cada comida según el documento; total = suma.
+  // Plan vacaciones (23.12.26; antes plan 1 de días de colegio, 26.11.26). kcal y macros de cada comida según el documento; total = suma.
   planBase: {
     macros: { kcal:2112, p:117, c:271, g:66 },
     comidas: [
-      { id:'des', nombre:'☀️ Desayuno', kcal:430, p:21, c:58, g:15, grupos:[
+      { id:'des', nombre:'☀️ Desayuno', kcal:475, p:21, c:58, g:20, grupos:[
         { label:'Escoge 02 · Carbohidrato', max:2, ops:[
           '1 tortilla rapidita',
           '1 rebanada de pan de molde (30 g)',
@@ -311,15 +311,15 @@ const PATIENT = {
           '2 huevos',
           '120 g de yogurt Quark + 1 porción de frutos secos (ver especificaciones)',
         ]},
-        { label:'Escoge 01 · Grasa', max:1, ops:[
+        { label:'Escoge 02 · Grasa', max:2, ops:[
           '1 cdta de aceite de oliva',
           '40 g de palta',
           '1 porción de frutos secos (ver especificaciones)',
           '8 aceitunas',
         ]},
       ] },
-      { id:'rec1', nombre:'🎒 Snack · Primer Recreo', kcal:310, p:21, c:41, g:8, grupos:[
-        { label:'Escoge 02 · Carbohidrato', max:2, ops:[
+      { id:'rec1', nombre:'🍎 Snack de Media Mañana', kcal:197, p:19, c:26, g:3, grupos:[
+        { label:'Escoge 01 · Carbohidrato', max:1, ops:[
           '1 tortilla rapidita',
           '1 rebanada de pan de molde (30 g)',
           '20 g de avena (peso crudo)',
@@ -336,15 +336,9 @@ const PATIENT = {
         { label:'Escoge 01 · Fruta', max:1, ops:[
           '1 porción de fruta (ver especificaciones)',
         ]},
-        { label:'Escoge 01 · Grasa', max:1, ops:[
-          '1 cdta de aceite de oliva',
-          '40 g de palta',
-          '1 porción de frutos secos (ver especificaciones)',
-          '8 aceitunas',
-        ]},
       ] },
-      { id:'alm', nombre:'🥗 Segundo Recreo / Almuerzo', kcal:485, p:28, c:58, g:15, grupos:[
-        { label:'Escoge 03 · Carbohidrato (peso cocido)', max:3, ops:[
+      { id:'alm', nombre:'🥗 Almuerzo', kcal:553, p:30, c:73, g:15, grupos:[
+        { label:'Escoge 04 · Carbohidrato (peso cocido)', max:4, ops:[
           '60 g de arroz',
           '90 g de papa, camote o betarraga',
           '60 g de quinua',
@@ -371,7 +365,7 @@ const PATIENT = {
           '8 aceitunas',
         ]},
       ], nota:'*Puedes hacerte hamburguesas con la carne molida.' },
-      { id:'snk', nombre:'🍎 Snack', kcal:402, p:19, c:56, g:13, grupos:[
+      { id:'snk', nombre:'🕑 Snack de Media Tarde', kcal:402, p:19, c:56, g:13, grupos:[
         { label:'Escoge 01 · Fruta', max:1, ops:[
           '2 porciones de fruta (ver especificaciones)',
         ]},
@@ -611,7 +605,7 @@ function renderNutr() {
     '<div class="sec-h"><span class="ix">01</span><h2>Pre-entrenamientos</h2><div class="rule"></div></div>' +
     '<div class="note" style="margin-bottom:16px"><b>💡 Marca los entrenamientos del día</b> — se suman al total de macros. Actívalo los días de escalada o atletismo.</div>' +
     bloquesPre +
-    '<div class="sec-h" style="margin-top:24px"><span class="ix">02</span><h2>Plan base diario</h2><div class="rule"></div></div>' +
+    '<div class="sec-h" style="margin-top:24px"><span class="ix">02</span><h2>Plan vacaciones</h2><div class="rule"></div></div>' +
     macrosHtml +
     '<div class="meals">' + baseHtml + '</div></section>' +
     suplHtml + hydroHtml + '</div>';
