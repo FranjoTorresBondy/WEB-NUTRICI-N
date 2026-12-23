@@ -258,9 +258,9 @@ const PATIENT = {
   nombre:    'Fabián\nLoayza',
   fecha:     '23.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
-  // Paciente en España: intercambios con productos de allí (Mercadona/Hacendado, YoPro). Porciones y kcal del plan modelo 07.09.26; sin vino (la cena suma 1 porción de carbohidrato). Total = suma de comidas.
-  // GET: Mifflin-St Jeor (19 años) 1615 kcal × 1.3 = 2100 kcal → déficit ≈ 112 kcal.
-  macros:    { kcal: 1988, p: 143, c: 248, g: 48 },
+  // Paciente en España: intercambios con productos de allí (Mercadona/Hacendado, YoPro). Porciones y kcal del plan modelo 07.09.26; sin vino; cena con 3 carbohidratos. Total = suma de comidas.
+  // GET: Mifflin-St Jeor (19 años) 1615 kcal × 1.3 = 2100 kcal → déficit ≈ 180 kcal.
+  macros:    { kcal: 1920, p: 141, c: 233, g: 48 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'2.8' },
     { label:'💧 Descanso',      valor:'2.3' },
@@ -358,7 +358,7 @@ const PATIENT = {
       ]},
     ]},
 
-    { id:'cen', nombre:'🌙 Cena', kcal:653, p:48, c:77, g:17, grupos:[
+    { id:'cen', nombre:'🌙 Cena', kcal:585, p:46, c:62, g:17, grupos:[
       { label:'Escoge 01 · Proteína (180 g, peso crudo)', max:1, ops:[
         'Pechuga de pollo',
         'Pechuga de pavo',
@@ -367,7 +367,7 @@ const PATIENT = {
         '70 g de mozzarella light',
         '280 g de queso batido 0 % Hacendado + 1 huevo',
       ]},
-      { label:'Escoge 04 · Carbohidrato', max:4, ops:[
+      { label:'Escoge 03 · Carbohidrato', max:3, ops:[
         '60 g de arroz',
         '90 g de papa, camote o betarraga',
         '60 g de quinua',
