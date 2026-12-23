@@ -261,23 +261,31 @@ const PATIENT = {
   nombre:   'Alba\nPenagos',
   sexo:     'f',
   nacimiento:'10.12.2014',
-  fecha:    '06.12.2026',
+  fecha:    '23.12.2026',
   tipoPlan: 'Hipercalórico',
   hidratacion: [
     { label:'💧 Días de entrenamiento', valor:'2.5' },
     { label:'💧 Días de descanso',      valor:'2.0' },
   ],
   antro: {
-    fecha:'24.11.2026', peso:34.0, talla:152.0, imc:14.7,
-    tri:7.0, bi:3.0, sub:4.0, cresta:5.0, supra:2.0, abd:4.0, pierna:10.5, pant:6.0,
-    s6:33.5, s8:41.5,
-    brazRelaj:20.0, brazFlex:21.8, abdom:57.5, cadera:72.0, muslo:35.5, pantPer:25.0,
-    diam:{ humero:5.3, biEstiloideo:4.8, femur:7.1 },
-    // Faulkner (mujer), Lee con su edad (12.0 años, nac. 10.12.2014; referencial en menores) y Rocha.
-    pctGrasa:11.5, fatKg:3.9, pctMusc:46.4, muscKg:15.8, pctOseo:20.1, oseoKg:6.8, imo:2.32, icc:0.80,
-    somato:{ endo:1.3, meso:1.3, ecto:5.8 },
+    // Hoja ISAK sin fecha (recibida el 23.12.2026) y sin diámetros: sin Rocha ni mesomorfia.
+    fecha:'23.12.2026', peso:34.7, talla:153.5, imc:14.7,
+    tri:8.0, bi:3.5, sub:4.0, cresta:4.0, supra:3.0, abd:4.0, pierna:10.0, pant:5.0,
+    s6:34.0, s8:41.5,
+    brazRelaj:20.5, brazFlex:22.5, abdom:57.8, cadera:73.0, muslo:35.8, pantPer:25.3,
+    // Faulkner (mujer, Σ4 = 19) y Lee con su edad real (12.0 años, nac. 10.12.2014; referencial en menores).
+    pctGrasa:12.0, fatKg:4.2, pctMusc:46.6, muscKg:16.2, icc:0.79,
   },
-  antroHistorial: [],
+  antroHistorial: [
+    { fecha:'24.11.2026', peso:34.0, talla:152.0, imc:14.7,
+      tri:7.0, bi:3.0, sub:4.0, cresta:5.0, supra:2.0, abd:4.0, pierna:10.5, pant:6.0, s6:33.5, s8:41.5,
+      brazRelaj:20.0, brazFlex:21.8, abdom:57.5, cadera:72.0, muslo:35.5, pantPer:25.0,
+      pctGrasa:11.5, fatKg:3.9, pctMusc:46.4, muscKg:15.8, icc:0.80 },
+    { fecha:'23.12.2026', peso:34.7, talla:153.5, imc:14.7,
+      tri:8.0, bi:3.5, sub:4.0, cresta:4.0, supra:3.0, abd:4.0, pierna:10.0, pant:5.0, s6:34.0, s8:41.5,
+      brazRelaj:20.5, brazFlex:22.5, abdom:57.8, cadera:73.0, muslo:35.8, pantPer:25.3,
+      pctGrasa:12.0, fatKg:4.2, pctMusc:46.6, muscKg:16.2, icc:0.79 },
+  ],
   objetivos: [
     'Mejora en rendimiento deportivo',
   ],
