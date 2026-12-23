@@ -254,11 +254,12 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
 const PATIENT = {
   slug:      'fabian-loayza',
   sexo:      'm',
+  nacimiento:'06.12.2007',
   nombre:    'Fabián\nLoayza',
   fecha:     '23.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   // Paciente en España: intercambios con productos de allí (Mercadona/Hacendado, YoPro). Porciones y kcal del plan modelo 07.09.26; sin vino (la cena suma 1 porción de carbohidrato). Total = suma de comidas.
-  // GET estimado: Mifflin-St Jeor × 1.3 (pendiente la edad para cerrarlo).
+  // GET: Mifflin-St Jeor (19 años) 1615 kcal × 1.3 = 2100 kcal → déficit ≈ 112 kcal.
   macros:    { kcal: 1988, p: 143, c: 248, g: 48 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'2.8' },
@@ -273,15 +274,15 @@ const PATIENT = {
     // Muslo: promedio de 49.0 y 49.5.
     brazRelaj:30.0, brazFlex:32.0, abdom:82.0, cadera:93.0, muslo:49.3, pantPer:35.0,
     diam:{ humero:6.1, biEstiloideo:4.8, femur:9.3 },
-    // Faulkner (hombre, Σ4 = 38) y Rocha de la hoja ISAK. Sin fecha de nacimiento: sin Lee.
-    pctGrasa:11.6, fatKg:7.5, pctOseo:15.0, oseoKg:9.7, icc:0.88,
+    // Faulkner (hombre, Σ4 = 38), Lee con su edad real (19.0 años) y Rocha de la hoja ISAK.
+    pctGrasa:11.6, fatKg:7.5, pctMusc:46.1, muscKg:29.8, pctOseo:15.0, oseoKg:9.7, icc:0.88,
     somato:{ endo:2.2, meso:4.5, ecto:2.3 },
   },
   antroHistorial: [
     { fecha:'22.12.2026', peso:64.6, talla:169.5, imc:22.5,
       tri:9.0, bi:3.0, sub:6.0, cresta:19.0, supra:7.0, abd:16.0, pierna:10.5, pant:7.0,
       brazRelaj:30.0, brazFlex:32.0, abdom:82.0, cadera:93.0, muslo:49.3, pantPer:35.0,
-      s6:55.5, s8:77.5, pctGrasa:11.6, fatKg:7.5, icc:0.88 },
+      s6:55.5, s8:77.5, pctGrasa:11.6, fatKg:7.5, pctMusc:46.1, muscKg:29.8, icc:0.88 },
   ],
 
   objetivos: [
@@ -300,9 +301,9 @@ const PATIENT = {
         '20 g de granola',
       ]},
       { label:'Escoge 01 · Proteína', max:1, ops:[
-        '100 g de pollo + 60 g de aguacate',
+        '100 g de pollo + 60 g de palta',
         '80 g de mozzarella light + 1 huevo',
-        '1 lata de atún al natural + 60 g de aguacate',
+        '1 lata de atún al natural + 60 g de palta',
         '200 g de Skyr o queso batido 0 % Hacendado + 1 porción de frutos secos (ver especificaciones)',
         '1 YoPro Protein Drink + 1 porción de frutos secos (ver especificaciones)',
         '3 huevos',
@@ -335,7 +336,7 @@ const PATIENT = {
         '150 a 170 g de verduras de tu preferencia',
       ]},
       { label:'Escoge 02 · Grasa', max:2, ops:[
-        '40 g de aguacate',
+        '40 g de palta',
         '8 aceitunas',
         '1 cdta de aceite de oliva',
         '1 porción de frutos secos (ver especificaciones)',
@@ -394,7 +395,7 @@ const PATIENT = {
         '120 a 150 g de verduras de tu preferencia',
       ]},
       { label:'Escoge 02 · Grasa', max:2, ops:[
-        '40 g de aguacate',
+        '40 g de palta',
         '8 aceitunas',
         '1 cdta de aceite de oliva',
         '1 porción de frutos secos (ver especificaciones)',
