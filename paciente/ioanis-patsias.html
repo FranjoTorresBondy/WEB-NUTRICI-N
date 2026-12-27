@@ -254,9 +254,9 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
 const PATIENT = {
   slug:      'ioanis-patsias',
   nombre:    'Ioanis\nPatsias',
-  fecha:     '30.10.2026',
+  fecha:     '27.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
-  macros:    { kcal: 2000, p: 166, c: 162, g: 69 },
+  macros:    { kcal: 1865, p: 144, c: 176, g: 56 },
   hidratacion: [
     { label:'💧 Día de box',        valor:'4.5' },
     { label:'💧 Día de pesas',      valor:'3.5' },
@@ -264,13 +264,13 @@ const PATIENT = {
   ],
   semanas: 1,
   antro: {
-    fecha:'30.10.2026', peso:105.0, talla:184, imc:31.0,
-    tri:12, bi:2, sub:10, cresta:25, supra:13, abd:23, pierna:8, pant:8,
-    s6:74.0, s8:101.0,
-    brazRelaj:40.8, brazFlex:43.0, abdom:98.5, cadera:111.5, muslo:60.0, pantPer:40.5,
+    fecha:'23.12.2026', peso:105.0, talla:184, imc:31.0,
+    tri:9, bi:2, sub:17, cresta:25, supra:15, abd:25, pierna:8, pant:8,
+    s6:82.0, s8:109.0,
+    brazRelaj:40.0, brazFlex:43.0, abdom:101.0, cadera:112.0, muslo:60.0, pantPer:40.0,
     diam: { humero:7.2, biEstiloideo:6.0, femur:10.5 },
-    pctGrasa:20.3, fatKg:21.3, pctOseo:13.2, oseoKg:13.9, icc:0.88,
-    somato:{ endo:3.3, meso:7.1, ecto:0.4 },
+    pctGrasa:15.9, fatKg:16.7, pctOseo:13.2, oseoKg:13.9, icc:0.90,
+    somato:{ endo:3.9, meso:7.1, ecto:0.4 },
   },
 
   antroHistorial: [
@@ -286,39 +286,41 @@ const PATIENT = {
       tri:12, bi:2, sub:10, cresta:25, supra:13, abd:23, pierna:8, pant:8,
       brazRelaj:40.8, brazFlex:43.0, abdom:98.5, cadera:111.5, muslo:60.0, pantPer:40.5,
       s6:74.0, s8:101.0 },
+    { fecha:'23.12.2026', peso:105.0,
+      tri:9, bi:2, sub:17, cresta:25, supra:15, abd:25, pierna:8, pant:8,
+      brazRelaj:40.0, brazFlex:43.0, abdom:101.0, cadera:112.0, muslo:60.0, pantPer:40.0,
+      s6:82.0, s8:109.0 },
   ],
 
   objetivos: [
-    'Σ8: 141 mm → 121 mm → 101 mm ✓ · Peso: 107.3 kg → 105.5 kg → 105.0 kg',
+    'Σ8: 141 mm → 121 mm → 101 mm → 109 mm · Peso: 107.3 kg → 105.5 kg → 105.0 kg → 105.0 kg',
     'Objetivo siguiente: Σ8 = 85 mm · Objetivo a largo plazo: Σ8 = 80 mm',
     'Mejorar sensibilidad a la insulina mediante timing de carbohidratos peri-entreno',
     'Aumentar masa muscular manteniendo déficit calórico controlado',
-    '% grasa actual: 14.3% (Slaughter) · Objetivo: 10–11%',
+    '% grasa actual: 15.9% (Faulkner) · Objetivo: 10–11%',
   ],
 
   comidas: [
-    { id:'despertar', nombre:'🌅 Al despertar · 5:00 am', kcal:5, p:0, c:1, g:0, grupos:[
+    { id:'despertar', nombre:'🌅 Al despertar · 5:00 am', kcal:0, p:0, c:0, g:0, grupos:[
       { label:'Fijo', max:1, ops:[
-        '500 ml agua natural (1 vaso grande) + 1 shot de suero de tocosh (50 ml)',
+        '500 ml agua natural (1 vaso grande)',
       ]},
     ], nota:'' },
 
-    { id:'pre', nombre:'⚡ Pre Entreno · 5:00 am', kcal:160, p:14, c:27, g:1, grupos:[
-      { label:'Fijo', max:1, ops:[
-        '1 plátano biscocho pequeño (100 g) + 1 cda miel de abeja (7 g) + ½ scoop proteína aislada en agua (15 g)',
+    { id:'pre', nombre:'🧃 Jugo antes de la primera comida · 5:00 am', kcal:132, p:6, c:29, g:0, grupos:[
+      { label:'Escoge 01 · Según el día', max:1, ops:[
+        'Días de entreno: jugo de 100 g de papaya + 50 ml de tocosh + 1 scoop de glutamina (5 g) + 1 cda de miel de abeja',
+        'Días sin entreno: jugo de 100 g de papaya + 50 ml de tocosh + 1 scoop de glutamina (5 g) + Stevia o sin endulzar',
       ]},
-    ], nota:'* Solo días de pesas.' },
+    ], nota:'' },
 
-    { id:'c1', nombre:'☀️ Desayuno · 7:30 am', kcal:500, p:45, c:60, g:10, grupos:[
-      { label:'Fijo · Proteína base', max:1, ops:[
-        '1 scoop proteína aislada en agua (30 g)',
-      ]},
+    { id:'c1', nombre:'☀️ Desayuno · 7:30 am', kcal:484, p:33, c:60, g:15, grupos:[
       { label:'Escoge 01 · Carbohidrato', max:1, ops:[
         '50 g avena sin gluten (en crudo)',
         '2 rebanadas pan de masa madre (60 g)',
         '200 g papa sancochada',
       ]},
-      { label:'Escoge 02 · Proteína + Grasa', max:1, ops:[
+      { label:'Escoge 02 · Proteína + Grasa', max:2, ops:[
         '1 huevo entero + 1 clara',
         '50 g pechuga de pollo (cruda) + 40 g palta',
         '75 g quark + ½ porción frutos secos (7 g)*',
@@ -328,17 +330,18 @@ const PATIENT = {
       ]},
     ], nota:'' },
 
-    { id:'c2', nombre:'🍎 Media mañana · 10:00 am', kcal:340, p:14, c:29, g:21, grupos:[
-      { label:'Fijo', max:1, ops:[
+    { id:'c2', nombre:'🍎 Media mañana · 10:00 am', kcal:254, p:12, c:42, g:4, grupos:[
+      { label:'Escoge 01 · Lácteo', max:1, ops:[
         '200 g yogurt Yoileicito banana split (1 vaso)',
+        '30 g de queso mozzarella light Cuisine&Co + 1 porción de fruta (ver especificaciones)',
       ]},
-      { label:'Escoge 01 · Grasa + Fibra', max:1, ops:[
-        '40 g granola Kausana',
-        '40 g granola Union granos andinos, Dyfferent o Fika chocolate',
-        '1 paquete de galletas Dyfferent o Nutri Co',
-      ]},
-      { label:'Fijo · Linaza', max:1, ops:[
-        '1 cda linaza molida (7 g) — revolver en el yogurt',
+      { label:'Escoge 02 · Carbohidrato', max:2, ops:[
+        '1 rebanada de pan de molde Unión de avena o de semillas',
+        '20 g de avena (en crudo)',
+        '20 g de cereal En Línea',
+        '20 g de granola Kausana',
+        '20 g de granola Unión granos andinos, Dyfferent o Fika chocolate',
+        '1 paquete de galletas Dyfferent o Nutri Co (cuenta como 2 porciones)',
       ]},
       { label:'Otras opciones (reemplaza todo lo de arriba)', max:1, ops:[
         '2 rapiditas + 80 g de queso mozzarella light + 1 porción de frutos secos',
