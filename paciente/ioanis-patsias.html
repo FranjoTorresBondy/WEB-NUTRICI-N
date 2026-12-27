@@ -536,82 +536,128 @@ const PATIENT = {
     ]},
   ],
 
-  notaSpecs: 'Plan base = días de descanso (2 300 kcal). Días de pesas: agregar Pre-Entreno (+150 kcal ≈ 2 450 kcal). Día de box: agregar Peri-Entreno box (+220 kcal ≈ 2 520 kcal). Linaza: 2 cdas/día (14 g) — 1 cda en media mañana + 1 cda en media tarde.',
+  notaSpecs: 'Plan base: 1865 kcal (incluye el jugo antes de la primera comida). Sábado (box): agregar Peri-Entreno box (+200 kcal ≈ 2 065 kcal). Linaza: 1 cda/día (7 g) en media tarde.',
 
   // ── PLAN DE ENTRENAMIENTO ────────────────────────────────────────────────
   // prog: [series, RIR] por semana — 6 microciclos
   entrenamiento: {
     fases: [
-      { label:'Mesociclo 1', semanas:10, color:'var(--cyan)', bg:'#0d3d50' },
+      { label:'Microciclo 1',  semanas:1, color:'var(--cyan)',   bg:'#0d3d50' },
+      { label:'Microciclo 2',  semanas:1, color:'#4fc3f7',      bg:'#0d3d50' },
+      { label:'Microciclo 3',  semanas:1, color:'var(--coral)',  bg:'#5c2020' },
+      { label:'Microciclo 4',  semanas:1, color:'#ef5350',      bg:'#5c2020' },
+      { label:'Microciclo 5',  semanas:1, color:'var(--navy)',   bg:'#5c4010' },
+      { label:'Microciclo 6',  semanas:1, color:'var(--cyan)',   bg:'#0d3d50' },
+      { label:'Microciclo 7',  semanas:1, color:'#4fc3f7',      bg:'#0d3d50' },
+      { label:'Microciclo 8',  semanas:1, color:'var(--coral)',  bg:'#5c2020' },
+      { label:'Microciclo 9',  semanas:1, color:'#ef5350',      bg:'#5c2020' },
+      { label:'Microciclo 10', semanas:1, color:'var(--green)',  bg:'#1a3d20' },
     ],
     sesiones: [
-      { id:'s1', icon:'🦵', label:'Sesión 1 — Lower 1', nota:'Martes · Pierna · Core · Hombro posterior', ejercicios:[
-        { nombre:'Squat con barra libre', img:'anim', s1:'Barbell_Squat/0.jpg', s2:'Barbell_Squat/1.jpg',
-          reps:'8', descanso:'3:00', prog:[[2,2],[3,2],[3,1],[3,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Flexión de rodilla en máquina sentado (isquios)', img:'anim', s1:'Seated_Leg_Curl/0.jpg', s2:'Seated_Leg_Curl/1.jpg',
-          reps:'10', descanso:'2:00', prog:[[3,1],[3,1],[4,1],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Hip thrust con barra', img:'anim', s1:'Barbell_Hip_Thrust/0.jpg', s2:'Barbell_Hip_Thrust/1.jpg',
-          reps:'8', descanso:'2:00', prog:[[2,1],[3,1],[3,1],[3,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Búlgaras con mancuernas', img:'anim', s1:'Split_Squat_with_Dumbbells/0.jpg', s2:'Split_Squat_with_Dumbbells/1.jpg',
-          reps:'10', descanso:'2:00', prog:[[2,1],[3,1],[3,1],[3,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Pantorrilla unipodal', img:'anim', s1:'Standing_Calf_Raises/0.jpg', s2:'Standing_Calf_Raises/1.jpg',
-          reps:'15', descanso:'1:00', prog:[[4,1],[4,1],[4,0],[5,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Elevación de piernas en banco declinado + elevación pélvica', img:'anim', s1:'Flat_Bench_Lying_Leg_Raise/0.jpg', s2:'Flat_Bench_Lying_Leg_Raise/1.jpg',
-          reps:'10', descanso:'1:00', prog:[[4,1],[4,1],[4,0],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Deltoide posterior unilateral en pec dec (elongación)', img:'anim', s1:'Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench/0.jpg', s2:'Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench/1.jpg',
-          reps:'20', descanso:'1:00', prog:[[4,1],[4,1],[5,1],[5,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
+      { id:'m2s1', icon:'🦵', label:'Sesión 1 — Lower', nota:'Lunes · Pierna · Hombro · Pantorrilla', ejercicios:[
+        { nombre:'Movilidad de cadera 90-90', img:'local', s1:'../img/ejercicios/90-90-cadera.jpg', s2:'../img/ejercicios/90-90-cadera.jpg', reps:'8 por lado', descanso:'—', movilidad:true,
+          nota:'CALENTAMIENTO · Movilidad de cadera. Sentado con ambas rodillas a 90°, pasa las piernas de un lado al otro con el tronco erguido.',
+          prog:[[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-']] },
+        { nombre:'Círculos de cadera en cuadrupedia', img:'anim', s1:'Hip_Circles_prone/0.jpg', s2:'Hip_Circles_prone/1.jpg', reps:'10 por lado', descanso:'—', movilidad:true,
+          nota:'CALENTAMIENTO · Movilidad de cadera. Espalda quieta, solo se mueve la cadera.',
+          prog:[[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-']] },
+        { nombre:'Saltos laterales pliométricos', img:'local', s1:'../img/saltos-laterales-pliometricos.jpg', s2:'../img/saltos-laterales-pliometricos.jpg', reps:'10', descanso:'1:30',
+          nota:'Salto lateral explosivo de pie a pie. Aterriza suave amortiguando con la rodilla.',
+          prog:[[2,0],[2,0],[2,0],[2,0],[2,0],[2,0],[2,0],[2,0],[2,0],[2,0]] },
+        { nombre:'Saltos a caja', img:'local', s1:'../img/salto-a-la-caja.jpg', s2:'../img/salto-a-la-caja.jpg', reps:'6', descanso:'2:00',
+          nota:'Explosivo al subir, controlado al bajar. Baja caminando, no saltando.',
+          prog:[[2,0],[2,0],[2,0],[2,0],[2,0],[2,0],[2,0],[2,0],[2,0],[2,0]] },
+        { nombre:'Squat', img:'anim', s1:'Barbell_Squat/0.jpg', s2:'Barbell_Squat/1.jpg', reps:'6', descanso:'7:30',
+          prog:[[2,2],[2,2],[2,1],[2,1],[2,0],[3,2],[3,2],[3,1],[3,1],[3,0]] },
+        { nombre:'Flexión de rodilla en máquina sentado (isquios)', img:'anim', s1:'Seated_Leg_Curl/0.jpg', s2:'Seated_Leg_Curl/1.jpg', reps:'10', descanso:'3:00',
+          prog:[[2,1],[2,1],[2,0],[2,0],[2,0],[3,1],[3,1],[3,0],[3,0],[3,0]] },
+        { nombre:'Hip thrust', img:'anim', s1:'Barbell_Hip_Thrust/0.jpg', s2:'Barbell_Hip_Thrust/1.jpg', reps:'8', descanso:'2:30',
+          prog:[[2,1],[2,1],[2,0],[2,0],[2,0],[3,1],[3,1],[3,0],[3,0],[3,0]] },
+        { nombre:'Búlgaras', img:'local', s1:'../img/ejercicios/bulgaras-apoyo-banco.gif', s2:'../img/ejercicios/bulgaras-apoyo-banco.gif', reps:'8', descanso:'3:00', nota:'Biserie con Elevaciones laterales.',
+          prog:[[3,1],[3,1],[3,0],[3,0],[3,0],[3,1],[3,1],[3,0],[3,0],[3,0]] },
+        { nombre:'Elevaciones laterales de polea media', img:'local', s1:'../img/ejercicios/elevacion-lateral-polea-media.jpg', s2:'../img/ejercicios/elevacion-lateral-polea-media.jpg', reps:'10', descanso:'3:00', nota:'Biserie con Búlgaras.',
+          prog:[[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0]] },
+        { nombre:'Pantorrilla en máquina o multipower', img:'local', s1:'../img/ejercicios/pantorrilla-multipower.jpg', s2:'../img/ejercicios/pantorrilla-multipower.jpg', reps:'10', descanso:'2:00',
+          prog:[[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0]] },
       ]},
-      { id:'s2', icon:'💪', label:'Sesión 2 — Upper 1', nota:'Miércoles · Pecho · Espalda · Hombro · Bíceps · Tríceps', ejercicios:[
-        { nombre:'Reverse curl en banco scott con barra', img:'anim', s1:'Reverse_Barbell_Preacher_Curls/0.jpg', s2:'Reverse_Barbell_Preacher_Curls/1.jpg',
-          reps:'15', descanso:'1:00', prog:[[3,1],[3,1],[3,0],[3,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Barras con lastre con agarre prono', img:'anim', s1:'Weighted_Pull_Ups/0.jpg', s2:'Weighted_Pull_Ups/1.jpg',
-          reps:'5', descanso:'2:30', prog:[[2,1],[3,1],[3,1],[3,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Press convergente en Hammer (alto)', img:'anim', s1:'Leverage_Chest_Press/0.jpg', s2:'Leverage_Chest_Press/1.jpg',
-          reps:'5', descanso:'2:30', prog:[[2,1],[3,1],[3,1],[3,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Remo en máquina T', img:'anim', s1:'T-Bar_Row_with_Handle/0.jpg', s2:'T-Bar_Row_with_Handle/1.jpg',
-          reps:'10', descanso:'2:00', prog:[[3,1],[3,1],[4,1],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Aducción de pecho en pec dec', img:'anim', s1:'Butterfly/0.jpg', s2:'Butterfly/1.jpg',
-          reps:'10', descanso:'2:00', prog:[[3,1],[3,1],[3,0],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Deltoide lateral con mancuernas', img:'anim', s1:'Side_Lateral_Raise/0.jpg', s2:'Side_Lateral_Raise/1.jpg',
-          reps:'15', descanso:'1:00', prog:[[3,0],[4,0],[4,0],[5,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Press francés / Kaz press', img:'anim', s1:'EZ-Bar_Skullcrusher/0.jpg', s2:'EZ-Bar_Skullcrusher/1.jpg',
-          reps:'10', descanso:'5:00', nota:'Superset con Curl de bícep con barra.', prog:[[4,1],[4,1],[4,0],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Curl de bícep con barra', img:'anim', s1:'Barbell_Curl/0.jpg', s2:'Barbell_Curl/1.jpg',
-          reps:'10', descanso:'5:00', nota:'Superset con Press francés / Kaz press.', prog:[[4,1],[4,1],[4,0],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
+      { id:'m2s2', icon:'🏋️', label:'Sesión 2 — Upper', nota:'Martes · Pecho · Espalda · Brazos', ejercicios:[
+        { nombre:'Dislocaciones de hombro con bastón', img:'anim', s1:'Round_The_World_Shoulder_Stretch/0.jpg', s2:'Round_The_World_Shoulder_Stretch/1.jpg', reps:'10', descanso:'—', movilidad:true,
+          nota:'CALENTAMIENTO · Movilidad de hombro. Agarre ancho y brazos rectos; pasa el bastón por encima de la cabeza sin dolor.',
+          prog:[[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-']] },
+        { nombre:'Gato-camello', img:'anim', s1:'Cat_Stretch/0.jpg', s2:'Cat_Stretch/1.jpg', reps:'10', descanso:'—', movilidad:true,
+          nota:'CALENTAMIENTO · Movilidad de tronco. En cuatro apoyos, redondea y arquea la espalda lento.',
+          prog:[[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-']] },
+        { nombre:'Barras con lastre agarre prono', img:'local', s1:'../img/ejercicios/dominadas-agarre-ancho.jpg', s2:'../img/ejercicios/dominadas-agarre-ancho.jpg', reps:'6', descanso:'4:00', nota:'Biserie con Máquina de pectoral.',
+          prog:[[2,2],[2,2],[2,1],[2,1],[2,0],[3,2],[3,2],[3,1],[3,1],[3,0]] },
+        { nombre:'Máquina de pectoral convergente', img:'local', s1:'img/press-convergente.jpg', s2:'img/press-convergente.jpg', reps:'6', descanso:'4:00', nota:'Biserie con Barras.',
+          prog:[[2,2],[2,2],[2,1],[2,1],[2,0],[3,2],[3,2],[3,1],[3,1],[3,0]] },
+        { nombre:'Remo con barra tipo Pendlay', img:'anim', s1:'Bent_Over_Barbell_Row/0.jpg', s2:'Bent_Over_Barbell_Row/1.jpg', reps:'6', descanso:'3:00', nota:'Biserie con Aducción de pecho.',
+          prog:[[2,2],[2,2],[2,1],[2,1],[2,0],[3,2],[3,2],[3,1],[3,1],[3,0]] },
+        { nombre:'Aducción de pecho en máquina', img:'local', s1:'../img/ejercicios/pec-dec.jpg', s2:'../img/ejercicios/pec-dec.jpg', reps:'10', descanso:'3:00', nota:'Biserie con Remo Pendlay.',
+          prog:[[2,1],[2,1],[2,0],[2,0],[2,0],[3,1],[3,1],[3,0],[3,0],[3,0]] },
+        { nombre:'Elevaciones laterales con mancuernas', img:'local', s1:'../img/ejercicios/elevaciones-laterales-mancuerna.webp', s2:'../img/ejercicios/elevaciones-laterales-mancuerna.webp', reps:'10', descanso:'2:30', nota:'Biserie con Jalón unilateral.',
+          prog:[[3,1],[3,1],[3,0],[3,0],[3,0],[3,1],[3,1],[3,0],[3,0],[3,0]] },
+        { nombre:'Jalón unilateral desde polea alta', img:'local', s1:'../img/jalon-unilateral.jpg', s2:'../img/jalon-unilateral.jpg', reps:'10', descanso:'2:30', nota:'Biserie con Elevaciones laterales. Elongación máxima.',
+          prog:[[2,1],[2,1],[2,0],[2,0],[2,0],[3,1],[3,1],[3,0],[3,0],[3,0]] },
+        { nombre:'Kaz press', img:'local', s1:'../img/ejercicios/kaz-press.jpg', s2:'../img/ejercicios/kaz-press.jpg', reps:'10', descanso:'3:00', nota:'Biserie con Curl de bícep.',
+          prog:[[4,1],[4,1],[4,0],[4,0],[4,0],[4,1],[4,1],[4,0],[4,0],[4,0]] },
+        { nombre:'Curl de bícep con mancuernas sentado', img:'anim', s1:'Seated_Dumbbell_Curl/0.jpg', s2:'Seated_Dumbbell_Curl/1.jpg', reps:'10', descanso:'3:00', nota:'Biserie con Kaz press.',
+          prog:[[4,1],[4,1],[4,0],[4,0],[4,0],[4,1],[4,1],[4,0],[4,0],[4,0]] },
       ]},
-      { id:'s3', icon:'⚡', label:'Sesión 3 — Full Body', nota:'Viernes · Cuerpo completo · Core · Pantorrilla', ejercicios:[
-        { nombre:'Squat con barra libre', img:'anim', s1:'Barbell_Squat/0.jpg', s2:'Barbell_Squat/1.jpg',
-          reps:'5', descanso:'3:30', prog:[[3,2],[3,2],[4,1],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'RDL (Romanian Deadlift)', img:'anim', s1:'Romanian_Deadlift/0.jpg', s2:'Romanian_Deadlift/1.jpg',
-          reps:'5', descanso:'3:30', prog:[[3,2],[3,2],[4,1],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Press banca plano inclinado con barra', img:'anim', s1:'Barbell_Incline_Bench_Press_-_Medium_Grip/0.jpg', s2:'Barbell_Incline_Bench_Press_-_Medium_Grip/1.jpg',
-          reps:'5', descanso:'3:30', prog:[[3,2],[3,2],[4,1],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Pantorrilla unipodal en extensión', img:'anim', s1:'Standing_Calf_Raises/0.jpg', s2:'Standing_Calf_Raises/1.jpg',
-          reps:'10', descanso:'1:00', prog:[[5,0],[5,0],[5,0],[5,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Crunches en banco declinado con peso sobre cabeza', img:'anim', s1:'Decline_Crunch/0.jpg', s2:'Decline_Crunch/1.jpg',
-          reps:'10', descanso:'1:00', prog:[[5,0],[5,0],[5,0],[5,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Deltoide posterior con mancuernas', img:'anim', s1:'Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench/0.jpg', s2:'Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench/1.jpg',
-          reps:'15', descanso:'1:00', prog:[[4,0],[4,0],[5,0],[5,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Curl de antebrazos con barra (apoyo en banco)', img:'anim', s1:'Palms-Up_Barbell_Wrist_Curl_Over_A_Bench/0.jpg', s2:'Palms-Up_Barbell_Wrist_Curl_Over_A_Bench/1.jpg',
-          reps:'10', descanso:'2:00', prog:[[4,0],[4,0],[4,0],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
+      { id:'m2s3', icon:'🔄', label:'Sesión 3 — Full Body', nota:'Jueves · Fuerza · Trapecios · Deltoides · Antebrazo', ejercicios:[
+        { nombre:'Zancada profunda con rotación (World’s greatest stretch)', img:'anim', s1:'Worlds_Greatest_Stretch/0.jpg', s2:'Worlds_Greatest_Stretch/1.jpg', reps:'5 por lado', descanso:'—', movilidad:true,
+          nota:'CALENTAMIENTO · Movilidad de cadera. Codo hacia el empeine, luego gira el tronco y lleva el brazo arriba.',
+          prog:[[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-']] },
+        { nombre:'Flexor de cadera en rodilla (dinámico)', img:'anim', s1:'Kneeling_Hip_Flexor/0.jpg', s2:'Kneeling_Hip_Flexor/1.jpg', reps:'10 por lado', descanso:'—', movilidad:true,
+          nota:'CALENTAMIENTO · Movilidad de cadera. Glúteo apretado, lleva la cadera adelante y regresa.',
+          prog:[[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-']] },
+        { nombre:'Squat', img:'anim', s1:'Barbell_Squat/0.jpg', s2:'Barbell_Squat/1.jpg', reps:'6', descanso:'5:00', nota:'Biserie con RDL.',
+          prog:[[2,2],[2,2],[2,1],[2,1],[2,0],[3,2],[3,2],[3,1],[3,1],[3,0]] },
+        { nombre:'RDL', img:'anim', s1:'Romanian_Deadlift/0.jpg', s2:'Romanian_Deadlift/1.jpg', reps:'6', descanso:'5:00', nota:'Biserie con Squat.',
+          prog:[[2,2],[2,2],[2,1],[2,1],[2,0],[3,2],[3,2],[3,1],[3,1],[3,0]] },
+        { nombre:'Press con barra a 45°', img:'anim', s1:'Barbell_Incline_Bench_Press_-_Medium_Grip/0.jpg', s2:'Barbell_Incline_Bench_Press_-_Medium_Grip/1.jpg', reps:'6', descanso:'4:00', nota:'Biserie con Remo con mancuernas.',
+          prog:[[2,2],[2,2],[2,1],[2,1],[2,0],[3,2],[3,2],[3,1],[3,1],[3,0]] },
+        { nombre:'Remo con mancuernas en banco a 45', img:'local', s1:'../img/ejercicios/remo-mancuerna-banco-inclinado.jpg', s2:'../img/ejercicios/remo-mancuerna-banco-inclinado.jpg', reps:'8', descanso:'4:00', nota:'Biserie con Press con barra a 45°.',
+          prog:[[3,1],[3,1],[3,0],[3,0],[3,0],[3,1],[3,1],[3,0],[3,0],[3,0]] },
+        { nombre:'Búlgaras', img:'local', s1:'../img/ejercicios/bulgaras-apoyo-banco.gif', s2:'../img/ejercicios/bulgaras-apoyo-banco.gif', reps:'8', descanso:'3:00', nota:'Biserie con Kelso shrugs.',
+          prog:[[2,1],[2,1],[2,0],[2,0],[2,0],[3,1],[3,1],[3,0],[3,0],[3,0]] },
+        { nombre:'Kelso shrugs', img:'local', s1:'../img/ejercicios/kelso-shrugs.jpg', s2:'../img/ejercicios/kelso-shrugs.jpg', reps:'12', descanso:'3:00', nota:'Biserie con Búlgaras.',
+          prog:[[3,1],[3,1],[3,0],[3,0],[3,0],[3,1],[3,1],[3,0],[3,0],[3,0]] },
+        { nombre:'Pantorrilla en multipower', img:'local', s1:'../img/ejercicios/pantorrilla-multipower.jpg', s2:'../img/ejercicios/pantorrilla-multipower.jpg', reps:'10', descanso:'2:00', nota:'Biserie con Reverse curl.',
+          prog:[[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0]] },
+        { nombre:'Reverse curl en banco scott', img:'anim', s1:'Reverse_Barbell_Preacher_Curls/0.jpg', s2:'Reverse_Barbell_Preacher_Curls/1.jpg', reps:'10', descanso:'2:00', nota:'Biserie con Pantorrilla.',
+          prog:[[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0]] },
+        { nombre:'Deltoide posterior con mancuernas', img:'anim', s1:'Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench/0.jpg', s2:'Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench/1.jpg', reps:'15', descanso:'2:30', nota:'Biserie con Elevaciones laterales.',
+          prog:[[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0]] },
+        { nombre:'Elevaciones laterales con mancuernas en banco a 75°', img:'local', s1:'../img/ejercicios/elevaciones-laterales-mancuerna-banco-75.webp', s2:'../img/ejercicios/elevaciones-laterales-mancuerna-banco-75.webp', reps:'10', descanso:'2:30', nota:'Biserie con Deltoide posterior.',
+          prog:[[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0]] },
+        { nombre:'Curl de antebrazos con barra (apoyo en banco)', img:'local', s1:'img/curl-antebrazo-barra.jpg', s2:'img/curl-antebrazo-barra.jpg', reps:'10', descanso:'2:30',
+          prog:[[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0]] },
       ]},
-      { id:'s4', icon:'🥊', label:'Sesión 4 — Brazo', nota:'Sábado · Bíceps · Tríceps · Core · Pantorrilla · Hombro', ejercicios:[
-        { nombre:'Extensión de trícep desde polea alta con agarre prono', img:'anim', s1:'Triceps_Pushdown/0.jpg', s2:'Triceps_Pushdown/1.jpg',
-          reps:'8', descanso:'3:30', prog:[[3,1],[3,1],[4,1],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Curl de bícep en banco scott', img:'anim', s1:'Preacher_Curl/0.jpg', s2:'Preacher_Curl/1.jpg',
-          reps:'8', descanso:'3:30', prog:[[3,1],[3,1],[4,1],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Extensión de trícep sobre cabeza (tipo copa) con barra Z', img:'anim', s1:'Cable_Rope_Overhead_Triceps_Extension/0.jpg', s2:'Cable_Rope_Overhead_Triceps_Extension/1.jpg',
-          reps:'8', descanso:'3:30', prog:[[3,1],[3,1],[4,1],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Curl de bícep en banco inclinado 45°', img:'anim', s1:'Barbell_Curls_Lying_Against_An_Incline/0.jpg', s2:'Barbell_Curls_Lying_Against_An_Incline/1.jpg',
-          reps:'8', descanso:'1:00', prog:[[3,1],[3,1],[4,1],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Elevación de piernas en banco declinado + elevación pélvica', img:'anim', s1:'Flat_Bench_Lying_Leg_Raise/0.jpg', s2:'Flat_Bench_Lying_Leg_Raise/1.jpg',
-          reps:'10', descanso:'1:00', prog:[[3,1],[3,1],[3,0],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Rotación torácica desde polea alta (abs)', img:'anim', s1:'Standing_Cable_Wood_Chop/0.jpg', s2:'Standing_Cable_Wood_Chop/1.jpg',
-          reps:'10', descanso:'1:30', prog:[[3,1],[3,1],[3,0],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Pantorrilla en Multipower con rodilla extendida (seguros)', img:'anim', s1:'Standing_Calf_Raises/0.jpg', s2:'Standing_Calf_Raises/1.jpg',
-          reps:'10', descanso:'2:00', prog:[[4,1],[4,1],[4,0],[4,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
-        { nombre:'Elevaciones laterales con mancuernas', img:'anim', s1:'Side_Lateral_Raise/0.jpg', s2:'Side_Lateral_Raise/1.jpg',
-          reps:'15', descanso:'1:00', prog:[[4,1],[4,0],[5,0],[5,0],[3,0],[2,0],[3,1],[4,0],[4,0],[2,0]] },
+
+      { id:'m2s4', icon:'🥊', label:'Sesión 4 — Hombros y Brazos', nota:'Viernes · Bíceps · Tríceps · Hombro · Core · Pantorrilla', ejercicios:[
+        { nombre:'Rotación externa de hombro con mancuerna', img:'local', s1:'../img/ejercicios/rotacion-externa-hombro.webp', s2:'../img/ejercicios/rotacion-externa-hombro.webp', reps:'12 por lado', descanso:'—', movilidad:true,
+          nota:'CALENTAMIENTO · Movilidad de hombro. Peso liviano y codo apoyado en la rodilla; gira el antebrazo hacia atrás, lento.',
+          prog:[[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-']] },
+        { nombre:'Rotación torácica externa', img:'local', s1:'../img/ejercicios/rotacion-toracica-externa.jpg', s2:'../img/ejercicios/rotacion-toracica-externa.jpg', reps:'8 por lado', descanso:'—', movilidad:true,
+          nota:'CALENTAMIENTO · Movilidad de tronco. En cuatro apoyos, mano detrás de la cabeza; abre el codo hacia el techo siguiéndolo con la mirada.',
+          prog:[[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-'],[2,'-']] },
+        { nombre:'Extensión de trícep desde polea alta con agarre prono', img:'anim', s1:'Triceps_Pushdown/0.jpg', s2:'Triceps_Pushdown/1.jpg', reps:'8', descanso:'3:00',
+          prog:[[3,2],[3,2],[3,1],[3,1],[3,0],[4,2],[4,2],[4,1],[4,1],[4,0]] },
+        { nombre:'Curl de bícep en banco scott', img:'local', s1:'../img/ejercicios/curl-bicep-predicador.webp', s2:'../img/ejercicios/curl-bicep-predicador.webp', reps:'8', descanso:'3:00',
+          prog:[[3,2],[3,2],[3,1],[3,1],[3,0],[4,2],[4,2],[4,1],[4,1],[4,0]] },
+        { nombre:'Extensión de trícep sobre cabeza (tipo copa) con barra Z', img:'local', s1:'../img/ejercicios/extension-tricep-barra-z-sentado.jpg', s2:'../img/ejercicios/extension-tricep-barra-z-sentado.jpg', reps:'8', descanso:'2:30',
+          prog:[[3,1],[3,1],[3,1],[3,0],[3,0],[4,1],[4,1],[4,1],[4,0],[4,0]] },
+        { nombre:'Curl de bícep en banco inclinado 45°', img:'anim', s1:'Barbell_Curls_Lying_Against_An_Incline/0.jpg', s2:'Barbell_Curls_Lying_Against_An_Incline/1.jpg', reps:'8', descanso:'2:30',
+          prog:[[3,1],[3,1],[3,1],[3,0],[3,0],[4,1],[4,1],[4,1],[4,0],[4,0]] },
+        { nombre:'Elevaciones laterales con mancuernas', img:'local', s1:'../img/ejercicios/elevaciones-laterales-mancuerna.webp', s2:'../img/ejercicios/elevaciones-laterales-mancuerna.webp', reps:'10', descanso:'2:30',
+          prog:[[3,1],[3,1],[3,0],[3,0],[3,0],[4,1],[4,1],[4,0],[4,0],[4,0]] },
+        { nombre:'Deltoide posterior con mancuernas', img:'anim', s1:'Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench/0.jpg', s2:'Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench/1.jpg', reps:'15', descanso:'2:30',
+          prog:[[3,1],[3,1],[3,0],[3,0],[3,0],[4,1],[4,1],[4,0],[4,0],[4,0]] },
+        { nombre:'Elevación de piernas en banco declinado', img:'local', s1:'../img/ejercicios/elevacion-piernas-banco-declinado.jpg', s2:'../img/ejercicios/elevacion-piernas-banco-declinado.jpg', reps:'10', descanso:'2:00',
+          prog:[[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0]] },
+        { nombre:'Pantorrilla en máquina o multipower', img:'local', s1:'../img/ejercicios/pantorrilla-multipower.jpg', s2:'../img/ejercicios/pantorrilla-multipower.jpg', reps:'10', descanso:'2:00',
+          prog:[[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0],[4,0]] },
       ]},
     ],
   },
@@ -834,8 +880,8 @@ function renderTrain() {
   WEEKS = buildWeeks();
   $('tab-train').innerHTML = `<div class="wrap">
     <section style="padding-top:24px">
-      <div class="sec-h"><span class="ix">01</span><h2>Mesociclo 1</h2><div class="rule"></div></div>
-      <p class="train-intro">Progresión por RIR en compuestos. <b>Anota el peso de cada serie</b> — se guarda automáticamente. Entrenamiento con personal trainer 5:30–6:30 am.</p>
+      <div class="sec-h"><span class="ix">01</span><h2>Mesociclo 2</h2><div class="rule"></div></div>
+      <p class="train-intro">Progresión por RIR en compuestos. <b>Anota el peso de cada serie</b> — se guarda automáticamente. Entrenamiento con personal trainer 5:30–6:30 am.<br><b>Semana:</b> lunes Lower · martes Upper · miércoles descanso (cardio) · jueves Full Body · viernes Hombros y Brazos · sábado cardio (box).</p>
       <div class="weeksel" id="weeksel"></div>
     </section>
     <section style="padding-top:6px">
@@ -877,6 +923,7 @@ function setWeek(n, btn) {
 function saveSession(){document.querySelectorAll('#sessions input[data-key]').forEach(function(inp){if(inp.value!=='')localStorage.setItem(inp.dataset.key,inp.value);});var btn=document.getElementById('saveSessionBtn');if(btn){btn.textContent='✓ Guardado';btn.style.background='#26a69a';setTimeout(function(){btn.textContent='Guardar sesión';btn.style.background='';},2000);}}
 
 function buildThumb(ex) {
+  if (ex.img === 'none') return `<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:30px;background:var(--panel2,#f1efe9)">${ex.icon || '🏋️'}</div>`;
   if (ex.img === 'anim') {
     return `<div class="thumb" style="position:relative">
       <img src="${BASE_IMG}${ex.s1}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s" onmouseover="this.style.opacity=0;this.nextElementSibling.style.opacity=1" onmouseout="this.style.opacity=1;this.nextElementSibling.style.opacity=0" loading="lazy">
@@ -887,6 +934,7 @@ function buildThumb(ex) {
 }
 
 function rirLabel(rir) {
+  if (rir === '-') return { text: 'Movilidad', cls: '' };
   if (rir === 'F') return { text: 'A fallo', cls: 'rir-f' };
   if (rir === 0)   return { text: 'RIR 0', cls: 'rir' };
   return { text: `RIR ${rir}`, cls: '' };
@@ -897,7 +945,7 @@ function buildSessions(week) {
     const exRows = sess.ejercicios.map((ex, ei) => {
       const [series, rir] = ex.prog[week-1];
       const rl = rirLabel(rir);
-      const sets = Array.from({length:series},(_,si2) => {
+      const sets = ex.movilidad ? '' : Array.from({length:series},(_,si2) => {
         const k = trainKey(sess.id, ei, si2);
         return `<div class="setbox"><div class="sl">Serie ${si2+1}</div>
           <input type="number" inputmode="decimal" placeholder="—" data-key="${k}" oninput="saveTrainInput(this)" onchange="saveTrainInput(this)" onblur="saveTrainInput(this)">
@@ -1073,9 +1121,10 @@ function addAntroEntry() {
 }
 
 // ── Evolución Entrenamiento ────────────────────────────────────────────────
-let evolTrainInited=false, evolActiveSess='s1', evolActiveEx=0, cTrainChart=null;
+let evolTrainInited=false, evolActiveSess=PATIENT.entrenamiento ? PATIENT.entrenamiento.sesiones[0].id : 's1', evolActiveEx=0, cTrainChart=null;
+function primerEjConPeso(sess) { const i = sess.ejercicios.findIndex(e=>!e.movilidad); return i < 0 ? 0 : i; }
 
-function initEvolTrain() { if(evolTrainInited)return; evolTrainInited=true; renderEvolTrain(); }
+function initEvolTrain() { if(evolTrainInited)return; evolTrainInited=true; const s0 = PATIENT.entrenamiento.sesiones.find(s=>s.id===evolActiveSess); if (s0) evolActiveEx = primerEjConPeso(s0); renderEvolTrain(); }
 
 function renderEvolTrain() {
   const el=$('tab-evol-train'); if(!el)return;
@@ -1099,11 +1148,11 @@ function buildEvolSessSel() {
   ).join('');
 }
 
-function setEvolSess(id,btn) { evolActiveSess=id; evolActiveEx=0; document.querySelectorAll('.sess-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); buildEvolExSel(); renderEvolChart(); }
+function setEvolSess(id,btn) { evolActiveSess=id; evolActiveEx=primerEjConPeso(PATIENT.entrenamiento.sesiones.find(s=>s.id===id)); document.querySelectorAll('.sess-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); buildEvolExSel(); renderEvolChart(); }
 
 function buildEvolExSel() {
   const sess = PATIENT.entrenamiento.sesiones.find(s=>s.id===evolActiveSess);
-  $('evolExSel').innerHTML = sess.ejercicios.map((ex,i)=>
+  $('evolExSel').innerHTML = sess.ejercicios.map((ex,i)=> ex.movilidad ? '' :
     `<button class="ex-pill${i===evolActiveEx?' active':''}" onclick="setEvolEx(${i},this)">${ex.nombre}</button>`
   ).join('');
 }
