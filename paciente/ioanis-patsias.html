@@ -256,7 +256,7 @@ const PATIENT = {
   nombre:    'Ioanis\nPatsias',
   fecha:     '27.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
-  macros:    { kcal: 1972, p: 158, c: 164, g: 68 },
+  macros:    { kcal: 1967, p: 158, c: 163, g: 68 },
   hidratacion: [
     { label:'💧 Día de box',        valor:'4.5' },
     { label:'💧 Día de pesas',      valor:'3.5' },
@@ -301,17 +301,18 @@ const PATIENT = {
   ],
 
   comidas: [
-    { id:'despertar', nombre:'🌅 Al despertar · 5:00 am', kcal:5, p:0, c:1, g:0, grupos:[
+    { id:'despertar', nombre:'🌅 Al despertar · 5:00 am', kcal:0, p:0, c:0, g:0, grupos:[
       { label:'Fijo', max:1, ops:[
-        '500 ml agua natural (1 vaso grande) + 1 shot de suero de tocosh (50 ml)',
+        '500 ml agua natural (1 vaso grande)',
       ]},
     ], nota:'' },
 
-    { id:'pre', nombre:'⚡ Pre Entreno · 5:00 am', kcal:132, p:6, c:29, g:0, grupos:[
-      { label:'Fijo', max:1, ops:[
-        'Jugo de 100 g de papaya + 50 ml de tocosh + 1 scoop de glutamina (5 g) + 1 cda de miel de abeja',
+    { id:'pre', nombre:'🧃 Jugo antes de la primera comida · 5:00 am', kcal:132, p:6, c:29, g:0, grupos:[
+      { label:'Escoge 01 · Según el día', max:1, ops:[
+        'Días de entreno: jugo de 100 g de papaya + 50 ml de tocosh + 1 scoop de glutamina (5 g) + 1 cda de miel de abeja',
+        'Días sin entreno: jugo de 100 g de papaya + 50 ml de tocosh + 1 scoop de glutamina (5 g) + Stevia o sin endulzar',
       ]},
-    ], nota:'* Solo días de pesas.' },
+    ], nota:'' },
 
     { id:'c1', nombre:'☀️ Desayuno · 7:30 am', kcal:500, p:45, c:60, g:10, grupos:[
       { label:'Fijo · Proteína base', max:1, ops:[
