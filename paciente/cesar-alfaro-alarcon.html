@@ -183,7 +183,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
 const PATIENT = {
   slug:     'cesar-alfaro-alarcon',
   nombre:   'Cesar\nAlfaro',
-  fecha:    '17.11.2026',
+  fecha:    '28.12.2026',
   tipoPlan: 'Hipocalórico · Hiperprotéico',
   macros:   { kcal:1800, p:150, c:175, g:55 },
   macrosDescanso: { kcal:1450, p:140, c:95, g:55 },
@@ -534,13 +534,27 @@ function buildMeal(meal) {
   </div><div class="body">${badge}${groups}${nota}</div></div>`;
 }
 
+function groupOf(key){
+  const [mid,gi]=key.split('-');
+  const meal=[...PATIENT.comidas,...PATIENT.comidasDescanso].find(m=>m.id===mid);
+  return {mid,gi:+gi,g:meal.grupos[+gi]};
+}
+function groupTotal(mid,gi,g,skip){
+  return g.ops.reduce((s,_,oi)=>{const k=`${mid}-${gi}-${oi}`;return k===skip?s:s+(mealState[k]||0);},0);
+}
 function toggleOpt(el){
   const key=el.dataset.key;if(!key)return;
-  mealState[key]=(mealState[key]||0)>0?0:1;
+  const {mid,gi,g}=groupOf(key);
+  if((mealState[key]||0)>0){mealState[key]=0;}
+  else if(g.max===1){g.ops.forEach((_,oi)=>{mealState[`${mid}-${gi}-${oi}`]=0;});mealState[key]=1;}
+  else if(groupTotal(mid,gi,g,key)<g.max){mealState[key]=1;}
+  else return;
   saveMealState(mealState);renderNutr();
 }
 function adjOpt(btn,delta){
   const key=btn.closest('.opt').dataset.key;
+  const {mid,gi,g}=groupOf(key);
+  if(delta>0&&groupTotal(mid,gi,g,key)+(mealState[key]||0)>=g.max)return;
   mealState[key]=Math.max(0,(mealState[key]||0)+delta);
   saveMealState(mealState);renderNutr();
 }
