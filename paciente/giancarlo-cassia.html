@@ -202,7 +202,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
 .exq{display:flex;gap:14px;border-top:1px solid var(--line);padding:15px 18px}
 .exq:first-child{border-top:none}
 .exq .thumb{width:90px;height:90px;flex:0 0 90px;border-radius:10px;overflow:hidden;background:var(--panel2);border:1px solid var(--line)}
-.exq .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.exq .thumb img{width:100%;height:100%;object-fit:contain;display:block}
 .exq .ebody{flex:1;min-width:0}
 @media(max-width:520px){.exq .thumb{width:66px;height:66px;flex-basis:66px}}
 .exq .nm{font-weight:600;font-size:14.5px;color:var(--ink);margin-bottom:9px}
@@ -657,12 +657,12 @@ function saveSession(){document.querySelectorAll('#sessions input[data-key]').fo
 
 function buildThumb(ex) {
   if (ex.img === 'anim') {
-    return `<div class="thumb" style="position:relative">
-      <img src="${BASE_IMG}${ex.s1}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s" onmouseover="this.style.opacity=0;this.nextElementSibling.style.opacity=1" onmouseout="this.style.opacity=1;this.nextElementSibling.style.opacity=0" loading="lazy">
-      <img src="${BASE_IMG}${ex.s2}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s" loading="lazy">
+    return `<div class="thumb" style="position:relative;background:#fff">
+      <img src="${BASE_IMG}${ex.s1}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .3s" onmouseover="this.style.opacity=0;this.nextElementSibling.style.opacity=1" onmouseout="this.style.opacity=1;this.nextElementSibling.style.opacity=0" loading="lazy">
+      <img src="${BASE_IMG}${ex.s2}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .3s" loading="lazy">
     </div>`;
   }
-  return `<div class="thumb"><img src="${ex.s1}" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>`;
+  return `<div class="thumb" style="background:#fff"><img src="${ex.s1}" loading="lazy" style="width:100%;height:100%;object-fit:contain"></div>`;
 }
 
 function rirLabel(rir) {
