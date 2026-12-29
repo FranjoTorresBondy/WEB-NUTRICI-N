@@ -262,7 +262,7 @@ const PATIENT = {
   nombre:    'Alejandra',
   fecha:     '29.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
-  macros:    { kcal: 1710, p: 111, c: 225, g: 45 },
+  macros:    { kcal: 1740, p: 113, c: 227, g: 47 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'3.0' },
     { label:'💧 Descanso',      valor:'2.1' },
@@ -328,7 +328,7 @@ const PATIENT = {
         ]},
     ], nota:'* Un día a la semana puedes comer pasta fuera de casa. Ese día: en el desayuno, en vez de huevos come solo una proteína magra o claras + 2 porciones de fruta.<br>* Puedes reemplazar esta comida por un batido: 40 g de avena licuada + 1 scoop de proteína ISO 100 + 5 g de cacao en polvo sin azúcar + 2 porciones de fruta + 1 cda de chía + 10 g de mantequilla de frutos secos.' },
 
-    { id:'alm', nombre:'🥗 Almuerzo', kcal:348, p:21, c:47, g:7, grupos:[
+    { id:'alm', nombre:'🥗 Almuerzo', kcal:380, p:23, c:49, g:9, grupos:[
         { label:'Escoge 02 · Carbohidrato (peso cocido)', max:2, ops:[
           '1/3 taza de arroz blanco o integral (60 g)',
           '1/3 taza de quinua (60 g)',
@@ -604,7 +604,7 @@ function renderPlan() {
 
   const variantBar = PATIENT.planVariants
     ? `<div class="variant-bar">
-        <button class="vbtn${activeVariant==='pierna'?' active':''}" onclick="setVariant('pierna')">🦵 Día de Pierna · 1 710 kcal</button>
+        <button class="vbtn${activeVariant==='pierna'?' active':''}" onclick="setVariant('pierna')">🦵 Día de Pierna · 1 740 kcal</button>
         <button class="vbtn${activeVariant==='otros'?' active':''}" onclick="setVariant('otros')">📅 Otros días · 1 560 kcal</button>
       </div>`
     : '';

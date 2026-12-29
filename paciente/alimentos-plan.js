@@ -23,6 +23,7 @@
   var A = [
     { id: 'vinagre', re: /vinagre(\s*de\s*(manzana|vino))?/, n: 'Vinagre', v: [0, 0, 0, 0], f: '—', libre: true },
     // ── Lácteos y proteínas de marca (van antes que los genéricos) ──
+    { id: 'yasso', re: /yasso(\s*bars?)?/, n: 'Yasso Bar', v: [100, 4, 17, 2], f: 'Etiqueta Yasso (dato de Franjo)', u: { unidad: 100 } },
     { id: 'quark-vakimu', re: /(yogu?rt?\s*)?(vakimu?\s*quark|quark\s*vakimu?)/, n: 'Quark Vakimu natural', v: [51.9, 11.6, 0.3, 0.5], f: 'Yogurt Quark VAKIMU Natural (retail)' },
     { id: 'quark', re: /(yogu?rt?\s*)?quark/, n: 'Yogurt Quark descremado', v: [55, 11.8, 1, 0.4], f: 'Yogurt Descremado QUARK (retail)' },
     { id: 'skyr', re: /(yogu?rt?\s*)?skyr/, n: 'Yogurt Skyr natural', v: [55, 11, 2.7, 0], f: 'Yogurt Skyr PLUSA (retail)' },
