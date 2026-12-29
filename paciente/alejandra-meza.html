@@ -260,9 +260,9 @@ footer{padding:40px 0;border-top:1px solid var(--line);margin-top:20px}
 const PATIENT = {
   slug:      'alejandra-meza',
   nombre:    'Alejandra',
-  fecha:     '22.12.2026',
+  fecha:     '29.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
-  macros:    { kcal: 1850, p: 131, c: 255, g: 45 },
+  macros:    { kcal: 1745, p: 120, c: 240, g: 45 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'3.0' },
     { label:'💧 Descanso',      valor:'2.1' },
@@ -328,15 +328,15 @@ const PATIENT = {
         ]},
     ], nota:'* Un día a la semana puedes comer pasta fuera de casa. Ese día: en el desayuno, en vez de huevos come solo una proteína magra o claras + 2 porciones de fruta.<br>* Puedes reemplazar esta comida por un batido: 40 g de avena licuada + 1 scoop de proteína ISO 100 + 5 g de cacao en polvo sin azúcar + 2 porciones de fruta + 1 cda de chía + 10 g de mantequilla de frutos secos.' },
 
-    { id:'alm', nombre:'🥗 Almuerzo', kcal:452, p:32, c:62, g:7, grupos:[
-        { label:'Escoge 04 · Carbohidrato (peso cocido)', max:4, ops:[
+    { id:'alm', nombre:'🥗 Almuerzo', kcal:348, p:21, c:47, g:7, grupos:[
+        { label:'Escoge 03 · Carbohidrato (peso cocido)', max:3, ops:[
           '1/3 taza de arroz blanco o integral (60 g)',
           '1/3 taza de quinua (60 g)',
           '1/3 taza de pasta cocida sin relleno (50 g)',
           '90 g de papa, camote o beterraga',
           '4 piezas de rice cakes',
         ]},
-        { label:'Escoge 01 · Proteína (130 g peso crudo)', max:1, ops:[
+        { label:'Escoge 01 · Proteína (90 g peso crudo)', max:1, ops:[
           'Pechuga de pollo',
           'Pechuga de pavo',
           'Lomo de cerdo',
@@ -523,7 +523,7 @@ const PATIENT = {
       label: 'Otros días',
       macros: { kcal: 1730, p: 131, c: 218, g: 44 },
       overrides: {
-        alm: { kcal: 390, p: 32, c: 47, g: 7, maxCarbo: 3 },
+        alm: { kcal: 390, p: 32, c: 47, g: 7, maxCarbo: 3, protLabel: 'Escoge 01 · Proteína (130 g peso crudo)' },
         cen: { kcal: 284, p: 35, c: 22, g: 7, maxCarbo: 1 },
       }
     }
@@ -555,7 +555,7 @@ function getVariantData() {
         kcal: ov.kcal, p: ov.p, c: ov.c, g: ov.g,
         grupos: m.grupos.map((g, i) => i === 0
           ? Object.assign({}, g, { max: ov.maxCarbo, label: g.label.replace(/Escoge \d+/, 'Escoge 0' + ov.maxCarbo) })
-          : g)
+          : (i === 1 && ov.protLabel ? Object.assign({}, g, { label: ov.protLabel }) : g))
       });
     })
   };
@@ -601,7 +601,7 @@ function renderPlan() {
 
   const variantBar = PATIENT.planVariants
     ? `<div class="variant-bar">
-        <button class="vbtn${activeVariant==='pierna'?' active':''}" onclick="setVariant('pierna')">🦵 Día de Pierna · 1 850 kcal</button>
+        <button class="vbtn${activeVariant==='pierna'?' active':''}" onclick="setVariant('pierna')">🦵 Día de Pierna · 1 745 kcal</button>
         <button class="vbtn${activeVariant==='otros'?' active':''}" onclick="setVariant('otros')">📅 Otros días · 1 730 kcal</button>
       </div>`
     : '';
