@@ -262,7 +262,7 @@ const PATIENT = {
   nombre:    'Alejandra',
   fecha:     '29.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
-  macros:    { kcal: 1710, p: 111, c: 240, g: 45 },
+  macros:    { kcal: 1710, p: 111, c: 225, g: 45 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'3.0' },
     { label:'💧 Descanso',      valor:'2.1' },
@@ -521,10 +521,10 @@ const PATIENT = {
   planVariants: {
     otros: {
       label: 'Otros días',
-      macros: { kcal: 1730, p: 131, c: 218, g: 44 },
+      macros: { kcal: 1560, p: 111, c: 188, g: 44 },
       overrides: {
-        alm: { kcal: 390, p: 32, c: 47, g: 7, maxCarbo: 3, protLabel: 'Escoge 01 · Proteína (130 g peso crudo)' },
-        cen: { kcal: 284, p: 35, c: 22, g: 7, maxCarbo: 1, protLabel: 'Escoge 01 · Proteína (130 g peso crudo)', protOps: ['Pechuga de pollo','Pechuga de pavo','Pescado','Lomo de cerdo','Bistec','90 g de fat free mozzarella Kraft','1 scoop de proteína ISO 100'] },
+        alm: { kcal: 286, p: 21, c: 32, g: 7, maxCarbo: 2 },
+        cen: { kcal: 248, p: 26, c: 22, g: 7, maxCarbo: 1 },
       }
     }
   },
@@ -602,7 +602,7 @@ function renderPlan() {
   const variantBar = PATIENT.planVariants
     ? `<div class="variant-bar">
         <button class="vbtn${activeVariant==='pierna'?' active':''}" onclick="setVariant('pierna')">🦵 Día de Pierna · 1 710 kcal</button>
-        <button class="vbtn${activeVariant==='otros'?' active':''}" onclick="setVariant('otros')">📅 Otros días · 1 730 kcal</button>
+        <button class="vbtn${activeVariant==='otros'?' active':''}" onclick="setVariant('otros')">📅 Otros días · 1 560 kcal</button>
       </div>`
     : '';
 
