@@ -368,8 +368,8 @@ const PATIENT = {
           'Pescado',
           'Lomo de cerdo',
           'Bistec',
-          '90 g de fat free mozzarella Kraft',
-          '1 scoop de proteína ISO 100',
+          '60 g de fat free mozzarella Kraft',
+          '¾ scoop de proteína ISO 100',
         ]},
         { label:'Escoge 01 · Verduras / Fruta', max:1, ops:[
           '200 g de verduras de tu preferencia',
@@ -524,7 +524,7 @@ const PATIENT = {
       macros: { kcal: 1730, p: 131, c: 218, g: 44 },
       overrides: {
         alm: { kcal: 390, p: 32, c: 47, g: 7, maxCarbo: 3, protLabel: 'Escoge 01 · Proteína (130 g peso crudo)' },
-        cen: { kcal: 284, p: 35, c: 22, g: 7, maxCarbo: 1, protLabel: 'Escoge 01 · Proteína (130 g peso crudo)' },
+        cen: { kcal: 284, p: 35, c: 22, g: 7, maxCarbo: 1, protLabel: 'Escoge 01 · Proteína (130 g peso crudo)', protOps: ['Pechuga de pollo','Pechuga de pavo','Pescado','Lomo de cerdo','Bistec','90 g de fat free mozzarella Kraft','1 scoop de proteína ISO 100'] },
       }
     }
   },
@@ -555,7 +555,7 @@ function getVariantData() {
         kcal: ov.kcal, p: ov.p, c: ov.c, g: ov.g,
         grupos: m.grupos.map((g, i) => i === 0
           ? Object.assign({}, g, { max: ov.maxCarbo, label: g.label.replace(/Escoge \d+/, 'Escoge 0' + ov.maxCarbo) })
-          : (i === 1 && ov.protLabel ? Object.assign({}, g, { label: ov.protLabel }) : g))
+          : (i === 1 && ov.protLabel ? Object.assign({}, g, { label: ov.protLabel }, ov.protOps ? { ops: ov.protOps } : {}) : g))
       });
     })
   };
