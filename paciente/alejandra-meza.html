@@ -262,7 +262,7 @@ const PATIENT = {
   nombre:    'Alejandra',
   fecha:     '29.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
-  macros:    { kcal: 1745, p: 120, c: 240, g: 45 },
+  macros:    { kcal: 1710, p: 111, c: 240, g: 45 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'3.0' },
     { label:'💧 Descanso',      valor:'2.1' },
@@ -353,7 +353,7 @@ const PATIENT = {
         ]},
     ], nota:'* Puedes acompañar esta comida con 2 cdas de salsas a base de yogurt griego o de las salsas bajas en kcal (ver especificaciones).' },
 
-    { id:'cen', nombre:'🌙 Cena', kcal:372, p:35, c:44, g:7, grupos:[
+    { id:'cen', nombre:'🌙 Cena', kcal:336, p:26, c:44, g:7, grupos:[
         { label:'Escoge 02 · Carbohidrato', max:2, ops:[
           '1 tortilla Mission Balance',
           '1 rebanada de sourdough',
@@ -362,7 +362,7 @@ const PATIENT = {
           '15 g de granola chocolate chip',
           '4 piezas de rice cakes',
         ]},
-        { label:'Escoge 01 · Proteína (130 g peso crudo)', max:1, ops:[
+        { label:'Escoge 01 · Proteína (90 g peso crudo)', max:1, ops:[
           'Pechuga de pollo',
           'Pechuga de pavo',
           'Pescado',
@@ -524,7 +524,7 @@ const PATIENT = {
       macros: { kcal: 1730, p: 131, c: 218, g: 44 },
       overrides: {
         alm: { kcal: 390, p: 32, c: 47, g: 7, maxCarbo: 3, protLabel: 'Escoge 01 · Proteína (130 g peso crudo)' },
-        cen: { kcal: 284, p: 35, c: 22, g: 7, maxCarbo: 1 },
+        cen: { kcal: 284, p: 35, c: 22, g: 7, maxCarbo: 1, protLabel: 'Escoge 01 · Proteína (130 g peso crudo)' },
       }
     }
   },
@@ -601,7 +601,7 @@ function renderPlan() {
 
   const variantBar = PATIENT.planVariants
     ? `<div class="variant-bar">
-        <button class="vbtn${activeVariant==='pierna'?' active':''}" onclick="setVariant('pierna')">🦵 Día de Pierna · 1 745 kcal</button>
+        <button class="vbtn${activeVariant==='pierna'?' active':''}" onclick="setVariant('pierna')">🦵 Día de Pierna · 1 710 kcal</button>
         <button class="vbtn${activeVariant==='otros'?' active':''}" onclick="setVariant('otros')">📅 Otros días · 1 730 kcal</button>
       </div>`
     : '';
