@@ -211,7 +211,7 @@ const PATIENT = {
   fecha:    '29.12.2026',
   tipoPlan: 'Hipocalórico · Hiperproteico',
   sexo:     'm',
-  macros:   { kcal: 2700, p: null, c: null, g: null },
+  macros:   { kcal: 2400, p: 152, c: 242, g: 96 },
   hidratacion: [
     { label:'Entrenamiento', valor:'3.5' },
     { label:'Descanso',      valor:'2.0' },
@@ -245,8 +245,8 @@ const PATIENT = {
     'Todas las semanas mandar registro de peso y fotos',
   ],
   comidas: [
-    { id:'des', nombre:'☀️ Desayuno', kcal:748, p:37, c:86, g:30, grupos:[
-      { label:'Escoge 05 · Carbohidrato', max:5, ops:[
+    { id:'des', nombre:'☀️ Desayuno', kcal:612, p:33, c:56, g:30, grupos:[
+      { label:'Escoge 03 · Carbohidrato', max:3, ops:[
         '1 rebanada de pan de molde (30 g)',
         '20 g de granola',
         '20 g de cereales (Cornflakes, Mamalama, Dyfferent)',
@@ -325,11 +325,11 @@ const PATIENT = {
       ]},
     ], nota:null },
 
-    { id:'cen', nombre:'🌙 Cena', kcal:685, p:42, c:79, g:22, grupos:[
+    { id:'cen', nombre:'🌙 Cena', kcal:549, p:38, c:49, g:22, grupos:[
       { label:'Pre-comida (fijo)', max:1, ops:[
         '1 cda medidora de jarabe de moringa (15 ml) + 1 taza de anís',
       ]},
-      { label:'Escoge 04 · Carbohidrato (peso cocido)', max:4, ops:[
+      { label:'Escoge 02 · Carbohidrato (peso cocido)', max:2, ops:[
         '60 g de arroz blanco o integral',
         '90 g de papa, beterraga o camote',
         '65 g de menestras (1/2 taza)',
@@ -424,7 +424,7 @@ const PATIENT = {
     ]},
   ],
 
-  notaSpecs: 'Plan base = días de descanso (2700 kcal). Días de entrenamiento: agregar Pre Entreno (+176 kcal).',
+  notaSpecs: 'Plan base = días de descanso (2400 kcal). Días de entrenamiento: agregar Pre Entreno (+176 kcal).',
   entrenamiento: {
     fases: [
       { label:'Base',     semanas:1, color:'#4fc3f7', bg:'#0d3d50' },
