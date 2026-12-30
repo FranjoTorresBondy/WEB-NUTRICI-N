@@ -222,7 +222,8 @@ const PATIENT = {
   fecha:    '30.12.2026',
   sexo:     'm',
   tipoPlan: 'Hipocalórico · Hiperproteico',
-  macros:   { kcal: 2150, p: 133, c: 297, g: 48 },
+  macros:         { kcal: 2150, p: 133, c: 297, g: 48 },
+  macrosDescanso: { kcal: 1900, p: 130, c: 239, g: 48 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'2.5' },
     { label:'💧 Descanso',      valor:'2.0' },
@@ -356,6 +357,101 @@ const PATIENT = {
     ], nota:'Si después del 2° entrenamiento sientes el estómago inflado y sin apetito, espera 45-60 min antes de comer.' },
   ],
 
+  comidasDescanso: [
+    { id:'des', nombre:'☀️ Desayuno', kcal:490, p:26, c:75, g:14, grupos:[
+      { label:'Escoge 02 · Carbohidrato', max:2, ops:[
+        '1 tortilla rapidita',
+        '1 rebanada de pan de molde blanco (30 g)',
+        '1 pan pita o ciabatta (30 g)',
+        '20 g de cereales',
+        '20 g de granola',
+        '20 g de avena (peso crudo)',
+      ]},
+      { label:'Escoge 02 · Fruta', max:2, ops:[
+        '1 porción de fruta (ver especificaciones)',
+      ]},
+      { label:'Escoge 01 · Proteína', max:1, ops:[
+        '50 g de pollo + 40 g de palta',
+        '½ lata de atún en agua + 40 g de palta',
+        '2 huevos',
+        '1 huevo + 30 g de queso mozzarella light',
+        '100 g de Vakimú Quark + 1 porción de frutos secos*',
+        '½ scoop de proteína en polvo + 1 cdta de aceite de palta',
+      ]},
+    ], nota:'Día de descanso: sin pre-entrenamientos. Preferir opciones ligeras que no caigan pesado.' },
+
+    { id:'alm', nombre:'🥗 Almuerzo', kcal:630, p:44, c:71, g:17, grupos:[
+      { label:'Escoge 04 · Carbohidrato', max:4, ops:[
+        '90 g de papa o camote',
+        '60 g de arroz',
+        '60 g de quinua',
+        '100 g de menestra (lentejas, frejoles, pallares)',
+        '50 g de fideos',
+        '60 g de choclo',
+        '90 g de betarraga',
+      ]},
+      { label:'Proteína (150 g, peso crudo)', max:1, ops:[
+        'Pechuga de pollo',
+        'Pescado blanco',
+        'Bistec',
+        'Carne molida de bistec',
+        'Lomo de cerdo',
+        'Langostinos',
+      ]},
+      { label:'Escoge 01 · Verduras', max:1, ops:[
+        '150 g de verduras a tu preferencia (crudas o cocidas)',
+      ]},
+      { label:'Escoge 02 · Grasa', max:2, ops:[
+        '1 cdta de aceite de oliva o aceite de palta',
+        '40 g de palta',
+        '5 g de mantequilla',
+      ]},
+    ], nota:'Priorizar papa y camote sobre arroz para mayor saciedad. Puedes aderezar ensaladas con limón, sal, pimienta y aceite.' },
+
+    { id:'snk', nombre:'🍎 Snack', kcal:200, p:20, c:22, g:5, grupos:[
+      { label:'Escoge 01 · Proteína', max:1, ops:[
+        '100 g de Vakimú Quark',
+        '50 g de pollo',
+        '½ lata de atún en agua',
+        '½ scoop de proteína en polvo',
+      ]},
+      { label:'Escoge 01 · Fruta', max:1, ops:[
+        '1 porción de fruta (ver especificaciones)',
+      ]},
+    ]},
+
+    { id:'cen', nombre:'🌙 Cena', kcal:580, p:40, c:71, g:12, grupos:[
+      { label:'Escoge 04 · Carbohidrato', max:4, ops:[
+        '90 g de papa o camote',
+        '60 g de arroz',
+        '60 g de quinua',
+        '100 g de menestra',
+        '50 g de fideos',
+        '1 tortilla rapidita integral',
+        '1 rebanada de pan de molde integral (30 g)',
+        '1 pan pita (30 g)',
+        '20 g de cereales',
+      ]},
+      { label:'Proteína (150 g, peso crudo)', max:1, ops:[
+        'Pechuga de pollo',
+        'Pescado blanco',
+        'Bistec',
+        'Carne molida de bistec',
+        'Lomo de cerdo',
+        'Langostinos',
+      ]},
+      { label:'Escoge 01 · Grasa', max:1, ops:[
+        '1 cdta de aceite de oliva o aceite de palta',
+        '40 g de palta',
+        '5 g de mantequilla',
+      ]},
+      { label:'Escoge 01 · Verduras', max:1, ops:[
+        '150 g de verduras cocidas',
+        '1 puñado de berries',
+      ]},
+    ]},
+  ],
+
   specs: [
     { titulo:'🌱 Tocosh', items:[
       '<b>50 ml de suero de tocosh</b> en ayunas, apenas te despiertes',
@@ -455,9 +551,31 @@ const MEAL_KEY = () => `${PATIENT.slug}-meals-v1`;
 function getMealState() { try { const r=localStorage.getItem(MEAL_KEY()); return r?JSON.parse(r):{}; } catch { return {}; } }
 function saveMealState(s) { localStorage.setItem(MEAL_KEY(), JSON.stringify(s)); flashSave(); }
 let mealState = getMealState();
+let diaType = 'train'; // 'train' | 'rest'
+
+function setDia(type, btn) {
+  diaType = type;
+  document.querySelectorAll('.dia-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderNutr();
+}
 
 function renderNutr() {
-  const m = PATIENT.macros;
+  const isRest = diaType === 'rest';
+  const m = isRest ? PATIENT.macrosDescanso : PATIENT.macros;
+  const comidas = isRest ? PATIENT.comidasDescanso : PATIENT.comidas;
+
+  const toggleHtml = `<div style="display:flex;gap:8px;margin-bottom:20px;">
+    <button class="dia-btn${!isRest?' active':''}" onclick="setDia('train',this)"
+      style="padding:10px 20px;border-radius:10px;border:1.5px solid var(--line);background:${!isRest?'rgba(196,151,58,.12)':'var(--panel)'};color:${!isRest?'var(--navy)':'var(--muted)'};font-family:'IBM Plex Mono';font-size:12px;font-weight:700;cursor:pointer;transition:.2s;${!isRest?'border-color:rgba(196,151,58,.4);':''}">
+      🏋️ Día de Entrenamiento
+    </button>
+    <button class="dia-btn${isRest?' active':''}" onclick="setDia('rest',this)"
+      style="padding:10px 20px;border-radius:10px;border:1.5px solid var(--line);background:${isRest?'rgba(196,151,58,.12)':'var(--panel)'};color:${isRest?'var(--navy)':'var(--muted)'};font-family:'IBM Plex Mono';font-size:12px;font-weight:700;cursor:pointer;transition:.2s;${isRest?'border-color:rgba(196,151,58,.4);':''}">
+      😴 Día de Descanso
+    </button>
+  </div>`;
+
   const macrosHtml = `<div class="macros">
     <span class="kcal">${m.kcal}<small> kcal / día</small></span>
     <span class="mtag"><b>${m.p}g</b> Proteína</span>
@@ -467,7 +585,7 @@ function renderNutr() {
     <span class="tag">${PATIENT.tipoPlan}</span>
   </div>`;
 
-  const mealsHtml = PATIENT.comidas.map(meal => buildMeal(meal)).join('');
+  const mealsHtml = comidas.map(meal => buildMeal(meal)).join('');
 
   const hydroHtml = `
   <section style="padding-top:0">
@@ -479,6 +597,7 @@ function renderNutr() {
   $('tab-plan').innerHTML = `<div class="wrap">
     <section>
       <div class="sec-h"><span class="ix">01</span><h2>Plan alimentario</h2><div class="rule"></div></div>
+      ${toggleHtml}
       ${macrosHtml}
       <div class="meals">${mealsHtml}</div>
     </section>
