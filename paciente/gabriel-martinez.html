@@ -363,7 +363,12 @@ const PATIENT = {
         '1 cdta de aceite de ajonjolí',
         '8 aceitunas',
       ]},
-    ], nota:'💡 Ideas de cena: Pizzetas con rapidita + mozzarella + 2 cdas de salsa de tomate, y tus porciones de grasa (aceitunas, palta, etc.). · Sanguche con tu opción de proteína + salsas bajas en calorías. · Bowl de Quark con cereal, berries y mantequilla de maní o frutos secos. · También puedes reemplazar por shake: 1 scoop proteína aislada + 1 plátano + 20 g avena + 5 g mantequilla de maní + 240 ml leche de almendras.' },
+    ], notas:[
+      '🍕 Pizzetas: rapidita + mozzarella + 2 cdas de salsa de tomate + tus porciones de grasa (aceitunas, palta, etc.).',
+      '🥪 Sanguche: tu opción de proteína + salsas bajas en calorías.',
+      '🥣 Bowl: Quark + cereal + berries + mantequilla de maní o frutos secos.',
+      '🥤 Shake: 1 scoop proteína aislada + 1 plátano + 20 g avena + 5 g mantequilla de maní + 240 ml leche de almendras.',
+    ]},
   ],
 
   specs: [
@@ -556,7 +561,7 @@ function buildMeal(meal) {
     }).join('');
     return '<div class="pick"><div class="k">' + g.label + '</div><div class="options">' + opts + '</div></div>';
   }).join('');
-  var nota = meal.nota ? '<div class="note2">' + meal.nota + '</div>' : '';
+  var nota = meal.notas ? meal.notas.map(function(n){ return '<div class="note2">' + n + '</div>'; }).join('') : (meal.nota ? '<div class="note2">' + meal.nota + '</div>' : '');
   return '<div class="meal" data-mealid="' + meal.id + '"><div class="top">' +
     '<span class="nm">' + meal.nombre + '</span>' +
     '<span class="mac"><b>' + meal.kcal + '</b> kcal · ' + meal.p + 'P / ' + meal.c + 'C / ' + meal.g + 'G</span>' +
