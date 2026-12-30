@@ -255,7 +255,7 @@ const PATIENT = {
   slug:      'aaron-pardo',
   sexo:      'm',
   nombre:    'Aaron\nPardo',
-  fecha:     '12.12.2026',
+  fecha:     '30.12.2026',
   tipoPlan:  'Hipocalórico · Hiperprotéico',
   // Misma base que el plan de Jean Carrasco, sin pre entreno, día de fondo ni suplementación.
   macros:    { kcal: 2213, p: 145, c: 270, g: 62 },
@@ -265,12 +265,22 @@ const PATIENT = {
   ],
   semanas: 1,
 
-  antro: null,
-  // Consulta virtual: sin pliegues ni perímetros.
-  datosBasicos: { fecha:'10.12.2026', peso:112.0, talla:187, imc:32.0 },
-  antroHistorial: [],
+  antro: {
+    fecha:'28.12.2026', peso:110.0, talla:184.0, imc:32.5,
+    tri:20.0, bi:10.0, sub:25.0, cresta:30.0, supra:25.0, abd:37.0, pierna:17.0, pant:16.0,
+    s6:140.0, s8:180.0,
+    brazRelaj:40.5, brazFlex:41.6, abdom:103.0, cadera:125.0, muslo:61.5, pantPer:35.5,
+    diam: { humero:7.0, biEstiloideo:5.5, femur:9.5 },
+    pctGrasa:30.7, fatKg:33.8, pctMusc:27.6, muscKg:30.4,
+    icc:0.82,
+    somato:{ endo:6.2, meso:5.0, ecto:0.2 },
+  },
+  antroHistorial: [
+    { fecha:'10.12.2026', peso:112.0, talla:187, imc:32.0 },
+  ],
 
   objetivos: [
+    'Mayor adherencia al plan para ver el progreso en 2 semanas.',
     'Disminuir el peso y el porcentaje de grasa corporal',
     'Preservar la masa muscular',
   ],
