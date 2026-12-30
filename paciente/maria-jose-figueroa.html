@@ -218,7 +218,7 @@ const PATIENT = {
     'Disminución de sumatoria de 8 pliegues a 70.0 mm',
     'Apuntar a tener entre 13 000 y 15 000 pasos diarios',
     'Monitorear peso con la app HappyScale · reportar semanalmente',
-    'Mejorar la adherencia al plan nutricional',
+    'Mayor adherencia al plan para ver el progreso en 2 semanas.',
   ],
 
   comidas: [
@@ -226,7 +226,7 @@ const PATIENT = {
         { label:'Escoge 01 · Carbohidrato', max:1, ops:['1 rebanada de pan (30 g)','20 g de granola','20 g de cereales (Cornflakes, Mamalama, Dyfferent)'] },
         { label:'Escoge 02 · Fruta', max:2, ops:['1 porción de fruta (ver especificaciones)'] },
         { label:'Escoge 02 · Proteína', max:2, ops:['1 huevo entero','30 g queso mozzarella light','80 g queso fresco Sbelt','50 g pechuga de pollo + 40 g palta','½ lata atún en agua + 40 g palta','100 g yogurt Vakimu Quark + 1 porción frutos secos','1 scoop proteína Iso XP + 1 porción frutos secos'] },
-    ], nota:'* Inicio: 50 ml suero de tocosh + 500 ml agua. Panqueques/waffles: 40 g avena + 1 plátano + 1 huevo + 50 g quark + vainilla + canela + sal (aceite spray PAM). Puedes usar miel de maple sin calorías. El pan puede ser francés, molde integral, masa madre o yema (máx. 2 veces/semana). Puedes usar 1 porción de fruta para hacerte un batido de proteína.' },
+    ], nota:'🌅 Al despertar: 1 vaso de agua + 1 cda de chía o linaza entera (remojada desde la noche anterior). * Panqueques/waffles: 40 g avena + 1 plátano + 1 huevo + 50 g quark + vainilla + canela + sal (aceite spray PAM). Puedes usar miel de maple sin calorías. El pan puede ser francés, molde integral, masa madre o yema (máx. 2 veces/semana). Puedes usar 1 porción de fruta para hacerte un batido de proteína.' },
 
     { id:'mm', nombre:'🍎 Media Mañana', kcal:231, p:19, c:17, g:11, grupos:[
         { label:'Combo fijo', max:1, ops:['1 porción de fruta (ver especificaciones) + 150 g yogurt Vakimu quark'] },
@@ -390,7 +390,7 @@ function renderPlan() {
       <div class="hcard"><div class="l">💧 Días de entrenamiento</div><div class="b">${PATIENT.hidratacion.entreno} L</div></div>
       <div class="hcard"><div class="l">💧 Días de descanso</div><div class="b">${PATIENT.hidratacion.descanso} L</div></div>
     </div>
-    <p style="margin-top:12px">⚡ 1 litro de esa agua, durante el día, con ½ scoop de electrolitos Ecoland.</p>
+    <p style="margin-top:12px">⚡ Electrolitos (elige una opción): 1 tab SIS Hydro + 500 ml de agua + agua a libre demanda · o 1 L de agua + 1 limón exprimido + ½ cdta de sal.</p>
   </section></div>`;
   initOpts();
   loadSelections();
