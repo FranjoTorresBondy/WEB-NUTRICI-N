@@ -224,10 +224,8 @@ const PATIENT = {
   tipoPlan: 'Hipocalórico · Hiperproteico',
   macros:         { kcal: 2150, p: 133, c: 297, g: 48 },
   macrosDescanso: { kcal: 1900, p: 130, c: 239, g: 48 },
-  hidratacion: [
-    { label:'💧 Entrenamiento', valor:'2.5' },
-    { label:'💧 Descanso',      valor:'2.0' },
-  ],
+  hidratacion:        [ { label:'💧 Total agua', valor:'3.2' } ],
+  hidratacionDescanso:[ { label:'💧 Total agua', valor:'2.8' } ],
   antro: {
     fecha:'28.12.2026', peso:78.0, talla:175.0, imc:25.5,
     tri:8.0, bi:3.0, sub:11.0, cresta:20.0, supra:9.0, abd:14.0, pierna:5.5, pant:5.0,
@@ -588,7 +586,7 @@ function renderNutr() {
   const hydroHtml = `
   <section style="padding-top:0">
     <div class="sec-h"><span class="ix">02</span><h2>Requerimientos hídricos</h2><div class="rule"></div></div>
-    <div class="hydro">${PATIENT.hidratacion.map(h=>`<div class="hcard"><div class="l">${h.label}</div><div class="b">${h.valor} L</div></div>`).join('')}</div>
+    <div class="hydro">${(isRest?PATIENT.hidratacionDescanso:PATIENT.hidratacion).map(h=>`<div class="hcard"><div class="l">${h.label}</div><div class="b">${h.valor} L</div></div>`).join('')}</div>
     <div class="note" style="margin-top:16px">Siempre intenta que tus orinas sean claras, sobre todo antes de los entrenamientos. Es normal que la primera orina sea más oscura — <b>apenas te levantes comienza a hidratarte</b>.</div>
   </section>`;
 
