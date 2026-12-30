@@ -553,10 +553,8 @@ function saveMealState(s) { localStorage.setItem(MEAL_KEY(), JSON.stringify(s));
 let mealState = getMealState();
 let diaType = 'train'; // 'train' | 'rest'
 
-function setDia(type, btn) {
+function setDia(type) {
   diaType = type;
-  document.querySelectorAll('.dia-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
   renderNutr();
 }
 
@@ -565,13 +563,13 @@ function renderNutr() {
   const m = isRest ? PATIENT.macrosDescanso : PATIENT.macros;
   const comidas = isRest ? PATIENT.comidasDescanso : PATIENT.comidas;
 
-  const toggleHtml = `<div style="display:flex;gap:8px;margin-bottom:20px;">
-    <button class="dia-btn${!isRest?' active':''}" onclick="setDia('train',this)"
-      style="padding:10px 20px;border-radius:10px;border:1.5px solid var(--line);background:${!isRest?'rgba(196,151,58,.12)':'var(--panel)'};color:${!isRest?'var(--navy)':'var(--muted)'};font-family:'IBM Plex Mono';font-size:12px;font-weight:700;cursor:pointer;transition:.2s;${!isRest?'border-color:rgba(196,151,58,.4);':''}">
+  const sTrain = !isRest ? 'background:rgba(196,151,58,.12);border-color:rgba(196,151,58,.4);color:var(--navy);' : 'background:var(--panel);color:var(--muted);';
+  const sRest  =  isRest ? 'background:rgba(196,151,58,.12);border-color:rgba(196,151,58,.4);color:var(--navy);' : 'background:var(--panel);color:var(--muted);';
+  const toggleHtml = `<div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;">
+    <button onclick="setDia('train')" style="padding:10px 20px;border-radius:10px;border:1.5px solid var(--line);${sTrain}font-family:'IBM Plex Mono';font-size:12px;font-weight:700;cursor:pointer;transition:.2s;">
       🏋️ Día de Entrenamiento
     </button>
-    <button class="dia-btn${isRest?' active':''}" onclick="setDia('rest',this)"
-      style="padding:10px 20px;border-radius:10px;border:1.5px solid var(--line);background:${isRest?'rgba(196,151,58,.12)':'var(--panel)'};color:${isRest?'var(--navy)':'var(--muted)'};font-family:'IBM Plex Mono';font-size:12px;font-weight:700;cursor:pointer;transition:.2s;${isRest?'border-color:rgba(196,151,58,.4);':''}">
+    <button onclick="setDia('rest')" style="padding:10px 20px;border-radius:10px;border:1.5px solid var(--line);${sRest}font-family:'IBM Plex Mono';font-size:12px;font-weight:700;cursor:pointer;transition:.2s;">
       😴 Día de Descanso
     </button>
   </div>`;
