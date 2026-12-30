@@ -517,8 +517,9 @@ let saveTimer = null;
 function renderHero() {
   $('heroEyebrow').innerHTML = `Plan Nutricional &nbsp;·&nbsp; ${PATIENT.fecha}`;
   $('heroNombre').innerHTML = PATIENT.nombre.replace('\n','<br>');
-  $('heroSub').innerHTML = `<span><b>${PATIENT.macros.kcal.toLocaleString('es')}</b> kcal &nbsp;·&nbsp; ${PATIENT.tipoPlan}</span>
-    <span><b>${PATIENT.macros.p}P</b> · <b>${PATIENT.macros.c}C</b> · <b>${PATIENT.macros.g}G</b></span>`;
+  const m = (diaType === 'rest' && PATIENT.macrosDescanso) || PATIENT.macros;
+  $('heroSub').innerHTML = `<span><b>${m.kcal.toLocaleString('es')}</b> kcal &nbsp;·&nbsp; ${PATIENT.tipoPlan}</span>
+    <span><b>${m.p}P</b> · <b>${m.c}C</b> · <b>${m.g}G</b></span>`;
 }
 
 function renderTabs() {
@@ -557,6 +558,7 @@ let diaType = 'train'; // 'train' | 'rest'
 
 function setDia(type) {
   diaType = type;
+  renderHero();
   renderNutr();
 }
 

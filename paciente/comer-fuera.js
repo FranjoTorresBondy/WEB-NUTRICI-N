@@ -22,7 +22,9 @@
     var i = (typeof currentPlanIdx !== 'undefined' && currentPlanIdx != null) ? currentPlanIdx : 0;
     return P.planes[i] || P.planes[0];
   }
-  function COMIDAS() { var pl = planActivo(); return (pl ? pl.comidas : P.comidas) || []; }
+  // Planes con día de descanso (Darío Cubas): la página guarda el día elegido en diaType.
+  function esDescanso() { return typeof diaType !== 'undefined' && diaType === 'rest'; }
+  function COMIDAS() { var pl = planActivo(); if (pl) return pl.comidas || []; return (esDescanso() && P.comidasDescanso) || P.comidas || []; }
   function MACROS() {
     var pl = planActivo();
     if (pl) return pl.macros;
@@ -30,7 +32,7 @@
     // Prado): la meta del día es el plan base + los pre entrenos activos, que
     // la propia página calcula en calcMacros().
     if (P.preEntrenos && typeof calcMacros === 'function') { try { return calcMacros(); } catch (e) {} }
-    return P.macros;
+    return (esDescanso() && P.macrosDescanso) || P.macros;
   }
 
   // Pre entrenos activos con alguna opción marcada: cuentan como comida hecha.
