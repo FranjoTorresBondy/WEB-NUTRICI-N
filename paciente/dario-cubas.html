@@ -222,7 +222,7 @@ const PATIENT = {
   fecha:    '30.12.2026',
   sexo:     'm',
   tipoPlan: 'Hipocalórico · Hiperproteico',
-  macros:         { kcal: 2150, p: 133, c: 297, g: 48 },
+  macros:         { kcal: 2268, p: 134, c: 327, g: 48 },
   macrosDescanso: { kcal: 1900, p: 130, c: 239, g: 48 },
   hidratacion:        [ { label:'💧 Total agua', valor:'3.2' } ],
   hidratacionDescanso:[ { label:'💧 Total agua', valor:'2.8' } ],
@@ -250,8 +250,8 @@ const PATIENT = {
         '50 ml de suero de tocosh',
       ]},
       { label:'Escoge 01', max:1, ops:[
-        '1 taza de papaya picada (160 g) + 1 cdta de miel de abeja',
-        '1 vaso de jugo de naranja natural (200 ml) + 1 cdta de miel',
+        '1 taza de papaya picada (160 g) + 1 cda de miel de abeja',
+        '1 vaso de jugo de naranja natural (200 ml) + 1 cda de miel',
       ]},
     ], nota:'Consumir al despertar (~7:00 am), antes del primer entrenamiento. El tocosh actúa como gastroprotector natural.' },
 
@@ -277,11 +277,14 @@ const PATIENT = {
       ]},
     ], nota:'Consumir entre el 1° y 2° entrenamiento (~10:00-10:30 am). Preferir opciones ligeras que no caigan pesado.' },
 
-    { id:'pre2', nombre:'⚡ Pre-entreno 2', kcal:128, p:2, c:30, g:0, grupos:[
+    { id:'pre2', nombre:'⚡ Pre-entreno 2', kcal:248, p:3, c:60, g:0, grupos:[
       { label:'Agregar al desayuno', max:1, ops:[
         '1 porción de carbohidrato extra + 1 cda de miel',
       ]},
-    ], nota:'Consumir 30–45 min antes del 2° entrenamiento (~11:30 am). Sumar esta porción de carbohidrato al desayuno.' },
+      { label:'Escoge 01 · Fruta', max:1, ops:[
+        '1 porción de fruta (ver especificaciones)',
+      ]},
+    ], nota:'Consumir 30–45 min antes del 2° entrenamiento (~11:30 am). Sumar esta porción de carbohidrato y la fruta al desayuno.' },
 
     { id:'alm', nombre:'🥗 Almuerzo', kcal:630, p:44, c:71, g:17, grupos:[
       { label:'Escoge 04 · Carbohidrato', max:4, ops:[
@@ -299,7 +302,6 @@ const PATIENT = {
         'Bistec',
         'Carne molida de bistec',
         'Lomo de cerdo',
-        'Langostinos',
       ]},
       { label:'Escoge 01 · Verduras', max:1, ops:[
         '150 g de verduras a tu preferencia (crudas o cocidas)',
@@ -307,7 +309,8 @@ const PATIENT = {
       { label:'Escoge 02 · Grasa', max:2, ops:[
         '1 cdta de aceite de oliva o aceite de palta',
         '40 g de palta',
-        '5 g de mantequilla',
+        '1 cdta de mantequilla (5 g)',
+        '7 aceitunas negras o verdes',
       ]},
     ], nota:'Priorizar papa y camote sobre arroz para mayor saciedad. Puedes aderezar ensaladas con limón, sal, pimienta y aceite.' },
 
@@ -341,12 +344,12 @@ const PATIENT = {
         'Bistec',
         'Carne molida de bistec',
         'Lomo de cerdo',
-        'Langostinos',
       ]},
       { label:'Escoge 01 · Grasa', max:1, ops:[
         '1 cdta de aceite de oliva o aceite de palta',
         '40 g de palta',
-        '5 g de mantequilla',
+        '1 cdta de mantequilla (5 g)',
+        '7 aceitunas negras o verdes',
       ]},
       { label:'Escoge 01 · Verduras', max:1, ops:[
         '150 g de verduras cocidas',
@@ -394,7 +397,6 @@ const PATIENT = {
         'Bistec',
         'Carne molida de bistec',
         'Lomo de cerdo',
-        'Langostinos',
       ]},
       { label:'Escoge 01 · Verduras', max:1, ops:[
         '150 g de verduras a tu preferencia (crudas o cocidas)',
@@ -402,7 +404,8 @@ const PATIENT = {
       { label:'Escoge 02 · Grasa', max:2, ops:[
         '1 cdta de aceite de oliva o aceite de palta',
         '40 g de palta',
-        '5 g de mantequilla',
+        '1 cdta de mantequilla (5 g)',
+        '7 aceitunas negras o verdes',
       ]},
     ], nota:'Priorizar papa y camote sobre arroz para mayor saciedad. Puedes aderezar ensaladas con limón, sal, pimienta y aceite.' },
 
@@ -436,12 +439,12 @@ const PATIENT = {
         'Bistec',
         'Carne molida de bistec',
         'Lomo de cerdo',
-        'Langostinos',
       ]},
       { label:'Escoge 01 · Grasa', max:1, ops:[
         '1 cdta de aceite de oliva o aceite de palta',
         '40 g de palta',
-        '5 g de mantequilla',
+        '1 cdta de mantequilla (5 g)',
+        '7 aceitunas negras o verdes',
       ]},
       { label:'Escoge 01 · Verduras', max:1, ops:[
         '150 g de verduras cocidas',
