@@ -222,7 +222,7 @@ const PATIENT = {
   fecha:    '30.12.2026',
   sexo:     'm',
   tipoPlan: 'Hipocalórico · Hiperproteico',
-  macros:   { kcal: 2560, p: 152, c: 325, g: 65 },
+  macros:   { kcal: 2150, p: 133, c: 297, g: 48 },
   hidratacion: [
     { label:'💧 Entrenamiento', valor:'2.5' },
     { label:'💧 Descanso',      valor:'2.0' },
@@ -259,11 +259,11 @@ const PATIENT = {
     { id:'des', nombre:'☀️ Desayuno', kcal:490, p:26, c:75, g:14, grupos:[
       { label:'Escoge 02 · Carbohidrato', max:2, ops:[
         '1 tortilla rapidita',
-        '1 rebanada de pan de molde blanco o integral (30 g)',
-        '1 pan pita (30 g)',
-        '90 g de papa sancochada',
-        '60 g de arroz',
-        '20 g de cereales (Corn Flakes u otro)',
+        '1 rebanada de pan de molde blanco (30 g)',
+        '1 pan pita o ciabatta (30 g)',
+        '20 g de cereales',
+        '20 g de granola',
+        '20 g de avena (peso crudo)',
       ]},
       { label:'Escoge 02 · Fruta', max:2, ops:[
         '1 porción de fruta (ver especificaciones)',
@@ -273,22 +273,19 @@ const PATIENT = {
         '½ lata de atún en agua + 40 g de palta',
         '2 huevos',
         '1 huevo + 30 g de queso mozzarella light',
-        '100 g de Vakimú Quark',
+        '100 g de Vakimú Quark + 1 porción de frutos secos*',
         '½ scoop de proteína en polvo + 1 cdta de aceite de palta',
       ]},
     ], nota:'Consumir entre el 1° y 2° entrenamiento (~10:00-10:30 am). Preferir opciones ligeras que no caigan pesado.' },
 
-    { id:'pre2', nombre:'⚡ Pre-entreno 2', kcal:150, p:1, c:36, g:0, grupos:[
-      { label:'Escoge 01', max:1, ops:[
-        '1 plátano mediano + 1 cdta de miel',
-        '1 rebanada de pan de molde blanco + 1 cda de mermelada',
-        '1 taza de jugo de naranja natural (200 ml) + 1 cdta de miel',
-        '1 taza de papaya picada (160 g) + 1 cdta de miel',
+    { id:'pre2', nombre:'⚡ Pre-entreno 2', kcal:128, p:2, c:30, g:0, grupos:[
+      { label:'Agregar al desayuno', max:1, ops:[
+        '1 porción de carbohidrato extra + 1 cda de miel',
       ]},
-    ], nota:'Consumir 30–45 min antes del 2° entrenamiento (~11:30 am). Carbohidratos simples para energía rápida.' },
+    ], nota:'Consumir 30–45 min antes del 2° entrenamiento (~11:30 am). Sumar esta porción de carbohidrato al desayuno.' },
 
-    { id:'alm', nombre:'🥗 Almuerzo', kcal:800, p:52, c:97, g:17, grupos:[
-      { label:'Escoge 05 · Carbohidrato', max:5, ops:[
+    { id:'alm', nombre:'🥗 Almuerzo', kcal:630, p:44, c:71, g:17, grupos:[
+      { label:'Escoge 04 · Carbohidrato', max:4, ops:[
         '90 g de papa o camote',
         '60 g de arroz',
         '60 g de quinua',
@@ -297,7 +294,7 @@ const PATIENT = {
         '60 g de choclo',
         '90 g de betarraga',
       ]},
-      { label:'Proteína (180 g, peso crudo)', max:1, ops:[
+      { label:'Proteína (150 g, peso crudo)', max:1, ops:[
         'Pechuga de pollo',
         'Pescado blanco',
         'Bistec',
@@ -327,8 +324,8 @@ const PATIENT = {
       ]},
     ]},
 
-    { id:'cen', nombre:'🌙 Cena', kcal:800, p:52, c:97, g:17, grupos:[
-      { label:'Escoge 05 · Carbohidrato', max:5, ops:[
+    { id:'cen', nombre:'🌙 Cena', kcal:580, p:40, c:71, g:12, grupos:[
+      { label:'Escoge 04 · Carbohidrato', max:4, ops:[
         '90 g de papa o camote',
         '60 g de arroz',
         '60 g de quinua',
@@ -339,7 +336,7 @@ const PATIENT = {
         '1 pan pita (30 g)',
         '20 g de cereales',
       ]},
-      { label:'Proteína (180 g, peso crudo)', max:1, ops:[
+      { label:'Proteína (150 g, peso crudo)', max:1, ops:[
         'Pechuga de pollo',
         'Pescado blanco',
         'Bistec',
@@ -347,7 +344,7 @@ const PATIENT = {
         'Lomo de cerdo',
         'Langostinos',
       ]},
-      { label:'Escoge 02 · Grasa', max:2, ops:[
+      { label:'Escoge 01 · Grasa', max:1, ops:[
         '1 cdta de aceite de oliva o aceite de palta',
         '40 g de palta',
         '5 g de mantequilla',
