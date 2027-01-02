@@ -131,5 +131,13 @@ function avanceHTML(p) {
 // ══════════════════════════════════════════
 function formatDate(iso) {
   if (!iso) return '—';
-  return new Date(iso).toLocaleDateString('es-PE', { day: '2-digit', month: 'short', year: 'numeric' });
+  // 'aaaa-mm-dd' solo se lee como hora de Londres (en Perú saldría el día anterior): leerla a mediodía local
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(iso) ? new Date(iso + 'T12:00:00') : new Date(iso);
+  return d.toLocaleDateString('es-PE', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+// 'aaaa-mm-dd' en hora local. No usar toISOString(): da la fecha de Londres y de noche en Perú ya es mañana
+function fechaLocal(d = new Date()) {
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }

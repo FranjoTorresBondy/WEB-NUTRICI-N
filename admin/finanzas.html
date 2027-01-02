@@ -351,7 +351,7 @@ async function load() {
   document.getElementById('monthLabel').textContent = `${MESES[currentMonth]} ${currentYear}`;
 
   const from = `${currentYear}-${String(currentMonth+1).padStart(2,'0')}-01`;
-  const to   = new Date(currentYear, currentMonth+1, 0).toISOString().split('T')[0];
+  const to   = fechaLocal(new Date(currentYear, currentMonth+1, 0));
 
   const { data, error } = await _supabase
     .from('ingresos')
@@ -488,7 +488,7 @@ function goToday() {
 function openModal(r = null) {
   editingId = r?.id || null;
   document.getElementById('modalTitle').textContent = r ? 'Editar ingreso' : 'Registrar ingreso';
-  document.getElementById('fFecha').value = r?.fecha || new Date().toISOString().split('T')[0];
+  document.getElementById('fFecha').value = r?.fecha || fechaLocal();
   document.getElementById('fMoneda').value = r?.moneda || 'PEN';
   document.getElementById('fMonto').value = r?.monto || '';
   document.getElementById('fMetodo').value = r?.metodo || 'Yape';

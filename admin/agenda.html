@@ -462,8 +462,8 @@ const TIPOS_LABEL = { primera:'Primera consulta', control:'Control', entrega:'En
 
 // ══ DATA ══
 async function loadCitas() {
-  const startOfMonth = new Date(currentYear, currentMonth, 1).toISOString().split('T')[0];
-  const endOfMonth = new Date(currentYear, currentMonth + 1, 0).toISOString().split('T')[0];
+  const startOfMonth = fechaLocal(new Date(currentYear, currentMonth, 1));
+  const endOfMonth = fechaLocal(new Date(currentYear, currentMonth + 1, 0));
   const { data, error } = await _supabase
     .from('citas')
     .select('*')
@@ -660,23 +660,25 @@ function renderList() {
 
 // ══ URLS ══
 function gcalUrl(c) {
-  const start = c.fecha.replace(/-/g,'') + 'T' + c.hora.replace(':','') + '00';
-  const end = addMinutes(c.fecha, c.hora, c.duracion);
+  const start = horaCal(c.fecha, c.hora);
+  const end = horaCal(c.fecha, c.hora, c.duracion || 60);
   const title = encodeURIComponent(`${TIPOS_LABEL[c.tipo]||c.tipo} — ${c.nombre}`);
   const details = encodeURIComponent(`Modalidad: ${c.modalidad}${c.nota ? '\n' + c.nota : ''}`);
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&ctz=America/Lima&details=${details}`;
 }
 
-function addMinutes(fecha, hora, mins) {
-  const [h, m] = hora.split(':').map(Number);
-  const d = new Date(fecha + 'T' + hora + ':00');
-  d.setMinutes(d.getMinutes() + (mins || 60));
-  return d.toISOString().replace(/[-:]/g,'').slice(0,15);
+// 'aaaammddThhmm00' en hora de Lima, más N minutos. La base devuelve la hora como '09:00:00'
+function horaCal(fecha, hora, masMin = 0) {
+  const [h, m] = hora.slice(0, 5).split(':').map(Number);
+  const d = new Date(fecha + 'T00:00:00');
+  d.setMinutes(h * 60 + m + masMin);
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;
 }
 
 function icsContent(c) {
-  const dtstart = c.fecha.replace(/-/g,'') + 'T' + c.hora.replace(':','') + '00';
-  const dtend = addMinutes(c.fecha, c.hora, c.duracion);
+  const dtstart = horaCal(c.fecha, c.hora);
+  const dtend = horaCal(c.fecha, c.hora, c.duracion || 60);
   const summary = `${TIPOS_LABEL[c.tipo]||c.tipo} — ${c.nombre}`;
   return `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART;TZID=America/Lima:${dtstart}\r\nDTEND;TZID=America/Lima:${dtend}\r\nSUMMARY:${summary}\r\nDESCRIPTION:Modalidad: ${c.modalidad}${c.nota?'\\n'+c.nota:''}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
 }
@@ -692,7 +694,7 @@ function openModal(cita = null, prefillDate = null) {
   editingId = cita?.id || null;
   document.getElementById('modalTitle').textContent = cita ? 'Editar cita' : 'Nueva cita';
   document.getElementById('fNombre').value = cita?.nombre || '';
-  document.getElementById('fFecha').value = cita?.fecha || prefillDate || new Date().toISOString().split('T')[0];
+  document.getElementById('fFecha').value = cita?.fecha || prefillDate || fechaLocal();
   document.getElementById('fHora').value = cita?.hora?.slice(0,5) || '09:00';
   document.getElementById('fTipo').value = cita?.tipo || 'control';
   document.getElementById('fModalidad').value = cita?.modalidad || 'online';

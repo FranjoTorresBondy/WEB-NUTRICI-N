@@ -584,13 +584,6 @@ async function cargarSesiones() {
   }
 }
 
-// Fecha de hoy en hora local (toISOString da la de Londres: de noche en Perú ya es mañana)
-function hoyLocal() {
-  const d = new Date();
-  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-  return d.toISOString().split('T')[0];
-}
-
 function renderSesionesList() {
   const list = document.getElementById('sesionesList');
 
@@ -617,7 +610,7 @@ function renderSesionesList() {
 function nuevaSesion() {
   sesionActualId = null;
   limpiarFormulario();
-  document.getElementById('s-fecha').value = hoyLocal();
+  document.getElementById('s-fecha').value = fechaLocal();
   document.getElementById('s-genero').value = generoCliente;
   document.getElementById('sesionForm').style.display = 'block';
   document.getElementById('emptyState').style.display = 'none';
@@ -817,7 +810,7 @@ async function guardarSesion() {
 
   const payload = {
     cliente_id: clienteId,
-    fecha:        gv('s-fecha') || hoyLocal(),
+    fecha:        gv('s-fecha') || fechaLocal(),
     talla, peso,
     genero,
     edad:         parseInt(gv('s-edad'))  || null,
