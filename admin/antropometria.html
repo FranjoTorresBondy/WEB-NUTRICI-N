@@ -493,7 +493,8 @@
         <div id="emptyState" style="text-align:center;padding:60px 20px;color:var(--cream-3)">
           <svg viewBox="0 0 24 24" width="48" height="48" stroke="var(--cream-4)" fill="none" stroke-width="1.5" stroke-linecap="round" style="margin:0 auto 16px"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
           <h3 style="font-size:15px;color:var(--cream-2);margin-bottom:6px">Sin sesiones registradas</h3>
-          <p style="font-size:13px">Crea la primera sesión de antropometría con el botón de arriba.</p>
+          <p style="font-size:13px;margin-bottom:18px">Aquí se anotan peso, talla, pliegues, perímetros y diámetros.</p>
+          <button class="btn-primary" type="button" onclick="nuevaSesion()">+ Anotar medidas</button>
         </div>
 
       </div>
@@ -578,7 +579,16 @@ async function cargarSesiones() {
 
   if (todasLasSesiones.length > 0) {
     abrirSesion(todasLasSesiones[0]);
+  } else {
+    nuevaSesion();   // sin mediciones: el formulario ya abierto
   }
+}
+
+// Fecha de hoy en hora local (toISOString da la de Londres: de noche en Perú ya es mañana)
+function hoyLocal() {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().split('T')[0];
 }
 
 function renderSesionesList() {
@@ -607,7 +617,7 @@ function renderSesionesList() {
 function nuevaSesion() {
   sesionActualId = null;
   limpiarFormulario();
-  document.getElementById('s-fecha').value = new Date().toISOString().split('T')[0];
+  document.getElementById('s-fecha').value = hoyLocal();
   document.getElementById('s-genero').value = generoCliente;
   document.getElementById('sesionForm').style.display = 'block';
   document.getElementById('emptyState').style.display = 'none';
@@ -807,7 +817,7 @@ async function guardarSesion() {
 
   const payload = {
     cliente_id: clienteId,
-    fecha:        gv('s-fecha') || new Date().toISOString().split('T')[0],
+    fecha:        gv('s-fecha') || hoyLocal(),
     talla, peso,
     genero,
     edad:         parseInt(gv('s-edad'))  || null,
