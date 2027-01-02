@@ -301,6 +301,49 @@ function getMealState() { try { const r=localStorage.getItem(MEAL_KEY()); return
 function saveMealState(s) { localStorage.setItem(MEAL_KEY(), JSON.stringify(s)); flashSave(); }
 let mealState = getMealState();
 
+// Comidas de ciertos días (p. ej. intra entreno de MMA): son las que en su nota
+// dicen "Solo los días de …". Solo se muestran y suman en las fechas marcadas.
+const ES_EXTRA = c => /solo (los )?d[ií]as de/i.test(c.nota || '');
+const EXTRA_KEY = () => `${PATIENT.slug}-dias-extra-v1`;
+const fechaSel = () => (typeof window._fechaRegistro === 'function' && window._fechaRegistro()) || new Date().toLocaleDateString('en-CA');
+function diasExtra() { try { return JSON.parse(localStorage.getItem(EXTRA_KEY()) || '{}'); } catch { return {}; } }
+let BASE = null;
+function aplicarDia() {
+  if (!BASE) {
+    const extras = PATIENT.comidas.filter(ES_EXTRA);
+    if (!extras.length) return false;
+    const macros = {};
+    ['kcal','p','c','g'].forEach(k => { if (PATIENT.macros[k] != null) macros[k] = PATIENT.macros[k] - extras.reduce((s,c) => s + (+c[k] || 0), 0); });
+    BASE = { comidas: PATIENT.comidas, extras, macros: Object.assign({}, PATIENT.macros, macros), marcado: null };
+  }
+  const on = !!diasExtra()[fechaSel()];
+  if (on === BASE.marcado) return false;
+  BASE.marcado = on;
+  PATIENT.comidas = on ? BASE.comidas : BASE.comidas.filter(c => !ES_EXTRA(c));
+  const m = Object.assign({}, BASE.macros);
+  if (on) ['kcal','p','c','g'].forEach(k => { if (m[k] != null) m[k] += BASE.extras.reduce((s,c) => s + (+c[k] || 0), 0); });
+  PATIENT.macros = m;
+  return true;
+}
+function marcarDiaExtra() {
+  const d = diasExtra(), f = fechaSel();
+  if (d[f]) delete d[f]; else d[f] = 1;
+  localStorage.setItem(EXTRA_KEY(), JSON.stringify(d));
+  aplicarDia(); renderHero(); renderNutr();
+}
+function botonDiaExtra() {
+  if (!BASE) return '';
+  const on = BASE.marcado, kcal = BASE.extras.reduce((s,c) => s + (+c.kcal || 0), 0);
+  const tipo = ((BASE.extras[0].nota.match(/d[ií]as de ([^.]+)/i) || [])[1] || 'entrenamiento').trim();
+  const hoy = fechaSel() === new Date().toLocaleDateString('en-CA');
+  const cuando = hoy ? 'Hoy' : fechaSel().split('-').reverse().slice(0,2).join('/');
+  return `<button type="button" onclick="marcarDiaExtra()" aria-pressed="${on}" style="display:block;width:100%;text-align:left;margin-bottom:14px;padding:14px 16px;border-radius:14px;cursor:pointer;font:inherit;border:1.5px solid ${on?'var(--navy)':'var(--line)'};background:var(--panel);color:var(--ink)">
+    <b>${on?'✅':'⬜'} ${cuando} entreno ${tipo}</b>
+    <span style="display:block;font-size:13px;color:var(--muted);margin-top:3px">${on?`Incluye +${kcal} kcal. Sin ${tipo}: ${BASE.macros.kcal} kcal.`:`Márcalo para sumar +${kcal} kcal (total ${BASE.macros.kcal + kcal} kcal).`}</span>
+  </button>`;
+}
+document.addEventListener('mt:cambio', () => { if (aplicarDia()) { renderHero(); renderNutr(); } });
+
 function renderNutr() {
   const m = PATIENT.macros;
   const macrosHtml = `<div class="macros">
@@ -319,6 +362,7 @@ function renderNutr() {
 
   $('tab-plan').innerHTML = `<div class="wrap"><section>
     <div class="sec-h"><span class="ix">01</span><h2>Plan alimentario</h2><div class="rule"></div></div>
+    ${botonDiaExtra()}
     ${macrosHtml}
     <div class="meals">${mealsHtml}</div>
     ${hydroHtml}
@@ -840,6 +884,7 @@ function flashSave() {
   if(!datos){document.getElementById('heroNombre').textContent='Plan no encontrado';document.getElementById('heroSub').textContent='Revisa el enlace o escríbele a tu nutricionista.';return;}
   datos.slug=vista?'vista-previa':slug;
   PATIENT=datos;
+  aplicarDia();
   document.title=String(datos.nombre||'').replace(/\n/g,' ')+' — Plan Nutricional';
   init();
   const cargar=s=>new Promise(ok=>{const e=document.createElement('script');e.src=s;e.onload=e.onerror=ok;document.body.appendChild(e);});
